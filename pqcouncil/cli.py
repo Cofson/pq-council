@@ -1,0 +1,85 @@
+"""Command-line entry point: `pqcouncil inventory <path>`."""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import click
+
+from pqcouncil import __version__
+from pqcouncil.agents.inventory import run_inventory
+from pqcouncil.catalog import load_primitives, load_profile_file, load_profiles
+from pqcouncil.report.markdown import render
+
+
+@click.group()
+@click.version_option(__version__)
+def main() -> None:
+    """PQ Council: post-quantum migration analysis for blockchain protocols."""
+
+
+@main.command()
+@click.argument("path", type=click.Path(exists=True, file_okay=False, path_type=Path))
+@click.option("--profile", "profile_name", help="Profile id (e.g. bitcoin-core) or path to a profile YAML. Auto-detected by default.")
+@click.option("--exclude", multiple=True, help="Extra glob (repo-relative) to skip. Repeatable.")
+@click.option("--skip-vendored", is_flag=True, help="Ignore vendored crypto libraries (e.g. src/secp256k1).")
+@click.option("--markdown", "md_out", type=click.Path(dir_okay=False, path_type=Path), help="Write Markdown report here.")
+@click.option("--json", "json_out", type=click.Path(dir_okay=False, path_type=Path), help="Write JSON inventory here.")
+@click.option("--llm", is_flag=True, help="Classify call-site purpose with Claude (needs ANTHROPIC_API_KEY).")
+@click.option("--llm-max-files", default=25, show_default=True, help="Cap on files sent to the classifier.")
+@click.option("--fail-on-shor", is_flag=True, help="Exit 1 if production code uses Shor-broken primitives (for CI gates).")
+def inventory(path, profile_name, exclude, skip_vendored, md_out, json_out, llm, llm_max_files, fail_on_shor):
+    """Inventory the cryptography used in the source tree at PATH."""
+    profile = None
+    if profile_name:
+        candidate = Path(profile_name)
+        if candidate.suffix in (".yaml", ".yml") and candidate.exists():
+            profile = load_profile_file(candidate)
+        else:
+            matches = [p for p in load_profiles() if p.id == profile_name]
+            if not matches:
+                raise click.BadParameter(f"unknown profile {profile_name!r}", param_hint="--profile")
+            profile = matches[0]
+
+    primitives = load_primitives()
+    inv = run_inventory(path, profile=profile, excludes=exclude, primitives=primitives)
+    if skip_vendored:
+        inv.findings = [f for f in inv.findings if f.layer != "vendored-crypto-library"]
+    if profile is None and inv.profile:
+        profile = next(p for p in load_profiles() if p.id == inv.profile)
+
+    if llm:
+        from pqcouncil.agents.classifier import anthropic_model, classify
+
+        n = classify(inv, anthropic_model(), max_files=llm_max_files)
+        click.echo(f"classifier annotated {n} findings", err=True)
+
+    report = render(inv, primitives, profile)
+    if md_out:
+        md_out.write_text(report, encoding="utf-8")
+    if json_out:
+        json_out.write_text(json.dumps(inv.to_dict(), indent=2), encoding="utf-8")
+    if not md_out and not json_out:
+        click.echo(report)
+
+    shor = [f for f in inv.findings if f.status == "shor-broken" and f.layer not in ("test", "bench", "example") and f.code_hits]
+    click.echo(
+        f"scanned {inv.files_scanned} files · {len(inv.findings)} findings · "
+        f"{len({f.path for f in shor})} production files use Shor-broken crypto",
+        err=True,
+    )
+    if fail_on_shor and shor:
+        sys.exit(1)
+
+
+@main.command("profiles")
+def list_profiles() -> None:
+    """List built-in project profiles."""
+    for p in load_profiles():
+        click.echo(f"{p.id:20} {p.project}  ({p.repo})")
+
+
+if __name__ == "__main__":
+    main()

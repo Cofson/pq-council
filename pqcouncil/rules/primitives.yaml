@@ -1,0 +1,312 @@
+# Cryptographic primitive catalogue used by the Crypto Inventory agent.
+#
+# status values:
+#   shor-broken      Public-key crypto whose hardness is factoring / discrete log
+#                    (incl. elliptic curves and pairings). A cryptographically
+#                    relevant quantum computer running Shor's algorithm breaks it.
+#   grover-weakened  Symmetric primitive or hash whose security margin is roughly
+#                    halved by Grover / BHT. Usually fine at >=256-bit output/key.
+#   review           Quantum impact depends on how it is used; needs a human or
+#                    the LLM classifier to decide.
+#   quantum-safe     No known efficient quantum attack at standard parameters.
+#   pq               A post-quantum algorithm (already migrated).
+#   non-security     Hash/checksum not relied on for cryptographic security.
+#
+# patterns are case-sensitive Python regexes matched per line. Keep them tied to
+# identifiers (function names, types, crate/package paths) rather than prose so
+# that hits point at real code.
+
+primitives:
+  # ---------------------------------------------------------------- ECC: secp256k1
+  - id: secp256k1-ecdsa
+    name: ECDSA over secp256k1
+    family: elliptic-curve
+    use: signature
+    status: shor-broken
+    replacement: [ML-DSA, SLH-DSA, FN-DSA]
+    patterns:
+      - '\bsecp256k1_ecdsa_(sign|verify|signature_\w+)\b'
+      - '\bCPubKey::Verify\b'
+      - '\b(Check|Verify)ECDSASignature\b'
+      - '\bCKey::Sign\b'
+      - '\bSignCompact\b|\bRecoverCompact\b'
+      - '\bsecp256k1_ecdsa_recover\b'
+      - '\bcrypto\.(Sign|Ecrecover|SigToPub|VerifySignature)\('
+      - '\bk256::ecdsa\b'
+      - '\blibsecp256k1::(sign|verify|recover)\b'
+
+  - id: secp256k1-schnorr
+    name: BIP340 Schnorr over secp256k1
+    family: elliptic-curve
+    use: signature
+    status: shor-broken
+    replacement: [ML-DSA, SLH-DSA, FN-DSA]
+    patterns:
+      - '\bsecp256k1_schnorrsig_(sign\w*|verify)\b'
+      - '\bSignSchnorr\b|\bVerifySchnorr\b'
+      - '\bXOnlyPubKey\b'
+
+  - id: secp256k1-musig
+    name: MuSig2 multisignatures (secp256k1)
+    family: elliptic-curve
+    use: signature
+    status: shor-broken
+    replacement: [threshold/multi-sig PQ schemes (research), SLH-DSA k-of-n]
+    patterns:
+      - '\bsecp256k1_musig_\w+\b'
+      - '\bMuSig2?\w*\b'
+
+  - id: secp256k1-keys
+    name: secp256k1 key generation / tweaking (incl. BIP32 derivation)
+    family: elliptic-curve
+    use: key-management
+    status: shor-broken
+    replacement: [PQ HD derivation (research)]
+    patterns:
+      - '\bsecp256k1_ec_(pubkey|seckey)_\w+\b'
+      - '\bsecp256k1_keypair_\w+\b'
+      - '\bsecp256k1_xonly_pubkey_\w+\b'
+      - '\bCExtKey\b|\bCExtPubKey\b'
+      - '\bCKey::(MakeNewKey|GetPubKey|Derive)\b'
+
+  - id: secp256k1-ecdh
+    name: ECDH over secp256k1 (incl. ElligatorSwift / BIP324)
+    family: elliptic-curve
+    use: key-exchange
+    status: shor-broken
+    replacement: [ML-KEM (hybrid with ECDH)]
+    patterns:
+      - '\bsecp256k1_ecdh\b'
+      - '\bsecp256k1_ellswift_\w+\b'
+      - '\bEllSwiftPubKey\b'
+      - '\bComputeBIP324ECDHSecret\b'
+
+  - id: silent-payments
+    name: BIP352 silent payments (ECDH-based addresses)
+    family: elliptic-curve
+    use: key-exchange
+    status: shor-broken
+    replacement: [PQ stealth-address constructions (research)]
+    patterns:
+      - '\bsecp256k1_silentpayments_\w+\b'
+
+  # ---------------------------------------------------------------- ECC: Edwards / X25519
+  - id: ed25519
+    name: Ed25519 signatures
+    family: elliptic-curve
+    use: signature
+    status: shor-broken
+    replacement: [ML-DSA, SLH-DSA, FN-DSA]
+    patterns:
+      - '\b[Ee]d25519\w*\b'
+      - '\bed25519_dalek\b'
+      - '\bcrypto/ed25519\b'
+
+  - id: x25519
+    name: X25519 / Curve25519 key exchange
+    family: elliptic-curve
+    use: key-exchange
+    status: shor-broken
+    replacement: [X25519MLKEM768 hybrid, ML-KEM]
+    patterns:
+      - '\b[Xx]25519\w*\b'
+      - '\bcurve25519\w*\b'
+
+  - id: nist-ecc
+    name: NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH
+    family: elliptic-curve
+    use: signature
+    status: shor-broken
+    replacement: [ML-DSA, ML-KEM]
+    patterns:
+      - '\b(secp256r1|prime256v1|secp384r1)\b'
+      - '\belliptic\.P(256|384|521)\(\)'
+      - '\bP256VERIFY\b|\bp256[_-]?verify\b'
+      - '\bcrypto/ecdsa\b'
+
+  - id: vrf-ecc
+    name: Elliptic-curve VRF (ECVRF)
+    family: elliptic-curve
+    use: consensus-randomness
+    status: shor-broken
+    replacement: [PQ VRF (research)]
+    patterns:
+      - '\b(EC)?VRF\w*\b'
+      - '\bvrf_(prove|verify)\b'
+
+  # ---------------------------------------------------------------- Pairings / BLS / KZG / SNARKs
+  - id: bls-signatures
+    name: BLS signatures (BLS12-381 / BN254 pairings)
+    family: pairing
+    use: signature
+    status: shor-broken
+    replacement: [hash-based aggregate signatures (e.g. XMSS-style), SLH-DSA]
+    patterns:
+      - '\bbls12[_-]?381\w*\b'
+      - '\bBLS12381\w*\b'
+      - '\bblst_\w+\b'
+      - '\bbls\.(Sign|Verify|Aggregate\w*)\b'
+
+  - id: bn254
+    name: BN254 / alt_bn128 pairing (EVM precompiles, Groth16)
+    family: pairing
+    use: zk-proof
+    status: shor-broken
+    replacement: [hash-based proof systems (STARK/FRI)]
+    patterns:
+      - '\b(bn254|bn256|alt_bn128|BN254|Bn254)\w*\b'
+
+  - id: kzg
+    name: KZG polynomial commitments
+    family: pairing
+    use: data-availability
+    status: shor-broken
+    replacement: [FRI / hash-based commitments]
+    patterns:
+      - '\b[Kk][Zz][Gg]\w*\b'
+
+  - id: pairing-snark
+    name: Pairing-based SNARKs (Groth16, PLONK-KZG)
+    family: pairing
+    use: zk-proof
+    status: shor-broken
+    replacement: [STARK/FRI-based proofs]
+    patterns:
+      - '\b[Gg]roth16\w*\b'
+      - '\b[Pp]lonk\w*\b'
+
+  # ---------------------------------------------------------------- RSA / classic DH
+  - id: rsa
+    name: RSA
+    family: integer-factorization
+    use: signature
+    status: shor-broken
+    replacement: [ML-DSA, ML-KEM]
+    patterns:
+      - '\bRSA_(sign|verify|public_encrypt|private_decrypt)\b'
+      - '\bcrypto/rsa\b'
+      - '\brsa\.(Sign|Verify|Encrypt|Decrypt)\w*\('
+      - '\bRsaPublicKey\b|\bRsaPrivateKey\b'
+
+  - id: muhash
+    name: MuHash3072 (multiplicative set hash)
+    family: discrete-log
+    use: utxo-set-hash
+    status: review
+    replacement: [hash-based incremental set commitments]
+    note: >-
+      Collision resistance rests on discrete log in a 3072-bit group, which Shor
+      breaks. Used for UTXO-set commitments (assumeutxo / coinstatsindex), not for
+      spending authority, so impact is integrity of snapshots rather than theft.
+    patterns:
+      - '\bMuHash3072\b'
+
+  # ---------------------------------------------------------------- Hashes / symmetric
+  - id: sha256
+    name: SHA-256 (incl. double-SHA256, HMAC/HKDF-SHA256)
+    family: hash
+    use: hashing
+    status: quantum-safe
+    patterns:
+      - '\bCSHA256\b|\bCHash256\b|\bCHMAC_SHA256\b|\bCHKDF_HMAC_SHA256_L32\b'
+      - '\bsha256\.(New|Sum256)\b'
+      - '\bSha256\b'
+
+  - id: sha512
+    name: SHA-512 / HMAC-SHA512
+    family: hash
+    use: hashing
+    status: quantum-safe
+    patterns:
+      - '\bCSHA512\b|\bCHMAC_SHA512\b'
+
+  - id: sha3-keccak
+    name: SHA-3 / Keccak-256
+    family: hash
+    use: hashing
+    status: quantum-safe
+    patterns:
+      - '\bSHA3_256\b|\bsha3\.\w+\b|\b[Kk]eccak256\w*\b|\bNewLegacyKeccak256\b'
+
+  - id: ripemd160
+    name: RIPEMD-160 / HASH160 (160-bit)
+    family: hash
+    use: address-commitment
+    status: grover-weakened
+    note: >-
+      160-bit output: quantum collision search (BHT) is ~2^53 and preimage
+      ~2^80. Hashing a public key still hides it from Shor until it is revealed
+      on spend, which is why unused P2PKH/P2WPKH outputs are less exposed.
+    patterns:
+      - '\bCRIPEMD160\b|\bCHash160\b|\bHash160\('
+
+  - id: sha1
+    name: SHA-1
+    family: hash
+    use: hashing
+    status: grover-weakened
+    note: Classically broken for collisions; only acceptable in legacy, non-security paths.
+    patterns:
+      - '\bCSHA1\b'
+
+  - id: aes
+    name: AES
+    family: symmetric
+    use: encryption
+    status: quantum-safe
+    note: AES-256 keeps ~128-bit security under Grover; AES-128 drops to ~64-bit.
+    patterns:
+      - '\bAES256(Encrypt|Decrypt|CBC\w*)\b|\bAES_(encrypt|decrypt)\b|\bcrypto/aes\b'
+
+  - id: chacha20-poly1305
+    name: ChaCha20 / Poly1305 AEAD
+    family: symmetric
+    use: encryption
+    status: quantum-safe
+    patterns:
+      - '\b(FS)?ChaCha20\w*\b|\bPoly1305\w*\b|\bchacha20poly1305\b'
+
+  - id: siphash
+    name: SipHash
+    family: hash
+    use: dos-protection
+    status: non-security
+    patterns:
+      - '\bCSipHasher\b|\bSipHash\w*\b'
+
+  # ---------------------------------------------------------------- Already post-quantum
+  - id: ml-kem
+    name: ML-KEM (Kyber)
+    family: lattice
+    use: key-exchange
+    status: pq
+    note: >-
+      Structured (module) lattice. Nov 2026 research lowered long-term confidence
+      in structured lattices; deploy as a hybrid with ECDH and keep crypto agility.
+    patterns:
+      - '\b(ML[-_]?KEM|MLKEM|[Kk]yber)\w*\b'
+
+  - id: ml-dsa
+    name: ML-DSA (Dilithium)
+    family: lattice
+    use: signature
+    status: pq
+    note: Structured lattice; see ML-KEM note. Pair with SLH-DSA as a conservative fallback.
+    patterns:
+      - '\b(ML[-_]?DSA|MLDSA|[Dd]ilithium)\w*\b'
+
+  - id: fn-dsa
+    name: FN-DSA (Falcon)
+    family: lattice
+    use: signature
+    status: pq
+    patterns:
+      - '\b(FN[-_]?DSA|[Ff]alcon(512|1024)?)\b'
+
+  - id: hash-based-sig
+    name: Hash-based signatures (SLH-DSA/SPHINCS+, XMSS, LMS, Winternitz)
+    family: hash-based
+    use: signature
+    status: pq
+    patterns:
+      - '\b(SLH[-_]?DSA|SPHINCS\w*|[Ss]phincs\w*|XMSS\w*|LMS_\w+|[Ww]internitz\w*|WOTS\w*)\b'
