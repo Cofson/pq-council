@@ -137,6 +137,22 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 - `accounts/keystore/keystore.go` · ECDSA over secp256k1 · wallet · lines 268, 282, 283, 295, 307, 308
 - `accounts/keystore/key.go` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 47, 121, 132, 139
 
+## What other chains have done for the same problems
+
+Prior art matched by what this scan found; a pointer, not a recommendation. Trade-offs and primary sources are in the [playbook](../../docs/playbook.md).
+
+- **Transaction signatures in an account model** (found in: Accounts, keystore, Clef signer and hardware wallets, Blob data availability (EIP-4844 KZG commitments), EVM precompiles (go-ethereum set plus BSC light-client and cross-chain precompiles))
+  - [Algorand: Falcon accounts, first through logic signatures, then native](../../docs/playbook.md#algorand-falcon) (live on mainnet)
+  - [NEAR: ML-DSA-65 access keys added to existing accounts](../../docs/playbook.md#near-ml-dsa-access-keys) (live on mainnet)
+- **Validator block and vote signatures** (found in: Parlia block sealing (validator secp256k1 signatures))
+  - [Cosmos SDK / CometBFT: ML-DSA account keys and in-place validator key rotation](../../docs/playbook.md#cosmos-ml-dsa) (released in software)
+  - [Stellar: PQ verification in contract accounts first, protocol accounts next](../../docs/playbook.md#stellar-qpp) (specified)
+- **Aggregated consensus signatures (BLS)** (found in: Beacon light client (inherited; unused on BSC mainnet), EVM precompiles (go-ethereum set plus BSC light-client and cross-chain precompiles), Parlia block sealing (validator secp256k1 signatures))
+  - [Ethereum: Hash-based multi-signatures to replace BLS in consensus](../../docs/playbook.md#ethereum-hash-based-multisig) (research)
+  - [Research: Designing for algorithm agility](../../docs/playbook.md#crypto-agility) (research)
+- **Pairing- or curve-based proof systems** (found in: Blob data availability (EIP-4844 KZG commitments), EVM precompiles (go-ethereum set plus BSC light-client and cross-chain precompiles), Transaction and EIP-7702 authorization signatures)
+  - [Pearl and Ethereum research: Hash-based (FRI/STARK) proofs and commitments instead of pairings](../../docs/playbook.md#hash-based-proofs) (live on mainnet)
+
 ## Method and limits
 
 Deterministic pattern scan over source files (C/C++, Rust, Go, Solidity, TS/JS, Python, Haskell, Java/Kotlin, Swift) against a curated primitive catalogue. It reports where a primitive is *referenced*, not proof that a path is reachable in production. Components and impact statements come from the project profile. Matches in comments are counted separately as low confidence. Purposes, when present, come from the optional LLM classifier and should be reviewed by a human.

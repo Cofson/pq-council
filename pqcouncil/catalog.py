@@ -70,6 +70,8 @@ class Profile:
     # in one sentence, and the plan with its timing in one sentence.
     headline: str = ""
     plan_note: str = ""
+    # Ledger model, used to match playbook entries: "account" or "utxo".
+    model: str = "account"
 
     def applies_to(self, root: Path) -> bool:
         return bool(self.detect) and all((root / p).exists() for p in self.detect)
@@ -201,6 +203,7 @@ def _profile_from_dict(pid: str, data: dict, depth: int = 0) -> Profile:
         repos=tuple((data.get("repos") or {}).items()),
         headline=" ".join(((data.get("briefing") or {}).get("headline") or "").split()),
         plan_note=" ".join(((data.get("briefing") or {}).get("plan") or "").split()),
+        model=data.get("model", "account"),
     )
 
 

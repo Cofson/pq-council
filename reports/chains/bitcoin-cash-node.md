@@ -134,6 +134,14 @@ Migration plan reference: https://bitcoincashresearch.org/t/chip-2026-06-post-qu
 - `src/secp256k1/src/secp256k1.c` · ECDSA over secp256k1 · vendored-crypto-library · lines 289, 303, 313, 321, 329, 343, 350, 358, 362, 369, 375, 382 …
 - `src/secp256k1/src/modules/recovery/main_impl.h` · ECDSA over secp256k1 · vendored-crypto-library · lines 10, 12, 27, 38, 53, 60, 68, 74, 82, 83, 123, 129 …
 
+## What other chains have done for the same problems
+
+Prior art matched by what this scan found; a pointer, not a recommendation. Trade-offs and primary sources are in the [playbook](../../docs/playbook.md).
+
+- **Spend authorisation in a UTXO / script model** (found in: Key generation, signing and BIP32 derivation, Script signature verification (ECDSA and Schnorr over secp256k1))
+  - [Pearl: An XMSS signature opcode inside P2MR script trees from genesis](../../docs/playbook.md#pearl-xmss-opcode) (live on mainnet)
+  - [Bitcoin: P2MR outputs that never expose a key on-chain until spend](../../docs/playbook.md#bitcoin-p2mr) (specified)
+
 ## Method and limits
 
 Deterministic pattern scan over source files (C/C++, Rust, Go, Solidity, TS/JS, Python, Haskell, Java/Kotlin, Swift) against a curated primitive catalogue. It reports where a primitive is *referenced*, not proof that a path is reachable in production. Components and impact statements come from the project profile. Matches in comments are counted separately as low confidence. Purposes, when present, come from the optional LLM classifier and should be reviewed by a human.

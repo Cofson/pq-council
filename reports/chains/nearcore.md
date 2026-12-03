@@ -125,6 +125,24 @@ Migration plan reference: https://cryptobriefing.com/near-protocol-post-quantum-
 - `core/crypto/src/hash.rs` · X25519 / Curve25519 (key exchange, curve operations) · consensus · lines 115
 - `core/crypto/src/key_conversion.rs` · Ed25519 signatures · consensus · lines 27
 
+## What other chains have done for the same problems
+
+Prior art matched by what this scan found; a pointer, not a recommendation. Trade-offs and primary sources are in the [playbook](../../docs/playbook.md).
+
+- **Transaction signatures in an account model** (found in: Account access keys and transaction signatures (Ed25519, secp256k1, ML-DSA), Contract host functions (Ed25519 verify, secp256k1 ecrecover, BLS12-381, alt_bn128))
+  - [Algorand: Falcon accounts, first through logic signatures, then native](../../docs/playbook.md#algorand-falcon) (live on mainnet)
+  - [Solana: Winternitz one-time-signature vault programs](../../docs/playbook.md#solana-winternitz-vault) (released in software)
+- **Validator block and vote signatures** (found in: Block and chunk production, approvals and endorsements (Ed25519))
+  - [Cosmos SDK / CometBFT: ML-DSA account keys and in-place validator key rotation](../../docs/playbook.md#cosmos-ml-dsa) (released in software)
+  - [Stellar: PQ verification in contract accounts first, protocol accounts next](../../docs/playbook.md#stellar-qpp) (specified)
+- **Aggregated consensus signatures (BLS)** (found in: Account access keys and transaction signatures (Ed25519, secp256k1, ML-DSA), Contract host functions (Ed25519 verify, secp256k1 ecrecover, BLS12-381, alt_bn128))
+  - [Ethereum: Hash-based multi-signatures to replace BLS in consensus](../../docs/playbook.md#ethereum-hash-based-multisig) (research)
+  - [Research: Designing for algorithm agility](../../docs/playbook.md#crypto-agility) (research)
+- **Pairing- or curve-based proof systems** (found in: Account access keys and transaction signatures (Ed25519, secp256k1, ML-DSA), Contract host functions (Ed25519 verify, secp256k1 ecrecover, BLS12-381, alt_bn128))
+  - [Pearl and Ethereum research: Hash-based (FRI/STARK) proofs and commitments instead of pairings](../../docs/playbook.md#hash-based-proofs) (live on mainnet)
+- **Shielded and confidential transactions** (found in: Account access keys and transaction signatures (Ed25519, secp256k1, ML-DSA))
+  - [Zcash: Quantum recoverability for shielded notes](../../docs/playbook.md#zcash-quantum-recoverability) (live on mainnet)
+
 ## Method and limits
 
 Deterministic pattern scan over source files (C/C++, Rust, Go, Solidity, TS/JS, Python, Haskell, Java/Kotlin, Swift) against a curated primitive catalogue. It reports where a primitive is *referenced*, not proof that a path is reachable in production. Components and impact statements come from the project profile. Matches in comments are counted separately as low confidence. Purposes, when present, come from the optional LLM classifier and should be reviewed by a human.

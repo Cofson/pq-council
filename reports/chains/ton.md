@@ -103,6 +103,22 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 - `tonlib/tonlib/keys/EncryptedKey.h` · Ed25519 signatures · consensus · lines 23, 31
 - `tonlib/tonlib/keys/Mnemonic.h` · Ed25519 signatures · consensus · lines 21, 46
 
+## What other chains have done for the same problems
+
+Prior art matched by what this scan found; a pointer, not a recommendation. Trade-offs and primary sources are in the [playbook](../../docs/playbook.md).
+
+- **Transaction signatures in an account model** (found in: TVM crypto instructions (Ed25519, secp256k1 ecrecover, BLS12-381, Ristretto), Wallet contracts and message signatures (Ed25519))
+  - [Algorand: Falcon accounts, first through logic signatures, then native](../../docs/playbook.md#algorand-falcon) (live on mainnet)
+  - [NEAR: ML-DSA-65 access keys added to existing accounts](../../docs/playbook.md#near-ml-dsa-access-keys) (live on mainnet)
+- **Validator block and vote signatures** (found in: Validator consensus and block signatures (Ed25519))
+  - [Cosmos SDK / CometBFT: ML-DSA account keys and in-place validator key rotation](../../docs/playbook.md#cosmos-ml-dsa) (released in software)
+  - [Stellar: PQ verification in contract accounts first, protocol accounts next](../../docs/playbook.md#stellar-qpp) (specified)
+- **Aggregated consensus signatures (BLS)** (found in: TVM crypto instructions (Ed25519, secp256k1 ecrecover, BLS12-381, Ristretto), Validator consensus and block signatures (Ed25519))
+  - [Ethereum: Hash-based multi-signatures to replace BLS in consensus](../../docs/playbook.md#ethereum-hash-based-multisig) (research)
+  - [Research: Designing for algorithm agility](../../docs/playbook.md#crypto-agility) (research)
+- **Shielded and confidential transactions** (found in: TVM crypto instructions (Ed25519, secp256k1 ecrecover, BLS12-381, Ristretto))
+  - [Zcash: Quantum recoverability for shielded notes](../../docs/playbook.md#zcash-quantum-recoverability) (live on mainnet)
+
 ## Method and limits
 
 Deterministic pattern scan over source files (C/C++, Rust, Go, Solidity, TS/JS, Python, Haskell, Java/Kotlin, Swift) against a curated primitive catalogue. It reports where a primitive is *referenced*, not proof that a path is reachable in production. Components and impact statements come from the project profile. Matches in comments are counted separately as low confidence. Purposes, when present, come from the optional LLM classifier and should be reviewed by a human.

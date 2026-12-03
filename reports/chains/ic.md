@@ -121,6 +121,19 @@ Migration plan reference: https://forum.dfinity.org/t/long-term-r-d-pq-security-
 - `rs/crypto/internal/crypto_lib/threshold_sig/canister_threshold_sig/src/lib.rs` · Ed25519 signatures · consensus · lines 247, 256, 266, 275, 284, 1386, 1387
 - `rs/crypto/internal/crypto_service_provider/src/signer/tests.rs` · ECDSA over secp256k1 · consensus · lines 254, 268, 280, 293, 305, 317, 326
 
+## What other chains have done for the same problems
+
+Prior art matched by what this scan found; a pointer, not a recommendation. Trade-offs and primary sources are in the [playbook](../../docs/playbook.md).
+
+- **Transaction signatures in an account model** (found in: , Ingress message signatures (Ed25519, ECDSA k1/r1, canister signatures, WebAuthn), NNS / SNS governance and ledgers)
+  - [Algorand: Falcon accounts, first through logic signatures, then native](../../docs/playbook.md#algorand-falcon) (live on mainnet)
+  - [NEAR: ML-DSA-65 access keys added to existing accounts](../../docs/playbook.md#near-ml-dsa-access-keys) (live on mainnet)
+- **Aggregated consensus signatures (BLS)** (found in: , Ingress message signatures (Ed25519, ECDSA k1/r1, canister signatures, WebAuthn), Subnet threshold keys (NIDKG / threshold BLS, chain-key ECDSA and Schnorr))
+  - [Ethereum: Hash-based multi-signatures to replace BLS in consensus](../../docs/playbook.md#ethereum-hash-based-multisig) (research)
+  - [Research: Designing for algorithm agility](../../docs/playbook.md#crypto-agility) (research)
+- **Shielded and confidential transactions** (found in: Subnet threshold keys (NIDKG / threshold BLS, chain-key ECDSA and Schnorr))
+  - [Zcash: Quantum recoverability for shielded notes](../../docs/playbook.md#zcash-quantum-recoverability) (live on mainnet)
+
 ## Method and limits
 
 Deterministic pattern scan over source files (C/C++, Rust, Go, Solidity, TS/JS, Python, Haskell, Java/Kotlin, Swift) against a curated primitive catalogue. It reports where a primitive is *referenced*, not proof that a path is reachable in production. Components and impact statements come from the project profile. Matches in comments are counted separately as low confidence. Purposes, when present, come from the optional LLM classifier and should be reviewed by a human.

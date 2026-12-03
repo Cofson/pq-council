@@ -124,6 +124,22 @@ Migration plan reference: https://docs.cosmos.network/sdk/latest/keys/post-quant
 - `cosmos-sdk/api/cosmos/crypto/ed25519/keys.pulsar.go` · Ed25519 signatures · rpc-api · lines 2, 114, 118, 120, 132, 136, 138, 150, 155, 157, 173, 177 …
 - `cosmos-sdk/api/tendermint/crypto/keys.pulsar.go` · Ed25519 signatures · rpc-api · lines 25, 97, 125, 157, 177, 181, 213, 215, 239, 240, 256, 279 …
 
+## What other chains have done for the same problems
+
+Prior art matched by what this scan found; a pointer, not a recommendation. Trade-offs and primary sources are in the [playbook](../../docs/playbook.md).
+
+- **Transaction signatures in an account model** (found in: Account signatures and ante handler (secp256k1, ML-DSA option))
+  - [Algorand: Falcon accounts, first through logic signatures, then native](../../docs/playbook.md#algorand-falcon) (live on mainnet)
+  - [NEAR: ML-DSA-65 access keys added to existing accounts](../../docs/playbook.md#near-ml-dsa-access-keys) (live on mainnet)
+- **Validator block and vote signatures** (found in: CometBFT consensus votes (Ed25519, ML-DSA option))
+  - [Stellar: PQ verification in contract accounts first, protocol accounts next](../../docs/playbook.md#stellar-qpp) (specified)
+  - [Ethereum: Hash-based multi-signatures to replace BLS in consensus](../../docs/playbook.md#ethereum-hash-based-multisig) (research)
+- **Aggregated consensus signatures (BLS)** (found in: Account signatures and ante handler (secp256k1, ML-DSA option), CometBFT consensus votes (Ed25519, ML-DSA option))
+  - [Ethereum: Hash-based multi-signatures to replace BLS in consensus](../../docs/playbook.md#ethereum-hash-based-multisig) (research)
+  - [Research: Designing for algorithm agility](../../docs/playbook.md#crypto-agility) (research)
+- **Shielded and confidential transactions** (found in: Account signatures and ante handler (secp256k1, ML-DSA option))
+  - [Zcash: Quantum recoverability for shielded notes](../../docs/playbook.md#zcash-quantum-recoverability) (live on mainnet)
+
 ## Method and limits
 
 Deterministic pattern scan over source files (C/C++, Rust, Go, Solidity, TS/JS, Python, Haskell, Java/Kotlin, Swift) against a curated primitive catalogue. It reports where a primitive is *referenced*, not proof that a path is reachable in production. Components and impact statements come from the project profile. Matches in comments are counted separately as low confidence. Purposes, when present, come from the optional LLM classifier and should be reviewed by a human.

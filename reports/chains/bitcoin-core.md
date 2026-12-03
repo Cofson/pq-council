@@ -135,6 +135,14 @@ Migration plan reference: https://github.com/bitcoin/bips/blob/master/bip-0360.m
 - `src/key.cpp` · BIP340 Schnorr over secp256k1 · wallet · lines 274, 277, 415, 421, 426, 431
 - `src/key.cpp` · ECDH over secp256k1 (incl. ElligatorSwift / BIP324) · wallet · lines 313, 317, 319, 329, 336, 342
 
+## What other chains have done for the same problems
+
+Prior art matched by what this scan found; a pointer, not a recommendation. Trade-offs and primary sources are in the [playbook](../../docs/playbook.md).
+
+- **Spend authorisation in a UTXO / script model** (found in: BIP352 silent payments, Key generation, signing, PSBT/MuSig2 and BIP32 derivation, Script signature verification (OP_CHECKSIG, Taproot))
+  - [Bitcoin Cash: Hash-based vaults in script today, PQ signature opcodes proposed](../../docs/playbook.md#bch-quantumroot) (live on mainnet)
+  - [Pearl: An XMSS signature opcode inside P2MR script trees from genesis](../../docs/playbook.md#pearl-xmss-opcode) (live on mainnet)
+
 ## Method and limits
 
 Deterministic pattern scan over source files (C/C++, Rust, Go, Solidity, TS/JS, Python, Haskell, Java/Kotlin, Swift) against a curated primitive catalogue. It reports where a primitive is *referenced*, not proof that a path is reachable in production. Components and impact statements come from the project profile. Matches in comments are counted separately as low confidence. Purposes, when present, come from the optional LLM classifier and should be reviewed by a human.

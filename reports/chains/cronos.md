@@ -115,6 +115,20 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 - `cosmos-sdk/api/cosmos/crypto/secp256r1/keys.pulsar.go` · NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH · rpc-api · lines 2, 22, 23, 36, 113, 117, 119, 131, 135, 137, 149, 154 …
 - `cosmos-sdk/api/cosmos/crypto/bls12_381/keys.pulsar.go` · BLS signatures (BLS12-381 / BN254 pairings) · rpc-api · lines 2, 114, 118, 120, 132, 136, 138, 150, 155, 157, 173, 177 …
 
+## What other chains have done for the same problems
+
+Prior art matched by what this scan found; a pointer, not a recommendation. Trade-offs and primary sources are in the [playbook](../../docs/playbook.md).
+
+- **Transaction signatures in an account model** (found in: Account signatures (eth_secp256k1 via Ethermint, Cosmos secp256k1))
+  - [Algorand: Falcon accounts, first through logic signatures, then native](../../docs/playbook.md#algorand-falcon) (live on mainnet)
+  - [NEAR: ML-DSA-65 access keys added to existing accounts](../../docs/playbook.md#near-ml-dsa-access-keys) (live on mainnet)
+- **Validator block and vote signatures** (found in: CometBFT consensus votes (Ed25519))
+  - [Stellar: PQ verification in contract accounts first, protocol accounts next](../../docs/playbook.md#stellar-qpp) (specified)
+  - [Ethereum: Hash-based multi-signatures to replace BLS in consensus](../../docs/playbook.md#ethereum-hash-based-multisig) (research)
+- **Aggregated consensus signatures (BLS)** (found in: Account signatures (eth_secp256k1 via Ethermint, Cosmos secp256k1), CometBFT consensus votes (Ed25519))
+  - [Ethereum: Hash-based multi-signatures to replace BLS in consensus](../../docs/playbook.md#ethereum-hash-based-multisig) (research)
+  - [Research: Designing for algorithm agility](../../docs/playbook.md#crypto-agility) (research)
+
 ## Method and limits
 
 Deterministic pattern scan over source files (C/C++, Rust, Go, Solidity, TS/JS, Python, Haskell, Java/Kotlin, Swift) against a curated primitive catalogue. It reports where a primitive is *referenced*, not proof that a path is reachable in production. Components and impact statements come from the project profile. Matches in comments are counted separately as low confidence. Purposes, when present, come from the optional LLM classifier and should be reviewed by a human.

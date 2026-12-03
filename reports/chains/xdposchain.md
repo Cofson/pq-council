@@ -134,6 +134,19 @@ Migration plan reference: https://xdc.network/quantum-roadmap
 - `cmd/ethkey/message.go` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 120, 121
 - `XDCx/tradingstate/orderitem.go` · ECDSA over secp256k1 · wallet · lines 267
 
+## What other chains have done for the same problems
+
+Prior art matched by what this scan found; a pointer, not a recommendation. Trade-offs and primary sources are in the [playbook](../../docs/playbook.md).
+
+- **Transaction signatures in an account model** (found in: Accounts, keystore, Clef signer and hardware wallets, EVM precompiles (ecrecover, BN254, BLS12-381, KZG point evaluation, P256VERIFY), Transaction and EIP-7702 authorization signatures)
+  - [Algorand: Falcon accounts, first through logic signatures, then native](../../docs/playbook.md#algorand-falcon) (live on mainnet)
+  - [NEAR: ML-DSA-65 access keys added to existing accounts](../../docs/playbook.md#near-ml-dsa-access-keys) (live on mainnet)
+- **Aggregated consensus signatures (BLS)** (found in: EVM precompiles (ecrecover, BN254, BLS12-381, KZG point evaluation, P256VERIFY))
+  - [Ethereum: Hash-based multi-signatures to replace BLS in consensus](../../docs/playbook.md#ethereum-hash-based-multisig) (research)
+  - [Research: Designing for algorithm agility](../../docs/playbook.md#crypto-agility) (research)
+- **Pairing- or curve-based proof systems** (found in: EVM precompiles (ecrecover, BN254, BLS12-381, KZG point evaluation, P256VERIFY))
+  - [Pearl and Ethereum research: Hash-based (FRI/STARK) proofs and commitments instead of pairings](../../docs/playbook.md#hash-based-proofs) (live on mainnet)
+
 ## Method and limits
 
 Deterministic pattern scan over source files (C/C++, Rust, Go, Solidity, TS/JS, Python, Haskell, Java/Kotlin, Swift) against a curated primitive catalogue. It reports where a primitive is *referenced*, not proof that a path is reachable in production. Components and impact statements come from the project profile. Matches in comments are counted separately as low confidence. Purposes, when present, come from the optional LLM classifier and should be reviewed by a human.

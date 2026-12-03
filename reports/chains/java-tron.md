@@ -119,6 +119,21 @@ Migration plan reference: https://www.theblock.co/post/397572/justin-sun-says-tr
 - `framework/src/main/java/org/tron/core/zen/ZksnarkInitService.java` · Sapling-style shielded transactions (Groth16 / BLS12-381 / Jubjub) · wallet · lines 11, 12, 24, 27, 49, 50
 - `crypto/src/main/java/org/tron/keystore/Credentials.java` · ECDSA over secp256k1 · wallet · lines 4, 13, 16, 21, 31
 
+## What other chains have done for the same problems
+
+Prior art matched by what this scan found; a pointer, not a recommendation. Trade-offs and primary sources are in the [playbook](../../docs/playbook.md).
+
+- **Transaction signatures in an account model** (found in: Keystore, wallet APIs and tools, TVM precompiles (ecrecover, BN128, multi-sign validation, shielded proofs), Transaction signatures and account permissions)
+  - [Algorand: Falcon accounts, first through logic signatures, then native](../../docs/playbook.md#algorand-falcon) (live on mainnet)
+  - [NEAR: ML-DSA-65 access keys added to existing accounts](../../docs/playbook.md#near-ml-dsa-access-keys) (live on mainnet)
+- **Validator block and vote signatures** (found in: Block production and PBFT (Super Representatives))
+  - [Cosmos SDK / CometBFT: ML-DSA account keys and in-place validator key rotation](../../docs/playbook.md#cosmos-ml-dsa) (released in software)
+  - [Stellar: PQ verification in contract accounts first, protocol accounts next](../../docs/playbook.md#stellar-qpp) (specified)
+- **Pairing- or curve-based proof systems** (found in: TVM precompiles (ecrecover, BN128, multi-sign validation, shielded proofs), Transaction signatures and account permissions)
+  - [Pearl and Ethereum research: Hash-based (FRI/STARK) proofs and commitments instead of pairings](../../docs/playbook.md#hash-based-proofs) (live on mainnet)
+- **Shielded and confidential transactions** (found in: TVM precompiles (ecrecover, BN128, multi-sign validation, shielded proofs), Transaction signatures and account permissions)
+  - [Zcash: Quantum recoverability for shielded notes](../../docs/playbook.md#zcash-quantum-recoverability) (live on mainnet)
+
 ## Method and limits
 
 Deterministic pattern scan over source files (C/C++, Rust, Go, Solidity, TS/JS, Python, Haskell, Java/Kotlin, Swift) against a curated primitive catalogue. It reports where a primitive is *referenced*, not proof that a path is reachable in production. Components and impact statements come from the project profile. Matches in comments are counted separately as low confidence. Purposes, when present, come from the optional LLM classifier and should be reviewed by a human.

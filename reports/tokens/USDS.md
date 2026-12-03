@@ -1,0 +1,24 @@
+# Issuer contract review: USDS (USDS)
+
+- **Source:** https://github.com/sky-ecosystem/usds at `d65551dbc11cfe1afcc4718ab790663b99d766af`
+- **Files reviewed:** 1 (include: src/Usds.sol)
+- **Caveat:** source from a public repository; the deployed bytecode and the current role holders (on-chain state) are not verified here.
+
+## Assessment
+
+- Privileged roles exist (ward-based auth (maker rely/deny), proxy upgrade authority). Where a role is held by an EOA or a multisig of EOAs (secp256k1), a quantum attacker who knows the holder's public key could use it to mint, upgrade, pause or freeze, depending on the role. Roles held by governance contracts move the exposure to whoever controls governance. Who holds each role is on-chain state, not checked here.
+- Signature-based paths also accept ERC-1271 smart-contract signatures, so holders using PQ-verifying smart accounts can keep using them; EOA signatures remain exposed.
+- The implementation is upgradeable: the issuer can add PQ verification or disable ECDSA paths without migrating balances, but the upgrade key itself must be protected first.
+
+## Features found
+
+| Category | Feature | Locations |
+|---|---|---|
+| admin | Ward-based auth (Maker rely/deny) | `src/Usds.sol`: 33, 55, 56, 69, 73, 96, 97, 101 … |
+| admin | Proxy upgrade authority | `src/Usds.sol`: 23, 32, 73 |
+| signature | Raw ecrecover / ECDSA.recover | `src/Usds.sol`: 205 |
+| signature | EIP-2612 permit (approval by signature) | `src/Usds.sol`: 53, 220, 238, 253 |
+| pq-ready | ERC-1271 smart-contract signatures accepted | `src/Usds.sol`: 25, 26, 212, 216 |
+| lever | Upgradeable implementation (logic can change) | `src/Usds.sol`: 23, 32, 76 |
+
+**Not found:** Single owner / admin role; Role-based access control; Minting authority (master minter, minters, supply controller); Asset-protection roles (pauser, blacklister, rescuer); EIP-3009 transfer/receive with authorization; Governance delegation or votes by signature; Issuer-specific signed transfers; Pausable; Freeze / blacklist accounts; Wipe frozen balances / issuer reissue

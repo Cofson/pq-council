@@ -119,6 +119,26 @@ def site(registry, reports, out, repo_url, commit):
     click.echo(f"{len(pages)} files written to {out}", err=True)
 
 
+@main.command()
+@click.option("--markdown", "markdown_out", type=click.Path(dir_okay=False, path_type=Path),
+              default=Path("docs/playbook.md"), show_default=True)
+def playbook(markdown_out):
+    """Validate rules/playbook.yaml and rules/disclosure.yaml and write both documents."""
+    from importlib import resources
+
+    import yaml
+
+    from pqcouncil.playbook import load_playbook, render_disclosure_markdown, render_markdown
+
+    pb = load_playbook()
+    markdown_out.parent.mkdir(parents=True, exist_ok=True)
+    markdown_out.write_text(render_markdown(pb), encoding="utf-8")
+    disclosure = yaml.safe_load(resources.files("pqcouncil.rules").joinpath("disclosure.yaml").read_text(encoding="utf-8"))
+    checklist = markdown_out.with_name("disclosure-checklist.md")
+    checklist.write_text(render_disclosure_markdown(disclosure), encoding="utf-8")
+    click.echo(f"{len(pb.entries)} playbook entries -> {markdown_out}; checklist -> {checklist}", err=True)
+
+
 @main.command("registry-refresh")
 @click.argument("registry", type=click.Path(exists=True, dir_okay=False, path_type=Path))
 @click.option("--from-json", type=click.Path(exists=True, dir_okay=False, path_type=Path),

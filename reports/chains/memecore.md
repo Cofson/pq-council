@@ -1,0 +1,160 @@
+# Post-quantum crypto inventory: MemeCore (go-memecore)
+
+- **Revision:** `4ab3ee952cd00832a63bda66b6bc73f9575d1b77`
+- **Profile:** memecore
+- **Source files scanned:** 1413
+- **Findings:** 585 total, 324 outside tests/benchmarks
+
+## Summary
+
+Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside comments.
+
+| Status | Primitives | Files | Code hits |
+|---|---|---|---|
+| 🔴 Shor-broken | 14 | 160 | 969 |
+| 🟡 Grover-weakened | 1 | 1 | 7 |
+| 🟢 Quantum-safe | 5 | 94 | 204 |
+
+## PQ readiness: 50/100 (grade C)
+
+Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
+
+| Factor | Points |
+|---|---|
+| baseline | 100 |
+| Shor-broken crypto authorises spends or consensus | -60 |
+| mitigation: An EOA that has never sent a transaction exposes only the Keccak hash of its key | +5 |
+| mitigation: EIP-7702 / ERC-4337 smart accounts can switch signature verification without a protocol-wide migration | +5 |
+
+## Exposure by protocol component
+
+| Component | Layer | Quantum-vulnerable primitives | Files | Impact | Migration path |
+|---|---|---|---|---|---|
+| **Transaction and EIP-7702 authorization signatures** | consensus | ECDSA over secp256k1, KZG polynomial commitments, secp256k1 key generation / tweaking (incl. BIP32 derivation) | 16 | Every EOA authorises transactions with ECDSA over secp256k1 and the sender is recovered from the signature. Once an account has sent one transaction its public key is on-chain, so a Shor-capable attacker could sign as that account. EIP-7702 delegations are also secp256k1-signed. An account that has never signed only exposes a Keccak hash of its key. | Short term: account abstraction (ERC-4337 smart accounts, or EIP-7702 delegation to a verifier contract) so accounts can switch to a PQ signature check without a hard fork. Long term: a protocol-level PQ transaction type and a way to freeze or migrate EOAs whose keys are exposed. Both still need efficient PQ verification on the EVM. |
+| **EVM precompiles (ecrecover, BN254, BLS12-381, KZG point evaluation, P256VERIFY)** | consensus | BLS signatures (BLS12-381 / BN254 pairings), BN254 / alt_bn128 pairing (EVM precompiles, Groth16), ECDSA over secp256k1, KZG polynomial commitments | 1 | Smart contracts inherit the weakness of the precompiles they call: ecrecover for multisigs, permits and meta-transactions; BN254 pairings for Groth16/PLONK verifiers in ZK rollups and bridges; BLS12-381 for aggregate-signature apps; P256VERIFY for passkey wallets; KZG for blob proofs. A break here hits applications even if Ethereum's own keys migrate. | Add PQ verification precompiles (hash-based or lattice signatures, STARK/FRI verification) and get contracts, rollups and bridges to upgrade their verifiers. Contracts that cannot be upgraded will need to be retired. |
+| **Blob data availability (EIP-4844 KZG commitments)** | consensus | ECDSA over secp256k1, KZG polynomial commitments | 6 | KZG commitments rely on pairings and a trusted setup. Breaking them lets an attacker open a blob commitment to different data, undermining rollup data availability guarantees. | Move to hash-based commitments (FRI/STARK-style), which is on the Ethereum research roadmap but not specified yet. |
+| **Beacon light client (inherited; not used by PoSA)** | consensus | BLS signatures (BLS12-381 / BN254 pairings) | 7 | blsync accepts chain heads signed by the sync committee's BLS aggregate signature. Forged BLS signatures would let an attacker feed a light client a fake chain. The same primitive secures validator attestations in consensus clients. | Hash-based aggregate signatures for validators and sync committees (Ethereum research, e.g. the lean/beam chain direction); requires a consensus-layer hard fork. |
+| **devp2p networking (RLPx ECIES handshake, discv4/discv5, ENR node identity)** | p2p-transport | ECDH over secp256k1 (incl. ElligatorSwift / BIP324), ECDSA over secp256k1, ECIES over secp256k1 (ECDH + AES), KZG polynomial commitments, NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH, secp256k1 key generation / tweaking (incl. BIP32 derivation), secp256k1 node identity (enode v4 / ENR) | 32 | Node identities are secp256k1 keys and session keys come from ECDH (ECIES in RLPx, ephemeral ECDH in discv5). A quantum attacker could impersonate nodes, which helps eclipse attacks, and decrypt recorded traffic later (harvest-now-decrypt-later). No direct theft of funds. | Hybrid ECDH + ML-KEM handshakes and a PQ identity scheme in ENR, negotiated alongside the existing v4 scheme. |
+| **Accounts, keystore, Clef signer and hardware wallets** | wallet | ECDSA over secp256k1, KZG polynomial commitments, secp256k1 key generation / tweaking (incl. BIP32 derivation) | 29 | Key generation and signing are secp256k1. Keystore v3 files are encrypted with scrypt + AES-128-CTR; Grover reduces AES-128 to roughly 64-bit security, which is weaker than ideal but is not a Shor-style break. | PQ key types once a PQ transaction or account format exists; a keystore version using AES-256 would remove the Grover margin concern. |
+| **Release signing (signify / Ed25519)** | supply-chain | Ed25519 signatures | 1 | Release artefacts are signed with Ed25519 (signify). Forged signatures would allow malicious binaries to look official. | Sign releases additionally with a hash-based scheme (SLH-DSA) or an ML-DSA key. |
+| **Vendored curve implementations (libsecp256k1, bn256, secp256r1)** | vendored-crypto-library | BIP340 Schnorr over secp256k1, BN254 / alt_bn128 pairing (EVM precompiles, Groth16), ECDH over secp256k1 (incl. ElligatorSwift / BIP324), ECDSA over secp256k1, MuSig2 multisignatures (secp256k1), secp256k1 key generation / tweaking (incl. BIP32 derivation) | 53 | Implementations behind the components above. | PQ schemes would come from separate, audited libraries. |
+| **PoSA block sealing (validator secp256k1 signatures)** | consensus | ECDSA over secp256k1 | 1 | An authorised validator set seals blocks with secp256k1 signatures in the header. Forging a validator's signature lets an attacker produce blocks in its slots. | PQ sealing keys for validators, coordinated through the staking contracts. |
+
+## What users can do now
+
+- Keep long-term holdings in an address that has never sent a transaction, or in a smart account that can rotate its signer.
+- Prefer wallets with a documented plan to support PQ signatures via account abstraction.
+- Check whether the rollups, bridges and multisigs you use have upgradeable verifiers and a PQ plan.
+- Use a strong keystore passphrase; scrypt cost, not AES, dominates practical attacks.
+- Verify release checksums from several independent sources, not only the signature.
+
+## Primitives found
+
+| Primitive | Status | Use | Files | Code hits | Post-quantum replacement |
+|---|---|---|---|---|---|
+| secp256k1 key generation / tweaking (incl. BIP32 derivation) | 🔴 Shor-broken | key-management | 68 | 275 | PQ HD derivation (research) |
+| ECDSA over secp256k1 | 🔴 Shor-broken | signature | 56 | 187 | ML-DSA, SLH-DSA, FN-DSA |
+| MuSig2 multisignatures (secp256k1) | 🔴 Shor-broken | signature | 6 | 112 | threshold/multi-sig PQ schemes (research), SLH-DSA k-of-n |
+| BN254 / alt_bn128 pairing (EVM precompiles, Groth16) | 🔴 Shor-broken | zk-proof | 27 | 111 | hash-based proof systems (STARK/FRI) |
+| KZG polynomial commitments | 🔴 Shor-broken | data-availability | 23 | 101 | FRI / hash-based commitments |
+| BLS signatures (BLS12-381 / BN254 pairings) | 🔴 Shor-broken | signature | 5 | 71 | hash-based aggregate signatures (e.g. XMSS-style), SLH-DSA |
+| ECDH over secp256k1 (incl. ElligatorSwift / BIP324) | 🔴 Shor-broken | key-exchange | 6 | 51 | ML-KEM (hybrid with ECDH) |
+| secp256k1 node identity (enode v4 / ENR) | 🔴 Shor-broken | p2p-identity | 12 | 25 | ML-DSA / SLH-DSA identity schemes |
+| BIP340 Schnorr over secp256k1 | 🔴 Shor-broken | signature | 3 | 15 | ML-DSA, SLH-DSA, FN-DSA |
+| ECIES over secp256k1 (ECDH + AES) | 🔴 Shor-broken | key-exchange | 1 | 13 | ML-KEM (hybrid with ECDH) |
+| Ed25519 signatures | 🔴 Shor-broken | signature | 1 | 4 | ML-DSA, SLH-DSA, FN-DSA |
+| NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH | 🔴 Shor-broken | signature | 1 | 3 | ML-DSA, ML-KEM |
+| Elliptic-curve VRF (ECVRF) | 🔴 Shor-broken | consensus-randomness | 1 | 1 | PQ VRF (research) |
+| Pedersen commitments and Bulletproofs (confidential amounts) | 🔴 Shor-broken | privacy | 1 | 0 | lattice-based commitments, STARK range proofs (research) |
+| RIPEMD-160 / HASH160 (160-bit) | 🟡 Grover-weakened | address-commitment | 1 | 7 | — |
+| SHA-3 / Keccak-256 | 🟢 Quantum-safe | hashing | 75 | 134 | — |
+| SHA-256 (incl. double-SHA256, HMAC/HKDF-SHA256) | 🟢 Quantum-safe | hashing | 22 | 32 | — |
+| AES | 🟢 Quantum-safe | encryption | 8 | 25 | — |
+| Lattice-based homomorphic set hash (LtHash) | 🟢 Quantum-safe | state-commitment | 4 | 7 | — |
+| scrypt / PBKDF2 (password KDF, scrypt proof-of-work) | 🟢 Quantum-safe | key-derivation | 3 | 6 | — |
+
+**Notes**
+
+- *AES:* AES-256 keeps ~128-bit security under Grover; AES-128 drops to ~64-bit.
+- *Lattice-based homomorphic set hash (LtHash):* Security reduces to a lattice (SIS-style) problem over hash outputs; no Shor-type attack is known.
+- *RIPEMD-160 / HASH160 (160-bit):* 160-bit output: quantum collision search (BHT) is ~2^53 and preimage ~2^80. Hashing a public key still hides it from Shor until it is revealed on spend, which is why unused P2PKH/P2WPKH outputs are less exposed.
+- *Pedersen commitments and Bulletproofs (confidential amounts):* Binding of Pedersen commitments rests on discrete log. A Shor-capable attacker could open commitments to other values and forge range proofs, creating hidden inflation, and could analyse recorded history.
+
+## Quantum-vulnerable code by layer
+
+| Layer | Code hits |
+|---|---|
+| test | 1377 |
+| vendored-crypto-library | 430 |
+| consensus | 216 |
+| p2p-transport | 147 |
+| other | 70 |
+| wallet | 59 |
+| example | 56 |
+| bench | 34 |
+| core-crypto | 22 |
+| rpc-api | 21 |
+| supply-chain | 4 |
+
+## Call sites to migrate (top 40 of 206, by layer priority)
+
+- `core/vm/contracts.go` · BLS signatures (BLS12-381 / BN254 pairings) · consensus · lines 29, 30, 31, 131, 132, 133, 134, 135, 136, 137, 716, 719 …
+- `core/vm/contracts.go` · BN254 / alt_bn128 pairing (EVM precompiles, Groth16) · consensus · lines 36, 70, 71, 72, 83, 84, 85, 97, 98, 99, 111, 112 …
+- `beacon/types/committee.go` · BLS signatures (BLS12-381 / BN254 pairings) · consensus · lines 28, 33, 52, 53, 55, 56, 70, 73, 75, 78, 89, 95 …
+- `core/vm/contracts.go` · KZG polynomial commitments · consensus · lines 37, 115, 130, 1123, 1126, 1139, 1143, 1152, 1153, 1161, 1163, 1168 …
+- `core/types/tx_blob.go` · KZG polynomial commitments · consensus · lines 26, 58, 59, 60, 68, 97, 108, 109, 110, 161, 162, 163
+- `core/txpool/legacypool/legacypool.go` · ECDSA over secp256k1 · consensus · lines 274, 619, 697, 754, 775, 844, 1017, 1098, 1234, 1320, 1723
+- `core/txpool/blobpool/blobpool.go` · ECDSA over secp256k1 · consensus · lines 341, 501, 914, 926, 939, 949, 1118, 1192, 1420
+- `core/vm/contracts.go` · ECDSA over secp256k1 · consensus · lines 56, 65, 78, 92, 106, 121, 262
+- `crypto/kzg4844/kzg4844_gokzg.go` · KZG polynomial commitments · consensus · lines 17, 23, 76, 86, 97
+- `core/txpool/blobpool/blobpool.go` · KZG polynomial commitments · consensus · lines 39, 1308, 1311, 1312
+- `core/types/transaction_marshalling.go` · KZG polynomial commitments · consensus · lines 26, 53, 54, 55
+- `core/txpool/locals/tx_tracker.go` · ECDSA over secp256k1 · consensus · lines 64, 99, 146
+- `core/types/transaction_signing.go` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · consensus · lines 111, 121, 127
+- `core/types/tx_setcode.go` · ECDSA over secp256k1 · consensus · lines 91, 93, 132
+- `crypto/kzg4844/kzg4844_ckzg_cgo.go` · KZG polynomial commitments · consensus · lines 19, 26, 27
+- `beacon/light/api/light_api.go` · BLS signatures (BLS12-381 / BN254 pairings) · consensus · lines 233, 286
+- `beacon/params/params.go` · BLS signatures (BLS12-381 / BN254 pairings) · consensus · lines 23, 24
+- `core/state_processor.go` · ECDSA over secp256k1 · consensus · lines 85, 222
+- `core/state_transition.go` · KZG polynomial commitments · consensus · lines 29, 372
+- `core/state_transition.go` · ECDSA over secp256k1 · consensus · lines 195, 582
+- `core/txpool/legacypool/legacypool.go` · KZG polynomial commitments · consensus · lines 38, 1073
+- `core/txpool/subpool.go` · KZG polynomial commitments · consensus · lines 26, 142
+- `core/txpool/txpool.go` · KZG polynomial commitments · consensus · lines 29, 314
+- `core/txpool/validation.go` · KZG polynomial commitments · consensus · lines 28, 199
+- `core/txpool/validation.go` · ECDSA over secp256k1 · consensus · lines 116, 238
+- `core/types/transaction_signing.go` · ECDSA over secp256k1 · consensus · lines 113, 482
+- `beacon/light/test_helpers.go` · BLS signatures (BLS12-381 / BN254 pairings) · consensus · lines 146
+- `consensus/posa/posa.go` · ECDSA over secp256k1 · consensus · lines 155
+- `core/sender_cacher.go` · ECDSA over secp256k1 · consensus · lines 74
+- `core/txpool/errors.go` · KZG polynomial commitments · consensus · lines 76
+- `core/txpool/txpool.go` · ECDSA over secp256k1 · consensus · lines 102
+- `core/types/transaction.go` · ECDSA over secp256k1 · consensus · lines 501
+- `core/types/tx_setcode.go` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · consensus · lines 91
+- `crypto/kzg4844/kzg4844.go` · KZG polynomial commitments · consensus · lines 18
+- `crypto/kzg4844/kzg4844_ckzg_nocgo.go` · KZG polynomial commitments · consensus · lines 19
+- `signer/core/apitypes/types.go` · KZG polynomial commitments · wallet · lines 39, 111, 112, 113, 244, 245, 247, 252, 262, 271
+- `accounts/keystore/keystore.go` · ECDSA over secp256k1 · wallet · lines 264, 278, 279, 291, 303, 304
+- `accounts/keystore/key.go` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 47, 121, 132, 139
+- `accounts/scwallet/wallet.go` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 929, 935, 998, 1002
+- `cmd/ethkey/generate.go` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 76, 80, 86, 99
+
+## What other chains have done for the same problems
+
+Prior art matched by what this scan found; a pointer, not a recommendation. Trade-offs and primary sources are in the [playbook](../../docs/playbook.md).
+
+- **Transaction signatures in an account model** (found in: Accounts, keystore, Clef signer and hardware wallets, Blob data availability (EIP-4844 KZG commitments), EVM precompiles (ecrecover, BN254, BLS12-381, KZG point evaluation, P256VERIFY))
+  - [Algorand: Falcon accounts, first through logic signatures, then native](../../docs/playbook.md#algorand-falcon) (live on mainnet)
+  - [NEAR: ML-DSA-65 access keys added to existing accounts](../../docs/playbook.md#near-ml-dsa-access-keys) (live on mainnet)
+- **Validator block and vote signatures** (found in: PoSA block sealing (validator secp256k1 signatures))
+  - [Cosmos SDK / CometBFT: ML-DSA account keys and in-place validator key rotation](../../docs/playbook.md#cosmos-ml-dsa) (released in software)
+  - [Stellar: PQ verification in contract accounts first, protocol accounts next](../../docs/playbook.md#stellar-qpp) (specified)
+- **Aggregated consensus signatures (BLS)** (found in: Beacon light client (inherited; not used by PoSA), EVM precompiles (ecrecover, BN254, BLS12-381, KZG point evaluation, P256VERIFY))
+  - [Ethereum: Hash-based multi-signatures to replace BLS in consensus](../../docs/playbook.md#ethereum-hash-based-multisig) (research)
+  - [Research: Designing for algorithm agility](../../docs/playbook.md#crypto-agility) (research)
+- **Pairing- or curve-based proof systems** (found in: Blob data availability (EIP-4844 KZG commitments), EVM precompiles (ecrecover, BN254, BLS12-381, KZG point evaluation, P256VERIFY), Transaction and EIP-7702 authorization signatures)
+  - [Pearl and Ethereum research: Hash-based (FRI/STARK) proofs and commitments instead of pairings](../../docs/playbook.md#hash-based-proofs) (live on mainnet)
+
+## Method and limits
+
+Deterministic pattern scan over source files (C/C++, Rust, Go, Solidity, TS/JS, Python, Haskell, Java/Kotlin, Swift) against a curated primitive catalogue. It reports where a primitive is *referenced*, not proof that a path is reachable in production. Components and impact statements come from the project profile. Matches in comments are counted separately as low confidence. Purposes, when present, come from the optional LLM classifier and should be reviewed by a human.

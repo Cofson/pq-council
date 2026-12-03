@@ -118,6 +118,19 @@ Migration plan reference: https://www.coindesk.com/tech/2026/05/08/zcash-to-roll
 - `zebra-chain/src/primitives/proofs/halo2.rs` · Halo2 proofs over the Pallas/Vesta cycle (Orchard, RedPallas) · consensus · lines 15, 17, 24, 26, 32, 38, 49
 - `zebra-chain/src/primitives/zcash_primitives.rs` · Halo2 proofs over the Pallas/Vesta cycle (Orchard, RedPallas) · consensus · lines 124, 129, 130, 134, 145, 301, 311
 
+## What other chains have done for the same problems
+
+Prior art matched by what this scan found; a pointer, not a recommendation. Trade-offs and primary sources are in the [playbook](../../docs/playbook.md).
+
+- **Spend authorisation in a UTXO / script model** (found in: Transaction and block validation, Transparent scripts (secp256k1 ECDSA))
+  - [Bitcoin Cash: Hash-based vaults in script today, PQ signature opcodes proposed](../../docs/playbook.md#bch-quantumroot) (live on mainnet)
+  - [Pearl: An XMSS signature opcode inside P2MR script trees from genesis](../../docs/playbook.md#pearl-xmss-opcode) (live on mainnet)
+- **Aggregated consensus signatures (BLS)** (found in: Sapling / Sprout shielded pools (Groth16 over BLS12-381, RedJubjub))
+  - [Ethereum: Hash-based multi-signatures to replace BLS in consensus](../../docs/playbook.md#ethereum-hash-based-multisig) (research)
+  - [Research: Designing for algorithm agility](../../docs/playbook.md#crypto-agility) (research)
+- **Pairing- or curve-based proof systems** (found in: Orchard / Ironwood shielded pools (Halo2 over Pallas/Vesta, RedPallas), Sapling / Sprout shielded pools (Groth16 over BLS12-381, RedJubjub), Transaction and block validation)
+  - [Pearl and Ethereum research: Hash-based (FRI/STARK) proofs and commitments instead of pairings](../../docs/playbook.md#hash-based-proofs) (live on mainnet)
+
 ## Method and limits
 
 Deterministic pattern scan over source files (C/C++, Rust, Go, Solidity, TS/JS, Python, Haskell, Java/Kotlin, Swift) against a curated primitive catalogue. It reports where a primitive is *referenced*, not proof that a path is reachable in production. Components and impact statements come from the project profile. Matches in comments are counted separately as low confidence. Purposes, when present, come from the optional LLM classifier and should be reviewed by a human.

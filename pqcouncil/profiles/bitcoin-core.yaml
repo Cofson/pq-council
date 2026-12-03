@@ -5,6 +5,7 @@
 
 project: Bitcoin Core
 repo: https://github.com/bitcoin/bitcoin
+model: utxo
 chain: bitcoin
 detect:
   # The profile is auto-selected when all of these paths exist.

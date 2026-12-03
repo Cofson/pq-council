@@ -41,6 +41,13 @@ Hosts are filled in for 30 of the 42 tokens so far, and all 30 live on just five
 - Done in the same milestone: weekly registry refresh from the CoinGecko API, opened as a PR for review.
 - Not done: Bitcoin Cash (Bitcoin Cash Node is hosted on GitLab).
 
+### Status after M6 (v0.7)
+- Done: migration playbook (`rules/playbook.yaml`, `docs/playbook.md`) with 17 entries, each sourced from specifications, papers, code or the project's own announcement. Problems are derived from each scan and matched to other chains' prior art on the dashboard and in every chain report.
+- Done: disclosure checklist (`rules/disclosure.yaml`, `docs/disclosure-checklist.md`) for closed, custodial and RWA assets, shown on their dashboard pages.
+- Done: MemeCore profile (go-ethereum fork with PoSA). Issuer reviews for USDe and ENA (Ethena's public bug-bounty sources), USDS, SKY, GHO, AAVE (BGD Labs' aave-token-v3) and USDY (Ondo). Freeze detection now recognises blocklists.
+- Checked and left out: Mina lists quantum resistance on its roadmap without a design; no entry until a primary source exists.
+- Still not covered: HYPE, CC, INJ, PI, LIT (closed or no assessable public node) and BFUSD (off-chain). Their pages carry the disclosure checklist.
+
 ### Status after M5 (v0.6)
 - Done: profiles for Bitcoin Cash (bitcoin-cash-node, extends bitcoin-core; Quantumroot vaults and CHIP-2026-06), Cronos (cronos + Ethermint, Cosmos SDK and CometBFT forks pinned to the commits Cronos runs), Mantle (OP Stack fork), Beldex (extends monero), Midnight and Pearl (XMSS opcode, activated), plus the OP Stack as the host profile for Base and OP Mainnet.
 - Done: host chains researched for 22 tokens, RWAs and exchange tokens (RAIN, U, USDGO, OUSD, BTW, PIEVERSE, ASTER, USDF, WLD, VVV, USDY, USYC, EURSAFO, BUIDL, USTB, JAAA, WBT, OKB, HTX, BGB, KCS, GT). Host mapping now covers Arbitrum, Polygon, Avalanche, Stellar, NEAR, Sui, XDC, Mantle, OP Mainnet and Base.
@@ -114,7 +121,8 @@ Exchange tokens, RWA funds and closed-source chains get a standard questionnaire
 | M3 | Remaining L1 profiles, L2 type | All `client`/`fork`/`l2` entries |
 | M4 | Weekly refresh, dashboard site | Same coverage, readable by non-engineers |
 | M5 | Remaining app chains and L2s, host chains for tokens and RWAs, parallel batch | 92 of 99 |
-| M6 | Migration playbook, disclosure checklist, more issuer reviews | All 100, with sourced advice |
+| M6 | Migration playbook, disclosure checklist, more issuer reviews, MemeCore | 93 of 99, with sourced prior art |
+| M7 | Second clients, on-chain exposure, explorer-verified issuer sources | Depth rather than breadth |
 
 ## Principles
 - Every claim links to code (path:line) or to a public source; uncertain items carry `verify: true` until checked.

@@ -66,11 +66,13 @@
 | pq-ready | ERC-1271 smart-contract signatures accepted | `contracts/util/SignatureChecker.sol`: 22, 30, 66, 74 |
 | pq-ready | ERC-1271 smart-contract signatures accepted | `contracts/v2/EIP2612.sol`: 24, 103 |
 | pq-ready | ERC-1271 smart-contract signatures accepted | `contracts/v2/EIP3009.sol`: 23, 282 |
-| lever | Freeze / blacklist accounts | `contracts/test/NativeFiatToken/MockNativeCoinAuthority.sol`: 230, 239 |
+| lever | Freeze / blacklist accounts | `contracts/interface/NativeFiatToken/INativeCoinControl.sol`: 32 |
+| lever | Freeze / blacklist accounts | `contracts/test/NativeFiatToken/MockNativeCoinAuthority.sol`: 73, 74, 134, 181, 230, 239 |
+| lever | Freeze / blacklist accounts | `contracts/test/NativeFiatToken/MockNativeCoinControl.sol`: 45, 71, 77, 84 |
 | lever | Freeze / blacklist accounts | `contracts/v1/Blacklistable.sol`: 27, 28, 31, 33, 40, 41, 53, 71 … |
 | lever | Freeze / blacklist accounts | `contracts/v1/FiatTokenV1.sol`: 25, 31, 88, 101 |
 | lever | Freeze / blacklist accounts | `contracts/v2/FiatTokenV2_2.sol`: 22, 56, 222 |
-| lever | Freeze / blacklist accounts | `contracts/v2/NativeFiatTokenV2_2.sol`: 284 |
+| lever | Freeze / blacklist accounts | `contracts/v2/NativeFiatTokenV2_2.sol`: 284, 286 |
 | lever | Freeze / blacklist accounts | `contracts/v2/upgrader/V2Upgrader.sol`: 89, 111 |
 | lever | Freeze / blacklist accounts | `contracts/v2/upgrader/V2_1Upgrader.sol`: 91, 114 |
 | lever | Freeze / blacklist accounts | `contracts/v2/upgrader/V2_2Upgrader.sol`: 47, 111, 138, 203 |

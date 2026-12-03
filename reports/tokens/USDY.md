@@ -1,0 +1,44 @@
+# Issuer contract review: Ondo US Dollar Yield (USDY)
+
+- **Source:** https://github.com/ondoprotocol/usdy at `3912ca0698c2992e4db997d0855e62588c44e2c0`
+- **Files reviewed:** 13 (include: contracts/usdy/**, contracts/RWAHub*.sol)
+- **Caveat:** source from a public repository; the deployed bytecode and the current role holders (on-chain state) are not verified here.
+
+## Assessment
+
+- Privileged roles exist (single owner / admin role, role-based access control, minting authority (master minter, minters, supply controller), asset-protection roles (pauser, blacklister, rescuer), proxy upgrade authority). Where a role is held by an EOA or a multisig of EOAs (secp256k1), a quantum attacker who knows the holder's public key could use it to mint, upgrade, pause or freeze, depending on the role. Roles held by governance contracts move the exposure to whoever controls governance. Who holds each role is on-chain state, not checked here.
+- Value can move on an off-chain ECDSA signature (permit / authorization / delegation), and only EOA signatures are accepted. These paths stay quantum-exposed even for holders who move to a PQ smart account, unless the contract adds ERC-1271 support or the paths are disabled.
+- The implementation is upgradeable: the issuer can add PQ verification or disable ECDSA paths without migrating balances, but the upgrade key itself must be protected first.
+- Freeze plus wipe/reissue (or mint) powers give the issuer an emergency path: freeze addresses whose keys are compromised and reissue balances to new owners.
+
+## Features found
+
+| Category | Feature | Locations |
+|---|---|---|
+| admin | Role-based access control | `contracts/RWAHub.sol`: 26, 29, 112 |
+| admin | Role-based access control | `contracts/usdy/USDYFactory.sol`: 52, 102, 103, 107 |
+| admin | Role-based access control | `contracts/usdy/allowlist/AllowlistFactory.sol`: 39 |
+| admin | Role-based access control | `contracts/usdy/allowlist/AllowlistUpgradeable.sol`: 21, 30, 50 |
+| admin | Minting authority (master minter, minters, supply controller) | `contracts/usdy/USDYFactory.sol`: 50, 105 |
+| admin | Single owner / admin role | `contracts/usdy/USDYFactory.sol`: 109 |
+| admin | Single owner / admin role | `contracts/usdy/allowlist/AllowlistFactory.sol`: 79 |
+| admin | Single owner / admin role | `contracts/usdy/blocklist/Blocklist.sol`: 17, 25, 43, 55 |
+| admin | Asset-protection roles (pauser, blacklister, rescuer) | `contracts/RWAHub.sol`: 93, 114 |
+| admin | Asset-protection roles (pauser, blacklister, rescuer) | `contracts/RWAHubOffChainRedemptions.sol`: 36, 46 |
+| admin | Asset-protection roles (pauser, blacklister, rescuer) | `contracts/usdy/USDYFactory.sol`: 51, 103, 106 |
+| admin | Asset-protection roles (pauser, blacklister, rescuer) | `contracts/usdy/USDYManager.sol`: 39, 51 |
+| admin | Proxy upgrade authority | `contracts/usdy/USDYFactory.sol`: 19, 56, 87 |
+| admin | Proxy upgrade authority | `contracts/usdy/allowlist/AllowlistFactory.sol`: 19, 43, 67 |
+| signature | Raw ecrecover / ECDSA.recover | `contracts/usdy/allowlist/AllowlistUpgradeable.sol`: 222 |
+| lever | Freeze / blacklist accounts | `contracts/usdy/USDY.sol`: 19, 25, 41, 46, 57, 59 |
+| lever | Freeze / blacklist accounts | `contracts/usdy/USDYFactory.sol`: 45, 97 |
+| lever | Freeze / blacklist accounts | `contracts/usdy/USDYManager.sol`: 20, 26, 44, 57, 106, 108 |
+| lever | Freeze / blacklist accounts | `contracts/usdy/blocklist/Blocklist.sol`: 25, 35 |
+| lever | Freeze / blacklist accounts | `contracts/usdy/blocklist/BlocklistClient.sol`: 26, 28, 46, 48, 49, 50, 59 |
+| lever | Freeze / blacklist accounts | `contracts/usdy/blocklist/BlocklistClientUpgradeable.sol`: 28, 33, 66, 68, 69, 70, 79 |
+| lever | Upgradeable implementation (logic can change) | `contracts/usdy/allowlist/AllowlistClientUpgradeable.sol`: 20, 29 |
+| lever | Upgradeable implementation (logic can change) | `contracts/usdy/allowlist/AllowlistProxy.sol`: 18, 20, 25 |
+| lever | Upgradeable implementation (logic can change) | `contracts/usdy/allowlist/AllowlistUpgradeable.sol`: 19, 29 |
+| lever | Upgradeable implementation (logic can change) | `contracts/usdy/blocklist/BlocklistClientUpgradeable.sol`: 20, 29 |
+
+**Not found:** Ward-based auth (Maker rely/deny); EIP-2612 permit (approval by signature); EIP-3009 transfer/receive with authorization; Governance delegation or votes by signature; Issuer-specific signed transfers; ERC-1271 smart-contract signatures accepted; Pausable; Wipe frozen balances / issuer reissue

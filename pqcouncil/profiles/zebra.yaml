@@ -4,6 +4,7 @@
 
 project: Zebra (Zcash)
 repo: https://github.com/ZcashFoundation/zebra
+model: utxo
 chain: zcash
 detect:
   - zebra-chain/src/orchard.rs

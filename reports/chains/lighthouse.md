@@ -121,6 +121,15 @@ Migration plan reference: https://pq.ethereum.org/
 - `beacon_node/beacon_chain/src/block_production/gloas.rs` · KZG polynomial commitments · consensus · lines 34, 67, 920, 935
 - `consensus/types/src/block/beacon_block.rs` · BLS signatures (BLS12-381 / BN254 pairings) · consensus · lines 3, 405, 428, 515
 
+## What other chains have done for the same problems
+
+Prior art matched by what this scan found; a pointer, not a recommendation. Trade-offs and primary sources are in the [playbook](../../docs/playbook.md).
+
+- **Aggregated consensus signatures (BLS)** (found in: , Blobs and PeerDAS (KZG commitments and cell proofs), Block, attestation and slashing verification (BLS signature sets))
+  - [Research: Designing for algorithm agility](../../docs/playbook.md#crypto-agility) (research)
+- **Pairing- or curve-based proof systems** (found in: , Blobs and PeerDAS (KZG commitments and cell proofs), Block, attestation and slashing verification (BLS signature sets))
+  - [Pearl and Ethereum research: Hash-based (FRI/STARK) proofs and commitments instead of pairings](../../docs/playbook.md#hash-based-proofs) (live on mainnet)
+
 ## Method and limits
 
 Deterministic pattern scan over source files (C/C++, Rust, Go, Solidity, TS/JS, Python, Haskell, Java/Kotlin, Swift) against a curated primitive catalogue. It reports where a primitive is *referenced*, not proof that a path is reachable in production. Components and impact statements come from the project profile. Matches in comments are counted separately as low confidence. Purposes, when present, come from the optional LLM classifier and should be reviewed by a human.

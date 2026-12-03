@@ -1,0 +1,394 @@
+# Migration playbook: post-quantum approaches other projects have shipped or
+# specified, as reference designs for chains facing the same problem.
+#
+# Rules for entries (see docs/playbook.md):
+# - Every entry links primary sources: a specification, a paper, merged code or
+#   the project's own announcement. Press coverage is not a source here.
+# - `status` is what the source shows, not what was promised:
+#     mainnet   enforced on a production network
+#     released  shipped in a software release or published program; adoption varies
+#     testnet   running on a public test network
+#     spec      a written specification or proposal (BIP, EIP, CIP, NEP, ZIP, CHIP)
+#     research  papers and prototypes
+# - `own` lists the profiles of the project itself (not shown as advice to it).
+# - `applies_to` uses the problem tags below. The dashboard matches them against
+#   what a chain's scan found; a match is a pointer, not a recommendation.
+#
+# Problem tags:
+#   account-signatures     account-model transaction signatures (EOA, access keys)
+#   utxo-signatures        UTXO / script-based spend authorisation
+#   validator-signatures   per-validator block and vote signatures (Ed25519, secp256k1)
+#   validator-aggregation  aggregated consensus signatures (BLS)
+#   leader-election        elliptic-curve VRF sortition
+#   zk-proofs              pairing- or curve-based proof systems and commitments
+#   shielded-privacy       confidential amounts, stealth/shielded notes, ring signatures
+#   l2-bridge              rollup sequencer, batcher and L1 bridge admin keys
+#   custody                institutional custody, MPC and threshold signing
+
+problems:
+  account-signatures: Transaction signatures in an account model
+  utxo-signatures: Spend authorisation in a UTXO / script model
+  validator-signatures: Validator block and vote signatures
+  validator-aggregation: Aggregated consensus signatures (BLS)
+  leader-election: Leader election with elliptic-curve VRFs
+  zk-proofs: Pairing- or curve-based proof systems
+  shielded-privacy: Shielded and confidential transactions
+  l2-bridge: Rollup sequencer, bridge and admin keys
+  custody: Custody, MPC and threshold signing
+
+entries:
+  - id: near-ml-dsa-access-keys
+    own: [nearcore]
+    project: NEAR
+    title: ML-DSA-65 access keys added to existing accounts
+    status: mainnet
+    since: 2026-07
+    applies_to: [account-signatures]
+    approach: >-
+      ML-DSA-65 (FIPS 204) became a third access-key and transaction-signature
+      type at protocol version 85 (neard 2.13). Because a NEAR account name is
+      independent of its keys, a holder adds an ML-DSA key and deletes the old
+      one in ordinary transactions: same account, no funds moved. Keys are
+      stored on-chain as a SHA3-256 hash, so the 1,952-byte public key costs
+      the same storage as an Ed25519 key.
+    tradeoffs:
+      - ML-DSA-65 signatures are 3,309 bytes against 64 for Ed25519 (measured by Fireblocks on mainnet).
+      - Opt-in; accounts stay exposed until their owners rotate.
+      - Validator consensus keys are not covered; Near One targets post-quantum consensus by the end of 2027.
+    lesson: >-
+      Chains whose accounts are named or abstracted from keys can migrate by
+      key rotation alone. Storing PQ public keys by hash avoids a storage-cost
+      penalty.
+    sources:
+      - {kind: spec, title: "NEP-645: ML-DSA-65 Post-Quantum Transaction Signatures", url: "https://github.com/near/neps/pull/645"}
+      - {kind: report, title: "Fireblocks: rotating a funded NEAR account to ML-DSA-65", url: "https://www.fireblocks.com/blog/post-quantum-key-rotation-ml-dsa-near"}
+
+  - id: algorand-falcon
+    own: [go-algorand]
+    project: Algorand
+    title: Falcon accounts, first through logic signatures, then native
+    status: mainnet
+    since: 2025-11
+    applies_to: [account-signatures]
+    approach: >-
+      A falcon_verify opcode (AVM v12) let a stateless logic-signature program
+      hold a Falcon public key and authorise transactions, without a consensus
+      change. Native Falcon-1024 accounts followed, generated from the usual
+      25-word mnemonic. Falcon has also signed Algorand's state proofs (compact
+      certificates for light clients) since 2022.
+    tradeoffs:
+      - Falcon keeps keys and signatures the smallest of the NIST lattice schemes, but signing needs careful floating-point implementation.
+      - Consensus votes and the VRF still use Ed25519; the roadmap targets broad resilience by the end of 2027.
+    lesson: >-
+      A programmable verification path (opcode plus smart signature) can ship
+      PQ accounts before a protocol-level account type exists.
+    sources:
+      - {kind: spec, title: "Algorand specifications: FALCON", url: "https://specs.algorand.co/crypto/crypto-falcon"}
+      - {kind: announcement, title: "Technical brief: quantum-resistant transactions on Algorand with Falcon signatures", url: "https://algorand.co/blog/technical-brief-quantum-resistant-transactions-on-algorand-with-falcon-signatures"}
+      - {kind: announcement, title: "Algorand post-quantum cryptography roadmap", url: "https://algorand.co/blog/algorand-post-quantum-cryptography-roadmap"}
+
+  - id: cosmos-ml-dsa
+    own: [cosmos-hub, cronos]
+    project: Cosmos SDK / CometBFT
+    title: ML-DSA account keys and in-place validator key rotation
+    status: released
+    since: 2026-10
+    applies_to: [account-signatures, validator-signatures]
+    approach: >-
+      Cosmos SDK v0.55 and CometBFT v0.40 add ML-DSA-65 as an account key type
+      and as a consensus key type, with in-place rotation of a validator's
+      consensus key. Released in the stack; each chain decides when to upgrade
+      and enable it.
+    tradeoffs:
+      - BFT consensus is only post-quantum once validators with two thirds of voting power have rotated.
+      - IBC light clients on counterparty chains must accept the new key types.
+    lesson: >-
+      Shipping PQ key types in a shared framework moves dozens of chains at
+      once, but each chain's activation still has to be tracked.
+    sources:
+      - {kind: spec, title: "Cosmos SDK: post-quantum keys", url: "https://docs.cosmos.network/sdk/latest/keys/post-quantum-keys"}
+
+  - id: ethereum-hash-based-multisig
+    own: [lighthouse, go-ethereum]
+    project: Ethereum
+    title: Hash-based multi-signatures to replace BLS in consensus
+    status: research
+    since: 2025-01
+    applies_to: [validator-aggregation, validator-signatures]
+    approach: >-
+      Ethereum Foundation researchers propose XMSS-style hash-based signatures
+      for validators, aggregated by hash-based succinct arguments (no pairings).
+      EIP-8450 (draft, October 2026) would have every validator register a
+      dormant hash-based key ahead of the switch.
+    tradeoffs:
+      - Aggregates are tens of kilobytes against 48 to 96 bytes for BLS.
+      - Stateful signing moves risk from mathematics to operations (a validator must never reuse a one-time key).
+    lesson: >-
+      Pre-registering PQ keys before they are needed lets a chain switch fast
+      if an emergency fork is ever required.
+    sources:
+      - {kind: paper, title: "Drake, Khovratovich, Kudinov, Wagner: Hash-Based Multi-Signatures for Post-Quantum Ethereum (IACR CiC, ePrint 2025/055)", url: "https://eprint.iacr.org/2025/055"}
+      - {kind: spec, title: "EIP-8450: Post-Quantum Validator Key Registry (draft)", url: "https://eips.ethereum.org/EIPS/eip-8450"}
+
+  - id: ethereum-account-abstraction
+    own: [go-ethereum, op-stack]
+    project: Ethereum and the OP Stack
+    title: Post-quantum accounts through account abstraction, then an ECDSA sunset
+    status: spec
+    since: 2026-01
+    applies_to: [account-signatures, l2-bridge]
+    approach: >-
+      Instead of one protocol-wide signature swap, users move to smart
+      accounts that can verify any scheme; the protocol later stops accepting
+      raw ECDSA transactions. OP Labs set a ten-year window for OP Stack
+      chains; Ethereum's roadmap targets full post-quantum protection by 2029.
+    tradeoffs:
+      - Verifying PQ signatures in contracts costs far more gas than ecrecover until precompiles exist.
+      - Admin keys of bridges and contracts must migrate separately.
+    lesson: >-
+      Account abstraction gives every user a path without choosing one
+      scheme for everyone; a published sunset date gives wallets a deadline.
+    sources:
+      - {kind: announcement, title: "OP Labs: A Post-Quantum Roadmap for the Superchain", url: "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain"}
+      - {kind: announcement, title: "ethereum.org: Post-quantum cryptography on Ethereum", url: "https://ethereum.org/en/roadmap/security/quantum-resistance/"}
+
+  - id: bitcoin-p2mr
+    own: [bitcoin-core]
+    project: Bitcoin
+    title: P2MR outputs that never expose a key on-chain until spend
+    status: spec
+    since: 2026-02
+    applies_to: [utxo-signatures]
+    approach: >-
+      BIP-360 defines Pay-to-Merkle-Root, a Taproot-like output without the
+      key-path spend, so funds are committed to a script tree and no public
+      key sits on-chain. It prepares the ground for post-quantum signature
+      opcodes; BIP-361 drafts a sunset of legacy signatures.
+    tradeoffs:
+      - Does not add a PQ signature by itself; script-path spends are larger.
+      - Activation needs broad consensus; both BIPs are drafts.
+    lesson: >-
+      Remove long-exposure attacks first (keys at rest on-chain), then add PQ
+      signatures as script leaves.
+    sources:
+      - {kind: spec, title: "BIP-360: Pay to Merkle Root (P2MR)", url: "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki"}
+
+  - id: bch-quantumroot
+    own: [bitcoin-cash-node]
+    project: Bitcoin Cash
+    title: Hash-based vaults in script today, PQ signature opcodes proposed
+    status: mainnet
+    since: 2026-05
+    applies_to: [utxo-signatures]
+    approach: >-
+      Quantumroot vaults use LM-OTS (RFC 8554) one-time signatures in
+      Bitcoin Cash script, made practical by the May 2026 VM upgrade (loops,
+      functions, P2S) and CashToken-based delegation. CHIP-2026-06 proposes
+      SLH-DSA and hybrid signatures in the check-signature opcodes.
+    tradeoffs:
+      - One-time keys need careful wallet state management.
+      - CHIP-2026-06 is a proposal; its lock-in for May 2027 is not confirmed here.
+    lesson: >-
+      An expressive script VM lets users opt into hash-based protection
+      without waiting for a new signature opcode.
+    sources:
+      - {kind: spec, title: "Quantumroot: Quantum-Secure Vaults for Bitcoin Cash", url: "https://bitcoincashresearch.org/t/quantumroot-quantum-secure-vaults-for-bitcoin-cash/1663"}
+      - {kind: spec, title: "CHIP-2026-06: Post-Quantum and Hybrid Signatures", url: "https://bitcoincashresearch.org/t/chip-2026-06-post-quantum-and-hybrid-signatures/1864"}
+
+  - id: pearl-xmss-opcode
+    own: [pearl]
+    project: Pearl
+    title: An XMSS signature opcode inside P2MR script trees from genesis
+    status: mainnet
+    since: 2026-04
+    applies_to: [utxo-signatures]
+    approach: >-
+      A btcd-derived chain that launched with OP_CHECKXMSSSIG in tapscript
+      and P2MR outputs, so a coin can require a hash-based signature from the
+      first block. Mining proofs use hash-based (FRI) proof systems.
+    tradeoffs:
+      - XMSS is stateful; wallets must never reuse a key index.
+      - secp256k1 spending is still allowed and is what most outputs use.
+    lesson: >-
+      New chains can launch PQ-capable; for existing Bitcoin-family chains it
+      is a working reference for BIP-360-style script leaves.
+    sources:
+      - {kind: code, title: "pearl-research-labs/pearl: xmss and node/txscript", url: "https://github.com/pearl-research-labs/pearl"}
+
+  - id: solana-winternitz-vault
+    own: [agave]
+    project: Solana
+    title: Winternitz one-time-signature vault programs
+    status: released
+    since: 2025-01
+    applies_to: [account-signatures]
+    approach: >-
+      Open-source programs hold funds behind a hash of a Winternitz public
+      key. Each spend reveals a one-time signature and moves the remainder to
+      a fresh vault, so no key is used twice.
+    tradeoffs:
+      - Opt-in programs, not a protocol account type; unaudited implementations exist.
+      - A v0.1 implementation lacked the Winternitz checksum, which allows forgery from one observed signature (reported December 2026); use fixed versions.
+    lesson: >-
+      Hash-based vaults are a stopgap any smart-contract chain can deploy, but
+      they are easy to get subtly wrong.
+    sources:
+      - {kind: code, title: "winterwallet (Blueshift): Winternitz signatures for Solana, README and security model", url: "https://github.com/blueshift-gg/winterwallet"}
+
+  - id: zcash-quantum-recoverability
+    own: [zebra]
+    project: Zcash
+    title: Quantum recoverability for shielded notes
+    status: mainnet
+    since: 2026-07
+    applies_to: [shielded-privacy]
+    approach: >-
+      ZIP 2005 changes how notes in the new Ironwood pool are built so their
+      funds can later be claimed through a post-quantum recovery protocol,
+      even if the current shielded protocol has to be switched off.
+    tradeoffs:
+      - Not post-quantum on its own; funds left in older pools are not recoverable this way.
+      - The recovery protocol itself is future work.
+    lesson: >-
+      Privacy chains can protect funds now by committing to recoverable
+      secrets, ahead of a full PQ proof system.
+    sources:
+      - {kind: spec, title: "ZIP 2005: Ironwood Quantum Recoverability", url: "https://zips.z.cash/zip-2005"}
+
+  - id: hash-based-proofs
+    project: Pearl and Ethereum research
+    title: Hash-based (FRI/STARK) proofs and commitments instead of pairings
+    status: mainnet
+    since: 2026-04
+    applies_to: [zk-proofs]
+    approach: >-
+      Proof systems built on hash functions (FRI, STARKs, Plonky2) are not
+      broken by Shor, unlike pairing-based SNARKs and KZG commitments. Pearl
+      verifies every block's proof of work with Plonky2/STARKy proofs on
+      mainnet; Ethereum's post-quantum roadmap names KZG commitments and ZK
+      proof systems as two of four vulnerable areas, with hash-based and
+      lattice-based commitments as the research paths.
+    tradeoffs:
+      - Hash-based proofs are tens to hundreds of kilobytes, against a few hundred bytes for pairing-based SNARKs; on-chain verification costs more.
+      - Lattice-based commitments are less mature.
+    lesson: >-
+      Where a chain or bridge verifies a pairing-based proof on-chain, plan a
+      hash-based verifier; recursion can keep the final proof small.
+    sources:
+      - {kind: code, title: "pearl-research-labs/pearl: zk-pow (Plonky2/STARKy proof of work)", url: "https://github.com/pearl-research-labs/pearl/tree/master/zk-pow"}
+      - {kind: announcement, title: "ethereum.org: Post-quantum cryptography on Ethereum (four vulnerable areas)", url: "https://ethereum.org/en/roadmap/security/quantum-resistance/"}
+
+  - id: stellar-qpp
+    own: [stellar-core]
+    project: Stellar
+    title: PQ verification in contract accounts first, protocol accounts next
+    status: spec
+    since: 2026
+    applies_to: [account-signatures, validator-signatures]
+    approach: >-
+      The Quantum Preparedness Plan adds post-quantum signature verification
+      to Soroban so enterprise wallets can move to PQ contract accounts in
+      2026, then upgrades all accounts (same address, same history) and
+      consensus messages in a 2027 protocol release.
+    tradeoffs:
+      - Contract accounts cost more to use than native accounts until the protocol change.
+    lesson: >-
+      Sequence the migration: let high-value holders move early through
+      contracts while the protocol-level change is built.
+    sources:
+      - {kind: announcement, title: "Stellar Development Foundation: Introducing the Quantum Preparedness Plan", url: "https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan"}
+
+  - id: xrpl-q-day-contingency
+    own: [rippled]
+    project: XRP Ledger
+    title: Phased PQ roadmap with a Q-Day contingency
+    status: spec
+    since: 2026
+    applies_to: [account-signatures]
+    approach: >-
+      Ripple's roadmap targets native PQ signatures by 2028, tested in hybrid
+      form on Devnet first, and defines a contingency: if classical signatures
+      break early, the ledger stops accepting them and holders recover into
+      PQ accounts.
+    tradeoffs:
+      - An emergency switch needs a recovery proof for owners whose keys are already exposed.
+    lesson: >-
+      Publish the emergency procedure before it is needed, so wallets and
+      custodians can prepare.
+    sources:
+      - {kind: announcement, title: "Ripple: Post-Quantum Readiness on the XRP Ledger", url: "https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/"}
+
+  - id: cardano-pq-builtins
+    own: [cardano]
+    project: Cardano
+    title: ML-DSA and SLH-DSA verification builtins for Plutus scripts
+    status: spec
+    since: 2026-10
+    applies_to: [utxo-signatures]
+    approach: >-
+      CIP-0206 (proposed, submitted by Quantova Inc in response to CPS-0027)
+      adds two Plutus builtins, one lattice-based and one hash-based, with a
+      versioned encoding that names the scheme, so script credentials can
+      require a PQ signature.
+    tradeoffs:
+      - Only covers script-based credentials; key-hash credentials and block signing (KES, VRF) need separate work.
+    lesson: >-
+      Offering two schemes from different hardness families hedges against a
+      break in either; a self-describing encoding keeps later schemes cheap to add.
+    sources:
+      - {kind: spec, title: "CIP-0206: ML-DSA and SLH-DSA Signature Verification Builtins (PR #1300)", url: "https://github.com/cardano-foundation/CIPs/pull/1300"}
+      - {kind: spec, title: "CPS-0027: post-quantum signatures", url: "https://github.com/cardano-foundation/CIPs/tree/master/CPS-0027"}
+
+  - id: lattice-threshold-signing
+    project: Research
+    title: Lattice-based threshold signatures for custody
+    status: research
+    since: 2026
+    applies_to: [custody]
+    approach: >-
+      Hermine is a FROST-like threshold signature built on lattices, with
+      proactive security and identifiable aborts. It is a candidate path for
+      MPC custodians, whose ECDSA/EdDSA threshold schemes are not post-quantum.
+    tradeoffs:
+      - Research stage; no standard and no production deployment.
+    lesson: >-
+      Custodians should plan for a gap: standard PQ signatures exist, standard
+      PQ threshold signing does not yet.
+    sources:
+      - {kind: paper, title: "Borin et al.: Hermine, An Efficient Lattice-based FROST-like Threshold Signature (ePrint 2026/419)", url: "https://eprint.iacr.org/2026/419"}
+
+  - id: bitcoin-lattice-review
+    project: Research
+    title: Choosing between lattice schemes for a UTXO chain
+    status: research
+    since: 2026-08
+    applies_to: [utxo-signatures]
+    approach: >-
+      Blockstream Research reviews Dilithium (ML-DSA), Falcon and Hawk for
+      Bitcoin's transition, including what each offers for threshold and
+      multi-signatures compared with hash-based constructions.
+    tradeoffs:
+      - A review, not a proposal.
+    lesson: >-
+      Useful background for any chain picking a scheme for script-level
+      verification.
+    sources:
+      - {kind: paper, title: "Zakharov, Kudinov, Balatska, Chopa: Lattice-based Signature Schemes for Bitcoin (ePrint 2026/1628)", url: "https://eprint.iacr.org/2026/1628"}
+
+  - id: crypto-agility
+    project: Research
+    title: Designing for algorithm agility
+    status: research
+    since: 2026
+    applies_to: [account-signatures, utxo-signatures, validator-signatures, validator-aggregation]
+    approach: >-
+      A framework for spreading algorithm choice across blockchain components
+      so schemes can be swapped later, with block size, not computation,
+      identified elsewhere as the limiting factor for larger PQ signatures.
+    tradeoffs:
+      - Agility adds code paths and test surface.
+    lesson: >-
+      Version keys and signatures with an explicit scheme identifier from the
+      start; it is what makes the next migration cheap.
+    sources:
+      - {kind: paper, title: "Santos, Ferrin, Kahat, Lodder: Post-Quantum Blockchains with Agility in Mind (ePrint 2026/609)", url: "https://eprint.iacr.org/2026/609"}

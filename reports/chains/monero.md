@@ -117,6 +117,16 @@ Migration plan reference: https://www.monero.how/monero-weekly-roundup/issue-6
 - `src/multisig/multisig.cpp` · Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) · consensus · lines 70, 74, 84, 93, 96, 105, 110
 - `src/ringct/bulletproofs.h` · Pedersen commitments and Bulletproofs (confidential amounts) · consensus · lines 41, 42, 43, 44, 45, 46, 47
 
+## What other chains have done for the same problems
+
+Prior art matched by what this scan found; a pointer, not a recommendation. Trade-offs and primary sources are in the [playbook](../../docs/playbook.md).
+
+- **Spend authorisation in a UTXO / script model** (found in: Confidential amounts (Pedersen commitments, Bulletproofs+), Spend authorisation and anonymity (CLSAG ring signatures, key images, FCMP++), Wallet, view keys and output scanning)
+  - [Bitcoin Cash: Hash-based vaults in script today, PQ signature opcodes proposed](../../docs/playbook.md#bch-quantumroot) (live on mainnet)
+  - [Pearl: An XMSS signature opcode inside P2MR script trees from genesis](../../docs/playbook.md#pearl-xmss-opcode) (live on mainnet)
+- **Shielded and confidential transactions** (found in: Confidential amounts (Pedersen commitments, Bulletproofs+), Spend authorisation and anonymity (CLSAG ring signatures, key images, FCMP++))
+  - [Zcash: Quantum recoverability for shielded notes](../../docs/playbook.md#zcash-quantum-recoverability) (live on mainnet)
+
 ## Method and limits
 
 Deterministic pattern scan over source files (C/C++, Rust, Go, Solidity, TS/JS, Python, Haskell, Java/Kotlin, Swift) against a curated primitive catalogue. It reports where a primitive is *referenced*, not proof that a path is reachable in production. Components and impact statements come from the project profile. Matches in comments are counted separately as low confidence. Purposes, when present, come from the optional LLM classifier and should be reviewed by a human.

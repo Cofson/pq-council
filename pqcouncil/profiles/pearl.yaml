@@ -5,6 +5,7 @@
 
 project: Pearl (pearld, Oyster wallet)
 repo: https://github.com/pearl-research-labs/pearl
+model: utxo
 chain: pearl
 detect:
   - node/txscript

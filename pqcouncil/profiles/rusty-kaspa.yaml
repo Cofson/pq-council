@@ -2,6 +2,7 @@
 
 project: rusty-kaspa (Kaspa)
 repo: https://github.com/kaspanet/rusty-kaspa
+model: utxo
 chain: kaspa
 detect:
   - consensus/core
