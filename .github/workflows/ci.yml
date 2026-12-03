@@ -32,3 +32,18 @@ jobs:
         with:
           name: bitcoin-core-inventory
           path: bitcoin-core.*
+
+  go-ethereum-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: git clone --depth 1 https://github.com/ethereum/go-ethereum /tmp/geth
+      - run: pqcouncil inventory /tmp/geth --markdown go-ethereum.md --json go-ethereum.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: go-ethereum-inventory
+          path: go-ethereum.*

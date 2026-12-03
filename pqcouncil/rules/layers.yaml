@@ -20,6 +20,6 @@ layers:
   - layer: rpc-api
     globs: ["*/rpc/*", "*/api/*", "*/ethapi/*"]
   - layer: core-crypto
-    globs: ["*/crypto/*", "*/key.*", "*/pubkey.*"]
+    globs: ["crypto/*", "*/crypto/*", "*/key.*", "*/pubkey.*"]
   - layer: other
     globs: ["*"]
