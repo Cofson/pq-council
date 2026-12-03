@@ -42,6 +42,7 @@ class Inventory:
     profile: str | None
     files_scanned: int
     findings: list[Finding]
+    revisions: dict[str, str] | None = None  # per checkout, for multi-repository projects
 
     def to_dict(self) -> dict:
         d = asdict(self)

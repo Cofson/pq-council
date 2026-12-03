@@ -159,9 +159,15 @@ def run_inventory(
                 )
             )
 
+    revision = git_revision(root)
+    revisions = None
+    if revision is None:
+        subs = {d.name: git_revision(d) for d in sorted(root.iterdir()) if d.is_dir() and (d / ".git").exists()}
+        revisions = {k: v for k, v in subs.items() if v} or None
     return Inventory(
         target=str(root),
-        revision=git_revision(root),
+        revision=revision,
+        revisions=revisions,
         profile=profile.id if profile else None,
         files_scanned=files,
         findings=findings,

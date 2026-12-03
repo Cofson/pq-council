@@ -3,7 +3,7 @@
 - **Revision:** `7057cff33406a5bd77f9c89748057062d470b965`
 - **Profile:** rippled
 - **Source files scanned:** 1897
-- **Findings:** 215 total, 58 outside tests/benchmarks
+- **Findings:** 217 total, 58 outside tests/benchmarks
 
 ## Summary
 
@@ -67,7 +67,7 @@ Migration plan reference: https://ripple.com/insights/post-quantum-readiness-on-
 
 | Layer | Code hits |
 |---|---|
-| test | 841 |
+| test | 843 |
 | consensus | 79 |
 | wallet | 20 |
 | other | 6 |

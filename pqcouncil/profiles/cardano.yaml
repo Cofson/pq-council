@@ -1,0 +1,124 @@
+# Project profile for Cardano. The node is assembled from several
+# repositories; the crypto that matters lives in the ledger (transaction
+# witnesses), consensus (Praos: VRF, KES, operational certificates) and
+# cardano-base (implementations, incl. Plutus secp256k1/BLS12-381 builtins).
+# cardano-cli and the Plutus evaluator live in further repositories and are
+# not scanned yet.
+
+project: Cardano (cardano-node, ledger, consensus, base)
+chain: cardano
+repos:
+  cardano-node: https://github.com/IntersectMBO/cardano-node
+  cardano-ledger: https://github.com/IntersectMBO/cardano-ledger
+  ouroboros-consensus: https://github.com/IntersectMBO/ouroboros-consensus
+  cardano-base: https://github.com/IntersectMBO/cardano-base
+detect:
+  - cardano-base/cardano-crypto-class
+  - ouroboros-consensus/ouroboros-consensus-protocol
+
+components:
+  - id: tx-witnesses
+    name: Transaction witnesses, native scripts and governance signatures
+    layer: consensus
+    globs: ["cardano-ledger/eras/*", "cardano-ledger/libs/*"]
+    impact: >-
+      Payment and stake credentials are verified with Ed25519 (plus Byron
+      bootstrap witnesses). Addresses commit to a hash of the key, so a key
+      is hidden until its first witness; after that a Shor-capable attacker
+      could spend, delegate or vote for that credential. Constitutional
+      Committee and DRep votes are Ed25519 witnesses too.
+    migration: >-
+      A new credential type with a PQ signature (CPS-0027 collects
+      approaches), then users move funds and re-delegate. Script credentials
+      give a path once Plutus can verify a PQ signature.
+    user_actions:
+      - Use a fresh address for each receipt and avoid reusing addresses whose keys have already signed.
+      - Keep long-term funds under credentials that have never signed, or under scripts that can switch verification logic.
+
+  - id: praos-leadership
+    name: Praos block production (VRF leader election, KES block signatures, operational certificates)
+    layer: consensus
+    globs: ["ouroboros-consensus/ouroboros-consensus-protocol/*", "ouroboros-consensus/ouroboros-consensus-cardano/*",
+            "ouroboros-consensus/ouroboros-consensus/*", "cardano-base/cardano-crypto-praos/*"]
+    impact: >-
+      Slot leaders are elected with an elliptic-curve VRF, blocks are signed
+      with Sum-KES built on Ed25519, and pool cold keys (Ed25519) certify KES
+      keys through operational certificates. A quantum attacker could fake
+      leadership proofs, sign blocks for any pool, or issue new operational
+      certificates from a pool's cold verification key.
+    migration: >-
+      IOR's Vision 2026 programme includes designing a post-quantum VRF for
+      leader election; KES needs a hash-based key-evolving scheme. Both are
+      research items, not specified yet.
+    user_actions:
+      - Stake pool operators should keep cold keys offline and expect a cold-key and KES-scheme rotation at a PQ hard fork.
+
+  - id: peras-leios
+    name: Peras / Leios voting crypto (in development)
+    layer: consensus
+    globs: ["cardano-base/cardano-crypto-peras/*", "cardano-base/cardano-crypto-leios/*"]
+    impact: >-
+      Upcoming consensus extensions add committee votes and certificates.
+      If they use BLS12-381 aggregation, they inherit pairing-based exposure.
+    migration: Choose PQ-ready aggregation before mainnet, or plan its replacement.
+    user_actions: []
+
+  - id: plutus-builtins
+    name: Smart-contract crypto builtins (secp256k1 ECDSA/Schnorr, BLS12-381, Ed25519)
+    layer: consensus
+    globs: ["cardano-base/cardano-crypto-class/src/Cardano/Crypto/DSIGN/EcdsaSecp256k1*",
+            "cardano-base/cardano-crypto-class/src/Cardano/Crypto/DSIGN/SchnorrSecp256k1*",
+            "cardano-base/cardano-crypto-class/src/Cardano/Crypto/EllipticCurve/*",
+            "cardano-base/cardano-crypto-class/src/Cardano/Crypto/SECP256K1/*"]
+    impact: >-
+      Plutus scripts verify secp256k1 signatures (bridges, cross-chain) and do
+      BLS12-381 pairings (ZK verifiers, aggregate signatures). dApps relying
+      on them inherit the weakness.
+    migration: PQ signature and hash-based proof builtins in Plutus, then dApp migrations.
+    user_actions:
+      - Check whether bridges and dApps you use verify secp256k1 or BLS signatures on-chain and have a PQ plan.
+
+  - id: wallet-keys
+    name: HD wallet keys (BIP32-Ed25519)
+    layer: wallet
+    globs: ["cardano-base/cardano-crypto-wallet/*"]
+    impact: >-
+      Wallet keys use BIP32-Ed25519. Sharing an account public key (xpub)
+      exposes every derived public key, even before those addresses sign.
+    migration: PQ key derivation for new credential types (research).
+    user_actions:
+      - Treat account xpubs as sensitive; avoid sharing them with third-party services.
+
+  - id: node-network
+    name: Node, networking and tooling
+    layer: p2p-transport
+    globs: ["cardano-node/*", "ouroboros-consensus/ouroboros-consensus-diffusion/*"]
+    impact: >-
+      Node-to-node mini-protocols run without transport encryption, so there
+      is no harvest-now-decrypt-later exposure, but also no confidentiality
+      today.
+    migration: None required for PQ specifically.
+    user_actions: []
+
+  - id: crypto-class
+    name: Crypto class library (DSIGN, KES, VRF, hashing)
+    layer: vendored-crypto-library
+    globs: ["cardano-base/cardano-crypto-class/*"]
+    impact: Implementations behind the components above.
+    migration: PQ DSIGN/KES/VRF instances behind the same type classes.
+    user_actions: []
+
+mitigations:
+  - id: hash-hidden-keys
+    description: Addresses commit to a hash of the payment/stake key, hiding it until the first witness
+    points: 5
+  - id: script-credentials
+    description: Script credentials let funds move to new verification logic without a new address format
+    points: 3
+
+migration_plan:
+  # CPS-0027 "Approaches to post-quantum signatures" (Open) and CPS-0030
+  # "Quantum-secure settlement layer" (Open); IOR Vision 2026 funds PQ research
+  # including a post-quantum VRF. Problem statements, no CIP specified yet.
+  status: discussion
+  url: https://github.com/cardano-foundation/CIPs/tree/master/CPS-0027

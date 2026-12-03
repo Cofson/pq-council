@@ -63,6 +63,9 @@ class Profile:
     migration_plan_status: str = "none"
     migration_plan_url: str = ""
     depth: int = 0  # inheritance depth, used to prefer specific profiles in auto-detection
+    # Multi-repository projects: {checkout dir name: git URL}. Paths in globs
+    # and detect are then relative to the parent directory holding the checkouts.
+    repos: tuple[tuple[str, str], ...] = ()
 
     def applies_to(self, root: Path) -> bool:
         return bool(self.detect) and all((root / p).exists() for p in self.detect)
@@ -169,7 +172,7 @@ def _profile_from_dict(pid: str, data: dict, depth: int = 0) -> Profile:
     return Profile(
         id=pid,
         project=data["project"],
-        repo=data.get("repo", ""),
+        repo=data.get("repo", "") or (next(iter((data.get("repos") or {}).values()), "")),
         chain=data.get("chain", ""),
         detect=tuple(data.get("detect", [])),
         components=tuple(_component(c) for c in data.get("components", [])),
@@ -181,6 +184,7 @@ def _profile_from_dict(pid: str, data: dict, depth: int = 0) -> Profile:
         migration_plan_status=status,
         migration_plan_url=plan.get("url", ""),
         depth=depth,
+        repos=tuple((data.get("repos") or {}).items()),
     )
 
 
