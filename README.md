@@ -251,7 +251,7 @@ Coverage milestones are listed in [`docs/top100-plan.md`](docs/top100-plan.md):
 | M2 | Ethereum consensus client (Lighthouse), Cardano (multi-repository), Issuer Contract agent with 8 token reviews | ✅ |
 | M3 | 18 more L1s (Zcash, Monero, Stellar, NEAR, Avalanche, TON, Sui, Hedera, Polkadot SDK, Cosmos Hub, ICP, Kaspa, Algorand, Filecoin, Stacks, ETC, XDC, Polygon PoS, Bittensor) and the first L2 profile (Arbitrum Nitro) | ✅ |
 | M4 | Dashboard for business readers: overview by migration stage, plain-language page per asset, portfolio report with PDF export, weekly deploy to GitHub Pages | ✅ |
-| M5 | Bitcoin Cash, Cronos, Mantle, Beldex, Midnight, Pearl, OP Stack as host (Base, OP Mainnet); host chains for 23 more tokens, RWAs and exchange tokens; parallel batch; pinned dependency commits | ✅ |
+| M5 | Bitcoin Cash, Cronos, Mantle, Beldex, Midnight, Pearl, OP Stack as host (Base, OP Mainnet); host chains for 22 more tokens, RWAs and exchange tokens; parallel batch; pinned dependency commits | ✅ |
 | M6 | Migration playbook (what other chains shipped, matched to each chain's problems); disclosure checklist for exchange tokens, RWAs and closed-source chains; more issuer reviews | next |
 
 Agents beyond the inventory:

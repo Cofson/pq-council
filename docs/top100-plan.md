@@ -43,7 +43,7 @@ Hosts are filled in for 30 of the 42 tokens so far, and all 30 live on just five
 
 ### Status after M5 (v0.6)
 - Done: profiles for Bitcoin Cash (bitcoin-cash-node, extends bitcoin-core; Quantumroot vaults and CHIP-2026-06), Cronos (cronos + Ethermint, Cosmos SDK and CometBFT forks pinned to the commits Cronos runs), Mantle (OP Stack fork), Beldex (extends monero), Midnight and Pearl (XMSS opcode, activated), plus the OP Stack as the host profile for Base and OP Mainnet.
-- Done: host chains researched for 23 tokens, RWAs and exchange tokens (RAIN, U, USDGO, OUSD, BTW, PIEVERSE, ASTER, USDF, WLD, VVV, USDY, USYC, EURSAFO, BUIDL, USTB, JAAA, WBT, OKB, HTX, BGB, KCS, GT, LEO). Host mapping now covers Arbitrum, Polygon, Avalanche, Stellar, NEAR, Sui, XDC, Mantle, OP Mainnet and Base.
+- Done: host chains researched for 22 tokens, RWAs and exchange tokens (RAIN, U, USDGO, OUSD, BTW, PIEVERSE, ASTER, USDF, WLD, VVV, USDY, USYC, EURSAFO, BUIDL, USTB, JAAA, WBT, OKB, HTX, BGB, KCS, GT). Host mapping now covers Arbitrum, Polygon, Avalanche, Stellar, NEAR, Sui, XDC, Mantle, OP Mainnet and Base.
 - Engine: `pqcouncil batch --jobs N` clones in threads and scans in processes; profiles can pin a repository to a commit (`url@<sha>`) so forks are scanned at the version a chain actually runs. New primitive: elliptic-curve multiset hash (ECMH).
 - Coverage: 92 of 99 assets (35 directly, 57 through host chains).
 - Not covered, with reasons: HYPE and CC (node not fully open), INJ (injective-core not public), BFUSD (Binance-internal balance, not on-chain), M, PI and LIT (no assessable public node yet). These move to the disclosure checklist in M6.
