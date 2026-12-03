@@ -48,7 +48,10 @@ def render(
 
     title = profile.project if profile else inv.target
     w(f"# Post-quantum crypto inventory: {title}\n")
-    w(f"- **Revision:** `{inv.revision or 'unknown'}`")
+    if inv.revisions:
+        w("- **Revisions:** " + ", ".join(f"{name} `{rev}`" for name, rev in inv.revisions.items()))
+    else:
+        w(f"- **Revision:** `{inv.revision or 'unknown'}`")
     w(f"- **Profile:** {inv.profile or 'none (generic heuristics only)'}")
     w(f"- **Source files scanned:** {inv.files_scanned}")
     w(f"- **Findings:** {len(inv.findings)} total, {len(prod)} outside tests/benchmarks\n")

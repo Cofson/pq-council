@@ -28,6 +28,7 @@ primitives:
       - '\bsecp256k1_ecdsa_(sign|verify|signature_\w+)\b'
       - '\bCPubKey::Verify\b'
       - '\b(Check|Verify)ECDSASignature\b'
+      - '\bEcdsaSecp256k1\w*\b'
       - '\btypes\.(Sender|SignTx|SignNewTx|MustSignNewTx|LatestSigner\w*|MakeSigner)\b'
       - '\bSignSetCode\b|\.Authority\(\)'
       - '&ecrecover\{\}'
@@ -51,6 +52,7 @@ primitives:
     patterns:
       - '\bsecp256k1_schnorrsig_(sign\w*|verify)\b'
       - '\bSignSchnorr\b|\bVerifySchnorr\b'
+      - '\bSchnorrSecp256k1\w*\b'
       - '\bXOnlyPubKey\b'
 
   - id: secp256k1-musig
@@ -78,6 +80,7 @@ primitives:
       - '\bKeyType::(secp256k1|Secp256k1)\b'
       - '\bcrypto\.(GenerateKey|ToECDSA|HexToECDSA|LoadECDSA|PubkeyToAddress|DecompressPubkey|CompressPubkey|UnmarshalPubkey|FromECDSAPub)\b'
       - '\*ecdsa\.(PrivateKey|PublicKey)\b'
+      - '\bsecp256k1::(SecretKey|PublicKey|Keypair)\b'
 
   - id: secp256k1-ecdh
     name: ECDH over secp256k1 (incl. ElligatorSwift / BIP324)
@@ -118,6 +121,7 @@ primitives:
     replacement: [ML-DSA / SLH-DSA identity schemes]
     patterns:
       - '\benode\.(V4ID|SignV4|ValidSchemes)\b|\bSignV4\b|\bV4ID\b'
+      - '\bCombinedKey\b|\bgenerate_secp256k1\b|\blibp2p::identity::secp256k1\b'
 
   # ---------------------------------------------------------------- ECC: Edwards / X25519
   - id: ed25519
@@ -132,6 +136,8 @@ primitives:
       - '\bcrypto/ed25519\b'
       - '\bKeypair::(new|from_bytes|from_seed|from_base58_string)\b|\bread_keypair_file\b'
       - '\bsign_message\b|\.verify_strict\('
+      - '\bEd448\w*\b'
+      - '\b(sign|signed|verify|verifySigned)DSIGN\b|\b(SigDSIGN|VerKeyDSIGN|SignKeyDSIGN)\b'
 
   - id: x25519
     name: X25519 / Curve25519 (key exchange, curve operations)
@@ -142,6 +148,7 @@ primitives:
     patterns:
       - '\b[Xx]25519\w*\b'
       - '\b\w*curve25519\w*\b'
+      - '\bnoise::Config\b|\blibp2p::noise\b'
 
   - id: elgamal-ristretto
     name: Twisted ElGamal / Ristretto (confidential balances, Sigma proofs)
@@ -202,6 +209,19 @@ primitives:
       - '\bP256VERIFY\b|\b[pP]256[_-]?[Vv]erify\b'
       - '\bsecp256r1\.\w+\b'
 
+  - id: kes-ed25519
+    name: Key-evolving signatures built on Ed25519 (Sum KES, operational certificates)
+    family: elliptic-curve
+    use: consensus-signature
+    status: shor-broken
+    note: >-
+      Forward security protects past periods against key theft, not against
+      Shor: the KES verification key is published in the operational
+      certificate, so a quantum attacker can sign current periods.
+    replacement: [hash-based key-evolving or one-time signatures (XMSS/Winternitz-style)]
+    patterns:
+      - '\b\w*Sum\d*KES\b|\b(sign|signed|verify|verifySigned|update|gen)KES\w*\b|\bOCert\w*\b'
+
   - id: vrf-ecc
     name: Elliptic-curve VRF (ECVRF)
     family: elliptic-curve
@@ -209,8 +229,8 @@ primitives:
     status: shor-broken
     replacement: [PQ VRF (research)]
     patterns:
-      - '\b(EC)?VRF\w*\b'
-      - '\bvrf_(prove|verify)\b'
+      - '\b\w*VRF\w*\b'
+      - '\bvrf_(prove|verify)\b|\b(eval|verify)VRF\w*\b'
 
   # ---------------------------------------------------------------- Pairings / BLS / KZG / SNARKs
   - id: bls-signatures
@@ -222,8 +242,9 @@ primitives:
     patterns:
       - '\bbls12[_-]?381\w*\b'
       - '\bBLS12381\w*\b'
-      - '\bblst_\w+\b|\bblstrs\b'
+      - '\bblst_\w+\b|\bblstrs\b|\bBLS12_381\w*\b'
       - '\b\w*bls_(signatures|sigverify|cert\w*|vote\w*)\b|\bBls(Signature|Pubkey|Keypair|Secret)\w*\b|\bBLS(Signature|Pubkey|Keypair)\w*\b'
+      - '\bbls::\w+|\bblst::\w+|\bAggregate(Signature|PublicKey)\b|\bSignatureSet\b|\bverify_signature_sets\b|\b(eth_)?fast_aggregate_verify\b|\b\w+_signature_set\b'
       - '\bbls\.(Sign|Verify|FastAggregateVerify|Aggregate\w*|Pubkey|Signature)\b'
 
   - id: bn254

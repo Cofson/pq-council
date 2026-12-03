@@ -216,3 +216,82 @@ def test_registry_refresh_keeps_classification_and_flags_new(tmp_path):
     assert data["snapshot"] == "2026-12-10"
     # second run is stable and now matches by id
     assert refresh(reg, markets, today="2026-12-10") == {"added": [], "removed": []}
+
+
+# ---------------------------------------------------------------- M2: issuer contracts, multi-repo, multi-profile
+from pqcouncil.agents import contracts as ca  # noqa: E402
+
+TOKENS = FIX / "tokens"
+
+
+def test_contract_scan_finds_admin_signature_and_levers():
+    scan = ca.scan_contracts(TOKENS / "stable", include=["contracts/**"])
+    assert "contracts/test/Ignored.t.sol" in scan.files  # an explicit include list wins over default excludes
+    scan = ca.scan_contracts(TOKENS / "stable", include=["contracts/*.sol"])
+    assert scan.files == ["contracts/Stable.sol"]
+    for fid in ("owner", "minter-roles", "permit", "eip3009", "erc1271", "upgradeable", "pausable", "freeze-blacklist"):
+        assert scan.has(fid), fid
+    permit = next(h for h in scan.hits if h.feature == "permit")
+    assert permit.lines == [10]  # the comment mention on line 4 is ignored
+    a = ca.assess(scan)
+    assert a["erc1271"] and any("ERC-1271" in v for v in a["verdicts"])
+
+
+def test_contract_default_excludes_tests_and_immutable_verdict():
+    scan = ca.scan_contracts(TOKENS / "stable")
+    assert not any("test/" in f for f in scan.files)
+    plain = ca.scan_contracts(TOKENS / "immutable")
+    assert not plain.hits
+    assert any("immutable" in v for v in ca.assess(plain)["verdicts"])
+
+
+def test_glob_match_is_path_aware():
+    assert ca.glob_match("contracts/a.sol", "contracts/*.sol")
+    assert not ca.glob_match("contracts/x/a.sol", "contracts/*.sol")
+    assert ca.glob_match("contracts/x/a.sol", "contracts/**")
+
+
+def test_multi_repo_profile_and_revisions(tmp_path):
+    import shutil
+    import subprocess
+
+    root = tmp_path / "multi"
+    shutil.copytree(FIX / "multi", root)
+    for name in ("repo-a", "repo-b"):
+        subprocess.run(["git", "init", "-q", str(root / name)], check=True)
+        subprocess.run(["git", "-C", str(root / name), "add", "."], check=True)
+        subprocess.run(["git", "-C", str(root / name), "-c", "user.name=t", "-c", "user.email=t@t",
+                        "commit", "-qm", "x"], check=True)
+    prof = tmp_path / "multi.yaml"
+    prof.write_text(
+        "project: Multi\nchain: multi\nrepos:\n  repo-a: https://example.invalid/a\n  repo-b: https://example.invalid/b\n"
+        "detect: [repo-a/src]\ncomponents:\n  - {id: sigs, name: Sigs, layer: consensus, globs: ['repo-a/*']}\n"
+    )
+    p = load_profile_file(prof)
+    assert dict(p.repos) == {"repo-a": "https://example.invalid/a", "repo-b": "https://example.invalid/b"}
+    assert p.repo == "https://example.invalid/a"
+    inv = run_inventory(root, profile=p)
+    assert inv.revision is None and set(inv.revisions) == {"repo-a", "repo-b"}
+    f = next(f for f in inv.findings if f.primitive == "ed25519")
+    assert f.component == "sigs" and f.layer == "consensus"
+
+
+def test_batch_issuer_scan_and_index(tmp_path, monkeypatch):
+    work = tmp_path / "work"
+    (work / "contracts").mkdir(parents=True)
+    (work / "minichain").symlink_to(ROOT.resolve(), target_is_directory=True)
+    (work / "contracts" / "org_stable").symlink_to((TOKENS / "stable").resolve(), target_is_directory=True)
+    monkeypatch.setitem(batch_mod.HOST_PROFILES, "minichain", "minichain")
+    runner = batch_mod.Runner(work, tmp_path / "out", clone=False, log=lambda m: None)
+    runner.profiles["minichain"] = PROFILE
+    registry = {"coins": [
+        {"rank": 1, "symbol": "TOK", "name": "Token", "kind": "token", "hosts": ["minichain"],
+         "contracts": {"repo": "https://github.com/org/stable", "include": ["contracts/*.sol"]}},
+        {"rank": 2, "symbol": "DUO", "name": "Duo", "kind": "client", "profiles": ["minichain", "missing"]},
+    ]}
+    rows = runner.run(registry)
+    assert rows[0].issuer["erc1271"] and rows[0].issuer["upgradeable"] and rows[0].issuer["signature_paths"] == 2
+    assert rows[1].coverage == "client" and rows[1].profile == "minichain"
+    assert (tmp_path / "out" / "tokens" / "TOK.md").exists()
+    batch_mod.write_index(rows, tmp_path / "out", "t")
+    assert "## Issuer contract reviews" in (tmp_path / "out" / "index.md").read_text()

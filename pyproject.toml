@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pq-council"
-version = "0.2.0"
+version = "0.3.0"
 description = "Multi-agent post-quantum migration analysis for blockchain protocols"
 readme = "README.md"
 license = "Apache-2.0"

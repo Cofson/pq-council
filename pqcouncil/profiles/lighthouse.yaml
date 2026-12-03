@@ -1,0 +1,114 @@
+# Project profile for Lighthouse (github.com/sigp/lighthouse), an Ethereum
+# consensus client. Complements go-ethereum: validator keys, attestations,
+# sync committees and PeerDAS live here, not in the execution client.
+
+project: Lighthouse (Ethereum consensus client)
+repo: https://github.com/sigp/lighthouse
+chain: ethereum
+detect:
+  - crypto/bls/Cargo.toml
+  - beacon_node/beacon_chain/Cargo.toml
+  - validator_client/Cargo.toml
+
+components:
+  - id: block-attestation-verification
+    name: Block, attestation and slashing verification (BLS signature sets)
+    layer: consensus
+    globs: ["consensus/*", "beacon_node/beacon_chain/*", "beacon_node/operation_pool/*", "beacon_node/beacon_processor/*",
+            "slasher/*", "beacon_node/store/*", "beacon_node/genesis/*"]
+    impact: >-
+      Every block proposal, attestation, aggregate, slashing and voluntary
+      exit is a BLS12-381 signature. A Shor-capable attacker who forges
+      validator signatures can propose and attest in other validators' names,
+      finalise conflicting checkpoints or get honest validators slashed.
+    migration: >-
+      The EF roadmap replaces BLS with hash-based aggregate signatures
+      (the "Lean Ethereum" consensus track); this needs a consensus-layer
+      hard fork and new validator keys for every validator.
+    user_actions:
+      - Stakers should expect to rotate to new validator keys at a PQ fork; keep mnemonic backups available and offline.
+
+  - id: validator-signing
+    name: Validator client signing and slashing protection
+    layer: wallet
+    globs: ["validator_client/*", "validator_manager/*", "account_manager/*", "common/eip_3076/*", "common/validator_dir/*",
+            "common/account_utils/*", "common/eth2_interop_keypairs/*"]
+    impact: >-
+      The validator client holds BLS signing keys and signs duties. Keys can
+      be derived from a mnemonic, so a broken BLS public key exposes the
+      signing key but not other keys from the same mnemonic.
+    migration: New PQ signing keys and remote-signer support once the PQ signature scheme is fixed.
+    user_actions: []
+
+  - id: deposits-withdrawals
+    name: Validator keys, deposits and withdrawal credentials
+    layer: wallet
+    globs: ["crypto/eth2_key_derivation/*", "crypto/eth2_keystore/*", "crypto/eth2_wallet/*", "common/eth2_wallet_manager/*",
+            "common/deposit_contract/*", "crypto/bls/src/get_withdrawal_credentials.rs"]
+    impact: >-
+      Validators with legacy 0x00 withdrawal credentials are controlled by a
+      BLS withdrawal key: forging it redirects the stake. 0x01/0x02
+      credentials point to an execution address, which inherits that
+      address's secp256k1 exposure. EIP-2335 keystores use scrypt/PBKDF2 and
+      AES-128-CTR (Grover-weakened, not Shor-broken).
+    migration: Withdrawal credentials pointing to PQ-capable smart accounts once those exist on the execution layer.
+    user_actions:
+      - Move any remaining 0x00 (BLS) withdrawal credentials to an execution address now.
+      - Prefer a withdrawal address that has never sent a transaction, or a smart account that can rotate its signer.
+
+  - id: sync-committee-light-client
+    name: Sync committees and light-client data
+    layer: consensus
+    globs: ["beacon_node/beacon_chain/src/sync_committee*", "beacon_node/beacon_chain/src/light_client*",
+            "beacon_node/http_api/src/light_client*"]
+    impact: >-
+      Sync committees sign chain heads with aggregated BLS signatures, and
+      light clients and bridges trust them. Forged aggregates let an attacker
+      feed light clients a fake chain.
+    migration: PQ aggregate signatures for sync committees (same track as attestations).
+    user_actions: []
+
+  - id: data-availability-kzg
+    name: Blobs and PeerDAS (KZG commitments and cell proofs)
+    layer: consensus
+    globs: ["crypto/kzg/*", "beacon_node/beacon_chain/src/*kzg*", "beacon_node/beacon_chain/src/data_column*",
+            "beacon_node/beacon_chain/src/blob*", "beacon_node/beacon_chain/src/data_availability*"]
+    impact: >-
+      Blob commitments and PeerDAS cell proofs are KZG (pairings plus a trusted
+      setup). Breaking them lets an attacker open commitments to different
+      data, undermining rollup data availability.
+    migration: Hash-based (FRI/STARK-style) data-availability commitments, listed as "PQ blobs" on the EF roadmap.
+    user_actions: []
+
+  - id: builder-mev
+    name: Builder API (MEV-Boost bids and payloads)
+    layer: consensus
+    globs: ["beacon_node/builder_client/*", "common/builder_types/*", "beacon_node/execution_layer/src/test_utils/mock_builder*"]
+    impact: Builder bids and validator registrations are BLS-signed; forged bids or registrations could redirect proposer payments.
+    migration: Follows the validator signature migration.
+    user_actions: []
+
+  - id: p2p-libp2p
+    name: libp2p networking (discv5 ENR identity, Noise handshake, gossipsub)
+    layer: p2p-transport
+    globs: ["beacon_node/lighthouse_network/*", "beacon_node/network/*", "boot_node/*"]
+    impact: >-
+      Node identities are secp256k1 ENR keys and libp2p sessions use the
+      Noise handshake (X25519). Forged identities help eclipse attacks, and
+      recorded gossip is exposed to harvest-now-decrypt-later (low
+      sensitivity, since most gossip is public).
+    migration: PQ libp2p identities and a hybrid Noise/ML-KEM handshake.
+    user_actions: []
+
+  - id: bls-library
+    name: BLS and KZG library wrappers
+    layer: vendored-crypto-library
+    globs: ["crypto/bls/*"]
+    impact: Implementations (blst) behind the components above.
+    migration: PQ signature library behind the same interface.
+    user_actions: []
+
+migration_plan:
+  # EF Post-Quantum team: hash-based signatures and leanVM for the consensus layer.
+  status: proposal
+  url: https://pq.ethereum.org/

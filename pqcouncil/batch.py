@@ -18,7 +18,8 @@ from pathlib import Path
 
 import yaml
 
-from pqcouncil.agents.inventory import run_inventory
+from pqcouncil.agents import contracts as contract_agent
+from pqcouncil.agents.inventory import git_revision, run_inventory
 from pqcouncil.catalog import Profile, load_primitives, load_profiles
 from pqcouncil.models import Inventory
 from pqcouncil.report.markdown import render
@@ -59,6 +60,7 @@ class CoinRow:
     shor_files: int | None = None
     plan: str | None = None
     verify: bool = False
+    issuer: dict | None = None  # summary of the issuer contract review, when one ran
 
 
 def _clone(repo: str, dest: Path) -> None:
@@ -93,11 +95,15 @@ class Runner:
             return self._cache[profile_id]
         profile = self.profiles.get(profile_id)
         result = None
-        if profile and profile.repo:
+        if profile and (profile.repo or profile.repos):
             dest = self.workdir / profile_id
             try:
                 if self.clone:
-                    _clone(profile.repo, dest)
+                    if profile.repos:
+                        for name, url in profile.repos:
+                            _clone(url, dest / name)
+                    else:
+                        _clone(profile.repo, dest)
                 if dest.exists():
                     self.log(f"scanning {profile_id} ...")
                     inv = run_inventory(dest, profile=profile, primitives=self.primitives)
@@ -109,6 +115,49 @@ class Runner:
                 self.log(f"skip {profile_id}: clone failed ({exc})")
         self._cache[profile_id] = result
         return result
+
+    def scan_issuer(self, coin: dict) -> dict | None:
+        spec = coin.get("contracts")
+        if not spec:
+            return None
+        sources = spec if isinstance(spec, list) else [spec]
+        merged = None
+        for src in sources:
+            url = src["repo"]
+            dest = self.workdir / "contracts" / url.rstrip("/").split("github.com/")[-1].replace("/", "_")
+            try:
+                if self.clone:
+                    _clone(url, dest)
+            except subprocess.CalledProcessError as exc:
+                self.log(f"skip contracts {url}: clone failed ({exc})")
+                return None
+            if not dest.exists():
+                self.log(f"skip contracts {url}: no checkout at {dest}")
+                return None
+            scan = contract_agent.scan_contracts(dest, src.get("include"), git_revision(dest), url)
+            if merged is None:
+                merged = scan
+            else:
+                merged.files += scan.files
+                merged.hits += scan.hits
+                merged.repo += f", {url}"
+                merged.revision = f"{merged.revision}, {scan.revision}"
+        if merged is None:
+            return None
+        includes = [g for src in sources for g in src.get("include", [])]
+        tokens = self.out / "tokens"
+        tokens.mkdir(parents=True, exist_ok=True)
+        (tokens / f"{coin['symbol']}.md").write_text(
+            contract_agent.render(coin["symbol"], coin["name"], merged, includes or None), encoding="utf-8"
+        )
+        a = contract_agent.assess(merged)
+        return {
+            "admin_roles": len(a["admin_keys"]),
+            "signature_paths": len(a["signature_paths"]),
+            "erc1271": a["erc1271"],
+            "upgradeable": merged.has("upgradeable"),
+            "freeze": merged.has("freeze-blacklist"),
+        }
 
     def _write_chain_report(self, r: ScanResult) -> None:
         chains = self.out / "chains"
@@ -131,14 +180,25 @@ class Runner:
                 rank=coin["rank"], symbol=sym, name=coin["name"], kind=coin["kind"], coverage="none",
                 verify=bool(coin.get("verify")),
             )
-            pid = coin.get("profile")
-            if coin["kind"] in CHAIN_KINDS and pid in self.profiles:
-                r = self.scan(pid)
-                if r:
-                    row.coverage, row.profile = "client", pid
-                    row.score, row.grade = r.score.value, r.score.grade
-                    row.revision, row.shor_files = r.inventory.revision, _shor_files(r.inventory)
-                    row.plan = r.profile.migration_plan_status
+            pids = coin.get("profiles") or ([coin["profile"]] if coin.get("profile") else [])
+            covered = [pid for pid in pids if pid in self.profiles]
+            if coin["kind"] in CHAIN_KINDS and covered:
+                results = [(pid, self.scan(pid)) for pid in covered]
+                results = [(pid, r) for pid, r in results if r]
+                if results:
+                    # Several clients (e.g. execution + consensus) form one chain:
+                    # the chain is only as ready as its weakest client.
+                    weakest = min(results, key=lambda pr: pr[1].score.value)[1]
+                    row.coverage, row.profile = "client", "+".join(pid for pid, _ in results)
+                    row.score, row.grade = weakest.score.value, weakest.score.grade
+                    revs = []
+                    for _, r in results:
+                        inv = r.inventory
+                        revs.append(inv.revision[:10] if inv.revision else
+                                    "+".join(v[:7] for v in (inv.revisions or {}).values()))
+                    row.revision = "+".join(revs) if len(revs) > 1 or "+" in revs[0] else revs[0]
+                    row.shor_files = sum(_shor_files(r.inventory) for _, r in results)
+                    row.plan = weakest.profile.migration_plan_status
             elif coin["kind"] in HOSTED_KINDS and coin.get("hosts"):
                 scores = []
                 for host in coin["hosts"]:
@@ -152,6 +212,8 @@ class Runner:
                     row.profile = worst.profile.id
                     row.score, row.grade = worst.score.value, worst.score.grade
                     row.plan = worst.profile.migration_plan_status
+            if coin["kind"] in HOSTED_KINDS:
+                row.issuer = self.scan_issuer(coin)
             rows.append(row)
         return rows
 
@@ -165,12 +227,14 @@ def write_index(rows: list[CoinRow], out: Path, snapshot: str) -> None:
         f"Registry snapshot: {snapshot}. Generated by `pqcouncil batch`.",
         "",
         f"- **Scanned directly (own client):** {len(direct)}",
-        f"- **Covered through host chain only:** {len(hosted)} (issuer/admin keys not analysed yet)",
+        f"- **Covered through host chain:** {len(hosted)} "
+        f"({sum(1 for r in hosted if r.issuer)} of them also have an issuer contract review)",
         f"- **Not covered yet:** {len(rows) - len(direct) - len(hosted)}",
         "",
         "Scores are a transparent heuristic (see `pqcouncil/scoring.py` and each chain report), "
         "not a security rating or investment advice. For hosted assets the score is the "
-        "lowest of their covered host chains.",
+        "lowest of their covered host chains; issuer contract reviews are listed separately. "
+        "Chains with several clients (e.g. Ethereum execution + consensus) take their weakest client's score.",
         "",
         "## Chains scanned",
         "",
@@ -179,8 +243,8 @@ def write_index(rows: list[CoinRow], out: Path, snapshot: str) -> None:
     ]
     for r in sorted(direct, key=lambda r: r.rank):
         lines.append(
-            f"| {r.rank} | {r.symbol} ({r.name}) | [{r.profile}](chains/{r.profile}.md) | {r.score} | {r.grade} | "
-            f"{r.shor_files} | {r.plan} | `{(r.revision or '')[:10]}` |"
+            f"| {r.rank} | {r.symbol} ({r.name}) | {' + '.join(f'[{p}](chains/{p}.md)' for p in r.profile.split('+'))} | {r.score} | {r.grade} | "
+            f"{r.shor_files} | {r.plan} | `{r.revision or ''}` |"
         )
     lines += [
         "",
@@ -194,6 +258,26 @@ def write_index(rows: list[CoinRow], out: Path, snapshot: str) -> None:
             f"| {r.rank} | {r.symbol} ({r.name}) | {r.kind} | {', '.join(r.hosts)} | "
             f"[{r.profile}](chains/{r.profile}.md) | {r.score} | {r.grade} |"
         )
+    issuers = [r for r in rows if r.issuer]
+    if issuers:
+        lines += [
+            "",
+            "## Issuer contract reviews",
+            "",
+            "Source-level review of the token contract (see each report for file:line evidence). "
+            "Admin roles and ECDSA signature paths are additional quantum exposure on top of the host chain; "
+            "ERC-1271 support, upgradeability and freeze powers are migration levers.",
+            "",
+            "| Rank | Asset | Admin roles | ECDSA signature paths | ERC-1271 | Upgradeable | Freeze | Report |",
+            "|---|---|---|---|---|---|---|---|",
+        ]
+        yn = {True: "yes", False: "no"}
+        for r in sorted(issuers, key=lambda r: r.rank):
+            i = r.issuer
+            lines.append(
+                f"| {r.rank} | {r.symbol} ({r.name}) | {i['admin_roles']} | {i['signature_paths']} | {yn[i['erc1271']]} | "
+                f"{yn[i['upgradeable']]} | {yn[i['freeze']]} | [tokens/{r.symbol}.md](tokens/{r.symbol}.md) |"
+            )
     lines += ["", "## Not covered yet", "", "| Rank | Asset | Kind | Note |", "|---|---|---|---|"]
     for r in sorted((r for r in rows if r.coverage == "none"), key=lambda r: r.rank):
         lines.append(f"| {r.rank} | {r.symbol} ({r.name}) | {r.kind} | {'classification to verify' if r.verify else ''} |")

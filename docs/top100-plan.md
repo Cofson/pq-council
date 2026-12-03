@@ -41,6 +41,11 @@ Hosts are filled in for 30 of the 42 tokens so far, and all 30 live on just five
 - Done in the same milestone: weekly registry refresh from the CoinGecko API, opened as a PR for review.
 - Not done: Bitcoin Cash (Bitcoin Cash Node is hosted on GitLab).
 
+### Status after M2 (v0.3)
+- Done: Lighthouse (Ethereum consensus client: validator BLS, sync committees, PeerDAS KZG, withdrawal credentials) and Cardano as a multi-repository profile (node, ledger, consensus, base). Ethereum now takes the weaker of its two clients.
+- Done: the Issuer Contract agent, with reviews of USDC, EURC, PYUSD, PAXG, USDG, DAI, UNI and LINK. USDT's contract is not published on GitHub, so it needs a verified-source fetch, which is planned.
+- Coverage: 44 of 99 assets (9 directly, 35 through their host chain, 8 with an issuer review).
+
 ### Phase 1: engine changes (needed before scaling)
 1. **Profile inheritance** (`extends: bitcoin-core`) for DOGE, LTC and BCH; geth forks (BNB, ETC, XDC); Cosmos SDK chains (ATOM, INJ, CRO); Substrate (DOT, TAO); Stellar (PI); and Monero (BDX).
 2. **Batch runner:** `pqcouncil batch registry/coingecko-top100.yaml` clones each repo at a pinned commit, scans it and writes one report per project plus an index.

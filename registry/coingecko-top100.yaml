@@ -19,10 +19,10 @@ source: https://www.coingecko.com/
 
 coins:
   - {rank: 1,   symbol: BTC,  name: Bitcoin,                 kind: client, profile: bitcoin-core}
-  - {rank: 2,   symbol: ETH,  name: Ethereum,                kind: client, profile: go-ethereum, note: "consensus client (validator BLS) still planned"}
+  - {rank: 2,   symbol: ETH,  name: Ethereum,                kind: client, profiles: [go-ethereum, lighthouse]}
   - {rank: 3,   symbol: USDT, name: Tether,                  kind: token,  hosts: [tron, ethereum, solana]}
   - {rank: 4,   symbol: BNB,  name: BNB,                     kind: fork,   fork_of: go-ethereum, profile: bsc}
-  - {rank: 5,   symbol: USDC, name: USDC,                    kind: token,  hosts: [ethereum, solana]}
+  - {rank: 5,   symbol: USDC, name: USDC,                    kind: token,  hosts: [ethereum, solana], contracts: {repo: "https://github.com/circlefin/stablecoin-evm", include: ["contracts/**"]}}
   - {rank: 6,   symbol: XRP,  name: XRP,                     kind: client, profile: rippled}
   - {rank: 7,   symbol: SOL,  name: Solana,                  kind: client, profile: agave}
   - {rank: 8,   symbol: TRX,  name: TRON,                    kind: client, profile: java-tron}
@@ -33,24 +33,24 @@ coins:
   - {rank: 14,  symbol: USDS, name: USDS,                    kind: token,  hosts: [ethereum]}
   - {rank: 15,  symbol: LEO,  name: LEO Token,               kind: custodial, hosts: [ethereum]}
   - {rank: 16,  symbol: WBT,  name: WhiteBIT Coin,           kind: custodial, verify: true}
-  - {rank: 17,  symbol: LINK, name: Chainlink,               kind: token,  hosts: [ethereum], note: "oracle report signatures (OCR) off-chain"}
-  - {rank: 18,  symbol: ADA,  name: Cardano,                 kind: client, profile: cardano-node}
+  - {rank: 17,  symbol: LINK, name: Chainlink,               kind: token,  hosts: [ethereum], note: "oracle report signatures (OCR) off-chain", contracts: {repo: "https://github.com/smartcontractkit/LinkToken", include: ["contracts/v0.4/**"]}}
+  - {rank: 18,  symbol: ADA,  name: Cardano,                 kind: client, profile: cardano}
   - {rank: 19,  symbol: XLM,  name: Stellar,                 kind: client, profile: stellar-core}
   - {rank: 20,  symbol: USDE, name: Ethena USDe,             kind: token,  hosts: [ethereum]}
-  - {rank: 21,  symbol: DAI,  name: Dai,                     kind: token,  hosts: [ethereum]}
+  - {rank: 21,  symbol: DAI,  name: Dai,                     kind: token,  hosts: [ethereum], contracts: {repo: "https://github.com/makerdao/dss", include: ["src/dai.sol"]}}
   - {rank: 22,  symbol: BCH,  name: Bitcoin Cash,            kind: fork,   fork_of: bitcoin-core, profile: bitcoin-cash-node}
   - {rank: 23,  symbol: NEAR, name: NEAR Protocol,           kind: client, profile: nearcore}
   - {rank: 24,  symbol: LTC,  name: Litecoin,                kind: fork,   fork_of: bitcoin-core, profile: litecoin}
   - {rank: 25,  symbol: CC,   name: Canton,                  kind: closed, verify: true}
   - {rank: 26,  symbol: AVAX, name: Avalanche,               kind: client, profile: avalanchego}
-  - {rank: 27,  symbol: UNI,  name: Uniswap,                 kind: token,  hosts: [ethereum]}
+  - {rank: 27,  symbol: UNI,  name: Uniswap,                 kind: token,  hosts: [ethereum], contracts: {repo: "https://github.com/Uniswap/governance", include: ["contracts/Uni.sol"]}}
   - {rank: 28,  symbol: XAUT, name: Tether Gold,             kind: rwa,    hosts: [ethereum]}
   - {rank: 29,  symbol: USD1, name: USD1,                    kind: token,  hosts: [ethereum, bnb], verify: true}
   - {rank: 30,  symbol: GRAM, name: Gram (prev. Toncoin),    kind: client, profile: ton}
   - {rank: 31,  symbol: SUI,  name: Sui,                     kind: client, profile: sui, note: "zkLogin uses Groth16 over BN254"}
   - {rank: 32,  symbol: RLUSD, name: Ripple USD,             kind: token,  hosts: [xrpl, ethereum]}
-  - {rank: 33,  symbol: USDG, name: Global Dollar,           kind: token,  verify: true}
-  - {rank: 34,  symbol: PYUSD, name: PayPal USD,             kind: token,  hosts: [ethereum, solana]}
+  - {rank: 33,  symbol: USDG, name: Global Dollar,           kind: token,  hosts: [ethereum], note: "issued by Paxos", contracts: {repo: "https://github.com/paxosglobal/paxos-token-contracts", include: ["contracts/*.sol", "contracts/zeppelin/*", "contracts/lib/*", "contracts/delegates/*", "contracts/stablecoins/USDG.sol"]}}
+  - {rank: 34,  symbol: PYUSD, name: PayPal USD,             kind: token,  hosts: [ethereum, solana], contracts: {repo: "https://github.com/paxosglobal/paxos-token-contracts", include: ["contracts/*.sol", "contracts/zeppelin/*", "contracts/lib/*", "contracts/delegates/*", "contracts/stablecoins/PYUSD.sol"]}}
   - {rank: 35,  symbol: HBAR, name: Hedera,                  kind: client, profile: hedera-services}
   - {rank: 36,  symbol: RAIN, name: Rain,                    kind: token,  verify: true}
   - {rank: 37,  symbol: USDY, name: Ondo US Dollar Yield,    kind: rwa,    verify: true}
@@ -62,7 +62,7 @@ coins:
   - {rank: 43,  symbol: EURSAFO, name: Spiko Amundi Overnight Swap Fund (EUR), kind: rwa, verify: true}
   - {rank: 44,  symbol: M,    name: MemeCore,                kind: client, verify: true}
   - {rank: 45,  symbol: OKB,  name: OKB,                     kind: custodial, verify: true}
-  - {rank: 46,  symbol: PAXG, name: PAX Gold,                kind: rwa,    hosts: [ethereum]}
+  - {rank: 46,  symbol: PAXG, name: PAX Gold,                kind: rwa,    hosts: [ethereum], contracts: {repo: "https://github.com/paxosglobal/paxos-token-contracts", include: ["contracts/*.sol", "contracts/zeppelin/*", "contracts/lib/*", "contracts/delegates/*", "contracts/stablecoins/PAXG.sol"]}}
   - {rank: 47,  symbol: AAVE, name: Aave,                    kind: token,  hosts: [ethereum]}
   - {rank: 48,  symbol: USDF, name: Falcon USD,              kind: token,  verify: true}
   - {rank: 49,  symbol: BUIDL, name: BlackRock USD Institutional Digital Liquidity Fund, kind: rwa, verify: true}
@@ -112,7 +112,7 @@ coins:
   - {rank: 93,  symbol: ZRO,  name: LayerZero,               kind: token,  hosts: [ethereum], note: "cross-chain messaging: DVN/executor keys"}
   - {rank: 94,  symbol: CAKE, name: PancakeSwap,             kind: token,  hosts: [bnb]}
   - {rank: 95,  symbol: USD0, name: Usual USD,               kind: token,  hosts: [ethereum]}
-  - {rank: 96,  symbol: EURC, name: EURC,                    kind: token,  hosts: [ethereum, solana]}
+  - {rank: 96,  symbol: EURC, name: EURC,                    kind: token,  hosts: [ethereum, solana], contracts: {repo: "https://github.com/circlefin/stablecoin-evm", include: ["contracts/**"]}}
   - {rank: 97,  symbol: FIL,  name: Filecoin,                kind: client, profile: lotus, note: "BLS + Groth16 storage proofs"}
   - {rank: 98,  symbol: PIEVERSE, name: Pieverse,            kind: token,  verify: true}
   - {rank: 99,  symbol: STX,  name: Stacks,                  kind: client, profile: stacks-core}

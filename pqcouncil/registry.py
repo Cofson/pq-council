@@ -17,7 +17,7 @@ from pathlib import Path
 import yaml
 
 API = "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page={n}&page=1"
-FIELD_ORDER = ("rank", "symbol", "id", "name", "kind", "profile", "fork_of", "hosts", "note", "verify")
+FIELD_ORDER = ("rank", "symbol", "id", "name", "kind", "profile", "profiles", "fork_of", "hosts", "note", "contracts", "verify")
 
 
 def fetch_markets(n: int = 100) -> list[dict]:

@@ -1,0 +1,98 @@
+# Features the Issuer Contract agent looks for in token contracts (Solidity).
+#
+# category:
+#   admin      a privileged role held by a key (owner, minter, upgrader, ...).
+#              On EVM chains these keys are secp256k1 EOAs or multisigs of them.
+#   signature  a path where an off-chain ECDSA signature moves value or power
+#              (permit, EIP-3009, delegate-by-signature, ecrecover).
+#   pq-ready   lets a smart-contract wallet authorise instead of an EOA
+#              signature (ERC-1271), so holders can move to PQ-verifying
+#              accounts without the token changing.
+#   lever      something the issuer can use during a migration (upgrade the
+#              logic, pause, freeze, wipe and reissue).
+
+features:
+  - id: owner
+    category: admin
+    name: Single owner / admin role
+    patterns:
+      - '\bonlyOwner\b|\bOwnable\w*\b|\btransferOwnership\b|\bonlyAdmin\b|\bonlyProxyOwner\b'
+  - id: access-control-roles
+    category: admin
+    name: Role-based access control
+    patterns:
+      - '\bAccessControl\w*\b|\bDEFAULT_ADMIN_ROLE\b|\bhasRole\b|\bgrantRole\b'
+  - id: auth-wards
+    category: admin
+    name: Ward-based auth (Maker rely/deny)
+    patterns:
+      - '\bwards\b|\brely\s*\(|\bdeny\s*\(|\bauth\b\s*\{|\bmodifier auth\b'
+  - id: minter-roles
+    category: admin
+    name: Minting authority (master minter, minters, supply controller)
+    patterns:
+      - '\bsetMinter\b|\bmsg\.sender == minter\b'
+      - '\bmasterMinter\b|\bonlyMinters?\b|\bconfigureMinter\b|\bsupplyController\b|\bonlySupplyController\b|\bMINTER_ROLE\b|\bincreaseSupply\b'
+  - id: protection-roles
+    category: admin
+    name: Asset-protection roles (pauser, blacklister, rescuer)
+    patterns:
+      - '\bpauser\b|\bonlyPauser\b|\bblacklister\b|\bonlyBlacklister\b|\brescuer\b|\bonlyRescuer\b|\bassetProtectionRole\b|\bonlyAssetProtectionRole\b|\bPAUSER_ROLE\b'
+  - id: upgrade-admin
+    category: admin
+    name: Proxy upgrade authority
+    patterns:
+      - '\bupgradeTo(AndCall)?\b|\b_authorizeUpgrade\b|\bchangeAdmin\b|\bProxyAdmin\b|\bifAdmin\b|\bUUPSUpgradeable\b'
+
+  - id: permit
+    category: signature
+    name: EIP-2612 permit (approval by signature)
+    patterns:
+      - '\bfunction permit\b|\bPERMIT_TYPEHASH\b|\bERC20Permit\b|\bEIP2612\b'
+  - id: eip3009
+    category: signature
+    name: EIP-3009 transfer/receive with authorization
+    patterns:
+      - '\btransferWithAuthorization\b|\breceiveWithAuthorization\b|\bcancelAuthorization\b|\bEIP3009\b'
+  - id: delegate-by-sig
+    category: signature
+    name: Governance delegation or votes by signature
+    patterns:
+      - '\bdelegateBySig\b|\bcastVoteBySig\b|\bDELEGATION_TYPEHASH\b'
+  - id: delegated-transfer
+    category: signature
+    name: Issuer-specific signed transfers
+    patterns:
+      - '\bbetaDelegatedTransfer\w*\b|\bdelegatedTransfer\w*\b'
+  - id: ecrecover
+    category: signature
+    name: Raw ecrecover / ECDSA.recover
+    patterns:
+      - '\becrecover\s*\(|\bECDSA\.(recover|tryRecover)\b|\bECRecover\.recover\b'
+
+  - id: erc1271
+    category: pq-ready
+    name: ERC-1271 smart-contract signatures accepted
+    patterns:
+      - '\bisValidSignature\b|\bSignatureChecker\b|\bIERC1271\b|\bERC1271\b'
+
+  - id: upgradeable
+    category: lever
+    name: Upgradeable implementation (logic can change)
+    patterns:
+      - '\b\w*UpgradeabilityProxy\b|\bERC1967\w*\b|\bTransparentUpgradeableProxy\b|\bUUPSUpgradeable\b|\bInitializable\b|\bupgradeTo\b'
+  - id: pausable
+    category: lever
+    name: Pausable
+    patterns:
+      - '\bwhenNotPaused\b|\bPausable\b|\bfunction pause\b'
+  - id: freeze-blacklist
+    category: lever
+    name: Freeze / blacklist accounts
+    patterns:
+      - '\bblacklist\w*\b|\bBlacklist\w*\b|\bfreeze\w*\b|\bisFrozen\b|\bfrozen\b'
+  - id: wipe-reissue
+    category: lever
+    name: Wipe frozen balances / issuer reissue
+    patterns:
+      - '\bwipeFrozenAddress\b|\bwipeBlacklisted\w*\b|\bdestroyBlackFunds\b|\bseize\w*\b|\bclawback\w*\b'
