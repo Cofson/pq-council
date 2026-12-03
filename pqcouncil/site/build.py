@@ -187,8 +187,8 @@ LOGO = ('<svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rec
 
 def page(title: str, current: str, body: str, ctx: dict, *, scripts: str = "") -> str:
     nav = [("index.html", "Overview"), ("portfolio.html", "Portfolio report"), ("method.html", "Method")]
-    links = "".join(
-        f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a>' for h, t in nav)
+    cur = ' aria-current="page"'
+    links = "".join(f'<a href="{h}"{cur if h == current else ""}>{t}</a>' for h, t in nav)
     commit = ctx.get("commit") or ""
     commit_html = (f' · tool commit <a href="{_e(ctx["repo_url"])}/commit/{_e(commit)}">{_e(commit[:7])}</a>'
                    if commit else "")
