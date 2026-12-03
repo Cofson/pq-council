@@ -1,0 +1,78 @@
+# Plan: covering the CoinGecko top 100
+
+Goal: a public, reproducible post-quantum readiness report for every asset in the CoinGecko top 100, refreshed automatically, with a migration plan per protocol and concrete steps for users.
+
+The classification lives in [`registry/coingecko-top100.yaml`](../registry/coingecko-top100.yaml) (snapshot of 3 Dec 2026, 99 entries, because rank 9 was missing from the fetched page). 38 entries are marked `verify: true` and still need checking against primary sources.
+
+## Key insight: 100 assets, about 25 things to analyse
+
+| Kind | Assets | What decides their PQ risk | How we cover it |
+|---|---|---|---|
+| Own L1 client | 24 | Node code: signatures, consensus, p2p | One profile per client (21 planned) |
+| Fork of a covered client | 11 | Same as parent, plus local changes | `extends:` profile inheritance |
+| Token on a host chain | 42 | Host chain + issuer/admin keys + bridges | Host-chain profile + one generic contract scanner |
+| Tokenized fund / commodity | 8 | Issuer custody + host chain | Contract scanner + disclosure checklist |
+| Exchange token | 9 | The exchange's own key management | Disclosure checklist only |
+| L2 | 3 | Proof system (BN254 SNARK vs. STARK), sequencer and bridge keys | L2 profile type |
+| Closed node software | 2 | Not auditable from source | Disclosure checklist, flagged "not auditable" |
+
+Hosts are filled in for 30 of the 42 tokens so far, and all 30 live on just five chains: Ethereum (24), Solana (7), TRON (3), BNB Chain (2) and XRPL (1). Some tokens are on several chains. Getting those five host chains right covers most of the list by market cap.
+
+## Phases
+
+### Phase 0: done
+- Crypto Inventory agent, `bitcoin-core` and `go-ethereum` profiles.
+
+### Phase 1: engine changes (needed before scaling)
+1. **Profile inheritance** (`extends: bitcoin-core`) for DOGE, LTC and BCH; geth forks (BNB, ETC, XDC); Cosmos SDK chains (ATOM, INJ, CRO); Substrate (DOT, TAO); Stellar (PI); and Monero (BDX).
+2. **Batch runner:** `pqcouncil batch registry/coingecko-top100.yaml` clones each repo at a pinned commit, scans it and writes one report per project plus an index.
+3. **Readiness score (0–100)** per asset, with every input visible:
+   - exposure: Shor-broken crypto in spending authority, consensus or bridges;
+   - mitigations found in code: PQ primitives present, key rotation, hash-hidden addresses, account abstraction;
+   - a published migration plan (a link to a BIP/EIP/CIP or a roadmap);
+   - auditability: open source, or disclosure only.
+4. **Registry refresh:** a weekly GitHub Action pulls the top 100 from the CoinGecko API, adds new entries with `kind: unknown` and opens a PR for human classification.
+
+### Phase 2: L1 clients by market-cap weight
+In order:
+1. **Agave** (SOL): the address *is* the Ed25519 public key, so every account is exposed from day one.
+2. **rippled** (XRP): Ed25519/secp256k1, with built-in regular-key rotation as a mitigation.
+3. **java-tron** (TRX): secp256k1; host of most USDT.
+4. **BSC** (BNB): extends go-ethereum; BLS fast-finality votes.
+5. A **consensus client** (Lighthouse or Prysm): validator BLS, the missing half of Ethereum.
+6. **cardano-node** (ADA): Ed25519, VRF and KES for stake pools.
+7. **Dogecoin, Litecoin, Bitcoin Cash** through inheritance. Litecoin adds MWEB.
+
+Then: Zcash (Zebra), Monero, Stellar, NEAR, Avalanche, TON, Sui, Hedera, Polkadot SDK, Cosmos SDK, ICP, Kaspa, Algorand, Filecoin (Lotus), Stacks.
+
+### Phase 3: tokens, RWAs and L2s
+- **Contract scanner** (Solidity, plus Solana and TRON programs later) for issuer contracts. It looks for admin/owner roles and multisig thresholds, `ecrecover`/EIP-2612 permit paths, upgradeability (proxy admin), and freeze/blacklist/reissue functions. Freeze-and-reissue is a *mitigation*, because the issuer can migrate balances.
+- **Bridge and oracle sections** for LINK (OCR report signatures), ZRO (DVN keys) and wrapped assets.
+- **L2 profile type** for Arbitrum Nitro, Mantle and Lighter: fraud proofs vs. validity proofs, SNARK on BN254 vs. STARK, sequencer/batcher keys and bridge contracts.
+
+### Phase 4: disclosure-only assets
+Exchange tokens, RWA funds and closed-source chains get a standard questionnaire based on public statements: HSM/PQ roadmap, key custody model and incident disclosure. They are scored with an explicit "not auditable from code" label instead of a guess.
+
+## Classes that need special handling
+- **Privacy coins (XMR, ZEC, BDX):** besides forged spends, a quantum attacker could *retroactively deanonymise* past transactions. Zcash also relies on discrete-log proof systems, so soundness, and therefore counterfeiting, is in scope. The report must cover history, not only future spends.
+- **ZK-heavy systems (Sui zkLogin, World ID, Filecoin, Midnight, ZK rollups):** pairing-based SNARKs (Groth16/PLONK-KZG) fall to Shor; STARK/FRI systems do not.
+- **Already partly PQ (Algorand):** state proofs use Falcon. The tool must reward this, not only penalise exposure.
+- **Lattice caveat:** projects that migrate to ML-DSA or Falcon get a note about the Nov 2026 structured-lattice research. Hybrid or hash-based fallbacks score higher.
+
+## Outputs
+- `reports/<symbol>.md` and `.json` per asset, at a pinned commit.
+- `reports/index.md`: a leaderboard by readiness score, with exposure by layer.
+- Later: a static site with a per-asset page and a "what should I do as a holder" section.
+
+## Milestones
+| Milestone | Scope | Coverage of top 100 |
+|---|---|---|
+| M1 | Phase 1 engine + Agave, rippled, java-tron, BSC | ~8 L1 assets, ~40 tokens via host chains (chain level only) |
+| M2 | Consensus client, Cardano, BTC forks, contract scanner v1 | Issuer-level analysis for Ethereum tokens |
+| M3 | Remaining L1 profiles, L2 type | All `client`/`fork`/`l2` entries |
+| M4 | Disclosure questionnaire, weekly refresh, site | All 100 |
+
+## Principles
+- Every claim links to code (path:line) or to a public source; uncertain items carry `verify: true` until checked.
+- No price talk and no buy/sell advice. The tool measures migration readiness, not investment risk.
+- Deterministic scans stay separate from LLM judgement. LLM output is labelled and reviewable.
