@@ -95,3 +95,22 @@ def test_cli_fail_on_shor(tmp_path):
                                "--markdown", str(md), "--fail-on-shor"])
     assert res.exit_code == 1
     assert md.read_text().startswith("# Post-quantum crypto inventory: MiniChain")
+
+
+def test_go_ethereum_patterns():
+    prims = {p.id: p for p in load_primitives()}
+    cases = {
+        "secp256k1-ecdsa": "from, err := types.Sender(signer, tx)",
+        "ecies-secp256k1": "key, err := ecies.ImportECDSA(prv)",
+        "node-identity-secp256k1": "enode.SignV4(&r, key)",
+        "bls-signatures": "return bls.FastAggregateVerify(keys, root[:], &sig)",
+        "bn254": "common.BytesToAddress([]byte{0x8}): &bn256PairingIstanbul{},",
+        "kzg": "proof, err := kzg4844.ComputeBlobProof(&blob, commit)",
+        "nist-ecc": "common.BytesToAddress([]byte{0x1, 0x00}): &p256Verify{},",
+        "password-kdf": "derivedKey, err := scrypt.Key(auth, salt, n, r, p, dkLen)",
+    }
+    for pid, line in cases.items():
+        assert prims[pid].match(line), pid
+    # crypto/ecdsa is used for secp256k1 keys in Go clients; must not be tagged as a NIST curve
+    assert not prims["nist-ecc"].match('import "crypto/ecdsa"')
+    assert any(p.id == "go-ethereum" for p in load_profiles())
