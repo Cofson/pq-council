@@ -1,0 +1,51 @@
+# Project profile for stacks-core (github.com/stacks-network/stacks-core). sBTC
+# and its signer set live in separate repositories.
+
+project: stacks-core (Stacks)
+repo: https://github.com/stacks-network/stacks-core
+chain: stacks
+detect:
+  - stackslib/src/chainstate
+  - clarity
+
+components:
+  - id: tx-signatures
+    name: Transaction signatures (secp256k1) and Clarity crypto builtins
+    layer: consensus
+    globs: ["stackslib/src/chainstate/*", "stacks-common/*", "stacks-codec/*", "clarity/*", "clarity-types/*", "pox-locking/*"]
+    impact: >-
+      STX accounts sign with secp256k1; addresses are hashes of keys, which
+      are exposed after the first transaction. Clarity's secp256k1-verify and
+      secp256r1-verify builtins pass the same exposure to contracts.
+    migration: >-
+      Stacks Labs lists post-quantum security as a roadmap pillar and has run
+      a mainnet proof of concept: a Clarity vault that releases sBTC only
+      against a hash-based Lamport signature, without a protocol upgrade.
+    user_actions:
+      - For large holdings, watch for audited hash-based vault contracts like the Lamport proof of concept.
+
+  - id: block-production-signers
+    name: Miner election (VRF), Nakamoto signers and Bitcoin anchoring
+    layer: consensus
+    globs: ["stackslib/src/burnchains/*", "stackslib/src/net/*", "stacks-node/*", "stacks-signer/*", "libsigner/*",
+            "libstackerdb/*", "stackslib/src/core/*"]
+    impact: >-
+      Miners prove election with an Ed25519-based VRF and Nakamoto signers
+      approve blocks with secp256k1 signatures; Stacks also inherits Bitcoin's
+      exposure through the anchoring transactions. Forged signer approvals
+      could finalise invalid Stacks blocks.
+    migration: PQ signer keys and VRF, and Bitcoin's own PQ output types for anchoring.
+    user_actions: []
+
+  - id: clarity-vm
+    name: Clarity VM integration
+    layer: consensus
+    globs: ["stackslib/src/clarity_vm/*"]
+    impact: Plumbing for the Clarity builtins above.
+    migration: PQ verification builtins (Clarity already supports hash functions for Lamport-style schemes).
+    user_actions: []
+
+migration_plan:
+  # Stacks Labs 2030 roadmap pillar + Lamport sBTC mainnet PoC (Nov 2026); no SIP.
+  status: discussion
+  url: https://cryptobriefing.com/stacks-labs-post-quantum-sbtc-transfer/

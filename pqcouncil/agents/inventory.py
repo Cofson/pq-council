@@ -47,7 +47,7 @@ LANGUAGES: dict[str, tuple[str, ...]] = {
 }
 
 DEFAULT_EXCLUDES = (
-    ".git/*", "*/.git/*", "node_modules/*", "*/node_modules/*", "build/*", "target/*",
+    ".git/*", "*/.git/*", ".github/*", "node_modules/*", "*/node_modules/*", "build/*", "target/*",
     "dist/*", "*/build/*", "*/target/*", "*.min.js",
 )
 

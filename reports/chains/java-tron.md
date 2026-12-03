@@ -2,8 +2,8 @@
 
 - **Revision:** `71654e1700b56712815d922e781538d18a648953`
 - **Profile:** java-tron
-- **Source files scanned:** 1537
-- **Findings:** 225 total, 101 outside tests/benchmarks
+- **Source files scanned:** 1535
+- **Findings:** 227 total, 101 outside tests/benchmarks
 
 ## Summary
 
@@ -11,7 +11,7 @@ Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside
 
 | Status | Primitives | Files | Code hits |
 |---|---|---|---|
-| 🔴 Shor-broken | 6 | 70 | 691 |
+| 🔴 Shor-broken | 6 | 70 | 701 |
 | 🟢 Quantum-safe | 3 | 7 | 9 |
 
 ## PQ readiness: 58/100 (grade C)
@@ -21,8 +21,7 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 | Factor | Points |
 |---|---|
 | baseline | 100 |
-| Shor-broken crypto in consensus | -45 |
-| Shor-broken crypto in wallet | -15 |
+| Shor-broken crypto authorises spends or consensus | -60 |
 | mitigation: Addresses are derived from a hash of the public key, hiding it until the first signed transaction | +5 |
 | mitigation: Owner/active permissions allow rotating keys and requiring multiple signatures without changing address | +5 |
 | migration plan: proposal | +8 |
@@ -51,7 +50,7 @@ Migration plan reference: https://www.theblock.co/post/397572/justin-sun-says-tr
 
 | Primitive | Status | Use | Files | Code hits | Post-quantum replacement |
 |---|---|---|---|---|---|
-| Sapling-style shielded transactions (Groth16 / BLS12-381 / Jubjub) | 🔴 Shor-broken | privacy | 45 | 308 | STARK/FRI-based shielded protocols |
+| Sapling-style shielded transactions (Groth16 / BLS12-381 / Jubjub) | 🔴 Shor-broken | privacy | 45 | 318 | STARK/FRI-based shielded protocols |
 | ECDSA over secp256k1 | 🔴 Shor-broken | signature | 26 | 127 | ML-DSA, SLH-DSA, FN-DSA |
 | Pedersen commitments and Bulletproofs (confidential amounts) | 🔴 Shor-broken | privacy | 7 | 104 | lattice-based commitments, STARK range proofs (research) |
 | BN254 / alt_bn128 pairing (EVM precompiles, Groth16) | 🔴 Shor-broken | zk-proof | 8 | 96 | hash-based proof systems (STARK/FRI) |
@@ -70,9 +69,9 @@ Migration plan reference: https://www.theblock.co/post/397572/justin-sun-says-tr
 
 | Layer | Code hits |
 |---|---|
-| test | 871 |
-| wallet | 411 |
-| consensus | 168 |
+| test | 874 |
+| wallet | 413 |
+| consensus | 176 |
 | core-crypto | 97 |
 | other | 8 |
 | p2p-transport | 7 |
@@ -110,12 +109,12 @@ Migration plan reference: https://www.theblock.co/post/397572/justin-sun-says-tr
 - `crypto/src/main/java/org/tron/common/crypto/zksnark/BN128G2.java` · BN254 / alt_bn128 pairing (EVM precompiles, Groth16) · wallet · lines 40, 44, 48, 56, 58, 70, 73, 74, 79, 80, 83, 89
 - `framework/src/main/java/org/tron/core/Wallet.java` · Pedersen commitments and Bulletproofs (confidential amounts) · wallet · lines 155, 248, 2037, 2039, 2061, 2063, 2110, 2112, 2148, 2150
 - `crypto/src/main/java/org/tron/common/crypto/zksnark/BN128Fp2.java` · BN254 / alt_bn128 pairing (EVM precompiles, Groth16) · wallet · lines 32, 35, 37, 41, 50, 60, 71, 76, 77
+- `framework/src/main/java/org/tron/core/services/RpcApiService.java` · Sapling-style shielded transactions (Groth16 / BLS12-381 / Jubjub) · wallet · lines 58, 59, 2270, 2274, 2392, 2394, 2412, 2414, 2492
 - `framework/src/main/java/org/tron/core/zen/address/SpendingKey.java` · Sapling-style shielded transactions (Groth16 / BLS12-381 / Jubjub) · wallet · lines 9, 10, 11, 12, 13, 86, 90, 108, 116
 - `crypto/src/main/java/org/tron/common/crypto/zksnark/BN128Fp.java` · BN254 / alt_bn128 pairing (EVM precompiles, Groth16) · wallet · lines 30, 33, 35, 45, 55, 66, 71, 72
 - `chainbase/src/main/java/org/tron/common/zksnark/JLibsodium.java` · Sapling-style shielded transactions (Groth16 / BLS12-381 / Jubjub) · wallet · lines 1, 4, 5, 6, 7, 8, 9
 - `crypto/src/main/java/org/tron/common/crypto/zksnark/BN128G1.java` · BN254 / alt_bn128 pairing (EVM precompiles, Groth16) · wallet · lines 30, 32, 40, 42, 48, 52, 53
 - `crypto/src/main/java/org/tron/keystore/Wallet.java` · ECDSA over secp256k1 · wallet · lines 22, 66, 86, 91, 97, 175, 219
-- `framework/src/main/java/org/tron/core/services/RpcApiService.java` · Sapling-style shielded transactions (Groth16 / BLS12-381 / Jubjub) · wallet · lines 58, 59, 2392, 2394, 2412, 2414, 2492
 - `chainbase/src/main/java/org/tron/common/zksnark/IncrementalMerkleVoucherContainer.java` · Pedersen commitments and Bulletproofs (confidential amounts) · wallet · lines 10, 29, 30, 38, 77, 85
 - `framework/src/main/java/org/tron/core/zen/ZksnarkInitService.java` · Sapling-style shielded transactions (Groth16 / BLS12-381 / Jubjub) · wallet · lines 11, 12, 24, 27, 49, 50
 - `crypto/src/main/java/org/tron/keystore/Credentials.java` · ECDSA over secp256k1 · wallet · lines 4, 13, 16, 21, 31

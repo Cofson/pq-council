@@ -1,0 +1,71 @@
+# Project profile for Monero (github.com/monero-project/monero).
+
+project: Monero
+repo: https://github.com/monero-project/monero
+chain: monero
+detect:
+  - src/ringct
+  - src/cryptonote_core
+
+components:
+  - id: spend-authorization
+    name: Spend authorisation and anonymity (CLSAG ring signatures, key images, FCMP++)
+    layer: consensus
+    globs: ["src/ringct/*", "src/fcmp_pp/*", "src/cryptonote_core/*", "src/cryptonote_basic/*", "src/blockchain_db/*",
+            "src/multisig/*"]
+    impact: >-
+      A Monero address publishes the public spend and view keys (Ed25519),
+      and every output's one-time key is on-chain. A Shor-capable attacker
+      could derive one-time private keys and spend any output, and link
+      recorded transactions retroactively. FCMP++ (in testing) replaces rings
+      with full-chain membership proofs over a curve cycle and adds some
+      forward secrecy, but it is not a post-quantum scheme.
+    migration: >-
+      MRL's roadmap: FCMP++ and Carrot first, then Jamtis-PQ for
+      post-quantum privacy (not soundness), then a fully post-quantum
+      protocol. Developers have proposed contracting a dedicated research team.
+    user_actions:
+      - Treat on-chain privacy as time-limited against future quantum analysis.
+      - Do not publish your address where it is not needed; it carries your public keys.
+
+  - id: confidential-amounts
+    name: Confidential amounts (Pedersen commitments, Bulletproofs+)
+    layer: consensus
+    globs: ["src/ringct/bulletproofs*", "src/ringct/rctOps*", "src/ringct/rctSigs*"]
+    impact: >-
+      Amounts are hidden in Pedersen commitments with Bulletproofs+ range
+      proofs. Breaking discrete log enables undetectable inflation and
+      opening of recorded amounts. Monero has no turnstile to bound it.
+    migration: Post-quantum confidential transactions are an open research problem.
+    user_actions: []
+
+  - id: crypto-core
+    name: Ed25519 / Curve25519 implementation and key derivation
+    layer: core-crypto
+    globs: ["src/crypto/*", "src/device/*", "src/device_trezor/*"]
+    impact: ref10-based curve operations, key derivation and hardware-wallet paths behind the components above.
+    migration: PQ key derivation (Jamtis-PQ) and new signature schemes.
+    user_actions: []
+
+  - id: wallet
+    name: Wallet, view keys and output scanning
+    layer: wallet
+    globs: ["src/wallet/*", "src/simplewallet/*"]
+    impact: >-
+      Wallets scan with ECDH-derived view tags; a quantum attacker holding a
+      public address can compute everything the private view key can see.
+    migration: Jamtis-PQ addresses.
+    user_actions: []
+
+  - id: p2p-rpc
+    name: P2P and RPC
+    layer: p2p-transport
+    globs: ["src/p2p/*", "src/rpc/*", "src/daemon/*", "contrib/epee/*", "src/net/*"]
+    impact: The Levin P2P protocol is unencrypted (privacy relies on Tor/I2P transports), so there is no key exchange for harvest-now-decrypt-later; RPC can use TLS.
+    migration: None required for PQ specifically.
+    user_actions: []
+
+migration_plan:
+  # MRL meetings (Apr 2026): FCMP++/Carrot -> Jamtis-PQ -> full PQ protocol.
+  status: discussion
+  url: https://www.monero.how/monero-weekly-roundup/issue-6

@@ -1,0 +1,56 @@
+# Project profile for the Internet Computer replica (github.com/dfinity/ic).
+
+project: Internet Computer (dfinity/ic)
+repo: https://github.com/dfinity/ic
+chain: icp
+detect:
+  - rs/crypto
+  - rs/consensus
+  - rs/nns
+
+components:
+  - id: ingress-signatures
+    name: Ingress message signatures (Ed25519, ECDSA k1/r1, canister signatures, WebAuthn)
+    layer: consensus
+    globs: ["rs/validator/*", "rs/types/*", "rs/crypto/standalone-sig-verifier/*", "rs/crypto/iccsa/*",
+            "rs/http_endpoints/*", "rs/canister_client/*"]
+    impact: >-
+      User principals are derived from public keys (Internet Identity uses
+      canister signatures backed by the subnet's BLS key). A quantum attacker
+      could sign ingress messages for any principal whose key is known.
+    migration: PQ ingress signature schemes and Internet Identity support for them.
+    user_actions: []
+
+  - id: subnet-threshold-crypto
+    name: Subnet threshold keys (NIDKG / threshold BLS, chain-key ECDSA and Schnorr)
+    layer: consensus
+    globs: ["rs/crypto/*", "rs/consensus/*", "rs/artifact_pool/*", "rs/certification/*", "rs/orchestrator/*"]
+    impact: >-
+      Each subnet certifies state with a threshold BLS key; chain-key ECDSA
+      and Schnorr let canisters hold Bitcoin and Ethereum keys. Breaking the
+      subnet key forges certified state, and breaking chain keys exposes the
+      funds canisters control on other chains, on top of those chains' own exposure.
+    migration: PQ threshold signatures and DKG (open research for practical threshold PQ schemes).
+    user_actions:
+      - Assets held through chain-key canisters carry both ICP's and the target chain's exposure.
+
+  - id: governance
+    name: NNS / SNS governance and ledgers
+    layer: wallet
+    globs: ["rs/nns/*", "rs/sns/*", "rs/nervous_system/*", "rs/ledger_suite/*", "rs/rosetta-api/*", "packages/*"]
+    impact: Neurons and ledger accounts are controlled by the same signature schemes as ingress messages.
+    migration: Follows the ingress signature migration.
+    user_actions: []
+
+  - id: p2p-tls
+    name: Node-to-node TLS (Ed25519 node keys)
+    layer: p2p-transport
+    globs: ["rs/p2p/*", "rs/crypto/tls_interfaces/*", "rs/xnet/*"]
+    impact: Nodes authenticate with Ed25519 TLS certificates; identities could be forged and traffic decrypted later.
+    migration: Hybrid ML-KEM TLS and PQ node keys.
+    user_actions: []
+
+migration_plan:
+  # 2021 long-term PQ R&D proposal on the DFINITY forum; no current spec found.
+  status: discussion
+  url: https://forum.dfinity.org/t/long-term-r-d-pq-security-proposal/9395

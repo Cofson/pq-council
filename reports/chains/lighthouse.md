@@ -3,7 +3,7 @@
 - **Revision:** `57c2abc13078bf949e4d19df6178a644b064c32c`
 - **Profile:** lighthouse
 - **Source files scanned:** 974
-- **Findings:** 343 total, 263 outside tests/benchmarks
+- **Findings:** 343 total, 257 outside tests/benchmarks
 
 ## Summary
 
@@ -11,7 +11,7 @@ Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside
 
 | Status | Primitives | Files | Code hits |
 |---|---|---|---|
-| 🔴 Shor-broken | 7 | 214 | 1413 |
+| 🔴 Shor-broken | 7 | 209 | 1354 |
 | 🟢 Quantum-safe | 3 | 12 | 31 |
 | ⚪ Non-security | 1 | 1 | 0 |
 
@@ -22,8 +22,7 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 | Factor | Points |
 |---|---|
 | baseline | 100 |
-| Shor-broken crypto in consensus | -45 |
-| Shor-broken crypto in wallet | -15 |
+| Shor-broken crypto authorises spends or consensus | -60 |
 | migration plan: proposal | +8 |
 
 Migration plan reference: https://pq.ethereum.org/
@@ -32,7 +31,7 @@ Migration plan reference: https://pq.ethereum.org/
 
 | Component | Layer | Quantum-vulnerable primitives | Files | Impact | Migration path |
 |---|---|---|---|---|---|
-| **Block, attestation and slashing verification (BLS signature sets)** | consensus | BLS signatures (BLS12-381 / BN254 pairings), KZG polynomial commitments | 110 | Every block proposal, attestation, aggregate, slashing and voluntary exit is a BLS12-381 signature. A Shor-capable attacker who forges validator signatures can propose and attest in other validators' names, finalise conflicting checkpoints or get honest validators slashed. | The EF roadmap replaces BLS with hash-based aggregate signatures (the "Lean Ethereum" consensus track); this needs a consensus-layer hard fork and new validator keys for every validator. |
+| **Block, attestation and slashing verification (BLS signature sets)** | consensus | BLS signatures (BLS12-381 / BN254 pairings), KZG polynomial commitments | 108 | Every block proposal, attestation, aggregate, slashing and voluntary exit is a BLS12-381 signature. A Shor-capable attacker who forges validator signatures can propose and attest in other validators' names, finalise conflicting checkpoints or get honest validators slashed. | The EF roadmap replaces BLS with hash-based aggregate signatures (the "Lean Ethereum" consensus track); this needs a consensus-layer hard fork and new validator keys for every validator. |
 | **Validator client signing and slashing protection** | wallet | BLS signatures (BLS12-381 / BN254 pairings), KZG polynomial commitments | 34 | The validator client holds BLS signing keys and signs duties. Keys can be derived from a mnemonic, so a broken BLS public key exposes the signing key but not other keys from the same mnemonic. | New PQ signing keys and remote-signer support once the PQ signature scheme is fixed. |
 | **Validator keys, deposits and withdrawal credentials** | wallet | BLS signatures (BLS12-381 / BN254 pairings) | 7 | Validators with legacy 0x00 withdrawal credentials are controlled by a BLS withdrawal key: forging it redirects the stake. 0x01/0x02 credentials point to an execution address, which inherits that address's secp256k1 exposure. EIP-2335 keystores use scrypt/PBKDF2 and AES-128-CTR (Grover-weakened, not Shor-broken). | Withdrawal credentials pointing to PQ-capable smart accounts once those exist on the execution layer. |
 | **Sync committees and light-client data** | consensus | BLS signatures (BLS12-381 / BN254 pairings) | 1 | Sync committees sign chain heads with aggregated BLS signatures, and light clients and bridges trust them. Forged aggregates let an attacker feed light clients a fake chain. | PQ aggregate signatures for sync committees (same track as attestations). |
@@ -51,8 +50,8 @@ Migration plan reference: https://pq.ethereum.org/
 
 | Primitive | Status | Use | Files | Code hits | Post-quantum replacement |
 |---|---|---|---|---|---|
-| KZG polynomial commitments | 🔴 Shor-broken | data-availability | 79 | 941 | FRI / hash-based commitments |
-| BLS signatures (BLS12-381 / BN254 pairings) | 🔴 Shor-broken | signature | 147 | 389 | hash-based aggregate signatures (e.g. XMSS-style), SLH-DSA |
+| KZG polynomial commitments | 🔴 Shor-broken | data-availability | 75 | 884 | FRI / hash-based commitments |
+| BLS signatures (BLS12-381 / BN254 pairings) | 🔴 Shor-broken | signature | 145 | 387 | hash-based aggregate signatures (e.g. XMSS-style), SLH-DSA |
 | secp256k1 node identity (enode v4 / ENR) | 🔴 Shor-broken | p2p-identity | 13 | 48 | ML-DSA / SLH-DSA identity schemes |
 | secp256k1 key generation / tweaking (incl. BIP32 derivation) | 🔴 Shor-broken | key-management | 7 | 20 | PQ HD derivation (research) |
 | Ed25519 signatures | 🔴 Shor-broken | signature | 1 | 9 | ML-DSA, SLH-DSA, FN-DSA |
@@ -71,15 +70,15 @@ Migration plan reference: https://pq.ethereum.org/
 
 | Layer | Code hits |
 |---|---|
-| consensus | 993 |
-| test | 380 |
-| other | 170 |
+| consensus | 977 |
+| test | 439 |
+| other | 127 |
 | p2p-transport | 104 |
 | vendored-crypto-library | 85 |
 | wallet | 61 |
 | bench | 15 |
 
-## Call sites to migrate (top 40 of 243, by layer priority)
+## Call sites to migrate (top 40 of 237, by layer priority)
 
 - `beacon_node/beacon_chain/src/kzg_utils.rs` · KZG polynomial commitments · consensus · lines 2, 3, 14, 17, 23, 25, 33, 37, 42, 44, 45, 46 …
 - `consensus/state_processing/src/per_block_processing/signature_sets.rs` · BLS signatures (BLS12-381 / BN254 pairings) · consensus · lines 5, 98, 105, 148, 176, 183, 187, 202, 210, 216, 239, 247 …
@@ -102,7 +101,6 @@ Migration plan reference: https://pq.ethereum.org/
 - `crypto/kzg/src/kzg_proof.rs` · KZG polynomial commitments · consensus · lines 12, 14, 23, 29, 35, 36, 41, 59, 68, 78, 85, 86 …
 - `consensus/state_processing/src/per_block_processing/block_signature_verifier.rs` · BLS signatures (BLS12-381 / BN254 pairings) · consensus · lines 8, 98, 101, 102, 196, 214, 240, 299, 332, 359, 373, 395 …
 - `beacon_node/beacon_chain/src/test_utils.rs` · BLS signatures (BLS12-381 / BN254 pairings) · consensus · lines 26, 28, 92, 2166, 2264, 2856, 2862, 2868, 2935, 2941, 2952, 2958 …
-- `consensus/types/src/test_utils/generate_random_block_and_blobs.rs` · KZG polynomial commitments · consensus · lines 2, 10, 13, 34, 36, 42, 43, 45, 48, 63, 66, 96 …
 - `beacon_node/beacon_chain/src/metrics.rs` · KZG polynomial commitments · consensus · lines 2122, 2124, 2125, 2128, 2130, 2131, 2139, 2144, 2148, 2154, 2190, 2198 …
 - `beacon_node/http_api/src/beacon/execution_payload_envelopes.rs` · KZG polynomial commitments · consensus · lines 34, 209, 213, 215, 217, 220, 281, 481, 512, 516, 521, 524 …
 - `consensus/types/src/block/beacon_block_body.rs` · KZG polynomial commitments · consensus · lines 36, 225, 371, 374, 375, 376, 386, 387, 399, 406, 408
@@ -121,6 +119,7 @@ Migration plan reference: https://pq.ethereum.org/
 - `consensus/state_processing/src/per_block_processing.rs` · BLS signatures (BLS12-381 / BN254 pairings) · consensus · lines 8, 9, 311, 339, 783
 - `consensus/types/src/state/beacon_state.rs` · BLS signatures (BLS12-381 / BN254 pairings) · consensus · lines 3, 163, 1843, 4030, 4031
 - `beacon_node/beacon_chain/src/block_production/gloas.rs` · KZG polynomial commitments · consensus · lines 34, 67, 920, 935
+- `consensus/types/src/block/beacon_block.rs` · BLS signatures (BLS12-381 / BN254 pairings) · consensus · lines 3, 405, 428, 515
 
 ## Method and limits
 

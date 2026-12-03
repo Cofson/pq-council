@@ -51,7 +51,7 @@ coins:
   - {rank: 32,  symbol: RLUSD, name: Ripple USD,             kind: token,  hosts: [xrpl, ethereum]}
   - {rank: 33,  symbol: USDG, name: Global Dollar,           kind: token,  hosts: [ethereum], note: "issued by Paxos", contracts: {repo: "https://github.com/paxosglobal/paxos-token-contracts", include: ["contracts/*.sol", "contracts/zeppelin/*", "contracts/lib/*", "contracts/delegates/*", "contracts/stablecoins/USDG.sol"]}}
   - {rank: 34,  symbol: PYUSD, name: PayPal USD,             kind: token,  hosts: [ethereum, solana], contracts: {repo: "https://github.com/paxosglobal/paxos-token-contracts", include: ["contracts/*.sol", "contracts/zeppelin/*", "contracts/lib/*", "contracts/delegates/*", "contracts/stablecoins/PYUSD.sol"]}}
-  - {rank: 35,  symbol: HBAR, name: Hedera,                  kind: client, profile: hedera-services}
+  - {rank: 35,  symbol: HBAR, name: Hedera,                  kind: client, profile: hedera}
   - {rank: 36,  symbol: RAIN, name: Rain,                    kind: token,  verify: true}
   - {rank: 37,  symbol: USDY, name: Ondo US Dollar Yield,    kind: rwa,    verify: true}
   - {rank: 38,  symbol: SHIB, name: Shiba Inu,               kind: token,  hosts: [ethereum]}
@@ -91,7 +91,7 @@ coins:
   - {rank: 72,  symbol: ARB,  name: Arbitrum,                kind: l2,     profile: nitro}
   - {rank: 73,  symbol: JUP,  name: Jupiter,                 kind: token,  hosts: [solana]}
   - {rank: 74,  symbol: KCS,  name: KuCoin,                  kind: custodial, verify: true}
-  - {rank: 75,  symbol: POL,  name: POL (ex-MATIC),          kind: client, profile: bor-heimdall, verify: true}
+  - {rank: 75,  symbol: POL,  name: POL (ex-MATIC),          kind: client, profile: polygon-pos}
   - {rank: 76,  symbol: NIGHT, name: Midnight,               kind: client, note: "Cardano partner chain, ZK-heavy", verify: true}
   - {rank: 77,  symbol: GT,   name: Gate,                    kind: custodial, verify: true}
   - {rank: 78,  symbol: BTW,  name: Bitway,                  kind: token,  verify: true}
@@ -99,7 +99,7 @@ coins:
   - {rank: 80,  symbol: KAS,  name: Kaspa,                   kind: client, profile: rusty-kaspa}
   - {rank: 81,  symbol: PI,   name: Pi Network,              kind: fork,   fork_of: stellar-core, verify: true}
   - {rank: 82,  symbol: ALGO, name: Algorand,                kind: client, profile: go-algorand, note: "state proofs already use Falcon (PQ)"}
-  - {rank: 83,  symbol: ATOM, name: Cosmos Hub,              kind: client, profile: cosmos-sdk}
+  - {rank: 83,  symbol: ATOM, name: Cosmos Hub,              kind: client, profile: cosmos-hub}
   - {rank: 84,  symbol: LIT,  name: Lighter,                 kind: l2,     verify: true}
   - {rank: 85,  symbol: GHO,  name: GHO,                     kind: token,  hosts: [ethereum]}
   - {rank: 86,  symbol: INJ,  name: Injective,               kind: fork,   fork_of: cosmos-sdk, profile: injective}
@@ -108,7 +108,7 @@ coins:
   - {rank: 89,  symbol: PEARL, name: Pearl,                  kind: token,  verify: true}
   - {rank: 90,  symbol: JAAA, name: Janus Henderson Anemoy AAA CLO Fund, kind: rwa, verify: true}
   - {rank: 91,  symbol: BDX,  name: Beldex,                  kind: fork,   fork_of: monero, verify: true}
-  - {rank: 92,  symbol: XDC,  name: XDC Network,             kind: fork,   fork_of: go-ethereum, verify: true}
+  - {rank: 92,  symbol: XDC,  name: XDC Network,             kind: fork,   fork_of: go-ethereum, profile: xdposchain}
   - {rank: 93,  symbol: ZRO,  name: LayerZero,               kind: token,  hosts: [ethereum], note: "cross-chain messaging: DVN/executor keys"}
   - {rank: 94,  symbol: CAKE, name: PancakeSwap,             kind: token,  hosts: [bnb]}
   - {rank: 95,  symbol: USD0, name: Usual USD,               kind: token,  hosts: [ethereum]}

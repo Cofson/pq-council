@@ -1,0 +1,86 @@
+# Project profile for go-algorand (github.com/algorand/go-algorand).
+
+project: go-algorand (Algorand)
+repo: https://github.com/algorand/go-algorand
+chain: algorand
+detect:
+  - agreement
+  - data/transactions/logic
+
+components:
+  - id: tx-signatures
+    name: Transaction signatures (Ed25519, multisig, logic sigs, native Falcon)
+    layer: consensus
+    globs: ["data/transactions/*", "data/basics/*", "ledger/*", "config/*"]
+    impact: >-
+      Addresses are Ed25519 public keys, so classical keys are exposed from
+      creation. The code defines native Falcon-1024 transaction signatures,
+      enabled from consensus version v42 (Falcon-512 is in vFuture), and
+      accounts can rekey to a new authorising key without changing address.
+    migration: >-
+      Algorand Foundation roadmap: native PQ accounts (Falcon) in 2026, PQ
+      multisig and staking from PQ accounts, broad quantum resilience by the
+      end of 2027.
+    user_actions:
+      - Rekey accounts to a Falcon (post-quantum) key once your wallet supports it; the address stays the same.
+
+  - id: agreement-vrf
+    name: Agreement protocol (VRF sortition, participation keys)
+    layer: consensus
+    globs: ["agreement/*", "data/account/*", "crypto/vrf*", "crypto/onetimesig*", "data/committee/*"]
+    impact: >-
+      Committee selection uses an elliptic-curve VRF and votes are signed
+      with Ed25519-based one-time participation keys. Forged VRF proofs or
+      votes could bias or take over agreement.
+    migration: PQ VRF and participation keys (part of the 2027 roadmap).
+    user_actions: []
+
+  - id: state-proofs
+    name: State proofs (Falcon-based compact certificates)
+    layer: consensus
+    globs: ["crypto/stateproof/*", "stateproof/*", "crypto/merklesignature/*", "crypto/falcon*"]
+    impact: >-
+      State proofs already use Falcon signatures and hash-based Merkle
+      commitments, which makes them a post-quantum path for light clients and
+      bridges. Note the November 2026 structured-lattice research when relying
+      on Falcon alone.
+    migration: Already post-quantum.
+    user_actions: []
+
+  - id: avm-crypto
+    name: AVM crypto opcodes (ed25519verify, ecdsa_verify, BN254/BLS12-381, falcon_verify)
+    layer: consensus
+    globs: ["data/transactions/logic/*"]
+    impact: Contracts using classical opcodes inherit their exposure; Falcon verification is available to contracts.
+    migration: Contracts switch to the PQ opcodes.
+    user_actions: []
+
+  - id: crypto-lib
+    name: Crypto library (libsodium fork, secp256k1)
+    layer: vendored-crypto-library
+    globs: ["crypto/libsodium-fork/*", "crypto/secp256k1/*", "crypto/include/*"]
+    impact: Implementations behind the components above.
+    migration: PQ schemes are added alongside.
+    user_actions: []
+
+  - id: network
+    name: Networking (WebSocket and libp2p)
+    layer: p2p-transport
+    globs: ["network/*"]
+    impact: Peer identities on the libp2p path are Ed25519; traffic relies on TLS where configured.
+    migration: PQ peer identities and hybrid TLS.
+    user_actions: []
+
+mitigations:
+  - id: key-rotation
+    description: Accounts can rekey to a new authorising key without changing address
+    points: 5
+  - id: falcon-state-proofs
+    description: State proofs for light clients already use Falcon signatures
+    points: 5
+
+migration_plan:
+  # Native Falcon-1024 transactions enabled from consensus v42 (config/consensus.go);
+  # Foundation roadmap targets broad quantum resilience by end of 2027.
+  status: activated
+  url: https://tools.prnewswire.com/en-us/live/20813/release/20260618EN87050

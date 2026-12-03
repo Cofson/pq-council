@@ -4,9 +4,9 @@
 
 layers:
   - layer: test
-    globs: ["*/test/*", "*/tests/*", "test/*", "tests/*", "testing/*", "*/testing/*", "*_test.go", "*_tests.cpp", "*/fuzz/*", "*/testdata/*", "*.t.sol", "*tests_impl.h", "*/tests.c", "*/tests_exhaustive.c", "*/ctime_tests.c", "*/unit_test*"]
+    globs: ["*/test/*", "*/tests/*", "test/*", "tests/*", "testing/*", "*/testing/*", "*/test-clients/*", "*/src/test*/*", "*/integration-tests/*", "*_tests.rs", "*/falcon_tests.rs", "*/e2e-tests/*", "*-e2e-tests/*", "*_test.go", "*_tests.cpp", "*/fuzz/*", "*/testdata/*", "*.t.sol", "*tests_impl.h", "*/tests.c", "*/tests_exhaustive.c", "*/ctime_tests.c", "*/unit_test*"]
   - layer: bench
-    globs: ["*/bench/*", "bench/*", "benches/*", "*/benches/*", "*bench_impl.h", "*/bench*.c"]
+    globs: ["*/bench/*", "bench/*", "benches/*", "*/benches/*", "*/jmh/*", "*/benchmarks/*", "*/benchmarking.rs", "*bench_impl.h", "*/bench*.c"]
   - layer: example
     globs: ["*/examples/*", "examples/*", "*/example/*"]
   - layer: vendored-crypto-library

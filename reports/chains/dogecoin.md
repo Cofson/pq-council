@@ -11,7 +11,7 @@ Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside
 
 | Status | Primitives | Files | Code hits |
 |---|---|---|---|
-| 🔴 Shor-broken | 4 | 28 | 235 |
+| 🔴 Shor-broken | 4 | 28 | 267 |
 | 🟡 Grover-weakened | 2 | 12 | 36 |
 | 🟢 Quantum-safe | 5 | 32 | 143 |
 | ⚪ Non-security | 1 | 9 | 18 |
@@ -23,8 +23,7 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 | Factor | Points |
 |---|---|
 | baseline | 100 |
-| Shor-broken crypto in consensus | -45 |
-| Shor-broken crypto in wallet | -15 |
+| Shor-broken crypto authorises spends or consensus | -60 |
 | mitigation: P2PKH/P2WPKH/P2SH outputs hide the public key behind a hash until first spend | +5 |
 
 ## Exposure by protocol component
@@ -49,7 +48,7 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 | Primitive | Status | Use | Files | Code hits | Post-quantum replacement |
 |---|---|---|---|---|---|
 | secp256k1 key generation / tweaking (incl. BIP32 derivation) | 🔴 Shor-broken | key-management | 16 | 153 | PQ HD derivation (research) |
-| ECDSA over secp256k1 | 🔴 Shor-broken | signature | 16 | 60 | ML-DSA, SLH-DSA, FN-DSA |
+| ECDSA over secp256k1 | 🔴 Shor-broken | signature | 16 | 92 | ML-DSA, SLH-DSA, FN-DSA |
 | BIP340 Schnorr over secp256k1 | 🔴 Shor-broken | signature | 4 | 16 | ML-DSA, SLH-DSA, FN-DSA |
 | ECDH over secp256k1 (incl. ElligatorSwift / BIP324) | 🔴 Shor-broken | key-exchange | 4 | 6 | ML-KEM (hybrid with ECDH) |
 | RIPEMD-160 / HASH160 (160-bit) | 🟡 Grover-weakened | address-commitment | 10 | 27 | — |
@@ -71,23 +70,23 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 
 | Layer | Code hits |
 |---|---|
-| test | 325 |
-| vendored-crypto-library | 167 |
-| wallet | 33 |
-| consensus | 27 |
+| test | 327 |
+| vendored-crypto-library | 195 |
+| wallet | 35 |
+| consensus | 29 |
+| bench | 24 |
 | example | 22 |
-| bench | 22 |
 | other | 6 |
 | rpc-api | 2 |
 
 ## Call sites to migrate (top 39 of 39, by layer priority)
 
 - `src/pubkey.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · consensus · lines 173, 203, 212, 219, 223, 232, 237, 250, 253, 258, 263, 273 …
-- `src/pubkey.cpp` · ECDSA over secp256k1 · consensus · lines 9, 35, 157, 163, 168, 184, 185, 188, 198, 294
+- `src/pubkey.cpp` · ECDSA over secp256k1 · consensus · lines 9, 35, 157, 163, 168, 184, 185, 188, 194, 195, 198, 294
 - `src/pubkey.h` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · consensus · lines 207, 214, 225
 - `src/pubkey.h` · ECDSA over secp256k1 · consensus · lines 169
 - `src/key.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 57, 67, 91, 116, 124, 127, 156, 161, 163, 225, 239, 245 …
-- `src/key.cpp` · ECDSA over secp256k1 · wallet · lines 15, 169, 177, 179, 198
+- `src/key.cpp` · ECDSA over secp256k1 · wallet · lines 15, 169, 177, 179, 198, 203, 206
 - `src/key.h` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 144, 151, 162, 163
 - `src/wallet/wallet.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 136, 137, 138, 139
 - `src/key.h` · ECDSA over secp256k1 · wallet · lines 129
@@ -102,24 +101,24 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 - `src/secp256k1/src/secp256k1.c` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · vendored-crypto-library · lines 228, 246, 269, 284, 528, 539, 551, 561, 569, 585, 588, 604 …
 - `src/secp256k1/src/secp256k1.c` · ECDSA over secp256k1 · vendored-crypto-library · lines 295, 309, 319, 327, 335, 349, 356, 364, 368, 375, 381, 388 …
 - `src/secp256k1/include/secp256k1.h` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · vendored-crypto-library · lines 372, 394, 411, 620, 633, 649, 660, 668, 688, 701, 716, 735 …
+- `src/secp256k1/src/modules/recovery/main_impl.h` · ECDSA over secp256k1 · vendored-crypto-library · lines 10, 12, 27, 38, 53, 60, 68, 74, 82, 83, 123, 133 …
 - `src/secp256k1/include/secp256k1_extrakeys.h` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · vendored-crypto-library · lines 47, 61, 76, 93, 120, 150, 166, 179, 193, 213, 239
+- `src/secp256k1/include/secp256k1_recovery.h` · ECDSA over secp256k1 · vendored-crypto-library · lines 26, 36, 38, 50, 53, 64, 68, 86, 102, 105
 - `src/secp256k1/src/valgrind_ctime_test.c` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · vendored-crypto-library · lines 89, 93, 123, 128, 134, 140, 147, 153, 159, 166
+- `src/secp256k1/src/modules/recovery/tests_exhaustive_impl.h` · ECDSA over secp256k1 · vendored-crypto-library · lines 11, 24, 39, 63, 64, 91, 132, 133, 137
 - `src/secp256k1/src/modules/extrakeys/tests_exhaustive_impl.h` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · vendored-crypto-library · lines 31, 32, 35, 36, 39, 40, 44, 46
 - `src/secp256k1/src/modules/schnorrsig/main_impl.h` · BIP340 Schnorr over secp256k1 · vendored-crypto-library · lines 132, 195, 197, 200, 201, 204, 216, 219
 - `src/secp256k1/include/secp256k1.h` · ECDSA over secp256k1 · vendored-crypto-library · lines 432, 453, 471, 487, 518, 566, 599
 - `src/secp256k1/include/secp256k1_schnorrsig.h` · BIP340 Schnorr over secp256k1 · vendored-crypto-library · lines 119, 129, 136, 151, 170
+- `src/secp256k1/src/valgrind_ctime_test.c` · ECDSA over secp256k1 · vendored-crypto-library · lines 19, 76, 97, 101, 118
 - `src/secp256k1/contrib/lax_der_privatekey_parsing.c` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · vendored-crypto-library · lines 48, 58, 82, 107
 - `src/secp256k1/src/modules/schnorrsig/tests_exhaustive_impl.h` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · vendored-crypto-library · lines 196, 205, 206, 207
 - `src/secp256k1/contrib/lax_der_parsing.c` · ECDSA over secp256k1 · vendored-crypto-library · lines 19, 140, 144
-- `src/secp256k1/src/modules/recovery/main_impl.h` · ECDSA over secp256k1 · vendored-crypto-library · lines 10, 83, 137
-- `src/secp256k1/src/modules/recovery/tests_exhaustive_impl.h` · ECDSA over secp256k1 · vendored-crypto-library · lines 11, 64, 137
-- `src/secp256k1/src/valgrind_ctime_test.c` · ECDSA over secp256k1 · vendored-crypto-library · lines 19, 97, 101
 - `src/secp256k1/src/modules/ecdh/main_impl.h` · ECDH over secp256k1 (incl. ElligatorSwift / BIP324) · vendored-crypto-library · lines 10, 29
 - `src/secp256k1/src/modules/schnorrsig/main_impl.h` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · vendored-crypto-library · lines 154, 244
 - `src/secp256k1/src/modules/schnorrsig/tests_exhaustive_impl.h` · BIP340 Schnorr over secp256k1 · vendored-crypto-library · lines 126, 172
 - `src/secp256k1/src/valgrind_ctime_test.c` · ECDH over secp256k1 (incl. ElligatorSwift / BIP324) · vendored-crypto-library · lines 15, 106
 - `src/secp256k1/include/secp256k1_ecdh.h` · ECDH over secp256k1 (incl. ElligatorSwift / BIP324) · vendored-crypto-library · lines 50
-- `src/secp256k1/include/secp256k1_recovery.h` · ECDSA over secp256k1 · vendored-crypto-library · lines 102
 - `src/secp256k1/src/valgrind_ctime_test.c` · BIP340 Schnorr over secp256k1 · vendored-crypto-library · lines 169
 
 ## Method and limits

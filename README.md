@@ -15,7 +15,7 @@ PQ Council scans the source code of blockchain clients and produces, for each ch
 
 It runs across the **CoinGecko top 100** from a reviewed registry and publishes a leaderboard.
 
-> **Status: v0.3, early.** 9 chains are scanned directly (10 clients, since Ethereum counts execution and consensus). 44 of the top-100 assets are covered: 9 directly and 35 through their host chain, 8 of which also have an issuer contract review. See the [roadmap](#roadmap).
+> **Status: v0.4, early.** 29 chains and one L2 are scanned directly, from 33 client repositories. 64 of the top-100 assets are covered: 29 directly and 35 through their host chain, 8 of which also have an issuer contract review. See the [roadmap](#roadmap).
 
 ---
 
@@ -29,19 +29,41 @@ For a blockchain, "migrating to PQC" is not a single library swap. Signatures, v
 
 Full table with per-asset coverage: [`reports/index.md`](reports/index.md).
 
-| Asset | Client scanned | Score | Shor-broken crypto in production files | Migration plan (public) |
+| Asset | Client(s) | Score | Prod. files with Shor-broken crypto | Migration plan |
 |---|---|---|---|---|
-| BTC | [Bitcoin Core](reports/chains/bitcoin-core.md) | 53 | 68 | BIP-360 (P2MR) and BIP-361, both drafts |
-| ETH | [go-ethereum](reports/chains/go-ethereum.md) + [Lighthouse](reports/chains/lighthouse.md) | 48 | 385 | EF post-quantum roadmap ([pq.ethereum.org](https://pq.ethereum.org/)) |
-| BNB | [bsc](reports/chains/bsc.md) | 50 | 169 | none found |
-| XRP | [rippled](reports/chains/rippled.md) | 58 | 25 | Ripple roadmap to 2028, draft ML-DSA amendment |
-| SOL | [Agave](reports/chains/agave.md) | 51 | 233 | Falcon chosen by Anza and Firedancer |
-| TRX | [java-tron](reports/chains/java-tron.md) | 58 | 70 | announced; PQ signatures on testnet only |
-| DOGE | [Dogecoin Core](reports/chains/dogecoin.md) | 45 | 27 | none found |
-| ADA | [Cardano](reports/chains/cardano.md) (node, ledger, consensus, base) | 51 | 228 | problem statements CPS-0027 / CPS-0030; IOR research funded |
-| LTC | [Litecoin Core](reports/chains/litecoin.md) | 45 | 76 | none found |
+| ALGO | [go-algorand](reports/chains/go-algorand.md) | 85 | 121 | activated |
+| NEAR | [nearcore](reports/chains/nearcore.md) | 80 | 53 | activated |
+| ATOM | [cosmos-hub](reports/chains/cosmos-hub.md) | 70 | 73 | scheduled |
+| SUI | [sui](reports/chains/sui.md) | 63 | 133 | proposal |
+| XLM | [stellar-core](reports/chains/stellar-core.md) | 63 | 25 | proposal |
+| TRX | [java-tron](reports/chains/java-tron.md) | 58 | 70 | proposal |
+| XRP | [rippled](reports/chains/rippled.md) | 58 | 25 | proposal |
+| BTC | [bitcoin-core](reports/chains/bitcoin-core.md) | 53 | 68 | proposal |
+| HBAR | [hedera](reports/chains/hedera.md) | 53 | 63 | proposal |
+| XDC | [xdposchain](reports/chains/xdposchain.md) | 53 | 149 | proposal |
+| ADA | [cardano](reports/chains/cardano.md) | 51 | 228 | discussion |
+| SOL | [agave](reports/chains/agave.md) | 51 | 231 | proposal |
+| BNB | [bsc](reports/chains/bsc.md) | 50 | 170 | none found |
+| POL | [polygon-pos](reports/chains/polygon-pos.md) | 50 | 186 | none found |
+| TAO | [subtensor](reports/chains/subtensor.md) | 50 | 181 | none found |
+| DOT | [polkadot-sdk](reports/chains/polkadot-sdk.md) | 48 | 316 | proposal |
+| ETH | [go-ethereum](reports/chains/go-ethereum.md) + [lighthouse](reports/chains/lighthouse.md) | 48 | 380 | proposal |
+| ZEC | [zebra](reports/chains/zebra.md) | 48 | 100 | proposal |
+| ARB | [nitro](reports/chains/nitro.md) | 45 | 54 | none found |
+| DOGE | [dogecoin](reports/chains/dogecoin.md) | 45 | 27 | none found |
+| ETC | [core-geth](reports/chains/core-geth.md) | 45 | 146 | none found |
+| LTC | [litecoin](reports/chains/litecoin.md) | 45 | 76 | none found |
+| AVAX | [avalanchego](reports/chains/avalanchego.md) | 43 | 155 | discussion |
+| ICP | [ic](reports/chains/ic.md) | 43 | 216 | discussion |
+| KAS | [rusty-kaspa](reports/chains/rusty-kaspa.md) | 43 | 55 | discussion |
+| STX | [stacks-core](reports/chains/stacks-core.md) | 43 | 62 | discussion |
+| XMR | [monero](reports/chains/monero.md) | 43 | 126 | discussion |
+| FIL | [lotus](reports/chains/lotus.md) | 40 | 57 | none found |
+| GRAM | [ton](reports/chains/ton.md) | 40 | 107 | none found |
 
-**How to read it.** A chain with several clients takes its weakest client's score: for Ethereum that is the consensus client, where validator BLS keys live (geth alone scores 58, Lighthouse 48). Every client loses the same 60 points, because transaction signatures and consensus keys are elliptic-curve based everywhere. The spread comes from mitigations that already exist (hash-hidden keys, key rotation, account abstraction) and from how far each migration plan has got. **None of the scanned main branches contains post-quantum signature code yet.** Tokens score as their weakest host chain until the issuer-contract scanner lands.
+Plan statuses are sourced from public announcements or from the code; each chain report links its source.
+
+**How to read it.** Every chain loses the same 60 points, because some Shor-broken primitive authorises spends or consensus on all of them. The spread comes from post-quantum code that is already live, from mitigations (key rotation, hash-hidden keys, account abstraction) and from how far each migration plan has got. **Algorand** (native Falcon-1024 transactions since consensus v42) and **NEAR** (ML-DSA access keys since protocol 2.13) are the only scanned chains with PQ signatures activated on mainnet. The **Cosmos stack** has shipped ML-DSA for accounts and consensus keys; whether the Hub has enabled them was not verified. A chain with several clients takes its weakest client's score; for Ethereum that is Lighthouse, where validator BLS keys live. Tokens score as their weakest host chain.
 
 ### Selected findings
 
@@ -51,6 +73,12 @@ Full table with per-asset coverage: [`reports/index.md`](reports/index.md).
 - **Litecoin:** MWEB's Pedersen commitments and Bulletproofs could be forged, allowing undetectable inflation *inside* MWEB.
 - **Bitcoin:** BIP324 P2P encryption is exposed to harvest-now-decrypt-later, a privacy risk rather than a risk to funds. MuHash UTXO-set commitments rest on discrete log.
 - **Ethereum consensus:** every attestation, sync-committee signature and builder bid is BLS. Validators with legacy 0x00 withdrawal credentials are controlled by a BLS key, so moving them to an execution address is an action stakers can take today.
+- **Monero:** a public address carries the spend and view keys, and amounts sit in Pedersen commitments with no turnstile. A quantum attacker could spend outputs, inflate supply undetectably and deanonymise recorded history. FCMP++ adds some forward secrecy but is not post-quantum.
+- **Zcash:** Orchard and Ironwood use Halo2 over Pallas/Vesta, and Sapling uses Groth16 over BLS12-381; all of them fall to Shor, but the turnstile bounds what can leave a pool. Zebra's code has no PQ primitives yet; PQ signature opcodes are targeted for January 2027.
+- **Kaspa:** addresses are public keys (P2PK), so every used address is exposed, and block headers commit to the UTXO set with MuHash.
+- **Hedera:** consensus events are signed with RSA-3072 node keys, while hashing (SHA-384) is already quantum-safe.
+- **Arbitrum (L2):** fraud proofs bisect over Keccak-hashed state and are not broken by Shor. Exposure sits in EOAs, sequencer and batch-poster keys, the AnyTrust BLS committee, and the L1 contracts' admin keys.
+- **Bittensor:** the code contains a hashed-accounts pallet with ML-DSA and Falcon verification; whether it is enabled on mainnet was not verified.
 - **Cardano:** block signing uses Sum-KES built on Ed25519. Forward security protects past periods from key theft, not from Shor, because the KES verification key is published in the operational certificate. Leader election uses an elliptic-curve VRF, and IOR is researching a post-quantum replacement.
 
 ### Issuer contracts
@@ -74,7 +102,7 @@ flowchart LR
     R[registry/coingecko-top100.yaml] --> B[pqcouncil batch]
     B -->|shallow clone, pinned commit| S[source tree]
     S --> I[Crypto Inventory agent<br/>deterministic scan]
-    C[rules/primitives.yaml<br/>37 primitives] --> I
+    C[rules/primitives.yaml<br/>40 primitives] --> I
     P[profiles/*.yaml<br/>components, impact,<br/>mitigations, plans] --> I
     I --> L[optional LLM classifier<br/>call-site purpose]
     I --> SC[readiness score]
@@ -107,12 +135,13 @@ flowchart LR
 | Factor | Points |
 |---|---|
 | Baseline | 100 |
-| Shor-broken crypto in consensus / wallet / node integrity | −45 / −15 / −5 |
+| Shor-broken crypto authorises spends or consensus (consensus or wallet layer) | −60 |
+| Shor-broken crypto protects node integrity (state commitments) | −5 |
 | Post-quantum primitives present in production code | +10 |
 | Declared mitigations (hash-hidden keys, key rotation, account abstraction, ...) | up to +20 |
 | Migration plan: discussion / proposal / scheduled / activated | +3 / +8 / +15 / +25 |
 
-Transport encryption is reported but **not scored**, so that a chain without P2P encryption cannot score better than one with classical encryption. Release signing is reported but not scored, because most projects sign releases outside their source tree. Plumbing layers (RPC, crypto helpers) are not scored either, to avoid double counting. The weights live in [`pqcouncil/scoring.py`](pqcouncil/scoring.py). The score compares migration progress; it is not a security rating.
+Transport encryption is reported but **not scored**, so that a chain without P2P encryption cannot score better than one with classical encryption. Release signing is reported but not scored, because most projects sign releases outside their source tree. Plumbing layers (RPC, crypto helpers) are not scored either, to avoid double counting. Exposure does not depend on how a profile names its layers, so mapping fewer wallet paths cannot raise a score. The weights live in [`pqcouncil/scoring.py`](pqcouncil/scoring.py). The score compares migration progress; it is not a security rating.
 
 ## Quick start
 
@@ -199,8 +228,8 @@ Coverage milestones are listed in [`docs/top100-plan.md`](docs/top100-plan.md):
 |---|---|---|
 | M1 | Engine (inheritance, batch, score, registry refresh) + Solana, XRP, TRON, BSC, DOGE, LTC | ✅ |
 | M2 | Ethereum consensus client (Lighthouse), Cardano (multi-repository), Issuer Contract agent with 8 token reviews | ✅ |
-| M3 | Remaining L1s (Zcash, Monero, Stellar, NEAR, Avalanche, TON, Sui, Hedera, Polkadot SDK, Cosmos SDK, ICP, Kaspa, Algorand, Filecoin, Stacks), an L2 profile type, more issuer reviews (USDT, USDe, AAVE, ...) | next |
-| M4 | Disclosure checklist for exchange tokens, RWAs and closed-source chains; static site | planned |
+| M3 | 18 more L1s (Zcash, Monero, Stellar, NEAR, Avalanche, TON, Sui, Hedera, Polkadot SDK, Cosmos Hub, ICP, Kaspa, Algorand, Filecoin, Stacks, ETC, XDC, Polygon PoS, Bittensor) and the first L2 profile (Arbitrum Nitro) | ✅ |
+| M4 | Disclosure checklist for exchange tokens, RWAs and closed-source chains; more issuer reviews (USDT, USDe, AAVE, ...); remaining app chains (Cronos, Injective, Mantle, Lighter); static site | next |
 
 Agents beyond the inventory:
 

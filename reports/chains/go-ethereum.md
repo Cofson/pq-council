@@ -3,7 +3,7 @@
 - **Revision:** `2348149a68f5ea60e5f6527f6c9e85e0d399a455`
 - **Profile:** go-ethereum
 - **Source files scanned:** 1634
-- **Findings:** 726 total, 383 outside tests/benchmarks
+- **Findings:** 727 total, 384 outside tests/benchmarks
 
 ## Summary
 
@@ -11,7 +11,7 @@ Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside
 
 | Status | Primitives | Files | Code hits |
 |---|---|---|---|
-| 🔴 Shor-broken | 12 | 180 | 1119 |
+| 🔴 Shor-broken | 12 | 180 | 1152 |
 | 🟡 Grover-weakened | 1 | 1 | 8 |
 | 🟢 Quantum-safe | 5 | 130 | 288 |
 
@@ -22,8 +22,7 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 | Factor | Points |
 |---|---|
 | baseline | 100 |
-| Shor-broken crypto in consensus | -45 |
-| Shor-broken crypto in wallet | -15 |
+| Shor-broken crypto authorises spends or consensus | -60 |
 | mitigation: An EOA that has never sent a transaction exposes only the Keccak hash of its key | +5 |
 | mitigation: EIP-7702 / ERC-4337 smart accounts can switch signature verification without a protocol-wide migration | +5 |
 | migration plan: proposal | +8 |
@@ -55,9 +54,9 @@ Migration plan reference: https://pq.ethereum.org/
 
 | Primitive | Status | Use | Files | Code hits | Post-quantum replacement |
 |---|---|---|---|---|---|
-| secp256k1 key generation / tweaking (incl. BIP32 derivation) | 🔴 Shor-broken | key-management | 69 | 276 | PQ HD derivation (research) |
+| secp256k1 key generation / tweaking (incl. BIP32 derivation) | 🔴 Shor-broken | key-management | 69 | 278 | PQ HD derivation (research) |
 | KZG polynomial commitments | 🔴 Shor-broken | data-availability | 32 | 248 | FRI / hash-based commitments |
-| ECDSA over secp256k1 | 🔴 Shor-broken | signature | 64 | 169 | ML-DSA, SLH-DSA, FN-DSA |
+| ECDSA over secp256k1 | 🔴 Shor-broken | signature | 65 | 200 | ML-DSA, SLH-DSA, FN-DSA |
 | MuSig2 multisignatures (secp256k1) | 🔴 Shor-broken | signature | 6 | 112 | threshold/multi-sig PQ schemes (research), SLH-DSA k-of-n |
 | BN254 / alt_bn128 pairing (EVM precompiles, Groth16) | 🔴 Shor-broken | zk-proof | 27 | 111 | hash-based proof systems (STARK/FRI) |
 | BLS signatures (BLS12-381 / BN254 pairings) | 🔴 Shor-broken | signature | 5 | 73 | hash-based aggregate signatures (e.g. XMSS-style), SLH-DSA |
@@ -84,19 +83,19 @@ Migration plan reference: https://pq.ethereum.org/
 
 | Layer | Code hits |
 |---|---|
-| test | 1665 |
-| vendored-crypto-library | 399 |
+| test | 1672 |
+| vendored-crypto-library | 430 |
 | consensus | 333 |
 | p2p-transport | 160 |
 | other | 115 |
 | wallet | 62 |
 | example | 56 |
-| bench | 32 |
+| bench | 34 |
 | rpc-api | 25 |
-| core-crypto | 21 |
+| core-crypto | 23 |
 | supply-chain | 4 |
 
-## Call sites to migrate (top 40 of 227, by layer priority)
+## Call sites to migrate (top 40 of 228, by layer priority)
 
 - `core/vm/contracts.go` · BLS signatures (BLS12-381 / BN254 pairings) · consensus · lines 30, 31, 32, 137, 138, 139, 140, 141, 142, 143, 161, 162 …
 - `core/vm/contracts.go` · BN254 / alt_bn128 pairing (EVM precompiles, Groth16) · consensus · lines 39, 76, 77, 78, 89, 90, 91, 103, 104, 105, 117, 118 …

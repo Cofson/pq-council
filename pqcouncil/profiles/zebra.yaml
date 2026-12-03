@@ -1,0 +1,75 @@
+# Project profile for Zebra (github.com/ZcashFoundation/zebra), the Zcash
+# Foundation's full node. Proof verification code lives in librustzcash /
+# orchard crates that Zebra depends on; this scan covers Zebra's own use of them.
+
+project: Zebra (Zcash)
+repo: https://github.com/ZcashFoundation/zebra
+chain: zcash
+detect:
+  - zebra-chain/src/orchard.rs
+  - zebra-consensus
+
+components:
+  - id: shielded-orchard
+    name: Orchard / Ironwood shielded pools (Halo2 over Pallas/Vesta, RedPallas)
+    layer: consensus
+    globs: ["zebra-chain/src/orchard*", "zebra-chain/src/ironwood*", "zebra-consensus/src/primitives/halo2*",
+            "zebra-consensus/src/primitives/redpallas*"]
+    impact: >-
+      Orchard (and Ironwood, which reuses it) proves spends with Halo2 over
+      the Pallas/Vesta cycle and authorises them with RedPallas. A quantum
+      attacker could break proof soundness and forge value inside the pool;
+      the turnstile (pool balance checks) bounds how much can leave it. Recorded
+      shielded history could also be analysed retroactively.
+    migration: >-
+      Zcash's announced plan adds post-quantum signature opcodes for
+      transparent payments and "quantum recoverability" for Orchard, so
+      users can re-secure funds without revealing them; a fully PQ shielded
+      protocol is longer-term research.
+    user_actions:
+      - Use wallets that support Orchard quantum recoverability once released.
+
+  - id: shielded-sapling-sprout
+    name: Sapling / Sprout shielded pools (Groth16 over BLS12-381, RedJubjub)
+    layer: consensus
+    globs: ["zebra-chain/src/sapling*", "zebra-chain/src/sprout*", "zebra-consensus/src/primitives/groth16*",
+            "zebra-consensus/src/primitives/redjubjub*"]
+    impact: >-
+      Sapling uses Groth16 proofs over BLS12-381 with RedJubjub spend
+      authorisation; both fall to Shor, allowing counterfeit inside the pool
+      and forged spends. The turnstile again limits outflow.
+    migration: Move funds to the pool that gains PQ recoverability first; retire legacy pools.
+    user_actions:
+      - Migrate old Sapling/Sprout balances forward when wallets offer a PQ-recoverable target.
+
+  - id: transparent
+    name: Transparent scripts (secp256k1 ECDSA)
+    layer: consensus
+    globs: ["zebra-chain/src/transparent*", "zebra-script/*", "zebra-consensus/src/script*"]
+    impact: Bitcoin-style transparent outputs inherit Bitcoin's exposure, including address reuse.
+    migration: Post-quantum signature opcodes, targeted by Zcash developers for January 2027.
+    user_actions:
+      - Avoid transparent address reuse.
+
+  - id: transactions-blocks
+    name: Transaction and block validation
+    layer: consensus
+    globs: ["zebra-chain/*", "zebra-consensus/*", "zebra-state/*"]
+    impact: Plumbing that carries the proofs and signatures above.
+    migration: Follows the pool and transparent migrations.
+    user_actions: []
+
+  - id: network-rpc
+    name: Networking, RPC and node
+    layer: p2p-transport
+    globs: ["zebra-network/*", "zebra-rpc/*", "zebrad/*", "zebra-grpc/*", "zebra-scan/*"]
+    impact: Zcash peers do not encrypt the P2P protocol, so there is no transport key exchange to break.
+    migration: None required for PQ specifically.
+    user_actions: []
+
+migration_plan:
+  # ZODL roadmap (Consensus Miami, May 2026): quantum-recoverable wallets, full
+  # PQ in 12-18 months; Zakura team targets PQ signature opcodes for Jan 2027,
+  # without an activation date.
+  status: proposal
+  url: https://www.coindesk.com/tech/2026/05/08/zcash-to-roll-out-quantum-recoverable-wallets-within-a-month-go-quantum-proof-by-2027

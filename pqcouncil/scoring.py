@@ -6,9 +6,9 @@ recompute. Scores are only comparable between projects scanned with the same
 catalogue version.
 
   start 100
-  - exposure: for each scored layer (consensus, wallet, node integrity)
-    whose production code uses Shor-broken crypto, subtract the
-    layer weight once; transport and plumbing layers are reported, not scored
+  - exposure: -60 if Shor-broken crypto authorises spends or consensus
+    (consensus or wallet layer), -5 if it protects node integrity (state
+    commitments); transport and plumbing layers are reported, not scored
   + PQ primitives already present in production code
   + mitigations declared in the profile (key rotation, hash-hidden keys, ...)
   + migration plan maturity (discussion < proposal < scheduled < activated)
@@ -27,14 +27,14 @@ from pqcouncil.models import Inventory
 # reported but not scored: a chain without P2P encryption would otherwise
 # score better than one with classical encryption. Plumbing layers (rpc-api,
 # core-crypto, other) mirror the scored ones and would double-count.
-LAYER_WEIGHTS = {
-    "consensus": 45,
-    "wallet": 15,
-    "node-integrity": 5,
-}
-# supply-chain (release signing) is reported but not scored: most projects sign
-# releases outside their source tree, so scoring it would only penalise the few
-# whose signing tool happens to live in the repo.
+# Exposure is scored by what an attacker gains, not by how a profile happens
+# to name its layers: any Shor-broken crypto that authorises spends or
+# consensus (consensus or wallet layer) costs the same fixed amount, so a
+# profile that maps fewer wallet paths cannot score better. Transport,
+# release signing and plumbing layers are reported, not scored.
+AUTHORITY_LAYERS = {"consensus", "wallet"}
+AUTHORITY_WEIGHT = 60
+LAYER_WEIGHTS = {"node-integrity": 5}
 IGNORED_LAYERS = {"test", "bench", "example", "vendored-crypto-library"}
 PQ_PRESENT_POINTS = 10
 MITIGATION_CAP = 20
@@ -54,11 +54,10 @@ class Score:
 
 def readiness(inv: Inventory, profile: Profile | None) -> Score:
     lines: list[tuple[str, int]] = [("baseline", 100)]
-    exposed = sorted(
-        {f.layer for f in inv.findings if f.status == "shor-broken" and f.code_hits and f.layer in LAYER_WEIGHTS},
-        key=lambda layer: -LAYER_WEIGHTS[layer],
-    )
-    for layer in exposed:
+    shor = [f for f in inv.findings if f.status == "shor-broken" and f.code_hits and f.layer not in IGNORED_LAYERS]
+    if any(f.layer in AUTHORITY_LAYERS for f in shor):
+        lines.append(("Shor-broken crypto authorises spends or consensus", -AUTHORITY_WEIGHT))
+    for layer in sorted({f.layer for f in shor if f.layer in LAYER_WEIGHTS}):
         lines.append((f"Shor-broken crypto in {layer}", -LAYER_WEIGHTS[layer]))
 
     if any(f.status == "pq" and f.code_hits and f.layer not in IGNORED_LAYERS for f in inv.findings):
