@@ -1,0 +1,137 @@
+"""Load the primitive catalogue, layer heuristics and project profiles."""
+
+from __future__ import annotations
+
+import fnmatch
+import re
+from dataclasses import dataclass, field
+from importlib import resources
+from pathlib import Path
+
+import yaml
+
+STATUS_ORDER = ["shor-broken", "review", "grover-weakened", "quantum-safe", "pq", "non-security"]
+
+
+@dataclass(frozen=True)
+class Primitive:
+    id: str
+    name: str
+    family: str
+    use: str
+    status: str
+    patterns: tuple[re.Pattern, ...]
+    replacement: tuple[str, ...] = ()
+    note: str = ""
+
+    def match(self, line: str) -> bool:
+        return any(p.search(line) for p in self.patterns)
+
+
+@dataclass(frozen=True)
+class Component:
+    id: str
+    name: str
+    layer: str
+    globs: tuple[str, ...]
+    impact: str = ""
+    migration: str = ""
+    user_actions: tuple[str, ...] = ()
+
+    def owns(self, path: str) -> bool:
+        return any(fnmatch.fnmatchcase(path, g) for g in self.globs)
+
+
+@dataclass(frozen=True)
+class Profile:
+    id: str
+    project: str
+    repo: str
+    chain: str
+    detect: tuple[str, ...]
+    components: tuple[Component, ...] = field(default_factory=tuple)
+
+    def applies_to(self, root: Path) -> bool:
+        return bool(self.detect) and all((root / p).exists() for p in self.detect)
+
+    def component_for(self, path: str) -> Component | None:
+        # Most specific glob wins: prefer components whose matching glob is longest.
+        best: tuple[int, Component] | None = None
+        for c in self.components:
+            for g in c.globs:
+                if fnmatch.fnmatchcase(path, g) and (best is None or len(g) > best[0]):
+                    best = (len(g), c)
+        return best[1] if best else None
+
+
+def _read_yaml(package: str, name: str) -> dict:
+    return yaml.safe_load(resources.files(package).joinpath(name).read_text(encoding="utf-8"))
+
+
+def load_primitives(path: Path | None = None) -> list[Primitive]:
+    data = yaml.safe_load(path.read_text()) if path else _read_yaml("pqcouncil.rules", "primitives.yaml")
+    out = []
+    for p in data["primitives"]:
+        if p["status"] not in STATUS_ORDER:
+            raise ValueError(f"unknown status {p['status']!r} for primitive {p['id']}")
+        out.append(
+            Primitive(
+                id=p["id"],
+                name=p["name"],
+                family=p["family"],
+                use=p["use"],
+                status=p["status"],
+                patterns=tuple(re.compile(x) for x in p["patterns"]),
+                replacement=tuple(p.get("replacement", [])),
+                note=" ".join(p.get("note", "").split()),
+            )
+        )
+    return out
+
+
+def load_layers() -> list[tuple[str, tuple[str, ...]]]:
+    data = _read_yaml("pqcouncil.rules", "layers.yaml")
+    return [(entry["layer"], tuple(entry["globs"])) for entry in data["layers"]]
+
+
+def generic_layer(path: str, layers: list[tuple[str, tuple[str, ...]]]) -> str:
+    for layer, globs in layers:
+        if any(fnmatch.fnmatchcase(path, g) for g in globs):
+            return layer
+    return "other"
+
+
+def _profile_from_dict(pid: str, data: dict) -> Profile:
+    comps = tuple(
+        Component(
+            id=c["id"],
+            name=c["name"],
+            layer=c["layer"],
+            globs=tuple(c["globs"]),
+            impact=" ".join(c.get("impact", "").split()),
+            migration=" ".join(c.get("migration", "").split()),
+            user_actions=tuple(c.get("user_actions", []) or []),
+        )
+        for c in data.get("components", [])
+    )
+    return Profile(
+        id=pid,
+        project=data["project"],
+        repo=data.get("repo", ""),
+        chain=data.get("chain", ""),
+        detect=tuple(data.get("detect", [])),
+        components=comps,
+    )
+
+
+def load_profiles() -> list[Profile]:
+    pkg = resources.files("pqcouncil.profiles")
+    profiles = []
+    for entry in sorted(pkg.iterdir(), key=lambda e: e.name):
+        if entry.name.endswith(".yaml"):
+            profiles.append(_profile_from_dict(entry.name[:-5], yaml.safe_load(entry.read_text(encoding="utf-8"))))
+    return profiles
+
+
+def load_profile_file(path: Path) -> Profile:
+    return _profile_from_dict(path.stem, yaml.safe_load(path.read_text()))

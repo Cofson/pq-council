@@ -1,0 +1,16 @@
+project: MiniChain
+repo: https://example.invalid/minichain
+chain: minichain
+detect: [src/script/interpreter.cpp]
+components:
+  - id: sigs
+    name: Signature checks
+    layer: consensus
+    globs: ["src/script/*"]
+    impact: Spending authority.
+    migration: PQ signature soft fork.
+    user_actions: ["Avoid address reuse."]
+  - id: wallet-enc
+    name: Wallet encryption
+    layer: wallet
+    globs: ["src/wallet/*"]

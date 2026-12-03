@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pq-council"
+version = "0.1.0"
+description = "Multi-agent post-quantum migration analysis for blockchain protocols"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = ["click>=8.1", "PyYAML>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+pqcouncil = "pqcouncil.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pqcouncil*"]
+
+[tool.setuptools.package-data]
+"pqcouncil.rules" = ["*.yaml"]
+"pqcouncil.profiles" = ["*.yaml"]

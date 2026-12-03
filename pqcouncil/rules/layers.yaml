@@ -1,0 +1,25 @@
+# Generic path heuristics that assign a protocol layer to a file when no
+# project profile matches it. First match wins; patterns are fnmatch globs
+# matched against the repo-relative POSIX path.
+
+layers:
+  - layer: test
+    globs: ["*/test/*", "*/tests/*", "test/*", "tests/*", "*_test.go", "*_tests.cpp", "*/fuzz/*", "*/testdata/*", "*.t.sol", "*tests_impl.h", "*/tests.c", "*/tests_exhaustive.c", "*/ctime_tests.c", "*/unit_test*"]
+  - layer: bench
+    globs: ["*/bench/*", "bench/*", "benches/*", "*/benches/*", "*bench_impl.h", "*/bench*.c"]
+  - layer: example
+    globs: ["*/examples/*", "examples/*", "*/example/*"]
+  - layer: vendored-crypto-library
+    globs: ["*/secp256k1/*", "*/vendor/*", "vendor/*", "third_party/*", "*/third_party/*", "*/blst/*"]
+  - layer: consensus
+    globs: ["*/consensus/*", "*/validation*", "*/interpreter*", "*/beacon/*", "*/validator/*"]
+  - layer: p2p-transport
+    globs: ["*/net*", "*/p2p/*", "*/transport/*", "*/bip324*", "*/rlpx/*"]
+  - layer: wallet
+    globs: ["*/wallet/*", "*/keystore/*", "*/accounts/*", "*/signer/*"]
+  - layer: rpc-api
+    globs: ["*/rpc/*", "*/api/*", "*/ethapi/*"]
+  - layer: core-crypto
+    globs: ["*/crypto/*", "*/key.*", "*/pubkey.*"]
+  - layer: other
+    globs: ["*"]
