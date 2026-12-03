@@ -67,3 +67,8 @@ components:
 migration_plan:
   # No PQ item in the public TON roadmap found.
   status: none
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: TON wallet contracts store and check Ed25519 public keys, and validators sign with Ed25519.
+  plan: No public post-quantum plan found.

@@ -46,3 +46,8 @@ components:
 
 migration_plan:
   status: none
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: Litecoin inherits Bitcoin's key model, and MWEB privacy relies on elliptic-curve commitments.
+  plan: No public post-quantum plan found.

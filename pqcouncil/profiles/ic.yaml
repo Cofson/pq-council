@@ -54,3 +54,8 @@ migration_plan:
   # 2021 long-term PQ R&D proposal on the DFINITY forum; no current spec found.
   status: discussion
   url: https://forum.dfinity.org/t/long-term-r-d-pq-security-proposal/9395
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: Ingress messages, Internet Identity and subnet threshold signatures all rely on breakable curves and pairings.
+  plan: Long-term research discussion only; practical post-quantum threshold signatures are an open problem.

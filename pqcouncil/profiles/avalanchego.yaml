@@ -68,3 +68,8 @@ migration_plan:
   # approaches and a "cryptographic recovery mode" (Oct 2026). No adopted ACP.
   status: discussion
   url: https://forum.avax.network/t/acp-idea-staged-transition-to-quantum-resistant-cryptography-aip-qr-001/7055
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: X/P-chain outputs and C-chain accounts rely on secp256k1, and validator BLS signatures secure cross-chain Warp messages.
+  plan: Only a community proposal for a staged transition; Ava Labs is researching hash-based aggregate signatures.

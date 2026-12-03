@@ -42,3 +42,8 @@ components:
 
 migration_plan:
   status: none
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: BNB Smart Chain inherits Ethereum-style account keys and adds validator sealing keys and BLS fast-finality votes.
+  plan: No public post-quantum plan found.

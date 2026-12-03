@@ -13,9 +13,9 @@ PQ Council scans the source code of blockchain clients and produces, for each ch
 - **user actions**: concrete steps holders can take before the protocol migrates;
 - for tokens, an **issuer contract review**: admin keys, ECDSA signature paths, ERC-1271 support and the levers an issuer has for a migration.
 
-It runs across the **CoinGecko top 100** from a reviewed registry and publishes a leaderboard.
+It runs across the **CoinGecko top 100** from a reviewed registry and publishes a leaderboard, plus a **dashboard for business readers**: a plain-language briefing per asset and a portfolio exposure report that exports to PDF.
 
-> **Status: v0.4, early.** 29 chains and one L2 are scanned directly, from 33 client repositories. 64 of the top-100 assets are covered: 29 directly and 35 through their host chain, 8 of which also have an issuer contract review. See the [roadmap](#roadmap).
+> **Status: v0.5, early.** 29 chains and one L2 are scanned directly, from 33 client repositories. 64 of the top-100 assets are covered: 29 directly and 35 through their host chain, 8 of which also have an issuer contract review. See the [roadmap](#roadmap).
 
 ---
 
@@ -143,6 +143,16 @@ flowchart LR
 
 Transport encryption is reported but **not scored**, so that a chain without P2P encryption cannot score better than one with classical encryption. Release signing is reported but not scored, because most projects sign releases outside their source tree. Plumbing layers (RPC, crypto helpers) are not scored either, to avoid double counting. Exposure does not depend on how a profile names its layers, so mapping fewer wallet paths cannot raise a score. The weights live in [`pqcouncil/scoring.py`](pqcouncil/scoring.py). The score compares migration progress; it is not a security rating.
 
+## Dashboard
+
+`pqcouncil site` turns the batch output into a static site with no external scripts or fonts, written for people who will not read a code report:
+
+- **Overview:** each chain grouped by migration stage (live on mainnet, released, plan announced, discussion only, nothing public), with its main exposure and its plan and timing in one sentence each, plus a searchable list of all tracked assets.
+- **Asset briefing:** what is at risk (high: funds or consensus, medium: node integrity, low: traffic privacy), where the migration stands with a linked source, what holders, treasuries and builders can do now, and the technical details (commits scanned, score breakdown, link to the full report) at the bottom. Tokens show their host chains and the issuer-key review.
+- **Portfolio report:** pick holdings and weights; get the share on chains with live PQ signatures, the share with a published plan, weighted progress, a table per holding and an action list. It runs in the browser, keeps the portfolio in the URL and prints to PDF.
+
+Each profile carries a two-sentence `briefing:` (headline and plan) that the dashboard uses; everything else comes from the profile components and the scan.
+
 ## Quick start
 
 ```bash
@@ -159,6 +169,10 @@ ANTHROPIC_API_KEY=... pqcouncil inventory /tmp/bitcoin --llm        # call-site 
 pqcouncil batch registry/coingecko-top100.yaml --workdir .pqc-cache --out reports
 pqcouncil batch registry/coingecko-top100.yaml --only SOL,XRP
 
+# the dashboard (static site in ./site, built from the batch output)
+pqcouncil site registry/coingecko-top100.yaml --reports reports --out site
+python -m http.server -d site 8000
+
 # keep the registry current
 pqcouncil registry-refresh registry/coingecko-top100.yaml
 pqcouncil profiles
@@ -169,7 +183,7 @@ pqcouncil profiles
 | Workflow | When | What |
 |---|---|---|
 | `ci.yml` | every push and PR | tests on Python 3.10/3.12/3.13, plus a real Bitcoin Core scan through `batch` |
-| `batch.yml` | weekly and on demand | full top-100 run; reports uploaded as an artifact |
+| `batch.yml` | weekly and on demand | full top-100 run; reports uploaded as an artifact; dashboard built and deployed to GitHub Pages (enable once: Settings → Pages → Source: GitHub Actions) |
 | `registry.yml` | weekly and on demand | refreshes ranks from CoinGecko and opens a PR; new assets arrive as `kind: unknown` for human review |
 
 ## Adding a chain
@@ -214,6 +228,7 @@ pqcouncil/
   batch.py                 registry runner and leaderboard
   registry.py              CoinGecko refresh
   report/markdown.py       report renderer
+  site/                    static dashboard generator (pqcouncil site)
 registry/coingecko-top100.yaml   classified top-100 snapshot
 reports/                         generated reports (index.md + chains/)
 docs/top100-plan.md              coverage plan and milestones
@@ -229,7 +244,8 @@ Coverage milestones are listed in [`docs/top100-plan.md`](docs/top100-plan.md):
 | M1 | Engine (inheritance, batch, score, registry refresh) + Solana, XRP, TRON, BSC, DOGE, LTC | ✅ |
 | M2 | Ethereum consensus client (Lighthouse), Cardano (multi-repository), Issuer Contract agent with 8 token reviews | ✅ |
 | M3 | 18 more L1s (Zcash, Monero, Stellar, NEAR, Avalanche, TON, Sui, Hedera, Polkadot SDK, Cosmos Hub, ICP, Kaspa, Algorand, Filecoin, Stacks, ETC, XDC, Polygon PoS, Bittensor) and the first L2 profile (Arbitrum Nitro) | ✅ |
-| M4 | Disclosure checklist for exchange tokens, RWAs and closed-source chains; more issuer reviews (USDT, USDe, AAVE, ...); remaining app chains (Cronos, Injective, Mantle, Lighter); static site | next |
+| M4 | Dashboard for business readers: overview by migration stage, plain-language page per asset, portfolio report with PDF export, weekly deploy to GitHub Pages | ✅ |
+| M5 | Disclosure checklist for exchange tokens, RWAs and closed-source chains; more issuer reviews (USDT, USDe, AAVE, ...); remaining app chains (Cronos, Injective, Mantle, Lighter, BCH) | next |
 
 Agents beyond the inventory:
 

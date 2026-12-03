@@ -1,0 +1,67 @@
+import json
+from dataclasses import replace
+from pathlib import Path
+
+import yaml
+
+import pqcouncil.batch as batch_mod
+from pqcouncil.catalog import load_profile_file, load_profiles
+from pqcouncil.site import build_site
+
+FIX = Path(__file__).parent / "fixtures"
+ROOT = FIX / "minichain"
+PROFILE = replace(load_profile_file(FIX / "minichain-profile.yaml"), id="minichain",
+                  headline="Minichain keys are exposed.", plan_note="Soft fork drafted.",
+                  migration_plan_status="proposal", migration_plan_url="https://example.invalid/plan")
+
+
+def _build(tmp_path, monkeypatch):
+    work = tmp_path / "work"
+    work.mkdir()
+    (work / "minichain").symlink_to(ROOT.resolve(), target_is_directory=True)
+    monkeypatch.setitem(batch_mod.HOST_PROFILES, "minichain", ("minichain",))
+    runner = batch_mod.Runner(work, tmp_path / "reports", clone=False, log=lambda m: None)
+    runner.profiles["minichain"] = PROFILE
+    registry = {
+        "snapshot": "2026-12-03",
+        "coins": [
+            {"rank": 1, "symbol": "MINI", "name": "MiniChain", "kind": "client", "profile": "minichain"},
+            {"rank": 2, "symbol": "TOK", "name": "Token <script>", "kind": "token", "hosts": ["minichain"]},
+            {"rank": 3, "symbol": "SHUT", "name": "Closed", "kind": "closed"},
+        ],
+    }
+    rows = runner.run(registry)
+    batch_mod.write_index(rows, tmp_path / "reports", "2026-12-03")
+    reg = tmp_path / "registry.yaml"
+    reg.write_text(yaml.safe_dump(registry))
+    out = tmp_path / "site"
+    build_site(tmp_path / "reports", reg, out, commit="abc1234def", profiles=[PROFILE])
+    return out
+
+
+def test_site_builds_every_page(tmp_path, monkeypatch):
+    out = _build(tmp_path, monkeypatch)
+    for name in ["index.html", "portfolio.html", "method.html", "style.css", "data.json",
+                 "asset-mini.html", "asset-tok.html", "asset-shut.html"]:
+        assert (out / name).exists(), name
+    chain = (out / "asset-mini.html").read_text()
+    assert "Minichain keys are exposed." in chain and "Plan announced" in chain
+    assert "Signature checks" in chain  # risk card from a component with production hits
+    assert "Avoid address reuse." in chain  # profile user action
+    assert "https://example.invalid/plan" in chain
+    assert "Not covered yet" in (out / "asset-shut.html").read_text()
+    data = json.loads((out / "data.json").read_text())
+    assert [a["coverage"] for a in data["assets"]] == ["client", "host", "none"]
+
+
+def test_site_escapes_registry_text(tmp_path, monkeypatch):
+    out = _build(tmp_path, monkeypatch)
+    for name in ["index.html", "asset-tok.html", "portfolio.html"]:
+        html = (out / name).read_text()
+        assert "Token <script>" not in html, name
+    assert "Token &lt;script&gt;" in (out / "asset-tok.html").read_text()
+
+
+def test_every_builtin_profile_has_a_briefing():
+    for p in load_profiles():
+        assert p.headline and p.plan_note, p.id

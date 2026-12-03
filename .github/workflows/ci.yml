@@ -29,3 +29,5 @@ jobs:
       - run: pip install -e .
       - run: pqcouncil batch registry/coingecko-top100.yaml --only BTC --workdir /tmp/pqc --out /tmp/reports
       - run: test -s /tmp/reports/chains/bitcoin-core.md
+      - run: pqcouncil site registry/coingecko-top100.yaml --reports /tmp/reports --out /tmp/site
+      - run: test -s /tmp/site/asset-btc.html

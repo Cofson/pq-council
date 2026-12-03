@@ -69,3 +69,8 @@ migration_plan:
   # MRL meetings (Apr 2026): FCMP++/Carrot -> Jamtis-PQ -> full PQ protocol.
   status: discussion
   url: https://www.monero.how/monero-weekly-roundup/issue-6
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: Spend authorisation, ring signatures and hidden amounts rely on elliptic curves; recorded history could be deanonymised later.
+  plan: 'Research roadmap: FCMP++ and Carrot, then Jamtis-PQ addresses for privacy, then a fully post-quantum protocol; no dates.'

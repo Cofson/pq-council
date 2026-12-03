@@ -112,3 +112,8 @@ migration_plan:
   # EF Post-Quantum team: hash-based signatures and leanVM for the consensus layer.
   status: proposal
   url: https://pq.ethereum.org/
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: Ethereum validators sign blocks and attestations with BLS, and blob data relies on KZG commitments.
+  plan: Hash-based aggregate signatures and PQ blobs on the Ethereum Foundation roadmap; needs a consensus hard fork.

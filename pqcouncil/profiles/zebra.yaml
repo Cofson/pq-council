@@ -73,3 +73,8 @@ migration_plan:
   # without an activation date.
   status: proposal
   url: https://www.coindesk.com/tech/2026/05/08/zcash-to-roll-out-quantum-recoverable-wallets-within-a-month-go-quantum-proof-by-2027
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: Transparent addresses, shielded pools and their proof systems rely on breakable curves; shielded history could be exposed later.
+  plan: Quantum-recoverable wallets announced, with PQ signature opcodes for transparent payments targeted for January 2027.

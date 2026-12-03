@@ -122,3 +122,8 @@ migration_plan:
   # including a post-quantum VRF. Problem statements, no CIP specified yet.
   status: discussion
   url: https://github.com/cardano-foundation/CIPs/tree/master/CPS-0027
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: Spending witnesses, block signing (KES) and leader election (VRF) all rely on elliptic-curve cryptography.
+  plan: Problem statements (CPS-0027, CPS-0030) and funded research only; no specified migration.

@@ -102,3 +102,8 @@ components:
     impact: Implementation of every secp256k1 operation above.
     migration: PQ schemes would come from a separate, audited library.
     user_actions: []
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: Coins on reused, Taproot or old pay-to-public-key outputs have their keys on-chain; hashed addresses are exposed once they spend.
+  plan: BIP-360 (P2MR) and BIP-361 are drafts; no activation date and no post-quantum signature scheme agreed.

@@ -172,7 +172,7 @@ def test_batch_runner_scans_clients_and_hosted_assets(tmp_path, monkeypatch):
     work = tmp_path / "work"
     work.mkdir()
     (work / "minichain").symlink_to(ROOT.resolve(), target_is_directory=True)
-    monkeypatch.setitem(batch_mod.HOST_PROFILES, "minichain", "minichain")
+    monkeypatch.setitem(batch_mod.HOST_PROFILES, "minichain", ("minichain",))
     runner = batch_mod.Runner(work, tmp_path / "out", clone=False, log=lambda m: None)
     runner.profiles["minichain"] = PROFILE
     registry = {
@@ -281,7 +281,7 @@ def test_batch_issuer_scan_and_index(tmp_path, monkeypatch):
     (work / "contracts").mkdir(parents=True)
     (work / "minichain").symlink_to(ROOT.resolve(), target_is_directory=True)
     (work / "contracts" / "org_stable").symlink_to((TOKENS / "stable").resolve(), target_is_directory=True)
-    monkeypatch.setitem(batch_mod.HOST_PROFILES, "minichain", "minichain")
+    monkeypatch.setitem(batch_mod.HOST_PROFILES, "minichain", ("minichain",))
     runner = batch_mod.Runner(work, tmp_path / "out", clone=False, log=lambda m: None)
     runner.profiles["minichain"] = PROFILE
     registry = {"coins": [

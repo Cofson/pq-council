@@ -97,6 +97,24 @@ def batch(registry, workdir, out, only, no_clone):
     click.echo(f"{covered}/{len(rows)} assets covered · index written to {out / 'index.md'}", err=True)
 
 
+@main.command()
+@click.argument("registry", type=click.Path(exists=True, dir_okay=False, path_type=Path))
+@click.option("--reports", type=click.Path(exists=True, file_okay=False, path_type=Path), default=Path("reports"),
+              show_default=True, help="Batch output directory (needs index.json and chains/*.json).")
+@click.option("--out", type=click.Path(file_okay=False, path_type=Path), default=Path("site"), show_default=True)
+@click.option("--repo-url", default="https://github.com/Cofson/pq-council", show_default=True,
+              help="Repository the pages link to for full reports.")
+@click.option("--commit", envvar="GITHUB_SHA", default="", help="Tool commit to show in the footer.")
+def site(registry, reports, out, repo_url, commit):
+    """Build the static dashboard for business readers from batch output."""
+    from pqcouncil.site import build_site
+
+    if not (reports / "index.json").exists():
+        raise click.ClickException(f"{reports / 'index.json'} not found; run `pqcouncil batch` first.")
+    pages = build_site(reports, registry, out, repo_url=repo_url, commit=commit)
+    click.echo(f"{len(pages)} files written to {out}", err=True)
+
+
 @main.command("registry-refresh")
 @click.argument("registry", type=click.Path(exists=True, dir_okay=False, path_type=Path))
 @click.option("--from-json", type=click.Path(exists=True, dir_okay=False, path_type=Path),

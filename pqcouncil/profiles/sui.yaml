@@ -75,3 +75,8 @@ migration_plan:
   # SLH-DSA vaults in Move later in 2026.
   status: proposal
   url: https://www.sui.io/blog/suis-post-quantum-signature-schemes
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: Sui accounts sign with Ed25519 or ECDSA, validators with BLS, and zkLogin relies on pairing-based proofs.
+  plan: ML-DSA-65 native accounts on testnet by end of 2026, mainnet targeted for Q1 2027; SLH-DSA vaults in Move.

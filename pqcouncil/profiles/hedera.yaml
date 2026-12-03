@@ -71,3 +71,8 @@ migration_plan:
   # Hedera blog (Apr 2026): four-stage PQ roadmap; draft HIP for ML-DSA-87.
   status: proposal
   url: https://hedera.com/blog/post-quantum-cryptography-and-blockchain/
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: Account and admin keys use Ed25519 or ECDSA, and nodes sign consensus events with RSA-3072.
+  plan: 'Published staged roadmap: PQ TLS first, then hybrid FN-DSA event signatures, then PQ account signatures; no dates.'

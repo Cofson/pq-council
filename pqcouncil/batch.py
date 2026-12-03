@@ -25,14 +25,15 @@ from pqcouncil.models import Inventory
 from pqcouncil.report.markdown import render
 from pqcouncil.scoring import Score, readiness
 
-# Host chain name used in the registry -> profile that covers that chain.
+# Host chain name used in the registry -> profiles that cover that chain. A
+# chain with several clients (execution + consensus) is as ready as its weakest.
 HOST_PROFILES = {
-    "bitcoin": "bitcoin-core",
-    "ethereum": "go-ethereum",
-    "solana": "agave",
-    "tron": "java-tron",
-    "bnb": "bsc",
-    "xrpl": "rippled",
+    "bitcoin": ("bitcoin-core",),
+    "ethereum": ("go-ethereum", "lighthouse"),
+    "solana": ("agave",),
+    "tron": ("java-tron",),
+    "bnb": ("bsc",),
+    "xrpl": ("rippled",),
 }
 CHAIN_KINDS = {"client", "fork", "l2"}
 HOSTED_KINDS = {"token", "rwa", "custodial"}
@@ -202,10 +203,10 @@ class Runner:
             elif coin["kind"] in HOSTED_KINDS and coin.get("hosts"):
                 scores = []
                 for host in coin["hosts"]:
-                    hp = HOST_PROFILES.get(host)
-                    r = self.scan(hp) if hp in self.profiles else None
-                    if r:
-                        scores.append((host, r))
+                    rs = [self.scan(hp) for hp in HOST_PROFILES.get(host, ()) if hp in self.profiles]
+                    rs = [r for r in rs if r]
+                    if rs:
+                        scores.append((host, min(rs, key=lambda r: r.score.value)))
                 if scores:
                     worst_host, worst = min(scores, key=lambda hr: hr[1].score.value)
                     row.coverage, row.hosts = "host", [h for h, _ in scores]

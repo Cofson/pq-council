@@ -79,3 +79,8 @@ migration_plan:
   # W3F research roadmap (Polkadot forum) + draft Fellowship RFC for hybrid PQ accounts.
   status: proposal
   url: https://forum.polkadot.network/t/post-quantum-cryptography-roadmap-for-polkadot-and-jam/13232
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: Accounts, block production (BABE VRF) and finality (GRANDPA) rely on sr25519, Ed25519 and BLS.
+  plan: Web3 Foundation published a PQ roadmap and a draft RFC adds FN-DSA/ML-DSA host calls; no dates.

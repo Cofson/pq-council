@@ -66,6 +66,10 @@ class Profile:
     # Multi-repository projects: {checkout dir name: git URL}. Paths in globs
     # and detect are then relative to the parent directory holding the checkouts.
     repos: tuple[tuple[str, str], ...] = ()
+    # Plain-language summary for business readers (dashboard): the main risk
+    # in one sentence, and the plan with its timing in one sentence.
+    headline: str = ""
+    plan_note: str = ""
 
     def applies_to(self, root: Path) -> bool:
         return bool(self.detect) and all((root / p).exists() for p in self.detect)
@@ -148,6 +152,8 @@ def _merge(parent: dict, child: dict) -> dict:
     merged["mitigations"] = list(mits.values())
     if "migration_plan" not in child and child.get("chain") != parent.get("chain"):
         merged.pop("migration_plan", None)  # a fork does not inherit its parent's governance progress
+    if "briefing" not in child and child.get("chain") != parent.get("chain"):
+        merged.pop("briefing", None)
     return merged
 
 
@@ -185,6 +191,8 @@ def _profile_from_dict(pid: str, data: dict, depth: int = 0) -> Profile:
         migration_plan_url=plan.get("url", ""),
         depth=depth,
         repos=tuple((data.get("repos") or {}).items()),
+        headline=" ".join(((data.get("briefing") or {}).get("headline") or "").split()),
+        plan_note=" ".join(((data.get("briefing") or {}).get("plan") or "").split()),
     )
 
 

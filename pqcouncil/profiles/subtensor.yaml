@@ -44,3 +44,8 @@ components:
 
 migration_plan:
   status: none
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: Bittensor accounts and hotkeys use sr25519 and Ed25519 from the Substrate stack.
+  plan: No published plan; the code contains an ML-DSA/Falcon hashed-accounts pallet whose mainnet status is unverified.

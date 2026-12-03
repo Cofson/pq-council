@@ -49,3 +49,8 @@ migration_plan:
   # Stacks Labs 2030 roadmap pillar + Lamport sBTC mainnet PoC (Nov 2026); no SIP.
   status: discussion
   url: https://cryptobriefing.com/stacks-labs-post-quantum-sbtc-transfer/
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: Stacks transactions, block signers and sBTC rely on secp256k1, and the chain anchors to Bitcoin.
+  plan: Post-quantum security is a stated roadmap pillar, with a mainnet proof of concept; no protocol plan yet.

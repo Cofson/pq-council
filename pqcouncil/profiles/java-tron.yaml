@@ -103,3 +103,8 @@ migration_plan:
   # Not present in the java-tron main branch at the scanned commit.
   status: proposal
   url: https://www.theblock.co/post/397572/justin-sun-says-tron-launching-post-quantum-upgrade-plan
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: TRON accounts expose their key after the first transaction, and block producers sign with secp256k1.
+  plan: PQ signatures announced and reported on the Nile testnet; not in the main java-tron code scanned here.

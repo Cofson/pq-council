@@ -37,3 +37,8 @@ migration_plan:
   # branch, XDSS-PQ draft; consensus migration targeted for 2030. Not in main.
   status: proposal
   url: https://xdc.network/quantum-roadmap
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: XDC accounts use Ethereum-style keys, and masternodes sign blocks with secp256k1.
+  plan: XDC published a quantum roadmap; no activation date.
