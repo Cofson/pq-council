@@ -1,0 +1,61 @@
+# Project profile for Midnight (github.com/midnightntwrk/midnight-node), a
+# privacy-focused Cardano partner chain built on Substrate. The node wraps the
+# Midnight ledger (zero-knowledge proofs over BLS12-381; the proof system lives
+# in the separate midnight-ledger repository) and follows Cardano for its
+# committee and bridged cNIGHT.
+
+project: Midnight node
+repo: https://github.com/midnightntwrk/midnight-node
+chain: midnight
+detect:
+  - pallets/midnight
+  - partner-chains
+
+components:
+  - id: ledger-transactions
+    name: Ledger transactions (Schnorr-signed unshielded intents, ZK-proven shielded transfers)
+    layer: consensus
+    globs: ["ledger/*", "pallets/midnight/*", "primitives/ledger/*", "pallets/midnight-system/*"]
+    impact: >-
+      Unshielded tokens and DUST are authorised with elliptic-curve Schnorr
+      signatures, and shielded transfers with zero-knowledge proofs (PLONK
+      over BLS12-381) and elliptic-curve commitments. A quantum attacker could
+      forge signatures and proofs, and break the privacy of recorded
+      transactions.
+    migration: >-
+      Input Output has announced research to replace the PLONK/Halo2 core
+      with a lattice-based design (Nightstream); no specification or date.
+    user_actions:
+      - Treat shielded privacy as time-limited against future quantum analysis.
+
+  - id: block-production
+    name: Block production and finality (AURA, GRANDPA, BEEFY session keys)
+    layer: consensus
+    globs: ["node/src/*", "runtime/src/*", "pallets/consensus-engine/*", "primitives/beefy/*",
+            "primitives/session-info/*"]
+    impact: >-
+      Committee members author blocks and vote on finality with sr25519,
+      Ed25519 and ECDSA (BEEFY) session keys. Forged votes could finalise
+      conflicting histories.
+    migration: PQ session keys via Substrate; Polkadot SDK work (draft RFC) would be the source.
+    user_actions: []
+
+  - id: cardano-bridge
+    name: Cardano partner-chain links (committee selection, cNIGHT observation, federated authority)
+    layer: consensus
+    globs: ["partner-chains/*", "primitives/mainchain-follower/*", "pallets/cnight-observation/*",
+            "primitives/cnight-observation/*", "pallets/federated-authority*", "primitives/federated-authority*",
+            "pallets/c2m-bridge/*"]
+    impact: >-
+      Midnight reads Cardano for its block-producer committee and bridged
+      NIGHT, and governance acts through federated-authority signatures. It
+      inherits Cardano's Ed25519 exposure and adds secp256k1 committee keys.
+    migration: Depends on Cardano's and the partner-chain toolkit's migration.
+    user_actions: []
+
+migration_plan:
+  status: discussion   # Nightstream lattice research announced; no protocol proposal
+
+briefing:
+  headline: Midnight authorises unshielded tokens with elliptic-curve signatures and proves shielded transfers with pairing-based proofs; recorded private data could be exposed later.
+  plan: Input Output is researching a lattice-based proof system (Nightstream) as a drop-in replacement; no specification or date.

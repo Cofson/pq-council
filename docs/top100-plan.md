@@ -41,10 +41,17 @@ Hosts are filled in for 30 of the 42 tokens so far, and all 30 live on just five
 - Done in the same milestone: weekly registry refresh from the CoinGecko API, opened as a PR for review.
 - Not done: Bitcoin Cash (Bitcoin Cash Node is hosted on GitLab).
 
+### Status after M5 (v0.6)
+- Done: profiles for Bitcoin Cash (bitcoin-cash-node, extends bitcoin-core; Quantumroot vaults and CHIP-2026-06), Cronos (cronos + Ethermint, Cosmos SDK and CometBFT forks pinned to the commits Cronos runs), Mantle (OP Stack fork), Beldex (extends monero), Midnight and Pearl (XMSS opcode, activated), plus the OP Stack as the host profile for Base and OP Mainnet.
+- Done: host chains researched for 23 tokens, RWAs and exchange tokens (RAIN, U, USDGO, OUSD, BTW, PIEVERSE, ASTER, USDF, WLD, VVV, USDY, USYC, EURSAFO, BUIDL, USTB, JAAA, WBT, OKB, HTX, BGB, KCS, GT, LEO). Host mapping now covers Arbitrum, Polygon, Avalanche, Stellar, NEAR, Sui, XDC, Mantle, OP Mainnet and Base.
+- Engine: `pqcouncil batch --jobs N` clones in threads and scans in processes; profiles can pin a repository to a commit (`url@<sha>`) so forks are scanned at the version a chain actually runs. New primitive: elliptic-curve multiset hash (ECMH).
+- Coverage: 92 of 99 assets (35 directly, 57 through host chains).
+- Not covered, with reasons: HYPE and CC (node not fully open), INJ (injective-core not public), BFUSD (Binance-internal balance, not on-chain), M, PI and LIT (no assessable public node yet). These move to the disclosure checklist in M6.
+
 ### Status after M4 (v0.5)
 - Done: the dashboard (`pqcouncil site`), deployed by the weekly batch workflow to GitHub Pages. Every profile now has a plain-language `briefing:` (headline and plan with timing).
 - Fix: tokens on Ethereum now take the weaker of geth and Lighthouse, as ETH itself does.
-- Moved to M5: disclosure checklist for custodial, RWA and closed-source assets, more issuer reviews, the remaining app chains.
+- Moved on: disclosure checklist for custodial, RWA and closed-source assets and more issuer reviews (now M6).
 
 ### Status after M3 (v0.4)
 - Done: 18 new chain profiles, covering Zcash (Zebra), Monero, Stellar, NEAR, Avalanche, TON, Sui, Hedera, the Polkadot SDK, the Cosmos Hub (gaia + Cosmos SDK + CometBFT), the Internet Computer, Kaspa, Algorand, Filecoin (Lotus), Stacks, Ethereum Classic (core-geth), XDC, Polygon PoS (Bor + Heimdall) and Bittensor (Subtensor), plus Arbitrum Nitro as the first L2 profile.
@@ -106,7 +113,8 @@ Exchange tokens, RWA funds and closed-source chains get a standard questionnaire
 | M2 | Consensus client, Cardano, BTC forks, contract scanner v1 | Issuer-level analysis for Ethereum tokens |
 | M3 | Remaining L1 profiles, L2 type | All `client`/`fork`/`l2` entries |
 | M4 | Weekly refresh, dashboard site | Same coverage, readable by non-engineers |
-| M5 | Disclosure questionnaire, remaining app chains, more issuer reviews | All 100 |
+| M5 | Remaining app chains and L2s, host chains for tokens and RWAs, parallel batch | 92 of 99 |
+| M6 | Migration playbook, disclosure checklist, more issuer reviews | All 100, with sourced advice |
 
 ## Principles
 - Every claim links to code (path:line) or to a public source; uncertain items carry `verify: true` until checked.

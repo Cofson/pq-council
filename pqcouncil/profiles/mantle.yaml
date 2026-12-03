@@ -1,0 +1,40 @@
+# Project profile for Mantle (github.com/mantlenetworkio/mantle-v2 and its
+# op-geth fork), a customised OP Stack rollup. The repositories are checked out
+# under the OP Stack's directory names so the parent's globs apply unchanged.
+# Mantle moved to ZK validity proofs via OP Succinct in September 2025; that
+# prover and its L1 verifier live in other repositories and are not scanned.
+
+extends: op-stack
+project: Mantle (mantle-v2 + op-geth fork)
+chain: mantle
+repos:
+  optimism: https://github.com/mantlenetworkio/mantle-v2
+  op-geth: https://github.com/mantlenetworkio/op-geth
+detect:
+  - optimism/op-node
+  - optimism/gas-oracle
+
+components:
+  - id: l2-accounts
+    migration: >-
+      Account abstraction and PQ precompiles following Ethereum. Mantle has
+      not published its own plan; as a customised OP Stack fork it is not
+      bound by the Superchain roadmap.
+
+  - id: fault-proofs
+    name: Proof system (OP fault-proof code in the repo; live chain uses OP Succinct validity proofs)
+    impact: >-
+      The fault-proof code here is hash-based. The live chain settles with
+      OP Succinct validity proofs, whose on-chain verifier wraps the proof in
+      a pairing-based SNARK over BN254; a quantum attacker could forge such a
+      proof and withdraw from the bridge. That verifier is outside this scan.
+    migration: A post-quantum (hash-based, STARK) on-chain verifier, as Ethereum's roadmap plans for zkEVMs.
+
+remove_mitigations: [hash-based-fault-proofs]
+
+migration_plan:
+  status: none   # no Mantle-specific post-quantum plan found
+
+briefing:
+  headline: Mantle accounts use Ethereum-style keys, and its bridge trusts a pairing-based validity proof and admin keys on Ethereum.
+  plan: No public post-quantum plan found; it inherits OP Stack code but is not part of the Superchain roadmap.

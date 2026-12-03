@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -85,12 +86,15 @@ def inventory(path, profile_name, exclude, skip_vendored, md_out, json_out, llm,
 @click.option("--out", type=click.Path(file_okay=False, path_type=Path), default=Path("reports"), show_default=True)
 @click.option("--only", help="Comma-separated symbols to run (e.g. BTC,ETH).")
 @click.option("--no-clone", is_flag=True, help="Only scan checkouts already present in --workdir.")
-def batch(registry, workdir, out, only, no_clone):
+@click.option("--jobs", "-j", type=int, default=0,
+              help="Parallel clones/scans (default: number of CPUs; 1 = sequential).")
+def batch(registry, workdir, out, only, no_clone, jobs):
     """Scan every asset in a REGISTRY file that a built-in profile covers."""
     from pqcouncil.batch import Runner, load_registry, write_index
 
     reg = load_registry(registry)
-    runner = Runner(workdir, out, clone=not no_clone, log=lambda m: click.echo(m, err=True))
+    runner = Runner(workdir, out, clone=not no_clone, log=lambda m: click.echo(m, err=True),
+                    jobs=jobs or os.cpu_count() or 1)
     rows = runner.run(reg, only=set(only.split(",")) if only else None)
     write_index(rows, out, str(reg.get("snapshot", "unknown")))
     covered = sum(1 for r in rows if r.coverage != "none")

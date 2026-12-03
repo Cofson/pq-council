@@ -114,6 +114,14 @@ def load_layers() -> list[tuple[str, tuple[str, ...]]]:
     return [(entry["layer"], tuple(entry["globs"])) for entry in data["layers"]]
 
 
+def split_ref(url: str) -> tuple[str, str]:
+    """`https://host/org/repo@<commit>` -> (url, commit). A pinned commit lets a
+    profile scan the dependency version a chain actually runs (e.g. a fork of
+    the Cosmos SDK pinned in go.mod) instead of the fork's default branch."""
+    m = re.fullmatch(r"(.+?)@([0-9a-f]{7,40})", url or "")
+    return (m.group(1), m.group(2)) if m else (url, "")
+
+
 def generic_layer(path: str, layers: list[tuple[str, tuple[str, ...]]]) -> str:
     for layer, globs in layers:
         if any(fnmatch.fnmatchcase(path, g) for g in globs):

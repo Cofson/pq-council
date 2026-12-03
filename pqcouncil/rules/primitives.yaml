@@ -348,6 +348,19 @@ primitives:
     patterns:
       - '\bMuHash3072\b|\b[Mm]u[Hh]ash\w*\b|\bmuhash\w*\b'
 
+  - id: ecmh
+    name: Elliptic-curve multiset hash (ECMH)
+    family: elliptic-curve
+    use: utxo-set-hash
+    status: shor-broken
+    replacement: [MuHash3072 or lattice/hash-based set commitments]
+    note: >-
+      Adds hashed elements as points on secp256k1. Discrete logarithms let an
+      attacker construct collisions, so commitments to a UTXO set can be forged.
+      Integrity of snapshots, not spending authority.
+    patterns:
+      - '\bECMultiSet\b|\bec_multiset\w*|\bsecp256k1_multiset\w*|\bECMH\b'
+
   # ---------------------------------------------------------------- Hashes / symmetric
   - id: sha256
     name: SHA-256 (incl. double-SHA256, HMAC/HKDF-SHA256)

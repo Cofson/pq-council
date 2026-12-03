@@ -15,7 +15,7 @@ PQ Council scans the source code of blockchain clients and produces, for each ch
 
 It runs across the **CoinGecko top 100** from a reviewed registry and publishes a leaderboard, plus a **dashboard for business readers**: a plain-language briefing per asset and a portfolio exposure report that exports to PDF.
 
-> **Status: v0.5, early.** 29 chains and one L2 are scanned directly, from 33 client repositories. 64 of the top-100 assets are covered: 29 directly and 35 through their host chain, 8 of which also have an issuer contract review. See the [roadmap](#roadmap).
+> **Status: v0.6, early.** 35 top-100 chains are scanned directly (plus the OP Stack as host for Base and OP Mainnet tokens), from 48 repositories. 92 of the 99 tracked assets are covered: 35 directly and 57 through their host chains, 8 of which also have an issuer contract review. See the [roadmap](#roadmap).
 
 ---
 
@@ -25,19 +25,21 @@ In December 2026 the NSA told operators of national security systems to accelera
 
 For a blockchain, "migrating to PQC" is not a single library swap. Signatures, validator votes, block propagation, P2P handshakes, stealth addresses, confidential amounts, ZK proof systems and the precompiles that smart contracts call can each rest on elliptic curves or pairings. Each chain combines these differently, and PQ Council shows that combination chain by chain.
 
-## Leaderboard (snapshot, 3 Dec 2026)
+## Leaderboard (snapshot, 4 Dec 2026)
 
 Full table with per-asset coverage: [`reports/index.md`](reports/index.md).
 
 | Asset | Client(s) | Score | Prod. files with Shor-broken crypto | Migration plan |
 |---|---|---|---|---|
 | ALGO | [go-algorand](reports/chains/go-algorand.md) | 85 | 121 | activated |
+| PEARL | [pearl](reports/chains/pearl.md) | 85 | 228 | activated |
 | NEAR | [nearcore](reports/chains/nearcore.md) | 80 | 53 | activated |
 | ATOM | [cosmos-hub](reports/chains/cosmos-hub.md) | 70 | 73 | scheduled |
 | SUI | [sui](reports/chains/sui.md) | 63 | 133 | proposal |
 | XLM | [stellar-core](reports/chains/stellar-core.md) | 63 | 25 | proposal |
 | TRX | [java-tron](reports/chains/java-tron.md) | 58 | 70 | proposal |
 | XRP | [rippled](reports/chains/rippled.md) | 58 | 25 | proposal |
+| BCH | [bitcoin-cash-node](reports/chains/bitcoin-cash-node.md) | 53 | 35 | proposal |
 | BTC | [bitcoin-core](reports/chains/bitcoin-core.md) | 53 | 68 | proposal |
 | HBAR | [hedera](reports/chains/hedera.md) | 53 | 63 | proposal |
 | XDC | [xdposchain](reports/chains/xdposchain.md) | 53 | 149 | proposal |
@@ -50,20 +52,24 @@ Full table with per-asset coverage: [`reports/index.md`](reports/index.md).
 | ETH | [go-ethereum](reports/chains/go-ethereum.md) + [lighthouse](reports/chains/lighthouse.md) | 48 | 380 | proposal |
 | ZEC | [zebra](reports/chains/zebra.md) | 48 | 100 | proposal |
 | ARB | [nitro](reports/chains/nitro.md) | 45 | 54 | none found |
+| CRO | [cronos](reports/chains/cronos.md) | 45 | 83 | none found |
 | DOGE | [dogecoin](reports/chains/dogecoin.md) | 45 | 27 | none found |
 | ETC | [core-geth](reports/chains/core-geth.md) | 45 | 146 | none found |
 | LTC | [litecoin](reports/chains/litecoin.md) | 45 | 76 | none found |
 | AVAX | [avalanchego](reports/chains/avalanchego.md) | 43 | 155 | discussion |
+| BDX | [beldex](reports/chains/beldex.md) | 43 | 160 | discussion |
 | ICP | [ic](reports/chains/ic.md) | 43 | 216 | discussion |
 | KAS | [rusty-kaspa](reports/chains/rusty-kaspa.md) | 43 | 55 | discussion |
+| NIGHT | [midnight](reports/chains/midnight.md) | 43 | 93 | discussion |
 | STX | [stacks-core](reports/chains/stacks-core.md) | 43 | 62 | discussion |
 | XMR | [monero](reports/chains/monero.md) | 43 | 126 | discussion |
 | FIL | [lotus](reports/chains/lotus.md) | 40 | 57 | none found |
 | GRAM | [ton](reports/chains/ton.md) | 40 | 107 | none found |
+| MNT | [mantle](reports/chains/mantle.md) | 40 | 307 | none found |
 
 Plan statuses are sourced from public announcements or from the code; each chain report links its source.
 
-**How to read it.** Every chain loses the same 60 points, because some Shor-broken primitive authorises spends or consensus on all of them. The spread comes from post-quantum code that is already live, from mitigations (key rotation, hash-hidden keys, account abstraction) and from how far each migration plan has got. **Algorand** (native Falcon-1024 transactions since consensus v42) and **NEAR** (ML-DSA access keys since protocol 2.13) are the only scanned chains with PQ signatures activated on mainnet. The **Cosmos stack** has shipped ML-DSA for accounts and consensus keys; whether the Hub has enabled them was not verified. A chain with several clients takes its weakest client's score; for Ethereum that is Lighthouse, where validator BLS keys live. Tokens score as their weakest host chain.
+**How to read it.** Every chain loses the same 60 points, because some Shor-broken primitive authorises spends or consensus on all of them. The spread comes from post-quantum code that is already live, from mitigations (key rotation, hash-hidden keys, account abstraction) and from how far each migration plan has got. **Algorand** (native Falcon-1024 transactions since consensus v42), **NEAR** (ML-DSA access keys since protocol 2.13) and **Pearl** (an XMSS signature opcode in P2MR scripts since its April 2026 launch) are the scanned chains with PQ signatures activated on mainnet. Bitcoin Cash users can already opt into hash-based Quantumroot vaults in script. The **Cosmos stack** has shipped ML-DSA for accounts and consensus keys; whether the Hub has enabled them was not verified. A chain with several clients takes its weakest client's score; for Ethereum that is Lighthouse, where validator BLS keys live. Tokens score as their weakest host chain.
 
 ### Selected findings
 
@@ -166,7 +172,7 @@ pqcouncil inventory /tmp/bitcoin --skip-vendored --fail-on-shor     # CI gate
 ANTHROPIC_API_KEY=... pqcouncil inventory /tmp/bitcoin --llm        # call-site purposes
 
 # the whole registry (clones every covered client)
-pqcouncil batch registry/coingecko-top100.yaml --workdir .pqc-cache --out reports
+pqcouncil batch registry/coingecko-top100.yaml --workdir .pqc-cache --out reports --jobs 4
 pqcouncil batch registry/coingecko-top100.yaml --only SOL,XRP
 
 # the dashboard (static site in ./site, built from the batch output)
@@ -183,7 +189,7 @@ pqcouncil profiles
 | Workflow | When | What |
 |---|---|---|
 | `ci.yml` | every push and PR | tests on Python 3.10/3.12/3.13, plus a real Bitcoin Core scan through `batch` |
-| `batch.yml` | weekly and on demand | full top-100 run; reports uploaded as an artifact; dashboard built and deployed to GitHub Pages (enable once: Settings → Pages → Source: GitHub Actions) |
+| `batch.yml` | weekly and on demand | full top-100 run (parallel clones and scans); reports uploaded as an artifact; dashboard built and deployed to GitHub Pages (enable once: Settings → Pages → Source: GitHub Actions) |
 | `registry.yml` | weekly and on demand | refreshes ranks from CoinGecko and opens a PR; new assets arrive as `kind: unknown` for human review |
 
 ## Adding a chain
@@ -245,7 +251,8 @@ Coverage milestones are listed in [`docs/top100-plan.md`](docs/top100-plan.md):
 | M2 | Ethereum consensus client (Lighthouse), Cardano (multi-repository), Issuer Contract agent with 8 token reviews | ✅ |
 | M3 | 18 more L1s (Zcash, Monero, Stellar, NEAR, Avalanche, TON, Sui, Hedera, Polkadot SDK, Cosmos Hub, ICP, Kaspa, Algorand, Filecoin, Stacks, ETC, XDC, Polygon PoS, Bittensor) and the first L2 profile (Arbitrum Nitro) | ✅ |
 | M4 | Dashboard for business readers: overview by migration stage, plain-language page per asset, portfolio report with PDF export, weekly deploy to GitHub Pages | ✅ |
-| M5 | Disclosure checklist for exchange tokens, RWAs and closed-source chains; more issuer reviews (USDT, USDe, AAVE, ...); remaining app chains (Cronos, Injective, Mantle, Lighter, BCH) | next |
+| M5 | Bitcoin Cash, Cronos, Mantle, Beldex, Midnight, Pearl, OP Stack as host (Base, OP Mainnet); host chains for 23 more tokens, RWAs and exchange tokens; parallel batch; pinned dependency commits | ✅ |
+| M6 | Migration playbook (what other chains shipped, matched to each chain's problems); disclosure checklist for exchange tokens, RWAs and closed-source chains; more issuer reviews | next |
 
 Agents beyond the inventory:
 

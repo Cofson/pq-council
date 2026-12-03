@@ -20,7 +20,7 @@ import yaml
 
 from pqcouncil.agents import contracts as contract_agent
 from pqcouncil.agents.inventory import git_revision, run_inventory
-from pqcouncil.catalog import Profile, load_primitives, load_profiles
+from pqcouncil.catalog import Profile, load_primitives, load_profiles, split_ref
 from pqcouncil.models import Inventory
 from pqcouncil.report.markdown import render
 from pqcouncil.scoring import Score, readiness
@@ -34,6 +34,29 @@ HOST_PROFILES = {
     "tron": ("java-tron",),
     "bnb": ("bsc",),
     "xrpl": ("rippled",),
+    "arbitrum": ("nitro",),
+    "polygon": ("polygon-pos",),
+    "avalanche": ("avalanchego",),
+    "stellar": ("stellar-core",),
+    "near": ("nearcore",),
+    "sui": ("sui",),
+    "xdc": ("xdposchain",),
+    "mantle": ("mantle",),
+    # OP Stack chains run the same software; each has its own keys and admins.
+    "optimism": ("op-stack",),
+    "base": ("op-stack",),
+}
+# Display names, and the top-100 coin whose page describes the host (if any).
+HOST_NAMES = {
+    "bitcoin": "Bitcoin", "ethereum": "Ethereum", "solana": "Solana", "tron": "TRON", "bnb": "BNB Chain",
+    "xrpl": "XRP Ledger", "arbitrum": "Arbitrum", "polygon": "Polygon PoS", "avalanche": "Avalanche",
+    "stellar": "Stellar", "near": "NEAR", "sui": "Sui", "xdc": "XDC Network", "mantle": "Mantle",
+    "optimism": "OP Mainnet", "base": "Base",
+}
+HOST_COINS = {
+    "bitcoin": "BTC", "ethereum": "ETH", "solana": "SOL", "tron": "TRX", "bnb": "BNB", "xrpl": "XRP",
+    "arbitrum": "ARB", "polygon": "POL", "avalanche": "AVAX", "stellar": "XLM", "near": "NEAR", "sui": "SUI",
+    "xdc": "XDC", "mantle": "MNT",
 }
 CHAIN_KINDS = {"client", "fork", "l2"}
 HOSTED_KINDS = {"token", "rwa", "custodial"}
@@ -68,7 +91,15 @@ def _clone(repo: str, dest: Path) -> None:
     if (dest / ".git").exists():
         return
     dest.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["git", "clone", "--quiet", "--depth", "1", repo, str(dest)], check=True)
+    url, commit = split_ref(repo)
+    if not commit:
+        subprocess.run(["git", "clone", "--quiet", "--depth", "1", url, str(dest)], check=True)
+        return
+    # A pinned commit: fetch just that commit (needs the full hash on GitHub).
+    for args in (["init", "--quiet", str(dest)], ["-C", str(dest), "remote", "add", "origin", url],
+                 ["-C", str(dest), "fetch", "--quiet", "--depth", "1", "origin", commit],
+                 ["-C", str(dest), "checkout", "--quiet", "FETCH_HEAD"]):
+        subprocess.run(["git", *args], check=True)
 
 
 def _shor_files(inv: Inventory) -> int:
@@ -81,41 +112,97 @@ def _shor_files(inv: Inventory) -> int:
     )
 
 
+def _inventory_job(dest: str, profile, primitives) -> Inventory:
+    # Top-level so a process pool can pickle it.
+    return run_inventory(Path(dest), profile=profile, primitives=primitives)
+
+
 class Runner:
-    def __init__(self, workdir: Path, out: Path, *, clone: bool = True, log=print):
+    def __init__(self, workdir: Path, out: Path, *, clone: bool = True, log=print, jobs: int = 1):
         self.workdir = workdir
         self.out = out
         self.clone = clone
         self.log = log
+        self.jobs = max(1, jobs)
         self.profiles = {p.id: p for p in load_profiles()}
         self.primitives = load_primitives()
         self._cache: dict[str, ScanResult | None] = {}
+
+    # -- fetching and scanning ------------------------------------------------
+
+    def _checkouts(self, profile_id: str) -> list[tuple[str, Path]]:
+        profile = self.profiles[profile_id]
+        dest = self.workdir / profile_id
+        if profile.repos:
+            return [(url, dest / name) for name, url in profile.repos]
+        return [(profile.repo, dest)] if profile.repo else []
+
+    def _fetch(self, profile_id: str) -> bool:
+        try:
+            if self.clone:
+                for url, dest in self._checkouts(profile_id):
+                    _clone(url, dest)
+            return True
+        except subprocess.CalledProcessError as exc:
+            self.log(f"skip {profile_id}: clone failed ({exc})")
+            return False
+
+    def _finish(self, profile_id: str, inv: Inventory | None) -> ScanResult | None:
+        result = None
+        if inv is not None:
+            profile = self.profiles[profile_id]
+            result = ScanResult(profile, inv, readiness(inv, profile))
+            self._write_chain_report(result)
+        self._cache[profile_id] = result
+        return result
 
     def scan(self, profile_id: str) -> ScanResult | None:
         if profile_id in self._cache:
             return self._cache[profile_id]
         profile = self.profiles.get(profile_id)
-        result = None
-        if profile and (profile.repo or profile.repos):
+        inv = None
+        if profile and (profile.repo or profile.repos) and self._fetch(profile_id):
             dest = self.workdir / profile_id
-            try:
-                if self.clone:
-                    if profile.repos:
-                        for name, url in profile.repos:
-                            _clone(url, dest / name)
-                    else:
-                        _clone(profile.repo, dest)
-                if dest.exists():
-                    self.log(f"scanning {profile_id} ...")
-                    inv = run_inventory(dest, profile=profile, primitives=self.primitives)
-                    result = ScanResult(profile, inv, readiness(inv, profile))
-                    self._write_chain_report(result)
-                else:
-                    self.log(f"skip {profile_id}: no checkout at {dest}")
-            except subprocess.CalledProcessError as exc:
-                self.log(f"skip {profile_id}: clone failed ({exc})")
-        self._cache[profile_id] = result
-        return result
+            if dest.exists():
+                self.log(f"scanning {profile_id} ...")
+                inv = run_inventory(dest, profile=profile, primitives=self.primitives)
+            else:
+                self.log(f"skip {profile_id}: no checkout at {dest}")
+        return self._finish(profile_id, inv) if profile else self._cache.setdefault(profile_id, None)
+
+    def needed_profiles(self, registry: dict, only: set[str] | None = None) -> list[str]:
+        ids: list[str] = []
+        for coin in registry["coins"]:
+            if only and coin["symbol"] not in only:
+                continue
+            if coin["kind"] in CHAIN_KINDS:
+                ids += coin.get("profiles") or ([coin["profile"]] if coin.get("profile") else [])
+            elif coin["kind"] in HOSTED_KINDS:
+                for host in coin.get("hosts") or []:
+                    ids += HOST_PROFILES.get(host, ())
+        return [p for p in dict.fromkeys(ids) if p in self.profiles]
+
+    def prefetch(self, profile_ids: list[str]) -> None:
+        """Clone in parallel threads, then scan in parallel processes. Fills the cache."""
+        todo = [p for p in profile_ids if p not in self._cache and self._checkouts(p)]
+        if self.jobs == 1 or len(todo) < 2:
+            return
+        from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
+
+        with ThreadPoolExecutor(self.jobs * 2) as pool:
+            ok = dict(zip(todo, pool.map(self._fetch, todo)))
+        ready = [p for p in todo if ok[p] and (self.workdir / p).exists()]
+        for p in todo:
+            if p not in ready:
+                self.log(f"skip {p}: no checkout")
+                self._cache[p] = None
+        with ProcessPoolExecutor(self.jobs) as pool:
+            futs = {pool.submit(_inventory_job, str(self.workdir / p), self.profiles[p], self.primitives): p
+                    for p in ready}
+            for fut in as_completed(futs):
+                p = futs[fut]
+                self.log(f"scanned {p}")
+                self._finish(p, fut.result())
 
     def scan_issuer(self, coin: dict) -> dict | None:
         spec = coin.get("contracts")
@@ -167,11 +254,12 @@ class Runner:
             render(r.inventory, self.primitives, r.profile, score=r.score), encoding="utf-8"
         )
         payload = r.inventory.to_dict()
-        payload["target"] = r.profile.repo  # do not leak local paths
+        payload["target"] = split_ref(r.profile.repo)[0]  # do not leak local paths
         payload["readiness"] = {"score": r.score.value, "grade": r.score.grade, "breakdown": r.score.breakdown}
         (chains / f"{r.profile.id}.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
     def run(self, registry: dict, only: set[str] | None = None) -> list[CoinRow]:
+        self.prefetch(self.needed_profiles(registry, only))
         rows = []
         for coin in registry["coins"]:
             sym = coin["symbol"]

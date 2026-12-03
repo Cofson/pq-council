@@ -65,3 +65,15 @@ def test_site_escapes_registry_text(tmp_path, monkeypatch):
 def test_every_builtin_profile_has_a_briefing():
     for p in load_profiles():
         assert p.headline and p.plan_note, p.id
+
+
+def test_hosts_without_a_coin_link_to_the_chain_report(tmp_path, monkeypatch):
+    out = _build(tmp_path, monkeypatch)
+    html = (out / "asset-tok.html").read_text()
+    assert "reports/chains/minichain.md" in html and "Plan announced" in html
+
+
+def test_hosts_with_a_coin_link_to_its_page(tmp_path, monkeypatch):
+    monkeypatch.setitem(batch_mod.HOST_COINS, "minichain", "MINI")
+    out = _build(tmp_path, monkeypatch)
+    assert 'href="asset-mini.html"' in (out / "asset-tok.html").read_text()

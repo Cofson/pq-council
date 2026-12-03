@@ -1,0 +1,68 @@
+# Project profile for Cronos EVM (github.com/crypto-org-chain/cronos), an
+# EVM chain on the Cosmos SDK built by Crypto.com. It runs Crypto.com's forks of
+# the Cosmos SDK (v0.54 line), CometBFT (v0.39 line) and Ethermint, scanned at
+# the commits Cronos pins. Inherits the cosmos-hub profile; the pinned fork
+# versions predate the ML-DSA key types of SDK v0.55 / CometBFT v0.40, although
+# the forks' default branches have since merged them.
+
+extends: cosmos-hub
+project: Cronos EVM (cronos, ethermint, Cosmos SDK and CometBFT forks)
+chain: cronos
+repos:
+  cronos: https://github.com/crypto-org-chain/cronos
+  # Dependency forks pinned to the commits cronos' go.mod replaces them with
+  # (as of the scan); their default branches are ahead and already carry ML-DSA.
+  ethermint: https://github.com/crypto-org-chain/ethermint@cdb246e9a1d2c83a054d3989c8c7c57ed6763009
+  cosmos-sdk: https://github.com/crypto-org-chain/cosmos-sdk@23eef471a53c239ca8c24fc04954a6750cb40cfb
+  cometbft: https://github.com/crypto-org-chain/cometbft@14b7b93046e302364e62ab0f9031a1b8bc27acff
+detect:
+  - cronos/x/cronos
+  - ethermint/x/evm
+
+components:
+  - id: account-signatures
+    name: Account signatures (eth_secp256k1 via Ethermint, Cosmos secp256k1)
+    globs: ["ethermint/crypto/*", "ethermint/ante/*", "ethermint/x/evm/*", "ethermint/types/*",
+            "cosmos-sdk/x/auth/*", "cosmos-sdk/crypto/*", "cosmos-sdk/x/bank/*", "cronos/app/*", "cronos/x/*"]
+    impact: >-
+      Users sign Ethereum-style transactions with eth_secp256k1 keys; an
+      account's key is on-chain after its first transaction. The SDK fork
+      Cronos runs predates the optional ML-DSA account keys of SDK v0.55.
+    migration: >-
+      Upgrade to a Cosmos SDK release with ML-DSA keys and add a PQ path for
+      Ethereum-style transactions (account abstraction or a new key type).
+      No Cronos plan found.
+    user_actions:
+      - Keep long-term holdings in an address that has never sent a transaction.
+
+  - id: consensus-keys
+    name: CometBFT consensus votes (Ed25519)
+    impact: >-
+      Validators sign votes with Ed25519. Cronos runs a CometBFT v0.39 fork,
+      before ML-DSA consensus keys were added.
+    migration: Upgrade to CometBFT v0.40+ and rotate validators to ML-DSA keys.
+    user_actions: []
+
+  - id: crypto-libs
+    migration: >-
+      ML-DSA-65 exists on the default branches of Crypto.com's SDK and
+      CometBFT forks but not in the versions Cronos pins; a Cronos upgrade
+      would bring it in.
+
+  - id: evm-precompiles
+    name: EVM precompiles and bridge modules (ecrecover, BN254, IBC transfer)
+    layer: consensus
+    globs: ["ethermint/x/evm/*", "cronos/x/cronos/*", "cronos/contracts/*"]
+    impact: >-
+      Contracts verify secp256k1 signatures and pairing-based proofs through
+      precompiles, and bridged assets (IBC, Crypto.com bridges) rely on
+      signatures the same attacker could forge.
+    migration: PQ precompiles, following Ethereum's roadmap.
+    user_actions: []
+
+migration_plan:
+  status: none   # no Cronos-specific post-quantum plan found
+
+briefing:
+  headline: Cronos accounts use Ethereum-style secp256k1 keys and its validators sign with Ed25519, on SDK and CometBFT versions without the new ML-DSA option.
+  plan: No public post-quantum plan found; Crypto.com's SDK and CometBFT forks already carry ML-DSA on their main branches, but the versions Cronos runs do not.
