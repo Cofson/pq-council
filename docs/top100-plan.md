@@ -23,6 +23,10 @@ Hosts are filled in for 30 of the 42 tokens so far, and all 30 live on just five
 ### Phase 0: done
 - Crypto Inventory agent, `bitcoin-core` and `go-ethereum` profiles.
 
+### Status after M1 (v0.2)
+- Done: profile inheritance, batch runner, readiness score, and profiles for Agave, rippled, java-tron, BSC, Dogecoin and Litecoin. 42 of 99 assets are covered: 8 directly and 34 through their host chain.
+- Not done: automatic refresh of the registry from the CoinGecko API (only the scan runs weekly), and Bitcoin Cash (Bitcoin Cash Node is hosted on GitLab).
+
 ### Phase 1: engine changes (needed before scaling)
 1. **Profile inheritance** (`extends: bitcoin-core`) for DOGE, LTC and BCH; geth forks (BNB, ETC, XDC); Cosmos SDK chains (ATOM, INJ, CRO); Substrate (DOT, TAO); Stellar (PI); and Monero (BDX).
 2. **Batch runner:** `pqcouncil batch registry/coingecko-top100.yaml` clones each repo at a pinned commit, scans it and writes one report per project plus an index.

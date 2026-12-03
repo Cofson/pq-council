@@ -1,0 +1,37 @@
+# Project profile for Dogecoin Core (github.com/dogecoin/dogecoin), a fork of
+# an older Bitcoin Core (no SegWit-era Taproot, no BIP324, no MuSig2, no
+# silent payments). Inherits the bitcoin-core profile.
+
+extends: bitcoin-core
+project: Dogecoin Core
+repo: https://github.com/dogecoin/dogecoin
+chain: dogecoin
+detect:
+  - src/dogecoin.cpp
+  - src/script/interpreter.cpp
+
+remove_components: [p2p-encryption, silent-payments, utxo-set-hash]
+
+components:
+  - id: script-signature-verification
+    name: Script signature verification (OP_CHECKSIG, ECDSA only)
+    impact: >-
+      Coins are spent with ECDSA over secp256k1. P2PK outputs reveal the key
+      at creation; P2PKH outputs reveal it at first spend, so address reuse
+      leaves remaining coins exposed. Dogecoin has no Taproot, so key-path
+      exposure from Taproot does not apply.
+    migration: >-
+      Needs a soft or hard fork adding a PQ output type and signature check,
+      then users must move coins. No Dogecoin-specific proposal was found;
+      Bitcoin's BIP-360/361 drafts are the nearest reference.
+
+  - id: pow
+    name: Scrypt proof of work (AuxPoW merged mining)
+    layer: node-integrity
+    globs: ["src/crypto/scrypt*", "src/auxpow*", "src/pow*"]
+    impact: Scrypt and SHA-256 are hash-based; Grover gives at most a quadratic mining speed-up.
+    migration: No change required.
+    user_actions: []
+
+migration_plan:
+  status: none

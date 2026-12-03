@@ -1,0 +1,105 @@
+# Project profile for java-tron (github.com/tronprotocol/java-tron), the TRON
+# full node. Host chain for a large share of USDT.
+
+project: java-tron (TRON)
+repo: https://github.com/tronprotocol/java-tron
+chain: tron
+detect:
+  - crypto/src/main/java/org/tron/common/crypto/ECKey.java
+  - actuator/src/main/java/org/tron/core/vm/PrecompiledContracts.java
+
+components:
+  - id: tx-signatures
+    name: Transaction signatures and account permissions
+    layer: consensus
+    globs: ["chainbase/src/main/java/org/tron/core/capsule/*", "chainbase/src/main/java/org/tron/core/store/*",
+            "framework/src/main/java/org/tron/core/db/*", "actuator/src/main/java/org/tron/core/actuator/*",
+            "chainbase/src/main/java/org/tron/common/utils/*"]
+    impact: >-
+      Transactions are signed with ECDSA over secp256k1 (SM2 is supported as
+      an alternative engine). TRON addresses derive from a hash of the public
+      key, so a key is exposed from its first signed transaction. Owner and
+      active permissions (multisig) inherit the weakness of each key.
+    migration: >-
+      TRON has announced NIST-standard PQ signatures and reports them live on
+      the Nile testnet; they are not in the java-tron main branch scanned
+      here. Account permission updates give an in-protocol way to move
+      control to new keys.
+    user_actions:
+      - Use account permissions (multisig, separate owner key kept offline) and rotate to PQ keys when mainnet support ships.
+
+  - id: block-production
+    name: Block production and PBFT (Super Representatives)
+    layer: consensus
+    globs: ["consensus/*", "framework/src/main/java/org/tron/core/consensus/*"]
+    impact: >-
+      The 27 Super Representatives sign blocks and PBFT messages with
+      secp256k1 keys. A forged SR signature lets an attacker produce blocks or
+      PBFT votes in that SR's name.
+    migration: PQ witness keys, coordinated across the SR set.
+    user_actions: []
+
+  - id: tvm-precompiles
+    name: TVM precompiles (ecrecover, BN128, multi-sign validation, shielded proofs)
+    layer: consensus
+    globs: ["actuator/src/main/java/org/tron/core/vm/*", "common/src/main/java/org/tron/core/vm/*"]
+    impact: >-
+      Smart contracts, including token contracts, use ecrecover,
+      ValidateMultiSign and BatchValidateSign (secp256k1), BN128 pairings for
+      ZK verifiers, and shielded-TRC20 proof verification. They inherit the
+      precompiles' weaknesses.
+    migration: PQ verification precompiles; contracts must upgrade their verifiers.
+    user_actions:
+      - Check whether token contracts you rely on (for example stablecoins) can migrate admin and minter keys to PQ.
+
+  - id: shielded
+    name: Shielded transactions (Sapling-style zk-SNARKs)
+    layer: wallet
+    globs: ["chainbase/src/main/java/org/tron/common/zksnark/*", "crypto/src/main/java/org/tron/common/crypto/zksnark/*",
+            "framework/src/main/java/org/tron/core/zen/*"]
+    impact: >-
+      Shielded TRC-20 transfers use Groth16 over BLS12-381 with Jubjub keys.
+      Shor breaks soundness (forged shielded value) and privacy of recorded
+      history.
+    migration: STARK/FRI-based shielded protocol or retirement of the shielded pool.
+    user_actions:
+      - Do not rely on shielded transfers for long-term privacy.
+
+  - id: p2p
+    name: P2P network and relay
+    layer: p2p-transport
+    globs: ["framework/src/main/java/org/tron/core/net/*", "framework/src/main/java/org/tron/common/backup/*"]
+    impact: Node identities and relay messages are signed with secp256k1; forged identities enable eclipse attacks.
+    migration: PQ node identities; hybrid key exchange for any encrypted channels.
+    user_actions: []
+
+  - id: keys-wallet-apis
+    name: Keystore, wallet APIs and tools
+    layer: wallet
+    globs: ["crypto/src/main/java/org/tron/keystore/*", "framework/src/main/java/org/tron/core/services/*",
+            "framework/src/main/java/org/tron/core/Wallet.java", "plugins/*"]
+    impact: Key generation and server-side helpers are secp256k1/SM2 based.
+    migration: PQ key types once the protocol supports them.
+    user_actions: []
+
+  - id: crypto-lib
+    name: Crypto library (ECKey, SM2, hashing)
+    layer: core-crypto
+    globs: ["crypto/src/main/java/org/tron/common/crypto/*"]
+    impact: Implementations behind the components above.
+    migration: Add an audited PQ signature implementation behind SignInterface.
+    user_actions: []
+
+mitigations:
+  - id: hash-hidden-keys
+    description: Addresses are derived from a hash of the public key, hiding it until the first signed transaction
+    points: 5
+  - id: account-permissions
+    description: Owner/active permissions allow rotating keys and requiring multiple signatures without changing address
+    points: 5
+
+migration_plan:
+  # Announced Apr 2026; PQ signatures reported live on Nile testnet (Oct 2026).
+  # Not present in the java-tron main branch at the scanned commit.
+  status: proposal
+  url: https://www.theblock.co/post/397572/justin-sun-says-tron-launching-post-quantum-upgrade-plan

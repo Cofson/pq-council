@@ -13,6 +13,15 @@ detect:
   - src/bitcoind.cpp
   - src/secp256k1/include/secp256k1.h
 
+mitigations:
+  - id: hash-hidden-keys
+    description: P2PKH/P2WPKH/P2SH outputs hide the public key behind a hash until first spend
+    points: 5
+
+migration_plan:
+  status: proposal   # BIP-360 (P2MR) and BIP-361 are drafts in bitcoin/bips
+  url: https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki
+
 components:
   - id: script-signature-verification
     name: Script signature verification (OP_CHECKSIG, Taproot)
@@ -24,10 +33,11 @@ components:
       the key on-chain at creation; P2PKH/P2WPKH reveal it at first spend, so
       address reuse leaves remaining coins exposed.
     migration: >-
-      Needs a soft fork adding a post-quantum output type and signature opcode
-      (see BIP-360 discussion), then users must move coins. Hash-based
-      signatures (SLH-DSA / Winternitz-style) are the conservative choice;
-      lattice schemes are smaller but carry the 2026 structured-lattice caveat.
+      BIP-360 (Pay-to-Merkle-Root, draft) proposes a Taproot-like output with
+      no key path, protecting coins against long-exposure attacks; real
+      post-quantum signatures are left to a later proposal. BIP-361 (draft)
+      proposes a migration window and a sunset of legacy signatures. Both
+      need soft forks, and users must move their coins.
     user_actions:
       - Do not reuse addresses; spend from an address once, change goes to a fresh one.
       - Prefer coins on P2WPKH/P2PKH outputs that have never been spent from.

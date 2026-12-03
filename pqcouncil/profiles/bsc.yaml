@@ -1,0 +1,44 @@
+# Project profile for BNB Smart Chain (github.com/bnb-chain/bsc), a
+# go-ethereum fork with Parlia proof-of-staked-authority consensus and BLS
+# fast-finality votes. Inherits the go-ethereum profile.
+
+extends: go-ethereum
+project: BNB Smart Chain (bsc)
+repo: https://github.com/bnb-chain/bsc
+chain: bsc
+detect:
+  - consensus/parlia/parlia.go
+  - core/vote/vote_signer.go
+
+components:
+  - id: parlia
+    name: Parlia block sealing (validator secp256k1 signatures)
+    layer: consensus
+    globs: ["consensus/parlia/*"]
+    impact: >-
+      A small validator set seals blocks with secp256k1 signatures. Forging a
+      validator's signature lets an attacker produce blocks in its slots.
+    migration: PQ sealing keys for validators, coordinated through the system staking contracts.
+    user_actions: []
+
+  - id: fast-finality-votes
+    name: Fast finality votes (BLS)
+    layer: consensus
+    globs: ["core/vote/*"]
+    impact: >-
+      Validators sign finality votes with BLS keys and votes are aggregated.
+      Forged votes could finalise conflicting blocks.
+    migration: Hash-based aggregate signatures or a PQ threshold scheme for votes.
+    user_actions: []
+
+  - id: evm-precompiles
+    name: EVM precompiles (go-ethereum set plus BSC light-client and cross-chain precompiles)
+    layer: consensus
+    globs: ["core/vm/contracts.go", "core/vm/contracts_*.go", "core/vm/lightclient/*"]
+
+  - id: beacon-light-client
+    name: Beacon light client (inherited; unused on BSC mainnet)
+    layer: consensus
+
+migration_plan:
+  status: none

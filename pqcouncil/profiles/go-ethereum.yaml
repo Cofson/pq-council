@@ -11,6 +11,20 @@ detect:
   - crypto/kzg4844/kzg4844.go
   - p2p/rlpx/rlpx.go
 
+mitigations:
+  - id: hash-hidden-keys
+    description: An EOA that has never sent a transaction exposes only the Keccak hash of its key
+    points: 5
+  - id: account-abstraction
+    description: EIP-7702 / ERC-4337 smart accounts can switch signature verification without a protocol-wide migration
+    points: 5
+
+migration_plan:
+  # EF Post-Quantum team roadmap (pq.ethereum.org); native AA (EIP-8141) marked must-ship
+  # for Hegota; full PQ resistance targeted at a later fork (L*), around 2029.
+  status: proposal
+  url: https://pq.ethereum.org/
+
 components:
   - id: tx-signatures
     name: Transaction and EIP-7702 authorization signatures

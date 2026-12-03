@@ -114,3 +114,79 @@ def test_go_ethereum_patterns():
     # crypto/ecdsa is used for secp256k1 keys in Go clients; must not be tagged as a NIST curve
     assert not prims["nist-ecc"].match('import "crypto/ecdsa"')
     assert any(p.id == "go-ethereum" for p in load_profiles())
+
+
+# ---------------------------------------------------------------- M1: inheritance, scoring, batch
+import pytest  # noqa: E402
+
+from pqcouncil import batch as batch_mod  # noqa: E402
+from pqcouncil.catalog import _resolve  # noqa: E402
+from pqcouncil.scoring import readiness  # noqa: E402
+
+
+def _profiles():
+    return {p.id: p for p in load_profiles()}
+
+
+def test_inheritance_merges_and_removes_components():
+    ps = _profiles()
+    bsc = {c.id for c in ps["bsc"].components}
+    assert {"parlia", "fast-finality-votes", "tx-signatures", "p2p-devp2p"} <= bsc
+    doge = {c.id for c in ps["dogecoin"].components}
+    assert "script-signature-verification" in doge and "p2p-encryption" not in doge
+    # overridden fields win, untouched fields are inherited
+    sig = next(c for c in ps["dogecoin"].components if c.id == "script-signature-verification")
+    assert "ECDSA only" in sig.name and sig.layer == "consensus" and sig.globs
+
+
+def test_forks_do_not_inherit_parent_governance():
+    ps = _profiles()
+    assert ps["bitcoin-core"].migration_plan_status == "proposal"
+    assert ps["litecoin"].migration_plan_status == "none"
+    assert ps["dogecoin"].migration_plan_status == "none"
+
+
+def test_specific_profiles_are_detected_before_parents():
+    order = [p.id for p in load_profiles()]
+    assert order.index("bsc") < order.index("go-ethereum")
+    assert order.index("litecoin") < order.index("bitcoin-core")
+
+
+def test_inheritance_cycle_is_rejected():
+    raw = {"a": {"project": "A", "extends": "b"}, "b": {"project": "B", "extends": "a"}}
+    with pytest.raises(ValueError, match="cycle"):
+        _resolve("a", raw)
+
+
+def test_readiness_breakdown_adds_up():
+    inv = run_inventory(ROOT, profile=PROFILE)
+    score = readiness(inv, PROFILE)
+    labels = dict(score.breakdown)
+    assert labels["Shor-broken crypto in consensus"] == -45
+    assert labels["post-quantum primitives present in production code"] == 10
+    assert "Shor-broken crypto in p2p-transport" not in labels  # transport is reported, not scored
+    assert score.value == max(0, min(100, sum(labels.values())))
+
+
+def test_batch_runner_scans_clients_and_hosted_assets(tmp_path, monkeypatch):
+    work = tmp_path / "work"
+    work.mkdir()
+    (work / "minichain").symlink_to(ROOT.resolve(), target_is_directory=True)
+    monkeypatch.setitem(batch_mod.HOST_PROFILES, "minichain", "minichain")
+    runner = batch_mod.Runner(work, tmp_path / "out", clone=False, log=lambda m: None)
+    runner.profiles["minichain"] = PROFILE
+    registry = {
+        "snapshot": "test",
+        "coins": [
+            {"rank": 1, "symbol": "MINI", "name": "MiniChain", "kind": "client", "profile": "minichain"},
+            {"rank": 2, "symbol": "TOK", "name": "Token", "kind": "token", "hosts": ["minichain"]},
+            {"rank": 3, "symbol": "NEW", "name": "Unknown", "kind": "client", "verify": True},
+        ],
+    }
+    rows = runner.run(registry)
+    assert [r.coverage for r in rows] == ["client", "host", "none"]
+    assert rows[0].score == rows[1].score
+    batch_mod.write_index(rows, tmp_path / "out", "test")
+    index = (tmp_path / "out" / "index.md").read_text()
+    assert "MINI (MiniChain)" in index and "classification to verify" in index
+    assert (tmp_path / "out" / "chains" / f"{PROFILE.id}.md").exists()

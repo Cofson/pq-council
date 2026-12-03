@@ -1,0 +1,105 @@
+# Project profile for rippled (github.com/XRPLF/rippled), the XRP Ledger
+# server. Accounts can use secp256k1 (default) or Ed25519 keys.
+
+project: rippled (XRP Ledger)
+repo: https://github.com/XRPLF/rippled
+chain: xrpl
+detect:
+  - src/libxrpl/protocol/SecretKey.cpp
+  - src/xrpld/app/consensus/RCLConsensus.cpp
+
+components:
+  - id: tx-signatures
+    name: Transaction signatures, multi-signing and regular keys
+    layer: consensus
+    globs: ["src/libxrpl/protocol/*", "include/xrpl/protocol/*", "src/libxrpl/tx/*", "include/xrpl/tx/*",
+            "include/xrpl/protocol_autogen/*"]
+    impact: >-
+      Transactions are signed with secp256k1 ECDSA or Ed25519. An account's
+      address is a hash of its public key, so the key is hidden until the
+      account first signs; after that a Shor-capable attacker could sign for it.
+      Multi-signing (SignerList) inherits the weakness of each signer's key.
+    migration: >-
+      Ripple's roadmap targets native PQ signatures via an amendment by 2028,
+      with hybrid testing on Devnet first; an XRPL Foundation draft
+      "Quantum" amendment uses ML-DSA-44. Regular-key rotation and
+      master-key disabling give an in-protocol path to move control to new
+      keys once a PQ key type exists.
+    user_actions:
+      - Use an account that has never signed for cold storage, or rotate to a fresh regular key and disable the master key once PQ keys are available.
+      - Watch for the PQ amendment and Ripple's documented emergency (Q-Day) migration path.
+
+  - id: confidential-mpt
+    name: Confidential multi-purpose tokens (ElGamal + Pedersen proofs)
+    layer: wallet
+    globs: ["src/libxrpl/protocol/ConfidentialTransfer*", "src/libxrpl/tx/transactors/token/Confidential*",
+            "include/xrpl/protocol/ConfidentialTransfer*"]
+    impact: >-
+      The ConfidentialTransfer amendment (supported, not enabled by default)
+      hides MPT balances with ElGamal encryption and Pedersen-based proofs.
+      A Shor-capable attacker could decrypt recorded balances and forge
+      proofs, creating hidden token supply.
+    migration: PQ confidential-transfer construction (research); issuers can keep clawback and freeze as a fallback.
+    user_actions:
+      - Treat confidential MPT balances as temporarily private.
+
+  - id: consensus-validations
+    name: Consensus proposals, validations and amendment/fee votes
+    layer: consensus
+    globs: ["src/xrpld/app/consensus/*", "src/xrpld/app/misc/*", "src/libxrpl/consensus/*", "include/xrpl/consensus/*",
+            "src/xrpld/app/ledger/*"]
+    impact: >-
+      Validators sign proposals and validations with their keys. Forged
+      validations from trusted UNL members could split or stall the network,
+      and forged amendment votes could change protocol rules.
+    migration: PQ validator keys through manifests, then PQ-signed validations; signature size affects consensus bandwidth.
+    user_actions: []
+
+  - id: unl-manifests
+    name: Validator manifests and UNL publisher lists
+    layer: consensus
+    globs: ["src/libxrpl/server/Manifest.cpp", "src/xrpld/app/misc/detail/ValidatorList.cpp", "src/xrpld/app/misc/ValidatorList*",
+            "src/xrpld/app/misc/detail/ValidatorSite*", "include/xrpl/server/Manifest*"]
+    impact: >-
+      Manifests bind validators' master keys to signing keys, and UNL
+      publishers sign the lists of trusted validators. A forged publisher
+      signature could install an attacker-chosen UNL on nodes that trust it.
+    migration: PQ master keys for validators and UNL publishers; manifests already support key rotation.
+    user_actions: []
+
+  - id: overlay
+    name: Peer overlay (TLS + node-key session signatures)
+    layer: p2p-transport
+    globs: ["src/xrpld/overlay/*", "src/xrpld/peerfinder/*", "src/libxrpl/net/*", "src/libxrpl/server/*"]
+    impact: >-
+      Peers authenticate the TLS session by signing it with their secp256k1
+      node key. Forged node identities enable eclipse attacks, and recorded
+      TLS traffic is exposed to harvest-now-decrypt-later.
+    migration: Hybrid ML-KEM TLS key exchange (OpenSSL 3.5+) and PQ node keys.
+    user_actions: []
+
+  - id: rpc-signing
+    name: RPC signing, channel claims and crypto-conditions
+    layer: wallet
+    globs: ["src/xrpld/rpc/*", "src/libxrpl/conditions/*", "include/xrpl/conditions/*"]
+    impact: >-
+      Server-side signing RPCs, payment-channel claim verification and
+      crypto-conditions (escrow) rely on the same elliptic-curve keys.
+      Payment-channel claims are verified with the channel's public key.
+    migration: Follows the PQ key type; channel and condition formats need PQ variants.
+    user_actions:
+      - Avoid long-lived payment channels for large amounts until PQ claims exist.
+
+mitigations:
+  - id: hash-hidden-keys
+    description: Account addresses hide the public key behind a hash until the first signed transaction
+    points: 5
+  - id: key-rotation
+    description: Regular keys and master-key disabling allow moving control to new keys without changing address
+    points: 5
+
+migration_plan:
+  # Ripple roadmap (Apr 2026): hybrid Devnet testing, native PQ amendment by 2028.
+  # XRPL Foundation draft "Quantum" amendment (ML-DSA-44). Not yet in rippled main.
+  status: proposal
+  url: https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/
