@@ -3,7 +3,7 @@
 - **Revision:** `2c0b8c4efc56ed530d5b69fc6d0f23cf79eaf77c`
 - **Profile:** bitcoin-core
 - **Source files scanned:** 2068
-- **Findings:** 384 total, 213 outside tests/benchmarks
+- **Findings:** 392 total, 213 outside tests/benchmarks
 
 ## Summary
 
@@ -11,17 +11,31 @@ Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside
 
 | Status | Primitives | Files | Code hits |
 |---|---|---|---|
-| 🔴 Shor-broken | 8 | 71 | 902 |
+| 🔴 Shor-broken | 8 | 71 | 906 |
 | 🟠 Needs review | 1 | 5 | 23 |
 | 🟡 Grover-weakened | 2 | 16 | 39 |
 | 🟢 Quantum-safe | 5 | 49 | 237 |
 | ⚪ Non-security | 1 | 18 | 54 |
 
+## PQ readiness: 53/100 (grade C)
+
+Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
+
+| Factor | Points |
+|---|---|
+| baseline | 100 |
+| Shor-broken crypto in consensus | -45 |
+| Shor-broken crypto in wallet | -15 |
+| mitigation: P2PKH/P2WPKH/P2SH outputs hide the public key behind a hash until first spend | +5 |
+| migration plan: proposal | +8 |
+
+Migration plan reference: https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki
+
 ## Exposure by protocol component
 
 | Component | Layer | Quantum-vulnerable primitives | Files | Impact | Migration path |
 |---|---|---|---|---|---|
-| **Script signature verification (OP_CHECKSIG, Taproot)** | consensus | BIP340 Schnorr over secp256k1, ECDH over secp256k1 (incl. ElligatorSwift / BIP324), ECDSA over secp256k1, secp256k1 key generation / tweaking (incl. BIP32 derivation) | 6 | Defines who may spend coins. A Shor-capable attacker who sees a public key can forge spends. Exposure depends on output type: P2PK and Taproot reveal the key on-chain at creation; P2PKH/P2WPKH reveal it at first spend, so address reuse leaves remaining coins exposed. | Needs a soft fork adding a post-quantum output type and signature opcode (see BIP-360 discussion), then users must move coins. Hash-based signatures (SLH-DSA / Winternitz-style) are the conservative choice; lattice schemes are smaller but carry the 2026 structured-lattice caveat. |
+| **Script signature verification (OP_CHECKSIG, Taproot)** | consensus | BIP340 Schnorr over secp256k1, ECDH over secp256k1 (incl. ElligatorSwift / BIP324), ECDSA over secp256k1, secp256k1 key generation / tweaking (incl. BIP32 derivation) | 6 | Defines who may spend coins. A Shor-capable attacker who sees a public key can forge spends. Exposure depends on output type: P2PK and Taproot reveal the key on-chain at creation; P2PKH/P2WPKH reveal it at first spend, so address reuse leaves remaining coins exposed. | BIP-360 (Pay-to-Merkle-Root, draft) proposes a Taproot-like output with no key path, protecting coins against long-exposure attacks; real post-quantum signatures are left to a later proposal. BIP-361 (draft) proposes a migration window and a sunset of legacy signatures. Both need soft forks, and users must move their coins. |
 | **Key generation, signing, PSBT/MuSig2 and BIP32 derivation** | wallet | BIP340 Schnorr over secp256k1, ECDH over secp256k1 (incl. ElligatorSwift / BIP324), ECDSA over secp256k1, MuSig2 multisignatures (secp256k1), secp256k1 key generation / tweaking (incl. BIP32 derivation) | 31 | Wallet keys and HD derivation are secp256k1-based. xpubs shared with watch-only services expose every derived public key. | New PQ key types and descriptors; HD derivation for PQ schemes is still research. Wallet must support dual (classical + PQ) keys during migration. |
 | **Wallet file encryption** | wallet | — | 3 | AES-256-CBC with a SHA-512 based KDF. Not affected by Shor. | No change required. |
 | **BIP324 v2 P2P transport encryption** | p2p-transport | ECDH over secp256k1 (incl. ElligatorSwift / BIP324) | 9 | ElligatorSwift ECDH key agreement. A future quantum adversary that records traffic today can decrypt it later (harvest-now-decrypt-later), revealing which node relayed which transaction first. Privacy, not funds. | Hybrid ECDH + ML-KEM handshake, as TLS did with X25519MLKEM768. |
@@ -45,7 +59,7 @@ Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside
 | BIP340 Schnorr over secp256k1 | 🔴 Shor-broken | signature | 21 | 139 | ML-DSA, SLH-DSA, FN-DSA |
 | BIP352 silent payments (ECDH-based addresses) | 🔴 Shor-broken | key-exchange | 4 | 107 | PQ stealth-address constructions (research) |
 | ECDH over secp256k1 (incl. ElligatorSwift / BIP324) | 🔴 Shor-broken | key-exchange | 13 | 84 | ML-KEM (hybrid with ECDH) |
-| ECDSA over secp256k1 | 🔴 Shor-broken | signature | 18 | 72 | ML-DSA, SLH-DSA, FN-DSA |
+| ECDSA over secp256k1 | 🔴 Shor-broken | signature | 18 | 76 | ML-DSA, SLH-DSA, FN-DSA |
 | Ed25519 signatures | 🔴 Shor-broken | signature | 1 | 0 | ML-DSA, SLH-DSA, FN-DSA |
 | NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH | 🔴 Shor-broken | signature | 1 | 0 | ML-DSA, ML-KEM |
 | MuHash3072 (multiplicative set hash) | 🟠 Needs review | utxo-set-hash | 5 | 23 | hash-based incremental set commitments |
@@ -69,12 +83,12 @@ Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside
 
 | Layer | Code hits |
 |---|---|
-| test | 746 |
-| vendored-crypto-library | 401 |
-| wallet | 397 |
-| consensus | 89 |
+| test | 769 |
+| vendored-crypto-library | 403 |
+| wallet | 398 |
+| consensus | 90 |
 | example | 83 |
-| bench | 66 |
+| bench | 67 |
 | p2p-transport | 14 |
 | rpc-api | 1 |
 | other | 0 |
@@ -84,7 +98,7 @@ Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside
 - `src/pubkey.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · consensus · lines 233, 240, 260, 262, 268, 271, 275, 276, 288, 315, 324, 331 …
 - `src/pubkey.h` · BIP340 Schnorr over secp256k1 · consensus · lines 235, 244, 247, 249, 250, 262, 265, 271, 285, 288, 309, 310 …
 - `src/pubkey.cpp` · BIP340 Schnorr over secp256k1 · consensus · lines 195, 197, 200, 214, 223, 230, 236, 241, 246, 257, 265, 273
-- `src/pubkey.cpp` · ECDSA over secp256k1 · consensus · lines 53, 176, 182, 283, 296, 297, 300, 310, 398
+- `src/pubkey.cpp` · ECDSA over secp256k1 · consensus · lines 12, 53, 176, 182, 283, 296, 297, 300, 310, 398
 - `src/script/interpreter.cpp` · ECDSA over secp256k1 · consensus · lines 349, 1173, 1694, 1706, 1724
 - `src/script/interpreter.cpp` · BIP340 Schnorr over secp256k1 · consensus · lines 1700, 1702, 1742, 1922, 1924
 - `src/script/interpreter.h` · ECDSA over secp256k1 · consensus · lines 278, 325, 331, 348, 350
@@ -108,10 +122,10 @@ Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside
 - `src/wallet/rpc/wallet.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 702, 703, 712, 795, 813, 870, 875, 992, 1001, 1036, 1041
 - `src/common/bip352.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 241, 254, 336, 338, 395, 422, 428, 438, 484, 512
 - `src/wallet/wallet.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 3336, 3350, 3370, 3576, 3601, 3639, 3679, 3681, 3703, 3706
+- `src/key.cpp` · ECDSA over secp256k1 · wallet · lines 16, 201, 210, 219, 224, 227, 233, 251, 267
 - `src/script/signingprovider.h` · MuSig2 multisignatures (secp256k1) · wallet · lines 30, 181, 182, 229, 230, 241, 242, 253, 254
 - `src/common/bip352.cpp` · BIP340 Schnorr over secp256k1 · wallet · lines 170, 232, 253, 280, 299, 397, 467, 482
 - `src/common/bip352.h` · BIP352 silent payments (ECDH-based addresses) · wallet · lines 30, 31, 44, 47, 56, 107, 115, 157
-- `src/key.cpp` · ECDSA over secp256k1 · wallet · lines 201, 210, 219, 224, 227, 233, 251, 267
 - `src/key_io.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 246, 248, 259, 267, 269, 283, 285, 302
 - `src/musig.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 26, 53, 74, 76, 141, 168, 193, 281
 - `src/psbt.h` · BIP340 Schnorr over secp256k1 · wallet · lines 308, 310, 311, 798, 834, 948, 950, 1179

@@ -1,0 +1,156 @@
+# Project profile for Agave (github.com/anza-xyz/agave), the main Solana
+# validator client. Firedancer is a second client and is not covered here.
+
+project: Agave (Solana validator)
+repo: https://github.com/anza-xyz/agave
+chain: solana
+detect:
+  - perf/src/sigverify.rs
+  - poh/Cargo.toml
+  - programs/vote/Cargo.toml
+
+components:
+  - id: tx-sigverify
+    name: Transaction signature verification (Ed25519)
+    layer: consensus
+    globs: ["perf/src/sigverify.rs", "core/src/sigverify*", "runtime-transaction/*", "transaction-context/*",
+            "svm/*", "runtime/*"]
+    impact: >-
+      A Solana account address is its Ed25519 public key, so every account's
+      key is public from the moment the address exists, even before it has
+      signed anything. A Shor-capable attacker could sign for any
+      Ed25519-controlled account. Program-derived addresses have no private
+      key, but the authorities that control them usually do.
+    migration: >-
+      Anza and Firedancer have both chosen Falcon as the PQ signature scheme
+      and published initial implementations outside the main client. The
+      Solana Foundation's plan is to adopt it for new wallets and then migrate
+      existing ones when the threat becomes credible. Note the November 2026
+      structured-lattice research when relying on Falcon alone. Until then,
+      optional Winternitz vault programs give hash-based protection; only
+      their upgrade authority stays classical.
+    user_actions:
+      - Keep large holdings under programs that support hash-based signatures, once audited ones exist.
+      - Prefer programs whose upgrade authority is held by a multisig with a documented PQ plan, or is frozen.
+
+  - id: consensus-votes
+    name: Consensus votes and certificates (Alpenglow BLS, vote program)
+    layer: consensus
+    globs: ["votor/*", "votor-messages/*", "votor-transport/*", "bls-cert-verify/*", "bls-sigverify/*",
+            "programs/vote/*", "vote/*", "core/src/consensus*"]
+    impact: >-
+      Alpenglow certificates aggregate validator BLS signatures; legacy
+      TowerBFT votes are Ed25519-signed transactions. Forged votes or
+      certificates could finalise conflicting blocks.
+    migration: >-
+      Hash-based aggregate or threshold signatures for votes; needs a
+      consensus change coordinated across Agave and Firedancer.
+    user_actions: []
+
+  - id: turbine-shreds
+    name: Block propagation (Turbine shreds signed by the leader)
+    layer: consensus
+    globs: ["turbine/*", "ledger/src/shred*", "ledger/src/sigverify_shreds.rs", "shred/*"]
+    impact: >-
+      Shreds carry the leader's Ed25519 signature over a Merkle root. A forged
+      leader signature lets an attacker inject fake shreds during its slots.
+    migration: PQ leader signatures on shred Merkle roots (one signature per batch keeps the cost bounded).
+    user_actions: []
+
+  - id: precompiles-syscalls
+    name: Signature precompiles and curve syscalls (Ed25519, secp256k1, secp256r1, BN254, BLS12-381, Curve25519)
+    layer: consensus
+    globs: ["precompiles/*", "syscalls/*", "programs/bpf_loader/*", "program-runtime/*", "compute-budget*",
+            "feature-set/*", "svm-feature-set/*", "builtins*", "programs/*"]
+    impact: >-
+      On-chain programs verify Ed25519, secp256k1 (Ethereum-style bridges) and
+      secp256r1 (passkeys) signatures through precompiles, and do ZK and
+      pairing maths through BN254, BLS12-381 and Curve25519 syscalls. Programs
+      inherit these weaknesses.
+    migration: >-
+      Add PQ signature and hash-based proof-verification syscalls, then
+      migrate bridges, wallets and ZK programs to them.
+    user_actions:
+      - Check whether the bridges and smart wallets you use depend on secp256k1/secp256r1 verification and have a PQ plan.
+
+  - id: confidential-balances
+    name: Confidential balances (ZK ElGamal proof program)
+    layer: wallet
+    globs: ["programs/zk-elgamal-proof/*", "programs/zk-token-proof*", "zk-token-sdk/*"]
+    impact: >-
+      Confidential transfers encrypt amounts with twisted ElGamal over
+      Ristretto and prove validity with Sigma proofs. Recorded ciphertexts
+      could be decrypted later, and proof soundness could break, which would
+      allow minting hidden balances.
+    migration: PQ confidential-transfer scheme (research); until then treat confidential amounts as temporarily private.
+    user_actions:
+      - Do not rely on confidential balances for long-term privacy.
+
+  - id: validator-pipeline
+    name: Validator pipeline (banking, replay, ledger, snapshots)
+    layer: consensus
+    globs: ["core/*", "ledger/*", "validator/*", "unified-scheduler*", "runtime/*", "accounts-db/*", "snapshots/*",
+            "send-transaction-service/*", "banking-stage-*", "genesis/*", "local-cluster/*", "test-validator/*",
+            "entry/*"]
+    impact: >-
+      Code that moves signed transactions, votes and shreds through the
+      validator. It mostly handles signatures produced and checked by the
+      components above, so it changes when they change.
+    migration: Follows the signature and vote migrations.
+    user_actions: []
+
+  - id: gossip
+    name: Gossip (CRDS values signed by node identity)
+    layer: p2p-transport
+    globs: ["gossip/*"]
+    impact: >-
+      Cluster state such as contact info, votes and epoch slots is signed with
+      Ed25519 node identities. Forged entries enable eclipse attacks and
+      misdirected traffic.
+    migration: PQ node identity signatures, negotiated alongside Ed25519.
+    user_actions: []
+
+  - id: quic-transport
+    name: QUIC/TLS transport (TPU, repair, Turbine over QUIC)
+    layer: p2p-transport
+    globs: ["streamer/*", "quic-client/*", "tls-utils/*", "tpu-client*", "net-utils/*", "connection-cache/*",
+            "xdp/*"]
+    impact: >-
+      TLS certificates carry Ed25519 node identities, and the crypto provider
+      is explicitly restricted to X25519 key exchange (tls-utils), which rules
+      out hybrid X25519MLKEM768. Recorded traffic is exposed to
+      harvest-now-decrypt-later.
+    migration: >-
+      Allow the X25519MLKEM768 hybrid group in the rustls provider
+      (available in current rustls releases), then PQ identity certificates.
+    user_actions: []
+
+  - id: keys-wallets
+    name: Key generation, CLI and hardware wallets
+    layer: wallet
+    globs: ["keygen/*", "remote-wallet/*", "cli/*", "clap-utils/*", "clap-v3-utils/*", "faucet/*", "tokens/*",
+            "stake-accounts/*", "cli-output/*", "account-decoder*", "transaction-status*"]
+    impact: Ed25519 keypairs (BIP39 / SLIP-10 derivation) for every user and validator.
+    migration: PQ key types once the protocol supports them.
+    user_actions: []
+
+  - id: state-hashing
+    name: Accounts lattice hash and Proof of History
+    layer: node-integrity
+    globs: ["lattice-hash/*", "poh/*", "merkle-tree/*"]
+    impact: >-
+      Accounts state is committed with a lattice-based homomorphic hash and
+      PoH is a SHA-256 chain; neither is broken by Shor.
+    migration: No change required.
+    user_actions: []
+
+mitigations:
+  - id: winternitz-vault
+    description: An optional hash-based (Winternitz) vault program lets users hold funds behind one-time PQ signatures today
+    points: 3
+
+migration_plan:
+  # Solana Foundation (Apr 2026): Anza and Firedancer both chose Falcon and published
+  # initial implementations; activation planned "if and when" needed. Not in Agave main.
+  status: proposal
+  url: https://solana.com/news/quantum-readiness

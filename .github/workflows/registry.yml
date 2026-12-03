@@ -1,0 +1,43 @@
+name: registry
+# Weekly: refresh the CoinGecko top 100 and open a PR. New assets arrive as
+# kind: unknown, verify: true and need a human classification before merge.
+on:
+  schedule:
+    - cron: "41 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - id: refresh
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+        run: |
+          pqcouncil registry-refresh registry/coingecko-top100.yaml | tee changes.txt
+          {
+            echo "body<<EOF"
+            cat changes.txt
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/registry-refresh
+          title: "Refresh CoinGecko top-100 registry"
+          commit-message: "Refresh CoinGecko top-100 registry"
+          body: |
+            Automated weekly refresh. Classify any `kind: unknown` entries before merging.
+
+            ```
+            ${{ steps.refresh.outputs.body }}
+            ```
+          add-paths: registry/coingecko-top100.yaml

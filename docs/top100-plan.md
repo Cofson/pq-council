@@ -4,6 +4,19 @@ Goal: a public, reproducible post-quantum readiness report for every asset in th
 
 The classification lives in [`registry/coingecko-top100.yaml`](../registry/coingecko-top100.yaml) (snapshot of 3 Dec 2026, 99 entries, because rank 9 was missing from the fetched page). 38 entries are marked `verify: true` and still need checking against primary sources.
 
+## Registry fields
+
+| Field | Meaning |
+|---|---|
+| `rank`, `symbol`, `id`, `name` | From CoinGecko (`id` is filled in by the first automatic refresh) |
+| `kind` | `client` (own L1 node software), `fork` (reuses a parent profile), `l2`, `token`, `rwa` (tokenized fund or commodity), `custodial` (exchange token), `closed` (node not fully open source), `unknown` (new, not classified yet) |
+| `profile` | Built-in profile that scans it, or the name of a planned one |
+| `fork_of` | Parent client for forks |
+| `hosts` | Host chains for tokens, RWAs and exchange tokens |
+| `verify: true` | Classification not yet checked against primary sources |
+
+`pqcouncil registry-refresh` updates ranks weekly through a GitHub Action that opens a PR. It keeps existing classifications and adds new assets as `kind: unknown`.
+
 ## Key insight: 100 assets, about 25 things to analyse
 
 | Kind | Assets | What decides their PQ risk | How we cover it |
@@ -22,6 +35,11 @@ Hosts are filled in for 30 of the 42 tokens so far, and all 30 live on just five
 
 ### Phase 0: done
 - Crypto Inventory agent, `bitcoin-core` and `go-ethereum` profiles.
+
+### Status after M1 (v0.2)
+- Done: profile inheritance, batch runner, readiness score, and profiles for Agave, rippled, java-tron, BSC, Dogecoin and Litecoin. 42 of 99 assets are covered: 8 directly and 34 through their host chain.
+- Done in the same milestone: weekly registry refresh from the CoinGecko API, opened as a PR for review.
+- Not done: Bitcoin Cash (Bitcoin Cash Node is hosted on GitLab).
 
 ### Phase 1: engine changes (needed before scaling)
 1. **Profile inheritance** (`extends: bitcoin-core`) for DOGE, LTC and BCH; geth forks (BNB, ETC, XDC); Cosmos SDK chains (ATOM, INJ, CRO); Substrate (DOT, TAO); Stellar (PI); and Monero (BDX).

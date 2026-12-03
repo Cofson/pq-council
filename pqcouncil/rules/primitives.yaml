@@ -31,6 +31,10 @@ primitives:
       - '\btypes\.(Sender|SignTx|SignNewTx|MustSignNewTx|LatestSigner\w*|MakeSigner)\b'
       - '\bSignSetCode\b|\.Authority\(\)'
       - '&ecrecover\{\}'
+      - '\b\w*secp256k1_(recover|program)\w*\b'
+      - '\bECKey\b|\bECDSASignature\b|\bSignUtils\.\w+\b|\bSignInterface\b'
+      - '\b(ECRecover|ValidateMultiSign|BatchValidateSign)\b'
+      - '\b(signDigest|verifyDigest)\b'
       - '\bCKey::Sign\b'
       - '\bSignCompact\b|\bRecoverCompact\b'
       - '\bsecp256k1_ecdsa_recover\b'
@@ -71,6 +75,7 @@ primitives:
       - '\bsecp256k1_xonly_pubkey_\w+\b'
       - '\bCExtKey\b|\bCExtPubKey\b'
       - '\bCKey::(MakeNewKey|GetPubKey|Derive)\b'
+      - '\bKeyType::(secp256k1|Secp256k1)\b'
       - '\bcrypto\.(GenerateKey|ToECDSA|HexToECDSA|LoadECDSA|PubkeyToAddress|DecompressPubkey|CompressPubkey|UnmarshalPubkey|FromECDSAPub)\b'
       - '\*ecdsa\.(PrivateKey|PublicKey)\b'
 
@@ -125,16 +130,65 @@ primitives:
       - '\b[Ee]d25519\w*\b'
       - '\bed25519_dalek\b'
       - '\bcrypto/ed25519\b'
+      - '\bKeypair::(new|from_bytes|from_seed|from_base58_string)\b|\bread_keypair_file\b'
+      - '\bsign_message\b|\.verify_strict\('
 
   - id: x25519
-    name: X25519 / Curve25519 key exchange
+    name: X25519 / Curve25519 (key exchange, curve operations)
     family: elliptic-curve
     use: key-exchange
     status: shor-broken
     replacement: [X25519MLKEM768 hybrid, ML-KEM]
     patterns:
       - '\b[Xx]25519\w*\b'
-      - '\bcurve25519\w*\b'
+      - '\b\w*curve25519\w*\b'
+
+  - id: elgamal-ristretto
+    name: Twisted ElGamal / Ristretto (confidential balances, Sigma proofs)
+    family: elliptic-curve
+    use: privacy
+    status: shor-broken
+    replacement: [lattice-based or hash-based confidential-transfer schemes (research)]
+    patterns:
+      - '\b\w*(ElGamal|elgamal|Ristretto|ristretto)\w*\b'
+      - '\bzk_token\w*\b'
+
+  - id: pedersen-bulletproofs
+    name: Pedersen commitments and Bulletproofs (confidential amounts)
+    family: elliptic-curve
+    use: privacy
+    status: shor-broken
+    note: >-
+      Binding of Pedersen commitments rests on discrete log. A Shor-capable
+      attacker could open commitments to other values and forge range proofs,
+      creating hidden inflation, and could analyse recorded history.
+    replacement: [lattice-based commitments, STARK range proofs (research)]
+    patterns:
+      - '\bsecp256k1_(pedersen|bulletproof|rangeproof|generator|aggsig)\w*\b'
+      - '\b[Bb]ulletproof\w*\b|\b[Pp]edersen\w*\b'
+
+  - id: sm2
+    name: SM2 (Chinese national elliptic-curve standard)
+    family: elliptic-curve
+    use: signature
+    status: shor-broken
+    replacement: [ML-DSA, SLH-DSA]
+    patterns:
+      - '\bSM2\w*\b'
+
+  - id: sapling-zk
+    name: Sapling-style shielded transactions (Groth16 / BLS12-381 / Jubjub)
+    family: pairing
+    use: privacy
+    status: shor-broken
+    note: >-
+      A Shor-capable attacker could break proof soundness (forging shielded
+      value) and recover keys from published values; shielded history is
+      exposed to retroactive analysis.
+    replacement: [STARK/FRI-based shielded protocols]
+    patterns:
+      - '\b\w*[Ll]ibrustzcash\w*\b|\bzksnark\b|\b[Jj]ubjub\w*\b|\bVerify(Mint|Transfer|Burn)Proof\b'
+      - '\bShielded\w*(TRC20|Transaction|Note)\w*\b'
 
   - id: nist-ecc
     name: NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH
@@ -143,7 +197,7 @@ primitives:
     status: shor-broken
     replacement: [ML-DSA, ML-KEM]
     patterns:
-      - '\b(secp256r1|prime256v1|secp384r1)\b'
+      - '\b(secp256r1|prime256v1|secp384r1)\b|\b\w*_secp256r1\w*\b'
       - '\belliptic\.P(256|384|521)\(\)'
       - '\bP256VERIFY\b|\b[pP]256[_-]?[Vv]erify\b'
       - '\bsecp256r1\.\w+\b'
@@ -168,7 +222,8 @@ primitives:
     patterns:
       - '\bbls12[_-]?381\w*\b'
       - '\bBLS12381\w*\b'
-      - '\bblst_\w+\b'
+      - '\bblst_\w+\b|\bblstrs\b'
+      - '\b\w*bls_(signatures|sigverify|cert\w*|vote\w*)\b|\bBls(Signature|Pubkey|Keypair|Secret)\w*\b|\bBLS(Signature|Pubkey|Keypair)\w*\b'
       - '\bbls\.(Sign|Verify|FastAggregateVerify|Aggregate\w*|Pubkey|Signature)\b'
 
   - id: bn254
@@ -178,7 +233,7 @@ primitives:
     status: shor-broken
     replacement: [hash-based proof systems (STARK/FRI)]
     patterns:
-      - '\b(bn254|bn256|alt_bn128|BN254|Bn254)\w*\b'
+      - '\b\w*(bn254|bn256|alt_bn128|BN254|Bn254|AltBn128|BN128)\w*\b'
 
   - id: kzg
     name: KZG polynomial commitments
@@ -292,13 +347,25 @@ primitives:
     patterns:
       - '\b(FS)?ChaCha20\w*\b|\bPoly1305\w*\b|\bchacha20poly1305\b'
 
+  - id: lattice-set-hash
+    name: Lattice-based homomorphic set hash (LtHash)
+    family: hash
+    use: state-commitment
+    status: quantum-safe
+    note: >-
+      Security reduces to a lattice (SIS-style) problem over hash outputs; no
+      Shor-type attack is known.
+    patterns:
+      - '\b\w*[Ll]t[Hh]ash\w*\b|\blattice_hash\b'
+
   - id: password-kdf
-    name: Password KDFs (scrypt, PBKDF2)
+    name: scrypt / PBKDF2 (password KDF, scrypt proof-of-work)
     family: hash
     use: key-derivation
     status: quantum-safe
     patterns:
       - '\bscrypt\.Key\b|\bpbkdf2\.Key\b|\bgolang\.org/x/crypto/scrypt\b'
+      - '\bscrypt_1024_1_1_256\w*\b'
 
   - id: siphash
     name: SipHash

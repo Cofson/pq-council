@@ -11,15 +11,15 @@
 #   custodial exchange token: security is the exchange's key management
 #   closed    node software not (fully) open source; assess from public docs
 #
-# profile: built-in profile to use, or the planned one (status: planned).
+# profile: built-in profile to use, or the name of a planned one.
 # verify: true marks classifications not yet checked against primary sources.
 
 snapshot: 2026-12-03
 source: https://www.coingecko.com/
 
 coins:
-  - {rank: 1,   symbol: BTC,  name: Bitcoin,                 kind: client, profile: bitcoin-core, status: done}
-  - {rank: 2,   symbol: ETH,  name: Ethereum,                kind: client, profile: go-ethereum, status: done, note: "consensus client (validator BLS) still planned"}
+  - {rank: 1,   symbol: BTC,  name: Bitcoin,                 kind: client, profile: bitcoin-core}
+  - {rank: 2,   symbol: ETH,  name: Ethereum,                kind: client, profile: go-ethereum, note: "consensus client (validator BLS) still planned"}
   - {rank: 3,   symbol: USDT, name: Tether,                  kind: token,  hosts: [tron, ethereum, solana]}
   - {rank: 4,   symbol: BNB,  name: BNB,                     kind: fork,   fork_of: go-ethereum, profile: bsc}
   - {rank: 5,   symbol: USDC, name: USDC,                    kind: token,  hosts: [ethereum, solana]}

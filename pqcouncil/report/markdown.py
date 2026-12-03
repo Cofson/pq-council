@@ -6,6 +6,7 @@ from collections import Counter, defaultdict
 
 from pqcouncil.catalog import STATUS_ORDER, Primitive, Profile
 from pqcouncil.models import Finding, Inventory
+from pqcouncil.scoring import Score, readiness
 
 NON_PRODUCTION = {"test", "bench", "example"}
 
@@ -38,6 +39,7 @@ def render(
     profile: Profile | None,
     *,
     detail_limit: int = 40,
+    score: Score | None = None,
 ) -> str:
     by_id = {p.id: p for p in primitives}
     prod = _prod(inv.findings)
@@ -65,6 +67,18 @@ def render(
             f"| {STATUS_LABEL[status]} | {len(prims)} | {len({f.path for f in fs})} | "
             f"{sum(f.code_hits for f in fs)} |"
         )
+    w("")
+
+    # ---------------------------------------------------------------- readiness
+    score = score or readiness(inv, profile)
+    w(f"## PQ readiness: {score.value}/100 (grade {score.grade})\n")
+    w("Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.\n")
+    w("| Factor | Points |")
+    w("|---|---|")
+    for label, pts in score.breakdown:
+        w(f"| {_md(label)} | {pts:+d} |" if label != "baseline" else f"| {label} | {pts} |")
+    if profile and profile.migration_plan_url:
+        w(f"\nMigration plan reference: {profile.migration_plan_url}")
     w("")
 
     # ---------------------------------------------------------------- components

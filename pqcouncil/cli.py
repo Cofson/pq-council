@@ -12,6 +12,7 @@ from pqcouncil import __version__
 from pqcouncil.agents.inventory import run_inventory
 from pqcouncil.catalog import load_primitives, load_profile_file, load_profiles
 from pqcouncil.report.markdown import render
+from pqcouncil.scoring import readiness
 
 
 @click.group()
@@ -56,22 +57,58 @@ def inventory(path, profile_name, exclude, skip_vendored, md_out, json_out, llm,
         n = classify(inv, anthropic_model(), max_files=llm_max_files)
         click.echo(f"classifier annotated {n} findings", err=True)
 
-    report = render(inv, primitives, profile)
+    score = readiness(inv, profile)
+    report = render(inv, primitives, profile, score=score)
     if md_out:
         md_out.write_text(report, encoding="utf-8")
     if json_out:
-        json_out.write_text(json.dumps(inv.to_dict(), indent=2), encoding="utf-8")
+        payload = inv.to_dict()
+        payload["readiness"] = {"score": score.value, "grade": score.grade, "breakdown": score.breakdown}
+        json_out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     if not md_out and not json_out:
         click.echo(report)
 
     shor = [f for f in inv.findings if f.status == "shor-broken" and f.layer not in ("test", "bench", "example") and f.code_hits]
     click.echo(
         f"scanned {inv.files_scanned} files · {len(inv.findings)} findings · "
-        f"{len({f.path for f in shor})} production files use Shor-broken crypto",
+        f"{len({f.path for f in shor})} production files use Shor-broken crypto · readiness {score.value}/100",
         err=True,
     )
     if fail_on_shor and shor:
         sys.exit(1)
+
+
+@main.command()
+@click.argument("registry", type=click.Path(exists=True, dir_okay=False, path_type=Path))
+@click.option("--workdir", type=click.Path(file_okay=False, path_type=Path), default=Path(".pqc-cache"),
+              show_default=True, help="Where repositories are cloned.")
+@click.option("--out", type=click.Path(file_okay=False, path_type=Path), default=Path("reports"), show_default=True)
+@click.option("--only", help="Comma-separated symbols to run (e.g. BTC,ETH).")
+@click.option("--no-clone", is_flag=True, help="Only scan checkouts already present in --workdir.")
+def batch(registry, workdir, out, only, no_clone):
+    """Scan every asset in a REGISTRY file that a built-in profile covers."""
+    from pqcouncil.batch import Runner, load_registry, write_index
+
+    reg = load_registry(registry)
+    runner = Runner(workdir, out, clone=not no_clone, log=lambda m: click.echo(m, err=True))
+    rows = runner.run(reg, only=set(only.split(",")) if only else None)
+    write_index(rows, out, str(reg.get("snapshot", "unknown")))
+    covered = sum(1 for r in rows if r.coverage != "none")
+    click.echo(f"{covered}/{len(rows)} assets covered · index written to {out / 'index.md'}", err=True)
+
+
+@main.command("registry-refresh")
+@click.argument("registry", type=click.Path(exists=True, dir_okay=False, path_type=Path))
+@click.option("--from-json", type=click.Path(exists=True, dir_okay=False, path_type=Path),
+              help="Use a saved CoinGecko /coins/markets response instead of calling the API.")
+def registry_refresh(registry, from_json):
+    """Update REGISTRY ranks from CoinGecko, keeping existing classifications."""
+    from pqcouncil.registry import refresh
+
+    markets = json.loads(from_json.read_text()) if from_json else None
+    changes = refresh(registry, markets)
+    click.echo(f"added: {', '.join(changes['added']) or '-'}")
+    click.echo(f"removed: {', '.join(changes['removed']) or '-'}")
 
 
 @main.command("profiles")

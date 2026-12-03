@@ -18,7 +18,8 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: pytest -q
 
-  bitcoin-core-smoke:
+  smoke:
+    # One real scan per PR keeps the pattern catalogue honest against a live codebase.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,24 +27,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -e .
-      - run: git clone --depth 1 https://github.com/bitcoin/bitcoin /tmp/bitcoin
-      - run: pqcouncil inventory /tmp/bitcoin --markdown bitcoin-core.md --json bitcoin-core.json
-      - uses: actions/upload-artifact@v4
-        with:
-          name: bitcoin-core-inventory
-          path: bitcoin-core.*
-
-  go-ethereum-smoke:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install -e .
-      - run: git clone --depth 1 https://github.com/ethereum/go-ethereum /tmp/geth
-      - run: pqcouncil inventory /tmp/geth --markdown go-ethereum.md --json go-ethereum.json
-      - uses: actions/upload-artifact@v4
-        with:
-          name: go-ethereum-inventory
-          path: go-ethereum.*
+      - run: pqcouncil batch registry/coingecko-top100.yaml --only BTC --workdir /tmp/pqc --out /tmp/reports
+      - run: test -s /tmp/reports/chains/bitcoin-core.md

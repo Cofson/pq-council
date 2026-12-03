@@ -43,6 +43,13 @@ class Component:
 
 
 @dataclass(frozen=True)
+class Mitigation:
+    id: str
+    description: str
+    points: int
+
+
+@dataclass(frozen=True)
 class Profile:
     id: str
     project: str
@@ -50,6 +57,12 @@ class Profile:
     chain: str
     detect: tuple[str, ...]
     components: tuple[Component, ...] = field(default_factory=tuple)
+    extends: str | None = None
+    mitigations: tuple[Mitigation, ...] = ()
+    # status: none | discussion | proposal | scheduled | activated
+    migration_plan_status: str = "none"
+    migration_plan_url: str = ""
+    depth: int = 0  # inheritance depth, used to prefer specific profiles in auto-detection
 
     def applies_to(self, root: Path) -> bool:
         return bool(self.detect) and all((root / p).exists() for p in self.detect)
@@ -101,37 +114,98 @@ def generic_layer(path: str, layers: list[tuple[str, tuple[str, ...]]]) -> str:
     return "other"
 
 
-def _profile_from_dict(pid: str, data: dict) -> Profile:
-    comps = tuple(
-        Component(
-            id=c["id"],
-            name=c["name"],
-            layer=c["layer"],
-            globs=tuple(c["globs"]),
-            impact=" ".join(c.get("impact", "").split()),
-            migration=" ".join(c.get("migration", "").split()),
-            user_actions=tuple(c.get("user_actions", []) or []),
-        )
-        for c in data.get("components", [])
+PLAN_STATUSES = ("none", "discussion", "proposal", "scheduled", "activated")
+
+
+def _component(c: dict) -> Component:
+    return Component(
+        id=c["id"],
+        name=c["name"],
+        layer=c["layer"],
+        globs=tuple(c["globs"]),
+        impact=" ".join(c.get("impact", "").split()),
+        migration=" ".join(c.get("migration", "").split()),
+        user_actions=tuple(c.get("user_actions", []) or []),
     )
+
+
+def _merge(parent: dict, child: dict) -> dict:
+    """Child profile overrides parent: scalars replace, components merge by id."""
+    merged = {**parent, **{k: v for k, v in child.items() if k not in ("components", "mitigations")}}
+    comps = {c["id"]: dict(c) for c in parent.get("components", [])}
+    for c in child.get("components", []):
+        comps[c["id"]] = {**comps.get(c["id"], {}), **c}
+    for cid in child.get("remove_components", []) or []:
+        comps.pop(cid, None)
+    merged["components"] = list(comps.values())
+    mits = {m["id"]: m for m in parent.get("mitigations", []) or []}
+    mits.update({m["id"]: m for m in child.get("mitigations", []) or []})
+    for mid in child.get("remove_mitigations", []) or []:
+        mits.pop(mid, None)
+    merged["mitigations"] = list(mits.values())
+    if "migration_plan" not in child and child.get("chain") != parent.get("chain"):
+        merged.pop("migration_plan", None)  # a fork does not inherit its parent's governance progress
+    return merged
+
+
+def _resolve(pid: str, raw: dict[str, dict], seen: tuple[str, ...] = ()) -> tuple[dict, int]:
+    if pid in seen:
+        raise ValueError(f"profile inheritance cycle: {' -> '.join(seen + (pid,))}")
+    if pid not in raw:
+        raise ValueError(f"unknown parent profile {pid!r}")
+    data = raw[pid]
+    parent = data.get("extends")
+    if not parent:
+        return data, 0
+    pdata, depth = _resolve(parent, raw, seen + (pid,))
+    return _merge(pdata, data), depth + 1
+
+
+def _profile_from_dict(pid: str, data: dict, depth: int = 0) -> Profile:
+    plan = data.get("migration_plan") or {}
+    status = plan.get("status", "none")
+    if status not in PLAN_STATUSES:
+        raise ValueError(f"profile {pid}: unknown migration_plan.status {status!r}")
     return Profile(
         id=pid,
         project=data["project"],
         repo=data.get("repo", ""),
         chain=data.get("chain", ""),
         detect=tuple(data.get("detect", [])),
-        components=comps,
+        components=tuple(_component(c) for c in data.get("components", [])),
+        extends=data.get("extends"),
+        mitigations=tuple(
+            Mitigation(m["id"], " ".join(m["description"].split()), int(m["points"]))
+            for m in data.get("mitigations", []) or []
+        ),
+        migration_plan_status=status,
+        migration_plan_url=plan.get("url", ""),
+        depth=depth,
     )
 
 
-def load_profiles() -> list[Profile]:
+def _builtin_raw() -> dict[str, dict]:
     pkg = resources.files("pqcouncil.profiles")
-    profiles = []
-    for entry in sorted(pkg.iterdir(), key=lambda e: e.name):
-        if entry.name.endswith(".yaml"):
-            profiles.append(_profile_from_dict(entry.name[:-5], yaml.safe_load(entry.read_text(encoding="utf-8"))))
-    return profiles
+    return {
+        e.name[:-5]: yaml.safe_load(e.read_text(encoding="utf-8"))
+        for e in sorted(pkg.iterdir(), key=lambda e: e.name)
+        if e.name.endswith(".yaml")
+    }
+
+
+def load_profiles() -> list[Profile]:
+    """Built-in profiles, most specific (deepest inheritance) first."""
+    raw = _builtin_raw()
+    out = []
+    for pid in raw:
+        data, depth = _resolve(pid, raw)
+        out.append(_profile_from_dict(pid, data, depth))
+    return sorted(out, key=lambda p: (-p.depth, p.id))
 
 
 def load_profile_file(path: Path) -> Profile:
-    return _profile_from_dict(path.stem, yaml.safe_load(path.read_text()))
+    """Load a profile from disk; `extends:` may name a built-in profile."""
+    raw = _builtin_raw()
+    raw[path.stem] = yaml.safe_load(path.read_text())
+    data, depth = _resolve(path.stem, raw)
+    return _profile_from_dict(path.stem, data, depth)
