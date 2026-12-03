@@ -13,8 +13,8 @@ Scores are a transparent heuristic (see `pqcouncil/scoring.py` and each chain re
 | Rank | Asset | Client | Score | Grade | Prod. files with Shor-broken crypto | Migration plan | Commit |
 |---|---|---|---|---|---|---|---|
 | 1 | BTC (Bitcoin) | [bitcoin-core](chains/bitcoin-core.md) | 53 | C | 68 | proposal | `2c0b8c4efc` |
-| 2 | ETH (Ethereum) | [go-ethereum](chains/go-ethereum.md) | 53 | C | 176 | proposal | `2348149a68` |
-| 4 | BNB (BNB) | [bsc](chains/bsc.md) | 45 | C | 169 | none | `26d60afe34` |
+| 2 | ETH (Ethereum) | [go-ethereum](chains/go-ethereum.md) | 58 | C | 176 | proposal | `2348149a68` |
+| 4 | BNB (BNB) | [bsc](chains/bsc.md) | 50 | C | 169 | none | `26d60afe34` |
 | 6 | XRP (XRP) | [rippled](chains/rippled.md) | 58 | C | 25 | proposal | `7057cff334` |
 | 7 | SOL (Solana) | [agave](chains/agave.md) | 51 | C | 233 | proposal | `1e809a7ada` |
 | 8 | TRX (TRON) | [java-tron](chains/java-tron.md) | 58 | C | 70 | proposal | `71654e1700` |
@@ -27,38 +27,38 @@ Scores are a transparent heuristic (see `pqcouncil/scoring.py` and each chain re
 |---|---|---|---|---|---|---|
 | 3 | USDT (Tether) | token | tron, ethereum, solana | [agave](chains/agave.md) | 51 | C |
 | 5 | USDC (USDC) | token | ethereum, solana | [agave](chains/agave.md) | 51 | C |
-| 14 | USDS (USDS) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 53 | C |
-| 15 | LEO (LEO Token) | custodial | ethereum | [go-ethereum](chains/go-ethereum.md) | 53 | C |
-| 17 | LINK (Chainlink) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 53 | C |
-| 20 | USDE (Ethena USDe) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 53 | C |
-| 21 | DAI (Dai) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 53 | C |
-| 27 | UNI (Uniswap) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 53 | C |
-| 28 | XAUT (Tether Gold) | rwa | ethereum | [go-ethereum](chains/go-ethereum.md) | 53 | C |
-| 29 | USD1 (USD1) | token | ethereum, bnb | [bsc](chains/bsc.md) | 45 | C |
-| 32 | RLUSD (Ripple USD) | token | xrpl, ethereum | [go-ethereum](chains/go-ethereum.md) | 53 | C |
+| 14 | USDS (USDS) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
+| 15 | LEO (LEO Token) | custodial | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
+| 17 | LINK (Chainlink) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
+| 20 | USDE (Ethena USDe) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
+| 21 | DAI (Dai) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
+| 27 | UNI (Uniswap) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
+| 28 | XAUT (Tether Gold) | rwa | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
+| 29 | USD1 (USD1) | token | ethereum, bnb | [bsc](chains/bsc.md) | 50 | C |
+| 32 | RLUSD (Ripple USD) | token | xrpl, ethereum | [rippled](chains/rippled.md) | 58 | C |
 | 34 | PYUSD (PayPal USD) | token | ethereum, solana | [agave](chains/agave.md) | 51 | C |
-| 38 | SHIB (Shiba Inu) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 53 | C |
-| 40 | QNT (Quant) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 53 | C |
-| 46 | PAXG (PAX Gold) | rwa | ethereum | [go-ethereum](chains/go-ethereum.md) | 53 | C |
-| 47 | AAVE (Aave) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 53 | C |
-| 51 | ENA (Ethena) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 53 | C |
-| 52 | PEPE (Pepe) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 53 | C |
-| 53 | ONDO (Ondo) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 53 | C |
-| 54 | WLFI (World Liberty Financial) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 53 | C |
+| 38 | SHIB (Shiba Inu) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
+| 40 | QNT (Quant) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
+| 46 | PAXG (PAX Gold) | rwa | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
+| 47 | AAVE (Aave) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
+| 51 | ENA (Ethena) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
+| 52 | PEPE (Pepe) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
+| 53 | ONDO (Ondo) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
+| 54 | WLFI (World Liberty Financial) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
 | 55 | USDD (USDD) | token | tron | [java-tron](chains/java-tron.md) | 58 | C |
 | 56 | PUMP (Pump.fun) | token | solana | [agave](chains/agave.md) | 51 | C |
-| 60 | SKY (Sky) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 53 | C |
-| 63 | MORPHO (Morpho) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 53 | C |
+| 60 | SKY (Sky) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
+| 63 | MORPHO (Morpho) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
 | 65 | JST (JUST) | token | tron | [java-tron](chains/java-tron.md) | 58 | C |
 | 73 | JUP (Jupiter) | token | solana | [agave](chains/agave.md) | 51 | C |
 | 79 | RENDER (Render) | token | solana | [agave](chains/agave.md) | 51 | C |
-| 85 | GHO (GHO) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 53 | C |
-| 88 | NEXO (NEXO) | custodial | ethereum | [go-ethereum](chains/go-ethereum.md) | 53 | C |
-| 93 | ZRO (LayerZero) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 53 | C |
-| 94 | CAKE (PancakeSwap) | token | bnb | [bsc](chains/bsc.md) | 45 | C |
-| 95 | USD0 (Usual USD) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 53 | C |
+| 85 | GHO (GHO) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
+| 88 | NEXO (NEXO) | custodial | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
+| 93 | ZRO (LayerZero) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
+| 94 | CAKE (PancakeSwap) | token | bnb | [bsc](chains/bsc.md) | 50 | C |
+| 95 | USD0 (Usual USD) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
 | 96 | EURC (EURC) | token | ethereum, solana | [agave](chains/agave.md) | 51 | C |
-| 100 | ETHFI (Ether.fi) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 53 | C |
+| 100 | ETHFI (Ether.fi) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
 
 ## Not covered yet
 

@@ -190,3 +190,29 @@ def test_batch_runner_scans_clients_and_hosted_assets(tmp_path, monkeypatch):
     index = (tmp_path / "out" / "index.md").read_text()
     assert "MINI (MiniChain)" in index and "classification to verify" in index
     assert (tmp_path / "out" / "chains" / f"{PROFILE.id}.md").exists()
+
+
+def test_registry_refresh_keeps_classification_and_flags_new(tmp_path):
+    from pqcouncil.registry import refresh
+
+    reg = tmp_path / "reg.yaml"
+    reg.write_text(
+        "snapshot: old\ncoins:\n"
+        "  - {rank: 1, symbol: BTC, name: Bitcoin, kind: client, profile: bitcoin-core}\n"
+        "  - {rank: 2, symbol: OLD, name: Gone, kind: token, hosts: [ethereum]}\n"
+    )
+    markets = [
+        {"id": "bitcoin", "symbol": "btc", "name": "Bitcoin", "market_cap_rank": 1},
+        {"id": "newcoin", "symbol": "new", "name": "New Coin", "market_cap_rank": 2},
+    ]
+    changes = refresh(reg, markets, today="2026-12-10")
+    assert changes == {"added": ["NEW"], "removed": ["OLD"]}
+    import yaml as _y
+
+    data = _y.safe_load(reg.read_text())
+    btc, new = data["coins"]
+    assert btc["profile"] == "bitcoin-core" and btc["id"] == "bitcoin"
+    assert new["kind"] == "unknown" and new["verify"] is True
+    assert data["snapshot"] == "2026-12-10"
+    # second run is stable and now matches by id
+    assert refresh(reg, markets, today="2026-12-10") == {"added": [], "removed": []}

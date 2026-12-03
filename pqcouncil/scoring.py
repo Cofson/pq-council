@@ -6,8 +6,8 @@ recompute. Scores are only comparable between projects scanned with the same
 catalogue version.
 
   start 100
-  - exposure: for each scored layer (consensus, wallet, node integrity,
-    supply chain) whose production code uses Shor-broken crypto, subtract the
+  - exposure: for each scored layer (consensus, wallet, node integrity)
+    whose production code uses Shor-broken crypto, subtract the
     layer weight once; transport and plumbing layers are reported, not scored
   + PQ primitives already present in production code
   + mitigations declared in the profile (key rotation, hash-hidden keys, ...)
@@ -31,8 +31,10 @@ LAYER_WEIGHTS = {
     "consensus": 45,
     "wallet": 15,
     "node-integrity": 5,
-    "supply-chain": 5,
 }
+# supply-chain (release signing) is reported but not scored: most projects sign
+# releases outside their source tree, so scoring it would only penalise the few
+# whose signing tool happens to live in the repo.
 IGNORED_LAYERS = {"test", "bench", "example", "vendored-crypto-library"}
 PQ_PRESENT_POINTS = 10
 MITIGATION_CAP = 20

@@ -97,6 +97,20 @@ def batch(registry, workdir, out, only, no_clone):
     click.echo(f"{covered}/{len(rows)} assets covered · index written to {out / 'index.md'}", err=True)
 
 
+@main.command("registry-refresh")
+@click.argument("registry", type=click.Path(exists=True, dir_okay=False, path_type=Path))
+@click.option("--from-json", type=click.Path(exists=True, dir_okay=False, path_type=Path),
+              help="Use a saved CoinGecko /coins/markets response instead of calling the API.")
+def registry_refresh(registry, from_json):
+    """Update REGISTRY ranks from CoinGecko, keeping existing classifications."""
+    from pqcouncil.registry import refresh
+
+    markets = json.loads(from_json.read_text()) if from_json else None
+    changes = refresh(registry, markets)
+    click.echo(f"added: {', '.join(changes['added']) or '-'}")
+    click.echo(f"removed: {', '.join(changes['removed']) or '-'}")
+
+
 @main.command("profiles")
 def list_profiles() -> None:
     """List built-in project profiles."""
