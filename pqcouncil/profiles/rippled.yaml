@@ -103,3 +103,8 @@ migration_plan:
   # XRPL Foundation draft "Quantum" amendment (ML-DSA-44). Not yet in rippled main.
   status: proposal
   url: https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: XRPL accounts expose their key after the first transaction, and validators sign with secp256k1 or Ed25519.
+  plan: Ripple targets native PQ signatures via an amendment by 2028, with hybrid testing on Devnet first.

@@ -68,3 +68,8 @@ migration_plan:
   # Protocol 2.13 (Jul 20, 2026): ML-DSA access keys live on mainnet.
   status: activated
   url: https://cryptobriefing.com/near-protocol-post-quantum-key-support/
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: Validators still sign blocks with Ed25519, and accounts keep classical keys until owners rotate them.
+  plan: ML-DSA access keys live on mainnet since July 2026; post-quantum consensus targeted by the end of 2027.

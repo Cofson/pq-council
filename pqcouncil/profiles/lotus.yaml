@@ -60,3 +60,8 @@ components:
 migration_plan:
   # No FIP or foundation post on PQ migration found.
   status: none
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: Filecoin messages, block production and storage proofs (pairing-based SNARKs) all rely on breakable cryptography.
+  plan: No public post-quantum plan or FIP found.

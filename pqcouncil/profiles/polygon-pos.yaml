@@ -86,3 +86,8 @@ mitigations:
 
 migration_plan:
   status: none
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: Polygon accounts use Ethereum-style keys, and validators sign blocks and Ethereum checkpoints with secp256k1.
+  plan: No public post-quantum plan found.

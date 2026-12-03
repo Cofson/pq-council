@@ -31,3 +31,8 @@ components:
 
 migration_plan:
   status: none
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: Ethereum Classic uses the same account keys as Ethereum, so used accounts expose their keys.
+  plan: No public post-quantum plan found.

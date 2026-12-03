@@ -77,3 +77,8 @@ migration_plan:
   # CometBFT v0.40. Released in the stack; per-chain activation (incl. the Hub) varies.
   status: scheduled
   url: https://docs.cosmos.network/sdk/latest/keys/post-quantum-keys
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: Accounts and validators sign with secp256k1 and Ed25519; the chain is only safe once two thirds of validators rotate keys.
+  plan: ML-DSA keys ship in Cosmos SDK v0.55 and CometBFT v0.40; each chain must upgrade and enable them, Hub adoption not verified.

@@ -154,3 +154,8 @@ migration_plan:
   # initial implementations; activation planned "if and when" needed. Not in Agave main.
   status: proposal
   url: https://solana.com/news/quantum-readiness
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: A Solana address is its public key, so every account is exposed from the day it is created, not only after it signs.
+  plan: Falcon chosen by Anza and Firedancer, with implementations outside the main client; switch-on is planned for when the threat is credible, with no date.

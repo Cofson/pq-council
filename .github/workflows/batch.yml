@@ -1,10 +1,16 @@
 name: batch
-# Full top-100 run: clones every covered client, scans it and uploads the
-# reports. Runs weekly and on demand; commit refreshed reports via a PR.
+# Full top-100 run: clones every covered client, scans it, uploads the reports
+# and publishes the dashboard to GitHub Pages. Runs weekly and on demand;
+# commit refreshed Markdown reports via a PR.
+#
+# Pages must be enabled once: Settings -> Pages -> Source: GitHub Actions.
 on:
   schedule:
     - cron: "17 4 * * 1"
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   batch:
@@ -17,7 +23,24 @@ jobs:
           python-version: "3.12"
       - run: pip install -e .
       - run: pqcouncil batch registry/coingecko-top100.yaml --workdir /tmp/pqc --out reports
+      - run: pqcouncil site registry/coingecko-top100.yaml --reports reports --out site
       - uses: actions/upload-artifact@v4
         with:
           name: pq-readiness-reports
           path: reports/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/
+
+  deploy:
+    needs: batch
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

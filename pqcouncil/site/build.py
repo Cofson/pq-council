@@ -1,0 +1,648 @@
+"""Build the static dashboard. Pure standard library: every value is escaped."""
+
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from html import escape
+from importlib import resources
+from pathlib import Path
+
+import yaml
+
+from pqcouncil.catalog import Profile, load_profiles
+
+REPO_URL = "https://github.com/Cofson/pq-council"
+
+# Migration stage shown to readers, from the profile's migration_plan.status.
+STAGES = {
+    "activated": ("live", "Live on mainnet"),
+    "scheduled": ("released", "Released, adoption pending"),
+    "proposal": ("plan", "Plan announced"),
+    "discussion": ("discussion", "Discussion only"),
+    "none": ("none", "Nothing public"),
+}
+STAGE_ORDER = ["live", "released", "plan", "discussion", "none"]
+STAGE_HELP = {
+    "live": "Post-quantum signatures can be used on mainnet today. Other parts of the protocol may still be classical.",
+    "released": "Post-quantum code has shipped in the software, but the network or its users have not switched over yet.",
+    "plan": "The project has published a concrete migration plan or proposal. Nothing post-quantum is live yet.",
+    "discussion": "The topic is being discussed or researched in public, without a concrete plan.",
+    "none": "No public post-quantum plan was found.",
+}
+
+# Registry host names -> the coin whose page describes that chain.
+HOST_COINS = {"bitcoin": "BTC", "ethereum": "ETH", "solana": "SOL", "tron": "TRX", "bnb": "BNB", "xrpl": "XRP"}
+HOST_NAMES = {"bitcoin": "Bitcoin", "ethereum": "Ethereum", "solana": "Solana", "tron": "TRON", "bnb": "BNB Chain",
+              "xrpl": "XRP Ledger"}
+
+KIND_LABELS = {
+    "client": "Layer 1", "fork": "Layer 1", "l2": "Layer 2", "token": "Token", "rwa": "Tokenized real-world asset",
+    "custodial": "Exchange token", "closed": "Chain with closed-source node", "unknown": "Not yet classified",
+}
+
+# Which protocol layers put funds or consensus at risk, and how to say so.
+LEVELS = {"consensus": "High", "wallet": "High", "node-integrity": "Medium", "p2p-transport": "Low", "rpc-api": "Low"}
+LEVEL_RANK = {"High": 0, "Medium": 1, "Low": 2}
+PRODUCTION_SKIP = {"test", "bench", "example", "vendored-crypto-library"}
+
+DISCLAIMER = ("A heuristic for comparing post-quantum migration progress. It is not a security rating, not an audit, "
+              "not investment advice, and not a prediction of when quantum computers will break these keys.")
+
+
+@dataclass
+class Risk:
+    title: str
+    level: str
+    text: str
+    derived: bool = False
+
+
+@dataclass
+class Asset:
+    rank: int
+    symbol: str
+    name: str
+    kind: str
+    coverage: str
+    stage: str  # key into STAGE_ORDER, or "na" when not covered
+    score: int | None
+    headline: str
+    plan: str
+    plan_url: str = ""
+    hosts: list[str] = field(default_factory=list)
+    note: str = ""
+    profiles: list[Profile] = field(default_factory=list)
+    chain_reports: list[dict] = field(default_factory=list)
+    issuer: dict | None = None
+    actions: list[str] = field(default_factory=list)
+    risks: list[Risk] = field(default_factory=list)
+    planned_profile: str = ""
+
+    @property
+    def slug(self) -> str:
+        return "asset-" + re.sub(r"[^a-z0-9]+", "-", self.symbol.lower()).strip("-") + ".html"
+
+    @property
+    def stage_label(self) -> str:
+        return dict((k, v) for k, v in STAGES.values()).get(self.stage, "Not covered yet")
+
+
+# ---------------------------------------------------------------- data model
+
+def _stage(plan_status: str | None) -> str:
+    return STAGES.get(plan_status or "none", STAGES["none"])[0]
+
+
+def _risks(profile: Profile, report: dict | None) -> list[Risk]:
+    """Components with quantum-vulnerable code in production, as reader-facing risk cards."""
+    if not report:
+        return []
+    hit = set()
+    for f in report.get("findings", []):
+        if f.get("status") != "shor-broken" or f.get("layer") in PRODUCTION_SKIP:
+            continue
+        if any(not h.get("comment") for h in f.get("hits", [])):
+            hit.add(f.get("component"))
+    out = []
+    for c in profile.components:
+        level = LEVELS.get(c.layer)
+        if c.id in hit and level and c.impact:
+            out.append(Risk(c.name, level, c.impact, derived=c.migration.startswith(("Follows", "No change"))))
+    # Components that only follow other migrations (pipelines, forks of a VM) go after the primary ones.
+    return sorted(out, key=lambda r: (LEVEL_RANK[r.level], r.derived))
+
+
+def _load_reports(reports: Path, pid: str) -> dict | None:
+    p = reports / "chains" / f"{pid}.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+
+def load_assets(reports: Path, registry: dict, profiles: list[Profile] | None = None) -> list[Asset]:
+    rows = {r["symbol"]: r for r in json.loads((reports / "index.json").read_text(encoding="utf-8"))}
+    by_id = {p.id: p for p in (profiles or load_profiles())}
+    assets: list[Asset] = []
+    for coin in registry["coins"]:
+        sym = coin["symbol"]
+        row = rows.get(sym, {})
+        kind = coin.get("kind", "unknown")
+        a = Asset(rank=coin["rank"], symbol=sym, name=coin["name"], kind=kind, coverage=row.get("coverage", "none"),
+                  stage="na", score=row.get("score"), headline="", plan="", note=coin.get("note", ""),
+                  hosts=list(coin.get("hosts") or []), issuer=row.get("issuer"))
+        pids = coin.get("profiles") or ([coin["profile"]] if coin.get("profile") else [])
+        if a.coverage == "client":
+            a.profiles = [by_id[p] for p in pids if p in by_id]
+            a.chain_reports = [_load_reports(reports, p.id) or {} for p in a.profiles]
+            a.stage = _stage(row.get("plan"))
+            weakest = next((p for p in a.profiles if p.migration_plan_status == row.get("plan")), a.profiles[0])
+            a.headline = " ".join(dict.fromkeys(p.headline for p in a.profiles if p.headline))
+            a.plan, a.plan_url = weakest.plan_note, weakest.migration_plan_url
+            for p, rep in zip(a.profiles, a.chain_reports):
+                a.risks += _risks(p, rep)
+                for c in p.components:
+                    a.actions += [x for x in c.user_actions if x not in a.actions]
+        elif a.coverage == "host":
+            a.stage = _stage(row.get("plan"))
+        else:
+            a.planned_profile = next((p for p in pids if p not in by_id), "")
+        assets.append(a)
+    # Token pages describe their hosts through the host chain's asset.
+    by_sym = {a.symbol: a for a in assets}
+    for a in assets:
+        if a.coverage == "host":
+            names = [HOST_NAMES.get(h, h) for h in a.hosts]
+            a.headline = (f"{a.name} lives on {_join(names)}. Its quantum exposure has two parts: the host "
+                          f"{'chain' if len(names) == 1 else 'chains'} it runs on, and the keys its issuer uses "
+                          "to mint, freeze or upgrade it.")
+            weakest = min((by_sym[HOST_COINS[h]] for h in a.hosts if HOST_COINS.get(h) in by_sym
+                           and by_sym[HOST_COINS[h]].score is not None), key=lambda x: x.score, default=None)
+            if weakest:
+                a.plan = f"Follows {weakest.name}, its least prepared host: {weakest.plan}"
+                a.plan_url = weakest.plan_url
+    return assets
+
+
+def _join(xs: list[str]) -> str:
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+
+# ---------------------------------------------------------------- HTML pieces
+
+def _e(x) -> str:
+    return escape(str(x), quote=True)
+
+
+def chip(stage: str, label: str | None = None) -> str:
+    if label is None:
+        label = dict(STAGES.values()).get(stage, "Not covered yet")
+    return f'<span class="chip s-{_e(stage)}">{_e(label)}</span>'
+
+
+LOGO = ('<svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" '
+        'rx="6" fill="none" stroke="#93C5FD" stroke-width="2"/><path d="M8 14h12M14 8v12" stroke="#93C5FD" '
+        'stroke-width="2"/></svg>')
+
+
+def page(title: str, current: str, body: str, ctx: dict, *, scripts: str = "") -> str:
+    nav = [("index.html", "Overview"), ("portfolio.html", "Portfolio report"), ("method.html", "Method")]
+    links = "".join(
+        f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a>' for h, t in nav)
+    commit = ctx.get("commit") or ""
+    commit_html = (f' · tool commit <a href="{_e(ctx["repo_url"])}/commit/{_e(commit)}">{_e(commit[:7])}</a>'
+                   if commit else "")
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{_e(title)} · PQ Council</title>
+<meta name="description" content="Post-quantum migration readiness of the CoinGecko top 100, in plain language.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">{LOGO}<span>PQ Council</span></a>
+<nav aria-label="Main">{links}</nav>
+</div></header>
+<main id="main" class="wrap">
+{body}
+</main>
+<footer><div class="wrap">
+<p>Data snapshot {_e(ctx["snapshot_h"])}, built {_e(ctx["built_h"])}{commit_html}. Open source:
+<a href="{_e(ctx["repo_url"])}">{_e(ctx["repo_url"].removeprefix("https://"))}</a> (Apache-2.0).</p>
+<p>{_e(DISCLAIMER)}</p>
+</div></footer>
+{scripts}
+</body>
+</html>
+"""
+
+
+def _fmt_date(d: str) -> str:
+    try:
+        return datetime.strptime(d, "%Y-%m-%d").strftime("%-d %b %Y")
+    except (ValueError, TypeError):
+        return str(d)
+
+
+def legend() -> str:
+    return '<div class="legend">' + "".join(
+        f'<span class="row" style="gap:6px">{chip(s)}</span>' for s in STAGE_ORDER) + "</div>"
+
+
+def render_index(assets: list[Asset], ctx: dict) -> str:
+    chains = sorted([a for a in assets if a.coverage == "client"],
+                    key=lambda a: (STAGE_ORDER.index(a.stage), -(a.score or 0), a.rank))
+    covered = [a for a in assets if a.coverage != "none"]
+    count = {s: sum(1 for a in chains if a.stage == s) for s in STAGE_ORDER}
+    with_plan = count["live"] + count["released"] + count["plan"]
+    live_names = _join([a.name for a in chains if a.stage == "live"]) if count["live"] else "none yet"
+    rows = []
+    for a in chains:
+        rows.append(f"""<tr data-stage="{_e(a.stage)}">
+<td class="name"><a href="{_e(a.slug)}">{_e(a.name)}</a><div class="sub">{_e(a.symbol)} · rank {a.rank}</div></td>
+<td>{chip(a.stage)}</td>
+<td>{_e(a.headline)}</td>
+<td>{_e(a.plan)}</td>
+<td class="num">{_e(a.score if a.score is not None else "–")}</td>
+</tr>""")
+    all_rows = []
+    for a in sorted(assets, key=lambda a: a.rank):
+        if a.coverage == "client":
+            how = KIND_LABELS.get(a.kind, a.kind)
+        elif a.coverage == "host":
+            how = f"{KIND_LABELS.get(a.kind, a.kind)} on {_join([HOST_NAMES.get(h, h) for h in a.hosts])}"
+        else:
+            how = KIND_LABELS.get(a.kind, a.kind)
+        all_rows.append(f"""<tr data-q="{_e((a.symbol + ' ' + a.name).lower())}">
+<td class="num">{a.rank}</td>
+<td class="name"><a href="{_e(a.slug)}">{_e(a.name)}</a><div class="sub">{_e(a.symbol)}</div></td>
+<td>{_e(how)}</td>
+<td>{chip(a.stage) if a.coverage != "none" else chip("na", "Not covered yet")}</td>
+<td class="num">{_e(a.score if a.score is not None else "–")}</td>
+</tr>""")
+    filters = "".join(
+        f'<button type="button" data-f="{s}" aria-pressed="{"true" if s == "all" else "false"}">{t}</button>'
+        for s, t in [("all", "All"), ("live", "Live"), ("released", "Released"), ("plan", "Planned"),
+                     ("discussion", "Discussion"), ("none", "Nothing public")])
+    body = f"""
+<section class="stack">
+<p class="eyebrow">Post-quantum readiness · CoinGecko top 100 ({len(assets)} tracked) · snapshot {_e(ctx["snapshot_h"])}</p>
+<h1>Every major chain still authorises spending with cryptography a quantum computer could break. What differs is how far each has got with replacing it.</h1>
+</section>
+<section class="grid" aria-label="Key figures">
+<div class="card kpi"><span class="muted small">Assets covered</span><span class="v">{len(covered)} <small>of {len(assets)}</small></span>
+<span class="muted small">{len(chains)} chains scanned from source, {len(covered) - len(chains)} tokens through their chain</span></div>
+<div class="card kpi"><span class="muted small">Post-quantum signatures live on mainnet</span><span class="v">{count["live"]} <small>chains</small></span>
+<span class="muted small">{_e(live_names)}</span></div>
+<div class="card kpi"><span class="muted small">With a published plan or shipped code</span><span class="v">{with_plan} <small>chains</small></span>
+<span class="muted small">{count["discussion"]} more only discussing it, {count["none"]} with nothing public</span></div>
+</section>
+<section class="card stack" aria-labelledby="chains-h">
+<div class="row between">
+<div class="stack" style="gap:4px"><h2 id="chains-h">Migration progress by chain</h2>
+<p class="muted small">Sorted by how far each chain's migration has got. Select a chain for its plain-language briefing.</p></div>
+<div class="filters no-print" role="group" aria-label="Filter by stage">{filters}</div>
+</div>
+{legend()}
+<div class="table"><table class="min-760" id="chains">
+<thead><tr><th scope="col">Chain</th><th scope="col">Stage</th><th scope="col">Main exposure</th><th scope="col">Plan and timing</th><th scope="col" class="num">Progress</th></tr></thead>
+<tbody>{"".join(rows)}</tbody></table></div>
+<p class="muted small">Progress is a 0 to 100 heuristic for comparing migration progress (<a href="method.html">how it is built</a>). {_e(DISCLAIMER.split(". ")[1])}.</p>
+</section>
+<section class="card stack" aria-labelledby="all-h">
+<div class="row between"><h2 id="all-h">All tracked assets</h2>
+<label class="no-print"><span class="muted small" style="display:block">Find an asset</span>
+<input type="search" id="q" placeholder="e.g. USDC or Cardano" autocomplete="off"></label></div>
+<div class="table"><table class="min-760" id="all">
+<thead><tr><th scope="col" class="num">Rank</th><th scope="col">Asset</th><th scope="col">What it is</th><th scope="col">Stage</th><th scope="col" class="num">Progress</th></tr></thead>
+<tbody>{"".join(all_rows)}</tbody></table></div>
+<p class="muted small">Tokens take the stage and progress of their least prepared host chain. Issuer keys are reviewed separately on each token's page.</p>
+</section>
+"""
+    script = """<script>
+(function(){
+  var bs=document.querySelectorAll('[data-f]'), rows=document.querySelectorAll('#chains tbody tr');
+  bs.forEach(function(b){b.addEventListener('click',function(){
+    var f=b.getAttribute('data-f');
+    bs.forEach(function(x){x.setAttribute('aria-pressed', x===b?'true':'false');});
+    rows.forEach(function(r){r.hidden = !(f==='all' || r.getAttribute('data-stage')===f);});
+  });});
+  var q=document.getElementById('q'), all=document.querySelectorAll('#all tbody tr');
+  q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();
+    all.forEach(function(r){r.hidden = v && r.getAttribute('data-q').indexOf(v)<0;});});
+})();
+</script>"""
+    return page("Overview", "index.html", body, ctx, scripts=script)
+
+
+def _breakdown(report: dict | None) -> str:
+    items = (report or {}).get("readiness", {}).get("breakdown") or []
+    cards = []
+    for label, pts in items:
+        if label == "baseline":
+            label = "Starting point"
+        elif label.startswith("migration plan: "):
+            label = "Public plan: " + STAGES.get(label.split(": ", 1)[1], ("", label))[1].lower()
+        elif label.startswith("mitigation: "):
+            label = label.split(": ", 1)[1]
+        sign = "+" if pts > 0 and cards else ("−" if pts < 0 else "")
+        cards.append(f"<div><b>{sign}{abs(pts)}</b><span class=\"small\">{_e(label)}</span></div>")
+    return "".join(cards)
+
+
+def _revision_links(profile: Profile, report: dict) -> str:
+    if report.get("revisions"):
+        repos = dict(profile.repos)
+        return ", ".join(
+            f'<a href="{_e(repos.get(n, ""))}/commit/{_e(r)}">{_e(n)} {_e(r[:7])}</a>'
+            for n, r in report["revisions"].items())
+    rev = report.get("revision")
+    return f'<a href="{_e(profile.repo)}/commit/{_e(rev)}">{_e(rev[:7])}</a>' if rev else "not recorded"
+
+
+def render_chain(a: Asset, ctx: dict) -> str:
+    risk_cards = "".join(
+        f'<div class="card risk"><div class="row"><h3>{_e(r.title)}</h3><span class="chip l-{r.level}">{r.level}</span></div>'
+        f'<p class="small" style="color:var(--ink-3)">{_e(r.text)}</p></div>' for r in a.risks[:6])
+    if len(a.risks) > 6:
+        risk_cards += (f'<p class="small muted" style="align-self:center">{len(a.risks) - 6} more areas are listed in the '
+                       'technical report below.</p>')
+    if not risk_cards:
+        risk_cards = '<p class="muted">The scan found no quantum-vulnerable code on paths that move funds or reach consensus.</p>'
+    mits = [m.description for p in a.profiles for m in p.mitigations]
+    mit_html = ("<h3>Protections available today</h3><ul class=\"plain small\">" +
+                "".join(f"<li>{_e(m)}</li>" for m in dict.fromkeys(mits)) + "</ul>") if mits else ""
+    src = (f'<p class="small muted">Source: <a href="{_e(a.plan_url)}">{_e(_host(a.plan_url))}</a></p>'
+           if a.plan_url else '<p class="small muted">No public source found.</p>')
+    acts = "".join(f"<li>{_e(x)}</li>" for x in a.actions[:6])
+    tech = []
+    for p, rep in zip(a.profiles, a.chain_reports):
+        tech.append(f"""<div class="stack" style="gap:8px"><h3>{_e(p.project)}</h3><dl class="facts">
+<dt>Source code</dt><dd>{_revision_links(p, rep) if rep else "not scanned"}</dd>
+<dt>Files scanned</dt><dd>{_e(rep.get("files_scanned", "–"))}</dd>
+<dt>Progress</dt><dd>{_e(rep.get("readiness", {}).get("score", "–"))} / 100</dd>
+<dt>Full report</dt><dd><a href="{_e(ctx["repo_url"])}/blob/main/reports/chains/{_e(p.id)}.md">code locations to migrate</a></dd>
+</dl><div class="breakdown">{_breakdown(rep)}</div></div>""")
+    note = f'<p class="small muted">Note: {_e(a.note)}.</p>' if a.note else ""
+    body = f"""
+<a href="index.html" class="no-print small">← All chains</a>
+<section class="row between" style="gap:24px">
+<div class="stack" style="max-width:820px">
+<div class="row"><h1>{_e(a.name)}</h1><span class="muted">{_e(a.symbol)} · rank {a.rank} · {_e(KIND_LABELS.get(a.kind, a.kind))}</span>{chip(a.stage)}</div>
+<p class="lede">{_e(a.headline)}</p>{note}
+</div>
+<div class="card kpi" style="min-width:220px"><span class="muted small">Migration progress</span>
+<span class="v">{_e(a.score if a.score is not None else "–")} <small>/ 100</small></span>
+<span class="muted small">Scanned {_e(ctx["snapshot_h"])}</span></div>
+</section>
+<section class="stack" aria-labelledby="risk-h"><h2 id="risk-h">What is at risk</h2>
+<p class="muted small">High: an attacker could move funds or rewrite consensus. Medium: node integrity. Low: privacy of network traffic.</p>
+<div class="grid risks">{risk_cards}</div></section>
+<section class="grid wide">
+<div class="card stack"><h2>Where the migration stands</h2>
+<div class="row">{chip(a.stage)}</div>
+<p>{_e(a.plan)}</p>
+<p class="small muted">{_e(STAGE_HELP.get(a.stage, ""))}</p>
+{src}{mit_html}</div>
+<div class="card stack actions"><h2>What you can do now</h2>
+<div><span class="who">Holders</span><ul class="plain small">{acts or "<li>No project-specific action is available yet; keep keys on addresses that have not exposed them where the chain allows it.</li>"}</ul></div>
+<div><span class="who">Treasuries and custodians</span><ul class="plain small">
+<li>Ask your custodian and wallet vendors when they will support {_e(a.name)}'s post-quantum keys, and how they will move existing balances.</li>
+<li>List which of your addresses have already exposed their public key, and track the plan source above for dates.</li></ul></div>
+<div><span class="who">Builders</span><ul class="plain small">
+<li>Keep admin and upgrade keys in multisigs or smart accounts that can switch to new signature schemes.</li>
+<li>Avoid designs that make a key permanent, such as fixed signer sets in contracts and bridges.</li></ul></div>
+</div></section>
+<section class="card stack" aria-labelledby="tech-h"><h2 id="tech-h">Technical details</h2>
+{"".join(tech)}
+<p class="muted small">{_e(DISCLAIMER)}</p></section>
+"""
+    return page(a.name, "", body, ctx)
+
+
+def _host(url: str) -> str:
+    m = re.match(r"https?://([^/]+)", url or "")
+    return m.group(1).removeprefix("www.") if m else url
+
+
+def render_hosted(a: Asset, by_sym: dict[str, Asset], ctx: dict) -> str:
+    host_rows = []
+    for h in a.hosts:
+        c = by_sym.get(HOST_COINS.get(h, ""))
+        if c:
+            host_rows.append(f'<tr><td class="name"><a href="{_e(c.slug)}">{_e(c.name)}</a></td><td>{chip(c.stage)}</td>'
+                             f'<td>{_e(c.plan)}</td><td class="num">{_e(c.score)}</td></tr>')
+        else:
+            host_rows.append(f'<tr><td class="name">{_e(HOST_NAMES.get(h, h))}</td><td>{chip("na", "Not covered yet")}</td><td></td><td class="num">–</td></tr>')
+    iss = a.issuer
+    if iss:
+        lines = [f"{iss.get('admin_roles', 0)} kinds of admin role (such as minting, pausing or upgrading) exist. If they are held by ordinary keys or multisigs, a quantum attacker could take them over unless they move to post-quantum keys first. Who holds them on-chain is not checked here."]
+        if iss.get("signature_paths"):
+            lines.append(f"{iss['signature_paths']} ways to authorise transfers with an off-chain signature (such as permit), which rely on breakable ECDSA.")
+        if iss.get("erc1271"):
+            lines.append("Smart-account signatures (ERC-1271) are accepted, so holders using a post-quantum smart account can keep using these features.")
+        if iss.get("upgradeable"):
+            lines.append("The contract is upgradeable, so the issuer can add post-quantum checks without a new token.")
+        if iss.get("freeze"):
+            lines.append("The issuer can freeze balances, which could stop stolen funds after an attack, and also means users depend on the issuer's own keys.")
+        issuer_html = ('<ul class="plain small">' + "".join(f"<li>{_e(x)}</li>" for x in lines) + "</ul>" +
+                       f'<p class="small"><a href="{_e(ctx["repo_url"])}/blob/main/reports/tokens/{_e(a.symbol)}.md">Contract review with code locations</a></p>')
+    else:
+        issuer_html = ('<p class="small muted">The issuer\'s contracts have not been reviewed yet. Mint, freeze and upgrade keys '
+                       "are usually ordinary keys and carry the same risk as the host chain's accounts.</p>")
+    kind_note = {
+        "rwa": "The token represents an asset held by the issuer. The custody of that asset, and the issuer's keys, matter as much as the chain.",
+        "custodial": "An exchange token's security rests mostly on the exchange's own key management, which is not public.",
+    }.get(a.kind, "")
+    body = f"""
+<a href="index.html" class="no-print small">← Overview</a>
+<section class="row between" style="gap:24px">
+<div class="stack" style="max-width:820px">
+<div class="row"><h1>{_e(a.name)}</h1><span class="muted">{_e(a.symbol)} · rank {a.rank} · {_e(KIND_LABELS.get(a.kind, a.kind))}</span>{chip(a.stage)}</div>
+<p class="lede">{_e(a.headline)}</p>
+{f'<p class="small muted">{_e(kind_note)}</p>' if kind_note else ""}
+{f'<p class="small muted">Note: {_e(a.note)}.</p>' if a.note else ""}
+</div>
+<div class="card kpi" style="min-width:220px"><span class="muted small">Migration progress (weakest host)</span>
+<span class="v">{_e(a.score if a.score is not None else "–")} <small>/ 100</small></span></div>
+</section>
+<section class="card stack"><h2>Host chains</h2>
+<div class="table"><table><thead><tr><th scope="col">Chain</th><th scope="col">Stage</th><th scope="col">Plan and timing</th><th scope="col" class="num">Progress</th></tr></thead>
+<tbody>{"".join(host_rows)}</tbody></table></div></section>
+<section class="grid wide">
+<div class="card stack"><h2>Issuer keys</h2>{issuer_html}</div>
+<div class="card stack actions"><h2>What you can do now</h2>
+<div><span class="who">Holders</span><ul class="plain small">
+<li>Where the token exists on several chains, compare their migration stage before choosing where to hold it.</li>
+<li>Prefer wallets that have not exposed their public key, or smart accounts that can switch signature schemes.</li></ul></div>
+<div><span class="who">Treasuries and custodians</span><ul class="plain small">
+<li>Ask {_e(a.name)}'s issuer how and when its admin keys will move to post-quantum keys, and how balances would be protected or restored after a key compromise.</li></ul></div>
+</div></section>
+"""
+    return page(a.name, "", body, ctx)
+
+
+def render_uncovered(a: Asset, ctx: dict) -> str:
+    reason = {
+        "closed": "Its node software is not fully open source, so it cannot be scanned. An assessment would have to rely on the project's own disclosures.",
+        "custodial": "It is an exchange token without a public host chain to assess; its security rests on the exchange's key management.",
+    }.get(a.kind, "No scan profile exists for it yet.")
+    if a.planned_profile:
+        reason = f"A scan profile ({a.planned_profile}) is planned but not written yet."
+    body = f"""
+<a href="index.html" class="no-print small">← Overview</a>
+<section class="stack" style="max-width:820px">
+<div class="row"><h1>{_e(a.name)}</h1><span class="muted">{_e(a.symbol)} · rank {a.rank} · {_e(KIND_LABELS.get(a.kind, a.kind))}</span>{chip("na", "Not covered yet")}</div>
+<p class="lede">{_e(reason)}</p>
+{f'<p class="small muted">Note: {_e(a.note)}.</p>' if a.note else ""}
+<p>Until it is covered, ask the project or issuer three questions: which signature schemes control funds and consensus, whether keys can be rotated without moving funds, and whether a dated post-quantum plan exists.</p>
+<p class="small"><a href="{_e(ctx["repo_url"])}/blob/main/docs/top100-plan.md">Coverage plan</a></p>
+</section>
+"""
+    return page(a.name, "", body, ctx)
+
+
+def render_method(ctx: dict) -> str:
+    stages = "".join(f"<tr><td>{chip(s)}</td><td>{_e(STAGE_HELP[s])}</td></tr>" for s in STAGE_ORDER)
+    body = f"""
+<section class="stack" style="max-width:860px">
+<p class="eyebrow">Method</p>
+<h1>How the dashboard is built</h1>
+<p class="lede">PQ Council reads each chain's node software from its public source code, finds every place that uses cryptography a quantum computer could break, and maps it to the part of the protocol it protects. The migration stage comes from the project's public plans, each linked to its source.</p>
+</section>
+<section class="card stack"><h2>Migration stages</h2>
+<div class="table"><table><thead><tr><th scope="col">Stage</th><th scope="col">Meaning</th></tr></thead><tbody>{stages}</tbody></table></div></section>
+<section class="grid wide">
+<div class="card stack"><h2>Progress score</h2>
+<p class="small">Every chain starts at 100. It loses 60 if breakable cryptography authorises spending or consensus, which is true of every chain scanned so far, and 5 for weaknesses in node integrity. It gains up to 20 for protections users can apply today (such as addresses that hide the key, or key rotation), 10 if post-quantum code is in production, and 3, 8, 15 or 25 for a plan that is being discussed, announced, released or live. Network encryption and release signing are reported but not scored.</p>
+<p class="small muted">The score is for comparing progress. Two chains with the same score can have very different risks; read the briefing.</p></div>
+<div class="card stack"><h2>Limits</h2><ul class="plain small">
+<li>Scans find where cryptography is used, not whether every path is reachable.</li>
+<li>Only the main client of each chain is scanned; second clients may differ.</li>
+<li>Tokens inherit their least prepared host chain. Issuer contracts are reviewed for a subset.</li>
+<li>Plans can change after the snapshot date. Each page links its sources.</li>
+<li>Nothing here predicts when a quantum computer able to break these keys will exist.</li></ul></div>
+</section>
+<section class="card stack"><h2>Data</h2>
+<p class="small">The data behind these pages is in <a href="data.json">data.json</a>. Full technical reports, profiles and the scanner are on <a href="{_e(ctx["repo_url"])}">GitHub</a>. Corrections are welcome as issues or pull requests.</p></section>
+"""
+    return page("Method", "method.html", body, ctx)
+
+
+def render_portfolio(assets: list[Asset], ctx: dict) -> str:
+    data = []
+    for a in sorted(assets, key=lambda a: a.rank):
+        if a.coverage == "none":
+            continue
+        if a.coverage == "client":
+            action = a.actions[0] if a.actions else f"Ask custodians when they will support {a.name}'s post-quantum keys."
+        else:
+            action = f"Ask {a.name}'s issuer how its admin keys will move to post-quantum keys."
+        data.append({"s": a.symbol, "n": a.name, "st": a.stage, "sl": a.stage_label, "sc": a.score,
+                     "c": a.headline, "a": action, "u": a.slug})
+    payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+    body = f"""
+<section class="row between">
+<div class="stack" style="max-width:780px">
+<h1>Portfolio quantum-exposure report</h1>
+<p class="lede">Add the assets you hold and their share of the portfolio. The report summarises migration stage and exposure for a risk committee or treasury review. Nothing you enter leaves your browser.</p>
+</div>
+<button type="button" class="btn primary no-print" id="print">Export PDF</button>
+</section>
+<p class="print-only small">Prepared with PQ Council, data snapshot {_e(ctx["snapshot_h"])}.</p>
+<section class="card stack no-print" aria-labelledby="h-h"><h2 id="h-h">Holdings</h2>
+<div id="holdings" class="stack"></div>
+<div class="row"><button type="button" class="btn" id="add">Add asset</button>
+<span class="muted small" id="total" aria-live="polite"></span></div>
+<p class="muted small">Shares are normalised to 100%. The link in your address bar keeps the portfolio, so it can be bookmarked or shared.</p>
+</section>
+<section class="grid" aria-label="Summary">
+<div class="card kpi"><span class="muted small">On chains with post-quantum signatures live</span><span class="v" id="k-live">–</span></div>
+<div class="card kpi"><span class="muted small">With a published plan or shipped code</span><span class="v" id="k-plan">–</span></div>
+<div class="card kpi"><span class="muted small">Weighted migration progress</span><span class="v" id="k-score">–</span></div>
+</section>
+<section class="card stack"><h2>By holding</h2>
+<div class="table"><table class="min-760"><thead><tr><th scope="col">Asset</th><th scope="col" class="num">Share</th><th scope="col">Stage</th><th scope="col">Main exposure</th></tr></thead>
+<tbody id="rows"></tbody></table></div></section>
+<section class="card stack"><h2>Recommended actions</h2><ol class="plain small" id="acts"></ol>
+<p class="muted small">{_e(DISCLAIMER)}</p></section>
+"""
+    script = f"""<script id="pq-data" type="application/json">{payload}</script>
+<script>
+(function(){{
+  var D=JSON.parse(document.getElementById('pq-data').textContent), by={{}};
+  D.forEach(function(d){{by[d.s]=d;}});
+  var H=[], box=document.getElementById('holdings');
+  function parse(){{var h=location.hash.slice(1); if(!h) return [['BTC',40],['ETH',30],['USDC',20],['SOL',10]];
+    return h.split(',').map(function(p){{var x=p.split('='); return [decodeURIComponent(x[0]), +x[1]||0];}}).filter(function(x){{return by[x[0]];}});}}
+  function el(t,a,txt){{var e=document.createElement(t); for(var k in a) e.setAttribute(k,a[k]); if(txt!=null) e.textContent=txt; return e;}}
+  function draw(){{
+    box.textContent='';
+    H.forEach(function(h,i){{
+      var r=el('div',{{'class':'holding'}}), s=el('select',{{'aria-label':'Asset '+(i+1)}});
+      D.forEach(function(d){{var o=el('option',{{value:d.s}},d.s+' · '+d.n); if(d.s===h[0]) o.selected=true; s.appendChild(o);}});
+      s.onchange=function(){{h[0]=s.value; update();}};
+      var n=el('input',{{type:'number',min:'0',step:'any',value:String(h[1]),'aria-label':'Share of '+h[0]+' in percent'}});
+      n.oninput=function(){{h[1]=Math.max(0,+n.value||0); update(true);}};
+      var x=el('button',{{type:'button','aria-label':'Remove '+h[0]}},'×');
+      x.onclick=function(){{H.splice(i,1); draw();}};
+      r.appendChild(s); r.appendChild(n); r.appendChild(x); box.appendChild(r);
+    }});
+    update();
+  }}
+  function pct(v,t){{return Math.round(100*v/t)+'%';}}
+  function update(keepFocus){{
+    history.replaceState(null,'','#'+H.map(function(h){{return encodeURIComponent(h[0])+'='+h[1];}}).join(','));
+    var t=H.reduce(function(a,h){{return a+h[1];}},0);
+    document.getElementById('total').textContent=H.length? 'Total entered: '+(Math.round(t*100)/100)+'%':'';
+    var rows=document.getElementById('rows'), acts=document.getElementById('acts'); rows.textContent=''; acts.textContent='';
+    if(!t){{['k-live','k-plan','k-score'].forEach(function(k){{document.getElementById(k).textContent='–';}}); return;}}
+    var live=0, plan=0, sc=0, seen={{}};
+    H.forEach(function(h){{var d=by[h[0]]; if(!d) return;
+      if(d.st==='live') live+=h[1]; if(d.st==='live'||d.st==='released'||d.st==='plan') plan+=h[1]; sc+=(d.sc||0)*h[1];
+      var tr=el('tr'), a=el('a',{{href:d.u}},d.n), td=el('td',{{'class':'name'}}); td.appendChild(a); td.appendChild(el('div',{{'class':'sub'}},d.s)); tr.appendChild(td);
+      tr.appendChild(el('td',{{'class':'num'}},pct(h[1],t)));
+      var c=el('td'); c.appendChild(el('span',{{'class':'chip s-'+d.st}},d.sl)); tr.appendChild(c);
+      tr.appendChild(el('td',null,d.c)); rows.appendChild(tr);
+      if(!seen[d.s]){{seen[d.s]=1; acts.appendChild(el('li',null,d.s+': '+d.a));}}
+    }});
+    document.getElementById('k-live').textContent=pct(live,t);
+    document.getElementById('k-plan').textContent=pct(plan,t);
+    document.getElementById('k-score').textContent=Math.round(sc/t)+' / 100';
+  }}
+  document.getElementById('add').onclick=function(){{var used={{}}; H.forEach(function(h){{used[h[0]]=1;}});
+    var d=D.filter(function(d){{return !used[d.s];}})[0]||D[0]; H.push([d.s,10]); draw();
+    var s=box.querySelectorAll('select'); if(s.length) s[s.length-1].focus();}};
+  document.getElementById('print').onclick=function(){{window.print();}};
+  H=parse(); draw();
+}})();
+</script>"""
+    return page("Portfolio report", "portfolio.html", body, ctx, scripts=script)
+
+
+# ---------------------------------------------------------------- entry point
+
+def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str = REPO_URL,
+               commit: str = "", now: datetime | None = None,
+               profiles: list[Profile] | None = None) -> list[Path]:
+    registry = yaml.safe_load(registry_path.read_text(encoding="utf-8"))
+    assets = load_assets(reports, registry, profiles)
+    now = now or datetime.now(timezone.utc)
+    ctx = {"repo_url": repo_url.rstrip("/"), "commit": commit, "snapshot": str(registry.get("snapshot", "")),
+           "snapshot_h": _fmt_date(str(registry.get("snapshot", ""))), "built_h": now.strftime("%-d %b %Y %H:%M UTC")}
+    out.mkdir(parents=True, exist_ok=True)
+    written: list[Path] = []
+
+    def w(name: str, html: str) -> None:
+        p = out / name
+        p.write_text(html, encoding="utf-8")
+        written.append(p)
+
+    by_sym = {a.symbol: a for a in assets}
+    w("index.html", render_index(assets, ctx))
+    w("method.html", render_method(ctx))
+    w("portfolio.html", render_portfolio(assets, ctx))
+    for a in assets:
+        if a.coverage == "client":
+            w(a.slug, render_chain(a, ctx))
+        elif a.coverage == "host":
+            w(a.slug, render_hosted(a, by_sym, ctx))
+        else:
+            w(a.slug, render_uncovered(a, ctx))
+    css = resources.files("pqcouncil.site").joinpath("static/style.css").read_text(encoding="utf-8")
+    (out / "style.css").write_text(css, encoding="utf-8")
+    (out / ".nojekyll").write_text("", encoding="utf-8")
+    data = {"snapshot": ctx["snapshot"], "built": now.isoformat(timespec="seconds"), "commit": commit,
+            "assets": [{"rank": a.rank, "symbol": a.symbol, "name": a.name, "kind": a.kind, "coverage": a.coverage,
+                        "stage": a.stage, "score": a.score, "headline": a.headline, "plan": a.plan,
+                        "plan_source": a.plan_url, "hosts": a.hosts, "page": a.slug} for a in assets]}
+    (out / "data.json").write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    written += [out / "style.css", out / "data.json"]
+    return written
+
+
+__all__ = ["build_site", "load_assets", "STAGES"]

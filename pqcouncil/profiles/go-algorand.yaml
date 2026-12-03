@@ -84,3 +84,8 @@ migration_plan:
   # Foundation roadmap targets broad quantum resilience by end of 2027.
   status: activated
   url: https://tools.prnewswire.com/en-us/live/20813/release/20260618EN87050
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: Accounts that have not rekeyed still sign with Ed25519, and leader selection uses an elliptic-curve VRF.
+  plan: Falcon accounts live on mainnet since consensus v42; the Foundation targets broad quantum resilience by the end of 2027.

@@ -84,3 +84,8 @@ mitigations:
 migration_plan:
   # No Arbitrum-specific PQ roadmap found; community forum discussion only.
   status: none
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: Arbitrum accounts, the sequencer and the bridge's admin keys rely on secp256k1, like Ethereum.
+  plan: No public post-quantum plan found; it follows Ethereum's account and precompile path.

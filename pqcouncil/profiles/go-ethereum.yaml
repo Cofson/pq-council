@@ -139,3 +139,8 @@ components:
     impact: Implementations behind the components above.
     migration: PQ schemes would come from separate, audited libraries.
     user_actions: []
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: Every account that has sent a transaction has exposed its key; contracts, rollups and bridges verify breakable signatures and proofs.
+  plan: Ethereum Foundation roadmap via account abstraction, PQ precompiles and hash-based consensus signatures; hard forks not yet specified.

@@ -67,3 +67,8 @@ mitigations:
 migration_plan:
   status: proposal
   url: https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: A Stellar address is its Ed25519 public key, and validators sign SCP messages with Ed25519.
+  plan: 'Quantum Preparedness Plan: ML-DSA contract accounts in 2026, all accounts in a 2027 protocol upgrade.'

@@ -41,6 +41,11 @@ Hosts are filled in for 30 of the 42 tokens so far, and all 30 live on just five
 - Done in the same milestone: weekly registry refresh from the CoinGecko API, opened as a PR for review.
 - Not done: Bitcoin Cash (Bitcoin Cash Node is hosted on GitLab).
 
+### Status after M4 (v0.5)
+- Done: the dashboard (`pqcouncil site`), deployed by the weekly batch workflow to GitHub Pages. Every profile now has a plain-language `briefing:` (headline and plan with timing).
+- Fix: tokens on Ethereum now take the weaker of geth and Lighthouse, as ETH itself does.
+- Moved to M5: disclosure checklist for custodial, RWA and closed-source assets, more issuer reviews, the remaining app chains.
+
 ### Status after M3 (v0.4)
 - Done: 18 new chain profiles, covering Zcash (Zebra), Monero, Stellar, NEAR, Avalanche, TON, Sui, Hedera, the Polkadot SDK, the Cosmos Hub (gaia + Cosmos SDK + CometBFT), the Internet Computer, Kaspa, Algorand, Filecoin (Lotus), Stacks, Ethereum Classic (core-geth), XDC, Polygon PoS (Bor + Heimdall) and Bittensor (Subtensor), plus Arbitrum Nitro as the first L2 profile.
 - Every migration-plan status is sourced from a public announcement or from code. Algorand (native Falcon from consensus v42) and NEAR (ML-DSA keys since protocol 2.13) are "activated". The Cosmos stack shipped ML-DSA in SDK v0.55 / CometBFT v0.40, which counts as "scheduled" for the Hub.
@@ -92,7 +97,7 @@ Exchange tokens, RWA funds and closed-source chains get a standard questionnaire
 ## Outputs
 - `reports/<symbol>.md` and `.json` per asset, at a pinned commit.
 - `reports/index.md`: a leaderboard by readiness score, with exposure by layer.
-- Later: a static site with a per-asset page and a "what should I do as a holder" section.
+- Done in M4: a static site with a per-asset page and a "what should I do as a holder" section.
 
 ## Milestones
 | Milestone | Scope | Coverage of top 100 |
@@ -100,7 +105,8 @@ Exchange tokens, RWA funds and closed-source chains get a standard questionnaire
 | M1 | Phase 1 engine + Agave, rippled, java-tron, BSC | ~8 L1 assets, ~40 tokens via host chains (chain level only) |
 | M2 | Consensus client, Cardano, BTC forks, contract scanner v1 | Issuer-level analysis for Ethereum tokens |
 | M3 | Remaining L1 profiles, L2 type | All `client`/`fork`/`l2` entries |
-| M4 | Disclosure questionnaire, weekly refresh, site | All 100 |
+| M4 | Weekly refresh, dashboard site | Same coverage, readable by non-engineers |
+| M5 | Disclosure questionnaire, remaining app chains, more issuer reviews | All 100 |
 
 ## Principles
 - Every claim links to code (path:line) or to a public source; uncertain items carry `verify: true` until checked.

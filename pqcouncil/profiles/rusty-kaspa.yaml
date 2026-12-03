@@ -55,3 +55,8 @@ migration_plan:
   # Unmerged KIP-22 PR and KIP-16 PQ verification on testnet-10 only.
   status: discussion
   url: https://www.criptonoticias.com/tecnologia/kaspa-blindaje-cuantico-pruebas-conocimiento-cero/
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: Kaspa outputs are locked with Schnorr and ECDSA public keys.
+  plan: Community proposals only (unmerged KIP-22, ZK-opcode experiments on testnet).

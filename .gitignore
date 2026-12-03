@@ -6,3 +6,4 @@ build/
 dist/
 *.json
 !tests/fixtures/**/*.json
+site/

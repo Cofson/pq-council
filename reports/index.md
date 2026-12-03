@@ -46,41 +46,41 @@ Scores are a transparent heuristic (see `pqcouncil/scoring.py` and each chain re
 
 | Rank | Asset | Kind | Host chains | Weakest host | Score | Grade |
 |---|---|---|---|---|---|---|
-| 3 | USDT (Tether) | token | tron, ethereum, solana | [agave](chains/agave.md) | 51 | C |
-| 5 | USDC (USDC) | token | ethereum, solana | [agave](chains/agave.md) | 51 | C |
-| 14 | USDS (USDS) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
-| 15 | LEO (LEO Token) | custodial | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
-| 17 | LINK (Chainlink) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
-| 20 | USDE (Ethena USDe) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
-| 21 | DAI (Dai) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
-| 27 | UNI (Uniswap) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
-| 28 | XAUT (Tether Gold) | rwa | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
-| 29 | USD1 (USD1) | token | ethereum, bnb | [bsc](chains/bsc.md) | 50 | C |
-| 32 | RLUSD (Ripple USD) | token | xrpl, ethereum | [rippled](chains/rippled.md) | 58 | C |
-| 33 | USDG (Global Dollar) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
-| 34 | PYUSD (PayPal USD) | token | ethereum, solana | [agave](chains/agave.md) | 51 | C |
-| 38 | SHIB (Shiba Inu) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
-| 40 | QNT (Quant) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
-| 46 | PAXG (PAX Gold) | rwa | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
-| 47 | AAVE (Aave) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
-| 51 | ENA (Ethena) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
-| 52 | PEPE (Pepe) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
-| 53 | ONDO (Ondo) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
-| 54 | WLFI (World Liberty Financial) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
+| 3 | USDT (Tether) | token | tron, ethereum, solana | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 5 | USDC (USDC) | token | ethereum, solana | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 14 | USDS (USDS) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 15 | LEO (LEO Token) | custodial | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 17 | LINK (Chainlink) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 20 | USDE (Ethena USDe) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 21 | DAI (Dai) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 27 | UNI (Uniswap) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 28 | XAUT (Tether Gold) | rwa | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 29 | USD1 (USD1) | token | ethereum, bnb | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 32 | RLUSD (Ripple USD) | token | xrpl, ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 33 | USDG (Global Dollar) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 34 | PYUSD (PayPal USD) | token | ethereum, solana | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 38 | SHIB (Shiba Inu) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 40 | QNT (Quant) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 46 | PAXG (PAX Gold) | rwa | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 47 | AAVE (Aave) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 51 | ENA (Ethena) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 52 | PEPE (Pepe) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 53 | ONDO (Ondo) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 54 | WLFI (World Liberty Financial) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
 | 55 | USDD (USDD) | token | tron | [java-tron](chains/java-tron.md) | 58 | C |
 | 56 | PUMP (Pump.fun) | token | solana | [agave](chains/agave.md) | 51 | C |
-| 60 | SKY (Sky) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
-| 63 | MORPHO (Morpho) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
+| 60 | SKY (Sky) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 63 | MORPHO (Morpho) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
 | 65 | JST (JUST) | token | tron | [java-tron](chains/java-tron.md) | 58 | C |
 | 73 | JUP (Jupiter) | token | solana | [agave](chains/agave.md) | 51 | C |
 | 79 | RENDER (Render) | token | solana | [agave](chains/agave.md) | 51 | C |
-| 85 | GHO (GHO) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
-| 88 | NEXO (NEXO) | custodial | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
-| 93 | ZRO (LayerZero) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
+| 85 | GHO (GHO) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 88 | NEXO (NEXO) | custodial | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 93 | ZRO (LayerZero) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
 | 94 | CAKE (PancakeSwap) | token | bnb | [bsc](chains/bsc.md) | 50 | C |
-| 95 | USD0 (Usual USD) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
-| 96 | EURC (EURC) | token | ethereum, solana | [agave](chains/agave.md) | 51 | C |
-| 100 | ETHFI (Ether.fi) | token | ethereum | [go-ethereum](chains/go-ethereum.md) | 58 | C |
+| 95 | USD0 (Usual USD) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 96 | EURC (EURC) | token | ethereum, solana | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 100 | ETHFI (Ether.fi) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
 
 ## Issuer contract reviews
 

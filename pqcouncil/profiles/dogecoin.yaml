@@ -35,3 +35,8 @@ components:
 
 migration_plan:
   status: none
+
+# Plain-language summary for the dashboard (business readers).
+briefing:
+  headline: 'Dogecoin inherits Bitcoin''s key model: reused addresses and old outputs have their keys on-chain.'
+  plan: No public post-quantum plan found.
