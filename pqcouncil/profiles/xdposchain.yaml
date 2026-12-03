@@ -1,0 +1,39 @@
+# Project profile for XDC Network (github.com/XinFinOrg/XDPoSChain), a
+# go-ethereum fork with XDPoS (delegated proof of stake with masternodes)
+# and the XDCx exchange protocols. Inherits the go-ethereum profile.
+
+extends: go-ethereum
+project: XDPoSChain (XDC Network)
+repo: https://github.com/XinFinOrg/XDPoSChain
+chain: xdc
+detect:
+  - consensus/XDPoS
+  - core/vm/contracts.go
+
+remove_components: [beacon-light-client, blob-kzg]
+remove_mitigations: [account-abstraction]
+
+components:
+  - id: xdpos
+    name: XDPoS consensus (masternode block signatures and votes)
+    layer: consensus
+    globs: ["consensus/XDPoS/*", "contracts/validator/*", "contracts/blocksigner/*", "contracts/randomize/*"]
+    impact: >-
+      Masternodes sign blocks, votes and timeouts with secp256k1 keys. Forged
+      masternode signatures let an attacker finalise blocks in their names.
+    migration: PQ masternode keys coordinated through the validator contract.
+    user_actions: []
+
+  - id: xdcx
+    name: XDCx / XDCx lending (signed orders)
+    layer: wallet
+    globs: ["XDCx/*", "XDCxlending/*", "XDCxDAO/*"]
+    impact: Orders and lending requests are ECDSA-signed by users; forged signatures could place or cancel orders for them.
+    migration: Follows the account signature migration.
+    user_actions: []
+
+migration_plan:
+  # XDC Innovation Labs PQ initiative (Mar 2026): phased hybrid roadmap, Falcon POC
+  # branch, XDSS-PQ draft; consensus migration targeted for 2030. Not in main.
+  status: proposal
+  url: https://xdc.network/quantum-roadmap

@@ -22,8 +22,7 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 | Factor | Points |
 |---|---|
 | baseline | 100 |
-| Shor-broken crypto in consensus | -45 |
-| Shor-broken crypto in wallet | -15 |
+| Shor-broken crypto authorises spends or consensus | -60 |
 | mitigation: Addresses commit to a hash of the payment/stake key, hiding it until the first witness | +5 |
 | mitigation: Script credentials let funds move to new verification logic without a new address format | +3 |
 | migration plan: discussion | +3 |

@@ -41,6 +41,13 @@ Hosts are filled in for 30 of the 42 tokens so far, and all 30 live on just five
 - Done in the same milestone: weekly registry refresh from the CoinGecko API, opened as a PR for review.
 - Not done: Bitcoin Cash (Bitcoin Cash Node is hosted on GitLab).
 
+### Status after M3 (v0.4)
+- Done: 18 new chain profiles, covering Zcash (Zebra), Monero, Stellar, NEAR, Avalanche, TON, Sui, Hedera, the Polkadot SDK, the Cosmos Hub (gaia + Cosmos SDK + CometBFT), the Internet Computer, Kaspa, Algorand, Filecoin (Lotus), Stacks, Ethereum Classic (core-geth), XDC, Polygon PoS (Bor + Heimdall) and Bittensor (Subtensor), plus Arbitrum Nitro as the first L2 profile.
+- Every migration-plan status is sourced from a public announcement or from code. Algorand (native Falcon from consensus v42) and NEAR (ML-DSA keys since protocol 2.13) are "activated". The Cosmos stack shipped ML-DSA in SDK v0.55 / CometBFT v0.40, which counts as "scheduled" for the Hub.
+- Scoring change: exposure is now a fixed -60 whenever Shor-broken crypto authorises spends or consensus, so a profile that maps fewer wallet paths cannot score better.
+- Coverage: 64 of 99 assets (29 directly, 35 through their host chain).
+- Still open: Bitcoin Cash (GitLab), Cronos and Injective (Cosmos-based app chains), Pi, Beldex, MemeCore, Mantle and Lighter, plus closed-source, custodial and RWA assets (M4).
+
 ### Status after M2 (v0.3)
 - Done: Lighthouse (Ethereum consensus client: validator BLS, sync committees, PeerDAS KZG, withdrawal credentials) and Cardano as a multi-repository profile (node, ledger, consensus, base). Ethereum now takes the weaker of its two clients.
 - Done: the Issuer Contract agent, with reviews of USDC, EURC, PYUSD, PAXG, USDG, DAI, UNI and LINK. USDT's contract is not published on GitHub, so it needs a verified-source fetch, which is planned.

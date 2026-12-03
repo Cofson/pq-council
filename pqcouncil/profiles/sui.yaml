@@ -1,0 +1,77 @@
+# Project profile for Sui (github.com/MystenLabs/sui): node, Mysticeti
+# consensus, Move natives and bridge. Most primitives come from the
+# fastcrypto crate (separate repository).
+
+project: Sui
+repo: https://github.com/MystenLabs/sui
+chain: sui
+detect:
+  - crates/sui-types
+  - consensus/core
+
+components:
+  - id: user-signatures
+    name: User signatures (Ed25519, secp256k1, secp256r1, multisig, zkLogin, passkeys, ML-DSA)
+    layer: consensus
+    globs: ["crates/sui-types/*", "crates/sui-keys/*", "crates/sui/*"]
+    impact: >-
+      Addresses are hashes of a flag and public key, so a key is hidden until
+      it first signs. zkLogin verifies Groth16 proofs over BN254 and relies on
+      the OpenID provider's RSA signatures; passkeys use secp256r1. ML-DSA
+      signature support is present in the code but not yet enabled on mainnet.
+    migration: >-
+      Mysten's plan: ML-DSA-65 for native accounts (testnet by end of 2026,
+      mainnet targeted for Q1 2027) and SLH-DSA inside Move contracts for
+      high-value vaults, keeping existing addresses and recovery phrases
+      through a zero-knowledge proof of the EdDSA seed.
+    user_actions:
+      - Move high-value holdings to SLH-DSA vaults when they launch on mainnet.
+      - Switch accounts to ML-DSA authentication when it is enabled; addresses stay the same.
+
+  - id: consensus-authorities
+    name: Mysticeti consensus and authority certificates (Ed25519, BLS12-381)
+    layer: consensus
+    globs: ["consensus/*", "crates/sui-core/*", "crates/sui-authority-aggregation/*", "crates/sui-node/*", "crates/sui-config/*"]
+    impact: >-
+      Validators sign consensus blocks with Ed25519 and transaction
+      certificates and checkpoints with aggregated BLS12-381 signatures; the
+      randomness beacon uses threshold BLS. Forged authority signatures could
+      certify invalid checkpoints, which light clients and bridges trust.
+    migration: PQ authority signatures with aggregation; part of Mysten's longer-term plan.
+    user_actions: []
+
+  - id: move-natives
+    name: Move crypto natives (BLS12-381, ECDSA k1/r1, Ed25519, Groth16, ECVRF, Ristretto)
+    layer: consensus
+    globs: ["sui-execution/*", "crates/sui-framework/*", "external-crates/move/*", "crates/sui-protocol-config/*"]
+    impact: Contracts using classical signature checks, pairing-based proofs or ECVRF inherit their exposure.
+    migration: PQ natives (SLH-DSA verification inside Move is the plan for vaults), then contract migrations.
+    user_actions: []
+
+  - id: bridge
+    name: Sui Bridge (committee ECDSA signatures)
+    layer: consensus
+    globs: ["crates/sui-bridge*", "bridge/*"]
+    impact: Bridge transfers are authorised by a committee of secp256k1 signatures; forging them would release bridged funds.
+    migration: PQ committee keys on both sides of the bridge.
+    user_actions:
+      - Treat bridged balances as carrying the bridge committee's key exposure.
+
+  - id: network-tls
+    name: Networking and TLS (Ed25519 peer identities)
+    layer: p2p-transport
+    globs: ["crates/sui-network/*", "crates/sui-tls/*", "crates/sui-proxy/*"]
+    impact: Peers authenticate with Ed25519 self-signed TLS certificates; identities could be forged and recorded traffic decrypted later.
+    migration: Hybrid ML-KEM TLS and PQ peer identities.
+    user_actions: []
+
+mitigations:
+  - id: hash-hidden-keys
+    description: Addresses are hashes of the public key, hiding it until the first signature
+    points: 5
+
+migration_plan:
+  # Mysten (Aug 2026): ML-DSA-65 accounts testnet end-2026, mainnet Q1 2027;
+  # SLH-DSA vaults in Move later in 2026.
+  status: proposal
+  url: https://www.sui.io/blog/suis-post-quantum-signature-schemes

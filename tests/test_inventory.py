@@ -162,7 +162,7 @@ def test_readiness_breakdown_adds_up():
     inv = run_inventory(ROOT, profile=PROFILE)
     score = readiness(inv, PROFILE)
     labels = dict(score.breakdown)
-    assert labels["Shor-broken crypto in consensus"] == -45
+    assert labels["Shor-broken crypto authorises spends or consensus"] == -60
     assert labels["post-quantum primitives present in production code"] == 10
     assert "Shor-broken crypto in p2p-transport" not in labels  # transport is reported, not scored
     assert score.value == max(0, min(100, sum(labels.values())))
@@ -295,3 +295,48 @@ def test_batch_issuer_scan_and_index(tmp_path, monkeypatch):
     assert (tmp_path / "out" / "tokens" / "TOK.md").exists()
     batch_mod.write_index(rows, tmp_path / "out", "t")
     assert "## Issuer contract reviews" in (tmp_path / "out" / "index.md").read_text()
+
+
+# ---------------------------------------------------------------- M3: new chains, forks, L2
+def test_m3_patterns():
+    prims = {p.id: p for p in load_primitives()}
+    hit = {
+        "sr25519": "let pair = sr25519::Pair::from_seed(&seed);",
+        "ring-membership": "rct::clsag sig = proveRctCLSAGSimple(msg, pubs, inSk, a, Cout);",
+        "halo2-pasta": "use halo2_proofs::plonk::verify_proof; // Pallas/Vesta",
+        "ml-dsa": "let key = MlDsa65PublicKey::from_bytes(&bytes);",
+        "ml-kem": "groups: [X25519MLKEM768]",
+        "kes-ed25519": "verifySignedKES () period vk signed",
+        "pedersen-bulletproofs": "secp256k1_pedersen_commitment commit;",
+        "muhash": "let mut muhash = MuHash::new();",
+        "rsa": 'Signature.getInstance("SHA384withRSA")',
+        "pairing-snark": "ok, err := ffi.VerifySeal(info)",
+    }
+    for pid, line in hit.items():
+        assert prims[pid].match(line), pid
+    # geth-family consensus engines have a VerifySeal method that is not a Filecoin proof
+    assert not prims["pairing-snark"].match("func (c *Clique) VerifySeal(chain ChainHeaderReader, header *types.Header) error")
+    # dedis/kyber is a pairing library used by drand, not the Kyber KEM
+    assert not prims["ml-kem"].match('import "github.com/drand/kyber/sign/bls"')
+
+
+def test_all_builtin_profiles_load_and_registry_profiles_exist():
+    import yaml as _y
+
+    ids = {p.id for p in load_profiles()}
+    assert len(ids) >= 30
+    coins = _y.safe_load((Path(__file__).parents[1] / "registry" / "coingecko-top100.yaml").read_text())["coins"]
+    planned = {"bitcoin-cash-node", "cronos", "injective"}
+    for c in coins:
+        for pid in c.get("profiles") or ([c["profile"]] if c.get("profile") else []):
+            assert pid in ids or pid in planned, (c["symbol"], pid)
+
+
+def test_l2_kind_is_scanned_like_a_chain(tmp_path, monkeypatch):
+    work = tmp_path / "work"
+    work.mkdir()
+    (work / "minichain").symlink_to(ROOT.resolve(), target_is_directory=True)
+    runner = batch_mod.Runner(work, tmp_path / "out", clone=False, log=lambda m: None)
+    runner.profiles["minichain"] = PROFILE
+    rows = runner.run({"coins": [{"rank": 1, "symbol": "L2X", "name": "L2", "kind": "l2", "profile": "minichain"}]})
+    assert rows[0].coverage == "client"

@@ -1,0 +1,33 @@
+# Project profile for core-geth (github.com/etclabscore/core-geth), the main
+# Ethereum Classic client: a go-ethereum fork with proof of work (Etchash)
+# and without the beacon chain or EIP-7702. Inherits the go-ethereum profile.
+
+extends: go-ethereum
+project: core-geth (Ethereum Classic)
+repo: https://github.com/etclabscore/core-geth
+chain: ethereum-classic
+detect:
+  - consensus/lyra2
+  - core/vm/contracts.go
+
+remove_components: [beacon-light-client]
+remove_mitigations: [account-abstraction]
+
+components:
+  - id: tx-signatures
+    name: Transaction signatures
+    migration: >-
+      No account abstraction at the protocol level (no EIP-7702), so moving
+      users to PQ verification needs either smart-contract wallets or a new
+      transaction type via an ECIP hard fork.
+
+  - id: pow
+    name: Proof of work (Etchash)
+    layer: node-integrity
+    globs: ["consensus/ethash/*", "consensus/lyra2/*"]
+    impact: Hash-based proof of work; Grover gives at most a quadratic mining speed-up.
+    migration: No change required.
+    user_actions: []
+
+migration_plan:
+  status: none

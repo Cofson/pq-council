@@ -1,0 +1,62 @@
+# Project profile for Lotus (github.com/filecoin-project/lotus), the main
+# Filecoin node. Proof systems are implemented in filecoin-ffi /
+# rust-fil-proofs (separate repositories); this scan sees Lotus's calls.
+
+project: Lotus (Filecoin)
+repo: https://github.com/filecoin-project/lotus
+chain: filecoin
+detect:
+  - chain/consensus
+  - storage/sealer
+
+components:
+  - id: storage-proofs
+    name: Storage proofs (PoRep, WinningPoSt, WindowPoSt; Groth16 over BLS12-381)
+    layer: consensus
+    globs: ["storage/*", "chain/proofs/*", "chain/actors/*", "miner/*", "chain/vm/*"]
+    impact: >-
+      Proofs that providers store data are Groth16 SNARKs over BLS12-381
+      (aggregated with SnarkPack). A quantum attacker could forge storage
+      proofs, earning rewards and block-production power without storing data.
+    migration: Hash-based (STARK/FRI) proof systems for PoRep and PoSt; no FIP found.
+    user_actions: []
+
+  - id: block-production
+    name: Block production (election tickets, drand beacon, F3 finality)
+    layer: consensus
+    globs: ["chain/consensus/*", "chain/gen/*", "chain/rand/*", "chain/beacon/*", "chain/lf3/*", "chain/ecfinality/*"]
+    impact: >-
+      Leader election uses BLS-based tickets and the drand randomness beacon
+      (threshold BLS); F3 fast finality aggregates BLS signatures. Forged
+      tickets or beacon values could bias leader election.
+    migration: PQ VRF / beacon and PQ finality signatures.
+    user_actions: []
+
+  - id: message-signatures
+    name: Message signatures (BLS and secp256k1 addresses)
+    layer: consensus
+    globs: ["chain/types/*", "chain/messagepool/*", "chain/messagesigner/*", "lib/sigs/*", "chain/wallet/*"]
+    impact: f1 (secp256k1) and f3 (BLS) addresses sign messages; f3 addresses are the BLS public key itself.
+    migration: A new PQ address type, then users move funds.
+    user_actions:
+      - Prefer f1 (secp256k1, hash-based) addresses over f3 (BLS) for holdings, since f3 addresses expose the public key.
+
+  - id: fevm
+    name: FEVM (Ethereum-compatible accounts and precompiles)
+    layer: consensus
+    globs: ["chain/types/ethtypes/*", "node/impl/eth*"]
+    impact: f4/0x accounts inherit Ethereum's secp256k1 and precompile exposure.
+    migration: Follows Ethereum's account and precompile path.
+    user_actions: []
+
+  - id: network
+    name: libp2p networking
+    layer: p2p-transport
+    globs: ["node/*", "chain/sub/*", "chain/exchange/*"]
+    impact: libp2p peer identities and Noise handshakes are classical.
+    migration: PQ peer identities and hybrid handshakes.
+    user_actions: []
+
+migration_plan:
+  # No FIP or foundation post on PQ migration found.
+  status: none

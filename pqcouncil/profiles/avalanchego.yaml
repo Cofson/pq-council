@@ -1,0 +1,70 @@
+# Project profile for AvalancheGo (github.com/ava-labs/avalanchego), which now
+# includes the C-Chain EVM (coreth) and subnet-evm under graft/.
+
+project: AvalancheGo (Avalanche)
+repo: https://github.com/ava-labs/avalanchego
+chain: avalanche
+detect:
+  - snow
+  - vms/platformvm
+  - vms/secp256k1fx
+
+components:
+  - id: utxo-signatures
+    name: X-Chain and P-Chain signatures (secp256k1fx)
+    layer: consensus
+    globs: ["vms/secp256k1fx/*", "vms/avm/*", "vms/platformvm/*", "vms/components/*", "vms/nftfx/*", "vms/propertyfx/*",
+            "wallet/*"]
+    impact: >-
+      UTXO outputs on the X- and P-Chains are spent with secp256k1
+      signatures; addresses are hashes of public keys, so a key is exposed
+      after its first spend. Staking and delegation transactions use the same keys.
+    migration: A new PQ output owner type in secp256k1fx's place, then users move funds.
+    user_actions:
+      - Avoid reusing X/P-Chain addresses after spending from them.
+
+  - id: c-chain-evm
+    name: C-Chain and subnet EVMs (coreth, subnet-evm)
+    layer: consensus
+    globs: ["graft/coreth/*", "graft/subnet-evm/*", "graft/evm/*", "vms/evm/*"]
+    impact: Same exposure as Ethereum EOAs and precompiles (ecrecover, BN254, KZG, P256VERIFY).
+    migration: Follows Ethereum's account-abstraction and PQ-precompile path.
+    user_actions:
+      - Keep long-term C-Chain holdings in an address that has never sent a transaction, or in a smart account.
+
+  - id: validator-bls-warp
+    name: Validator BLS keys, Warp/ICM messages and Simplex certificates
+    layer: consensus
+    globs: ["vms/platformvm/warp/*", "simplex/*", "graft/simplex/*", "utils/crypto/bls/*", "vms/proposervm/*", "snow/*"]
+    impact: >-
+      Validators register BLS keys; Avalanche Warp (ICM) messages between
+      L1s and Simplex consensus certificates are BLS aggregates. Forged
+      aggregates could authorise cross-chain messages, which is a bridge risk.
+    migration: PQ aggregate or threshold signatures for Warp; Ava Labs is researching hash-based approaches.
+    user_actions:
+      - Treat cross-L1 bridges that rely on Warp signatures as carrying BLS exposure.
+
+  - id: staking-tls
+    name: Node identity (staking TLS certificates) and networking
+    layer: p2p-transport
+    globs: ["staking/*", "network/*", "message/*"]
+    impact: >-
+      NodeIDs derive from TLS staking certificates (RSA or ECDSA P-256), and
+      peers authenticate with them; forged certificates allow impersonating
+      validators on the network layer.
+    migration: PQ certificate keys and hybrid TLS key exchange.
+    user_actions: []
+
+  - id: crypto-utils
+    name: Crypto utilities (secp256k1, BLS)
+    layer: core-crypto
+    globs: ["utils/crypto/*"]
+    impact: Implementations behind the components above.
+    migration: PQ implementations behind the same interfaces.
+    user_actions: []
+
+migration_plan:
+  # Community ACP idea (AIP-QR-001, ACPs PR #278); Ava Labs exploring hash-based
+  # approaches and a "cryptographic recovery mode" (Oct 2026). No adopted ACP.
+  status: discussion
+  url: https://forum.avax.network/t/acp-idea-staged-transition-to-quantum-resistant-cryptography-aip-qr-001/7055

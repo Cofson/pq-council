@@ -2,8 +2,8 @@
 
 - **Revision:** `26d60afe34077c39b428c79a51f1e3b4dfb669d7`
 - **Profile:** bsc
-- **Source files scanned:** 1715
-- **Findings:** 701 total, 384 outside tests/benchmarks
+- **Source files scanned:** 1714
+- **Findings:** 703 total, 386 outside tests/benchmarks
 
 ## Summary
 
@@ -11,7 +11,7 @@ Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside
 
 | Status | Primitives | Files | Code hits |
 |---|---|---|---|
-| 🔴 Shor-broken | 12 | 175 | 1070 |
+| 🔴 Shor-broken | 12 | 176 | 1107 |
 | 🟡 Grover-weakened | 1 | 1 | 18 |
 | 🟢 Quantum-safe | 5 | 131 | 315 |
 
@@ -22,8 +22,7 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 | Factor | Points |
 |---|---|
 | baseline | 100 |
-| Shor-broken crypto in consensus | -45 |
-| Shor-broken crypto in wallet | -15 |
+| Shor-broken crypto authorises spends or consensus | -60 |
 | mitigation: An EOA that has never sent a transaction exposes only the Keccak hash of its key | +5 |
 | mitigation: EIP-7702 / ERC-4337 smart accounts can switch signature verification without a protocol-wide migration | +5 |
 
@@ -54,12 +53,12 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 
 | Primitive | Status | Use | Files | Code hits | Post-quantum replacement |
 |---|---|---|---|---|---|
-| secp256k1 key generation / tweaking (incl. BIP32 derivation) | 🔴 Shor-broken | key-management | 72 | 285 | PQ HD derivation (research) |
-| ECDSA over secp256k1 | 🔴 Shor-broken | signature | 64 | 195 | ML-DSA, SLH-DSA, FN-DSA |
+| secp256k1 key generation / tweaking (incl. BIP32 derivation) | 🔴 Shor-broken | key-management | 72 | 287 | PQ HD derivation (research) |
+| ECDSA over secp256k1 | 🔴 Shor-broken | signature | 65 | 226 | ML-DSA, SLH-DSA, FN-DSA |
 | KZG polynomial commitments | 🔴 Shor-broken | data-availability | 24 | 141 | FRI / hash-based commitments |
 | BN254 / alt_bn128 pairing (EVM precompiles, Groth16) | 🔴 Shor-broken | zk-proof | 27 | 117 | hash-based proof systems (STARK/FRI) |
 | MuSig2 multisignatures (secp256k1) | 🔴 Shor-broken | signature | 6 | 112 | threshold/multi-sig PQ schemes (research), SLH-DSA k-of-n |
-| BLS signatures (BLS12-381 / BN254 pairings) | 🔴 Shor-broken | signature | 8 | 83 | hash-based aggregate signatures (e.g. XMSS-style), SLH-DSA |
+| BLS signatures (BLS12-381 / BN254 pairings) | 🔴 Shor-broken | signature | 9 | 87 | hash-based aggregate signatures (e.g. XMSS-style), SLH-DSA |
 | ECDH over secp256k1 (incl. ElligatorSwift / BIP324) | 🔴 Shor-broken | key-exchange | 6 | 51 | ML-KEM (hybrid with ECDH) |
 | secp256k1 node identity (enode v4 / ENR) | 🔴 Shor-broken | p2p-identity | 13 | 27 | ML-DSA / SLH-DSA identity schemes |
 | NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH | 🔴 Shor-broken | signature | 5 | 21 | ML-DSA, ML-KEM |
@@ -83,19 +82,19 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 
 | Layer | Code hits |
 |---|---|
-| test | 1558 |
-| vendored-crypto-library | 399 |
-| consensus | 306 |
+| test | 1565 |
+| vendored-crypto-library | 430 |
+| consensus | 309 |
 | p2p-transport | 145 |
-| other | 99 |
+| other | 100 |
 | wallet | 66 |
 | example | 56 |
-| bench | 32 |
+| bench | 34 |
 | rpc-api | 31 |
-| core-crypto | 20 |
+| core-crypto | 22 |
 | supply-chain | 4 |
 
-## Call sites to migrate (top 40 of 222, by layer priority)
+## Call sites to migrate (top 40 of 224, by layer priority)
 
 - `core/vm/contracts.go` · BN254 / alt_bn128 pairing (EVM precompiles, Groth16) · consensus · lines 41, 93, 94, 95, 108, 109, 110, 123, 124, 125, 138, 139 …
 - `core/vm/contracts.go` · BLS signatures (BLS12-381 / BN254 pairings) · consensus · lines 31, 32, 33, 313, 314, 315, 316, 317, 318, 319, 348, 349 …
@@ -109,10 +108,11 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 - `core/txpool/blobpool/blobpool.go` · ECDSA over secp256k1 · consensus · lines 401, 584, 1038, 1050, 1063, 1073, 1250, 1276, 1352, 1635, 1664
 - `crypto/kzg4844/kzg4844_ckzg_cgo.go` · KZG polynomial commitments · consensus · lines 19, 26, 27, 201, 205, 220, 260, 263, 266
 - `core/txpool/blobpool/blobpool.go` · KZG polynomial commitments · consensus · lines 40, 63, 1481, 1483, 1484, 1485, 1538, 1541
+- `core/types/vote.go` · BLS signatures (BLS12-381 / BN254 pairings) · consensus · lines 16, 22, 39, 49, 68, 83
 - `core/txpool/validation.go` · KZG polynomial commitments · consensus · lines 29, 209, 217, 218, 220
-- `core/types/vote.go` · BLS signatures (BLS12-381 / BN254 pairings) · consensus · lines 16, 22, 39, 49, 68
 - `core/types/transaction_marshalling.go` · KZG polynomial commitments · consensus · lines 26, 53, 54, 55
 - `consensus/parlia/parlia.go` · ECDSA over secp256k1 · consensus · lines 218, 317, 330
+- `consensus/parlia/parlia.go` · BLS signatures (BLS12-381 / BN254 pairings) · consensus · lines 550, 568, 1148
 - `core/txpool/locals/tx_tracker.go` · ECDSA over secp256k1 · consensus · lines 65, 100, 148
 - `core/types/builder/bid.go` · ECDSA over secp256k1 · consensus · lines 34, 110, 216
 - `core/types/transaction_signing.go` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · consensus · lines 110, 120, 126
@@ -126,7 +126,6 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 - `core/txpool/validation.go` · ECDSA over secp256k1 · consensus · lines 120, 258
 - `core/types/builder/bid.go` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · consensus · lines 39, 220
 - `core/types/transaction_signing.go` · ECDSA over secp256k1 · consensus · lines 112, 494
-- `consensus/parlia/parlia.go` · BLS signatures (BLS12-381 / BN254 pairings) · consensus · lines 1148
 - `core/sender_cacher.go` · ECDSA over secp256k1 · consensus · lines 74
 - `core/txpool/errors.go` · KZG polynomial commitments · consensus · lines 76
 - `core/txpool/legacypool/queue.go` · ECDSA over secp256k1 · consensus · lines 128

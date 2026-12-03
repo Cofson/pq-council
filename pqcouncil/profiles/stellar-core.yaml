@@ -1,0 +1,69 @@
+# Project profile for stellar-core (github.com/stellar/stellar-core). Soroban's
+# host (rs-soroban-env) is a separate repository; host crypto reached through
+# src/rust is visible here only where stellar-core calls it.
+
+project: stellar-core (Stellar)
+repo: https://github.com/stellar/stellar-core
+chain: stellar
+detect:
+  - src/scp
+  - src/herder
+
+components:
+  - id: tx-signatures
+    name: Transaction signatures and account signers
+    layer: consensus
+    globs: ["src/transactions/*", "src/ledger/*"]
+    impact: >-
+      A Stellar G-address encodes the account's Ed25519 public key directly,
+      so every account is exposed from creation. Accounts can hold several
+      weighted signers, which gives an in-protocol way to add new keys.
+    migration: >-
+      SDF's Quantum Preparedness Plan: ML-DSA-44/65 verification as Soroban
+      host functions in 2026 (quantum-safe contract accounts), a protocol
+      upgrade in 2027 letting every account add a quantum-safe signer while
+      keeping its address, and later deprecation of Ed25519.
+    user_actions:
+      - Custodians and large holders can move to quantum-safe Soroban contract accounts as host support ships.
+      - Plan to add a quantum-safe signer to existing accounts when the protocol upgrade is enabled.
+
+  - id: scp-consensus
+    name: Stellar Consensus Protocol (signed SCP envelopes)
+    layer: consensus
+    globs: ["src/scp/*", "src/herder/*"]
+    impact: Validators sign SCP envelopes with Ed25519; forged envelopes could make nodes externalise conflicting values.
+    migration: PQ validator keys within the same protocol upgrade track.
+    user_actions: []
+
+  - id: soroban-host
+    name: Soroban host crypto (Ed25519, secp256k1/r1, BN254, BLS12-381)
+    layer: consensus
+    globs: ["src/rust/*"]
+    impact: Contracts verifying classical signatures or pairing-based ZK proofs inherit their exposure.
+    migration: PQ host functions (ML-DSA first), then contract migrations.
+    user_actions: []
+
+  - id: overlay
+    name: Overlay network (Curve25519 ECDH + HMAC peer authentication)
+    layer: p2p-transport
+    globs: ["src/overlay/*"]
+    impact: Peer sessions use Curve25519 key agreement authenticated by Ed25519 node keys; recorded traffic is exposed to harvest-now-decrypt-later.
+    migration: Hybrid ML-KEM key agreement and PQ node keys.
+    user_actions: []
+
+  - id: crypto-lib
+    name: Crypto helpers (SecretKey, Curve25519)
+    layer: core-crypto
+    globs: ["src/crypto/*"]
+    impact: Implementations behind the components above.
+    migration: PQ key types behind the same interfaces.
+    user_actions: []
+
+mitigations:
+  - id: multi-signer-accounts
+    description: Accounts support multiple weighted signers, so a new key can take control without changing the address
+    points: 5
+
+migration_plan:
+  status: proposal
+  url: https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan
