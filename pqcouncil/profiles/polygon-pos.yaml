@@ -1,0 +1,88 @@
+# Project profile for Polygon PoS: Bor (go-ethereum fork, block production)
+# plus Heimdall v2 (Cosmos SDK based, validator set and checkpoints to
+# Ethereum). POL staking and the checkpoint contracts live on Ethereum.
+
+project: Polygon PoS (Bor + Heimdall v2)
+chain: polygon-pos
+repos:
+  bor: https://github.com/maticnetwork/bor
+  heimdall-v2: https://github.com/0xPolygon/heimdall-v2
+detect:
+  - bor/consensus/bor
+  - heimdall-v2/x/checkpoint
+
+components:
+  - id: tx-signatures
+    name: Transaction signatures (EOAs, EIP-7702)
+    layer: consensus
+    globs: ["bor/core/types/*", "bor/core/txpool/*", "bor/core/state_transition.go", "bor/core/state_processor.go"]
+    impact: >-
+      Same model as Ethereum: secp256k1 EOAs, with the key exposed after the
+      first transaction. EIP-7702 delegation is supported.
+    migration: Account abstraction now; a PQ transaction type later, following Ethereum's roadmap.
+    user_actions:
+      - Keep long-term holdings in an address that has never sent a transaction, or in a smart account that can rotate its signer.
+
+  - id: bor-sealing
+    name: Bor block production (validator sprint signatures)
+    layer: consensus
+    globs: ["bor/consensus/bor/*", "bor/consensus/*"]
+    impact: Block producers seal blocks with secp256k1 keys; forging them lets an attacker produce blocks in their slots.
+    migration: PQ sealing keys, coordinated with Heimdall's validator set.
+    user_actions: []
+
+  - id: heimdall-checkpoints
+    name: Heimdall validator set, milestones and checkpoints to Ethereum
+    layer: consensus
+    globs: ["heimdall-v2/x/*", "heimdall-v2/bridge/*", "heimdall-v2/sidetxs/*", "heimdall-v2/app/*", "heimdall-v2/helper/*"]
+    impact: >-
+      Validators sign milestones and checkpoints with secp256k1 keys, and the
+      Ethereum contracts accept checkpoints with 2/3+ of those signatures.
+      Forged validator signatures could checkpoint a fake state root and
+      drain the PoS bridge.
+    migration: PQ validator keys in Heimdall plus PQ verification in the Ethereum checkpoint contracts.
+    user_actions:
+      - Large bridged balances inherit the checkpoint-signature risk; watch for the bridge's PQ plan.
+
+  - id: precompiles
+    name: EVM precompiles (go-ethereum set)
+    layer: consensus
+    globs: ["bor/core/vm/*"]
+    impact: Contracts inherit ecrecover, BN254, BLS12-381, KZG and P256VERIFY exposure, as on Ethereum.
+    migration: PQ verification precompiles, following Ethereum.
+    user_actions: []
+
+  - id: p2p
+    name: devp2p networking (Bor) and Heimdall peers
+    layer: p2p-transport
+    globs: ["bor/p2p/*", "bor/crypto/ecies/*"]
+    impact: secp256k1 node identities and ECIES/ECDH handshakes, as in geth.
+    migration: Hybrid ML-KEM handshakes and PQ node identities.
+    user_actions: []
+
+  - id: keys
+    name: Accounts and keystore
+    layer: wallet
+    globs: ["bor/accounts/*", "bor/signer/*", "heimdall-v2/client/*", "heimdall-v2/cmd/*"]
+    impact: secp256k1 key management for users and validators.
+    migration: PQ key types once the protocol supports them.
+    user_actions: []
+
+  - id: vendored
+    name: Vendored curve implementations
+    layer: vendored-crypto-library
+    globs: ["bor/crypto/secp256k1/*", "bor/crypto/bn256/*", "bor/crypto/secp256r1/*"]
+    impact: Implementations behind the components above.
+    migration: PQ libraries.
+    user_actions: []
+
+mitigations:
+  - id: hash-hidden-keys
+    description: An EOA that has never sent a transaction exposes only the Keccak hash of its key
+    points: 5
+  - id: account-abstraction
+    description: EIP-7702 / ERC-4337 smart accounts can switch signature verification without a protocol-wide migration
+    points: 5
+
+migration_plan:
+  status: none

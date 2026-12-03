@@ -1,0 +1,46 @@
+# Project profile for Subtensor (github.com/opentensor/subtensor), the
+# Bittensor chain: a Substrate node and runtime. Most consensus crypto comes
+# from Substrate crates, which are dependencies here (see the polkadot-sdk profile).
+
+project: Subtensor (Bittensor)
+repo: https://github.com/opentensor/subtensor
+chain: bittensor
+detect:
+  - pallets/subtensor
+  - node
+
+components:
+  - id: accounts-hotkeys
+    name: Coldkeys, hotkeys and extrinsic signatures (Sr25519 / Ed25519)
+    layer: consensus
+    globs: ["pallets/*", "runtime/*", "primitives/*", "common/*", "chain-extensions/*"]
+    impact: >-
+      Coldkeys and hotkeys are Substrate accounts whose IDs are the public key
+      itself, so they are exposed from creation. Coldkeys hold TAO and
+      stake; hotkeys register miners and validators and set weights.
+    migration: >-
+      The code contains a hashed-accounts pallet with ML-DSA and Falcon
+      verification, which can authorise accounts with post-quantum keys;
+      whether it is enabled on mainnet was not verified. Otherwise follows
+      Substrate's PQ account work.
+    user_actions:
+      - Keep coldkeys offline and separate from hotkeys; plan to rotate both when PQ accounts are available.
+
+  - id: evm
+    name: EVM compatibility (Frontier precompiles, ECDSA accounts)
+    layer: consensus
+    globs: ["precompiles/*", "node/src/ethereum*"]
+    impact: EVM accounts and precompiles inherit Ethereum's secp256k1 and precompile exposure.
+    migration: Follows Ethereum's account and precompile path.
+    user_actions: []
+
+  - id: node
+    name: Node service (Aura/GRANDPA block production, networking)
+    layer: consensus
+    globs: ["node/*"]
+    impact: Block authoring and finality use Substrate's Sr25519/Ed25519 session keys.
+    migration: Follows Substrate's VRF/signature replacements.
+    user_actions: []
+
+migration_plan:
+  status: none

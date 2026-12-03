@@ -34,7 +34,7 @@ HOST_PROFILES = {
     "bnb": "bsc",
     "xrpl": "rippled",
 }
-CHAIN_KINDS = {"client", "fork"}
+CHAIN_KINDS = {"client", "fork", "l2"}
 HOSTED_KINDS = {"token", "rwa", "custodial"}
 
 

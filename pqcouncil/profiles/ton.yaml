@@ -1,0 +1,69 @@
+# Project profile for TON (github.com/ton-blockchain/ton): validator node,
+# TVM, wallet contracts and network stack (ADNL, overlays, QUIC).
+
+project: TON
+repo: https://github.com/ton-blockchain/ton
+chain: ton
+detect:
+  - crypto/vm
+  - validator-engine
+  - adnl
+
+components:
+  - id: wallet-contracts
+    name: Wallet contracts and message signatures (Ed25519)
+    layer: consensus
+    globs: ["crypto/smc-envelope/*", "crypto/smartcont/*", "crypto/block/*", "tonlib/*"]
+    impact: >-
+      Wallets are smart contracts that store the owner's Ed25519 public key in
+      their state and check external messages against it, so keys are
+      exposed from deployment. Whether a key can be rotated depends on the
+      wallet contract version.
+    migration: >-
+      Wallet contracts that verify a PQ signature, enabled by a TVM
+      instruction for it, then users move to them (or rotate keys where the
+      wallet supports extensions).
+    user_actions:
+      - Prefer wallet versions that support key rotation or extensions, so control can move to a PQ signer later.
+
+  - id: tvm-crypto
+    name: TVM crypto instructions (Ed25519, secp256k1 ecrecover, BLS12-381, Ristretto)
+    layer: consensus
+    globs: ["crypto/vm/*", "crypto/fift/*", "crypto/func/*", "tolk/*"]
+    impact: Contracts using classical signature checks, BLS or Ristretto operations inherit their exposure.
+    migration: PQ signature verification instructions, then contract migrations.
+    user_actions: []
+
+  - id: validators
+    name: Validator consensus and block signatures (Ed25519)
+    layer: consensus
+    globs: ["validator/*", "validator-engine/*", "validator-engine-console/*", "create-hardfork/*", "lite-client/*"]
+    impact: >-
+      Validators sign blocks and consensus messages with Ed25519 keys, and
+      lite clients trust those signatures. Forged signatures could finalise
+      invalid blocks or mislead light clients.
+    migration: PQ validator keys and signature aggregation; requires a coordinated network upgrade.
+    user_actions: []
+
+  - id: network-adnl
+    name: ADNL, overlays, DHT and QUIC (Ed25519 identities, X25519 channels)
+    layer: p2p-transport
+    globs: ["adnl/*", "overlay/*", "dht/*", "dht-server/*", "quic/*", "rldp*", "tdnet/*", "keyring/*", "keys/*"]
+    impact: >-
+      Node addresses are hashes of Ed25519 keys and channels use Curve25519
+      key agreement; recorded traffic is exposed to harvest-now-decrypt-later
+      and identities could be forged.
+    migration: Hybrid ML-KEM channels and PQ node identities.
+    user_actions: []
+
+  - id: crypto-lib
+    name: Curve implementations
+    layer: core-crypto
+    globs: ["crypto/Ed25519*", "crypto/ellcurve/*", "crypto/openssl/*"]
+    impact: Implementations behind the components above.
+    migration: PQ implementations behind the same interfaces.
+    user_actions: []
+
+migration_plan:
+  # No PQ item in the public TON roadmap found.
+  status: none

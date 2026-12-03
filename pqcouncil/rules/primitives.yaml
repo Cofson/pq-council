@@ -28,7 +28,8 @@ primitives:
       - '\bsecp256k1_ecdsa_(sign|verify|signature_\w+)\b'
       - '\bCPubKey::Verify\b'
       - '\b(Check|Verify)ECDSASignature\b'
-      - '\bEcdsaSecp256k1\w*\b'
+      - '\bEcdsaSecp256k1\w*\b|\bECDSA_SECP256K1\b|\bSigTypeSecp256k1\b'
+      - '\becdsa::(Pair|Public|Signature|sign\w*|verify\w*)\b|\bsecp256k1_ecdsa_recover\w*\b'
       - '\btypes\.(Sender|SignTx|SignNewTx|MustSignNewTx|LatestSigner\w*|MakeSigner)\b'
       - '\bSignSetCode\b|\.Authority\(\)'
       - '&ecrecover\{\}'
@@ -81,6 +82,7 @@ primitives:
       - '\bcrypto\.(GenerateKey|ToECDSA|HexToECDSA|LoadECDSA|PubkeyToAddress|DecompressPubkey|CompressPubkey|UnmarshalPubkey|FromECDSAPub)\b'
       - '\*ecdsa\.(PrivateKey|PublicKey)\b'
       - '\bsecp256k1::(SecretKey|PublicKey|Keypair)\b'
+      - '\bsecp256k1fx\.\w+|\bsecp256k1\.(PrivateKey|PublicKey|NewPrivateKey|RecoverPublicKey\w*|ToPublicKey)\b'
 
   - id: secp256k1-ecdh
     name: ECDH over secp256k1 (incl. ElligatorSwift / BIP324)
@@ -137,7 +139,18 @@ primitives:
       - '\bKeypair::(new|from_bytes|from_seed|from_base58_string)\b|\bread_keypair_file\b'
       - '\bsign_message\b|\.verify_strict\('
       - '\bEd448\w*\b'
+      - '\bcrypto::(generate_keys|generate_key_derivation|derive_public_key|derive_secret_key|generate_signature|check_signature|secret_key_to_public_key)\b'
+      - '\bge_(scalarmult|double_scalarmult|frombytes|p3_tobytes)\w*\('
       - '\b(sign|signed|verify|verifySigned)DSIGN\b|\b(SigDSIGN|VerKeyDSIGN|SignKeyDSIGN)\b'
+
+  - id: sr25519
+    name: Sr25519 (Schnorrkel, Schnorr over Ristretto25519)
+    family: elliptic-curve
+    use: signature
+    status: shor-broken
+    replacement: [ML-DSA, SLH-DSA, FN-DSA]
+    patterns:
+      - '\b[Ss]r25519\w*\b|\bschnorrkel\w*\b'
 
   - id: x25519
     name: X25519 / Curve25519 (key exchange, curve operations)
@@ -174,6 +187,35 @@ primitives:
       - '\bsecp256k1_(pedersen|bulletproof|rangeproof|generator|aggsig)\w*\b'
       - '\b[Bb]ulletproof\w*\b|\b[Pp]edersen\w*\b'
 
+  - id: ring-membership
+    name: Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images)
+    family: elliptic-curve
+    use: privacy
+    status: shor-broken
+    note: >-
+      Spend authorisation and sender anonymity rest on discrete log over
+      Ed25519 (and the Helios/Selene curve cycle for FCMP++). A quantum
+      attacker could forge spends and link recorded history; FCMP++ adds
+      forward secrecy for some outputs but is not a post-quantum scheme.
+    replacement: [lattice-based ring signatures or hash-based membership proofs (research)]
+    patterns:
+      - '\b[Cc][Ll][Ss][Aa][Gg]\w*\b|\b[Mm][Ll][Ss][Aa][Gg]\w*\b|\bkey_image\w*\b|\bgenerate_key_image\b'
+      - '\b[Ff]cmp\w*\b|\bFCMP\w*\b|\b[Hh]elios\w*\b|\b[Ss]elene\w*\b'
+      - '\bgenerate_ring_signature\b|\bcheck_ring_signature\b'
+
+  - id: halo2-pasta
+    name: Halo2 proofs over the Pallas/Vesta cycle (Orchard, RedPallas)
+    family: discrete-log
+    use: privacy
+    status: shor-broken
+    note: >-
+      Halo2 uses inner-product-argument commitments over Pallas/Vesta (no
+      trusted setup, but discrete-log based). Shor breaks proof soundness and
+      RedPallas spend-authorisation signatures.
+    replacement: [STARK/FRI-based shielded protocols]
+    patterns:
+      - '\b[Hh]alo2\w*\b|\b[Pp]allas\w*\b|\b[Vv]esta\b|\b[Rr]ed[Pp]allas\w*\b|\borchard::\w+|\bOrchard\w*\b'
+
   - id: sm2
     name: SM2 (Chinese national elliptic-curve standard)
     family: elliptic-curve
@@ -194,6 +236,7 @@ primitives:
       exposed to retroactive analysis.
     replacement: [STARK/FRI-based shielded protocols]
     patterns:
+      - '\b[Rr]ed[Jj]ub[Jj]ub\w*\b|\bsapling::\w+|\b[Ss]apling[A-Z]\w*\b'
       - '\b\w*[Ll]ibrustzcash\w*\b|\bzksnark\b|\b[Jj]ubjub\w*\b|\bVerify(Mint|Transfer|Burn)Proof\b'
       - '\bShielded\w*(TRC20|Transaction|Note)\w*\b'
 
@@ -208,6 +251,7 @@ primitives:
       - '\belliptic\.P(256|384|521)\(\)'
       - '\bP256VERIFY\b|\b[pP]256[_-]?[Vv]erify\b'
       - '\bsecp256r1\.\w+\b'
+      - '\bSHA\d+withECDSA\b'
 
   - id: kes-ed25519
     name: Key-evolving signatures built on Ed25519 (Sum KES, operational certificates)
@@ -231,6 +275,7 @@ primitives:
     patterns:
       - '\b\w*VRF\w*\b'
       - '\bvrf_(prove|verify)\b|\b(eval|verify)VRF\w*\b'
+      - '\b[Bb]andersnatch\w*\b'
 
   # ---------------------------------------------------------------- Pairings / BLS / KZG / SNARKs
   - id: bls-signatures
@@ -244,8 +289,8 @@ primitives:
       - '\bBLS12381\w*\b'
       - '\bblst_\w+\b|\bblstrs\b|\bBLS12_381\w*\b'
       - '\b\w*bls_(signatures|sigverify|cert\w*|vote\w*)\b|\bBls(Signature|Pubkey|Keypair|Secret)\w*\b|\bBLS(Signature|Pubkey|Keypair)\w*\b'
-      - '\bbls::\w+|\bblst::\w+|\bAggregate(Signature|PublicKey)\b|\bSignatureSet\b|\bverify_signature_sets\b|\b(eth_)?fast_aggregate_verify\b|\b\w+_signature_set\b'
-      - '\bbls\.(Sign|Verify|FastAggregateVerify|Aggregate\w*|Pubkey|Signature)\b'
+      - '\bSigTypeBLS\b|\bbls::\w+|\bblst::\w+|\bAggregate(Signature|PublicKey)\b|\bSignatureSet\b|\bverify_signature_sets\b|\b(eth_)?fast_aggregate_verify\b|\b\w+_signature_set\b'
+      - '\bbls\.(Sign|Verify|FastAggregateVerify|Aggregate\w*|Pubkey|Signature|PublicKey|SecretKey|Signer|PublicKeyFromCompressedBytes|SignatureFromBytes)\b'
 
   - id: bn254
     name: BN254 / alt_bn128 pairing (EVM precompiles, Groth16)
@@ -273,6 +318,7 @@ primitives:
     replacement: [STARK/FRI-based proofs]
     patterns:
       - '\b[Gg]roth16\w*\b'
+      - '\bVerify(WindowPoSt|WinningPoSt|AggregateSeals|ReplicaUpdate\w*)\b|\bGenerate(Window|Winning)PoSt\w*\b|\bffi\.VerifySeal\b|\bproof\w*\.VerifySeal\b'
       - '\b[Pp]lonk\w*\b'
 
   # ---------------------------------------------------------------- RSA / classic DH
@@ -287,6 +333,7 @@ primitives:
       - '\bcrypto/rsa\b'
       - '\brsa\.(Sign|Verify|Encrypt|Decrypt)\w*\('
       - '\bRsaPublicKey\b|\bRsaPrivateKey\b'
+      - '\bSHA\d+withRSA\b|\bRSAPublicKey\b|\bRSAPrivateKey\b|getInstance\("RSA"'
 
   - id: muhash
     name: MuHash3072 (multiplicative set hash)
@@ -299,7 +346,7 @@ primitives:
       breaks. Used for UTXO-set commitments (assumeutxo / coinstatsindex), not for
       spending authority, so impact is integrity of snapshots rather than theft.
     patterns:
-      - '\bMuHash3072\b'
+      - '\bMuHash3072\b|\b[Mm]u[Hh]ash\w*\b|\bmuhash\w*\b'
 
   # ---------------------------------------------------------------- Hashes / symmetric
   - id: sha256
@@ -406,7 +453,7 @@ primitives:
       Structured (module) lattice. Nov 2026 research lowered long-term confidence
       in structured lattices; deploy as a hybrid with ECDH and keep crypto agility.
     patterns:
-      - '\b(ML[-_]?KEM|MLKEM|[Kk]yber)\w*\b'
+      - '\b\w*(ML[-_]?KEM|MLKEM|[Mm]l[Kk]em|mlkem|ml_kem)\w*\b|\b[Kk]yber(512|768|1024)\w*\b'
 
   - id: ml-dsa
     name: ML-DSA (Dilithium)
@@ -415,7 +462,7 @@ primitives:
     status: pq
     note: Structured lattice; see ML-KEM note. Pair with SLH-DSA as a conservative fallback.
     patterns:
-      - '\b(ML[-_]?DSA|MLDSA|[Dd]ilithium)\w*\b'
+      - '\b\w*(ML[-_]?DSA|MLDSA|[Mm]l[Dd]sa|mldsa|ml_dsa|[Dd]ilithium)\w*\b'
 
   - id: fn-dsa
     name: FN-DSA (Falcon)

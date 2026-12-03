@@ -3,7 +3,7 @@
 - **Revision:** `1e809a7adad6b413f70c3e2171ab7a89b4fa9e87`
 - **Profile:** agave
 - **Source files scanned:** 1298
-- **Findings:** 385 total, 321 outside tests/benchmarks
+- **Findings:** 385 total, 318 outside tests/benchmarks
 
 ## Summary
 
@@ -11,7 +11,7 @@ Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside
 
 | Status | Primitives | Files | Code hits |
 |---|---|---|---|
-| 🔴 Shor-broken | 7 | 239 | 2520 |
+| 🔴 Shor-broken | 7 | 237 | 2514 |
 | 🟢 Quantum-safe | 3 | 15 | 190 |
 
 ## PQ readiness: 51/100 (grade C)
@@ -21,8 +21,7 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 | Factor | Points |
 |---|---|
 | baseline | 100 |
-| Shor-broken crypto in consensus | -45 |
-| Shor-broken crypto in wallet | -15 |
+| Shor-broken crypto authorises spends or consensus | -60 |
 | mitigation: An optional hash-based (Winternitz) vault program lets users hold funds behind one-time PQ signatures today | +3 |
 | migration plan: proposal | +8 |
 
@@ -37,7 +36,7 @@ Migration plan reference: https://solana.com/news/quantum-readiness
 | **Block propagation (Turbine shreds signed by the leader)** | consensus | Ed25519 signatures | 10 | Shreds carry the leader's Ed25519 signature over a Merkle root. A forged leader signature lets an attacker inject fake shreds during its slots. | PQ leader signatures on shred Merkle roots (one signature per batch keeps the cost bounded). |
 | **Signature precompiles and curve syscalls (Ed25519, secp256k1, secp256r1, BN254, BLS12-381, Curve25519)** | consensus | BLS signatures (BLS12-381 / BN254 pairings), BN254 / alt_bn128 pairing (EVM precompiles, Groth16), ECDSA over secp256k1, Ed25519 signatures, NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH, Twisted ElGamal / Ristretto (confidential balances, Sigma proofs), X25519 / Curve25519 (key exchange, curve operations) | 28 | On-chain programs verify Ed25519, secp256k1 (Ethereum-style bridges) and secp256r1 (passkeys) signatures through precompiles, and do ZK and pairing maths through BN254, BLS12-381 and Curve25519 syscalls. Programs inherit these weaknesses. | Add PQ signature and hash-based proof-verification syscalls, then migrate bridges, wallets and ZK programs to them. |
 | **Confidential balances (ZK ElGamal proof program)** | wallet | Twisted ElGamal / Ristretto (confidential balances, Sigma proofs) | 1 | Confidential transfers encrypt amounts with twisted ElGamal over Ristretto and prove validity with Sigma proofs. Recorded ciphertexts could be decrypted later, and proof soundness could break, which would allow minting hidden balances. | PQ confidential-transfer scheme (research); until then treat confidential amounts as temporarily private. |
-| **Validator pipeline (banking, replay, ledger, snapshots)** | consensus | BLS signatures (BLS12-381 / BN254 pairings), ECDSA over secp256k1, Ed25519 signatures, NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH | 56 | Code that moves signed transactions, votes and shreds through the validator. It mostly handles signatures produced and checked by the components above, so it changes when they change. | Follows the signature and vote migrations. |
+| **Validator pipeline (banking, replay, ledger, snapshots)** | consensus | BLS signatures (BLS12-381 / BN254 pairings), ECDSA over secp256k1, Ed25519 signatures, NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH | 54 | Code that moves signed transactions, votes and shreds through the validator. It mostly handles signatures produced and checked by the components above, so it changes when they change. | Follows the signature and vote migrations. |
 | **Gossip (CRDS values signed by node identity)** | p2p-transport | Ed25519 signatures | 12 | Cluster state such as contact info, votes and epoch slots is signed with Ed25519 node identities. Forged entries enable eclipse attacks and misdirected traffic. | PQ node identity signatures, negotiated alongside Ed25519. |
 | **QUIC/TLS transport (TPU, repair, Turbine over QUIC)** | p2p-transport | Ed25519 signatures, X25519 / Curve25519 (key exchange, curve operations) | 8 | TLS certificates carry Ed25519 node identities, and the crypto provider is explicitly restricted to X25519 key exchange (tls-utils), which rules out hybrid X25519MLKEM768. Recorded traffic is exposed to harvest-now-decrypt-later. | Allow the X25519MLKEM768 hybrid group in the rustls provider (available in current rustls releases), then PQ identity certificates. |
 | **Key generation, CLI and hardware wallets** | wallet | BLS signatures (BLS12-381 / BN254 pairings), Ed25519 signatures, Twisted ElGamal / Ristretto (confidential balances, Sigma proofs) | 32 | Ed25519 keypairs (BIP39 / SLIP-10 derivation) for every user and validator. | PQ key types once the protocol supports them. |
@@ -54,8 +53,8 @@ Migration plan reference: https://solana.com/news/quantum-readiness
 
 | Primitive | Status | Use | Files | Code hits | Post-quantum replacement |
 |---|---|---|---|---|---|
-| Ed25519 signatures | 🔴 Shor-broken | signature | 165 | 1274 | ML-DSA, SLH-DSA, FN-DSA |
-| BLS signatures (BLS12-381 / BN254 pairings) | 🔴 Shor-broken | signature | 70 | 480 | hash-based aggregate signatures (e.g. XMSS-style), SLH-DSA |
+| Ed25519 signatures | 🔴 Shor-broken | signature | 163 | 1269 | ML-DSA, SLH-DSA, FN-DSA |
+| BLS signatures (BLS12-381 / BN254 pairings) | 🔴 Shor-broken | signature | 69 | 479 | hash-based aggregate signatures (e.g. XMSS-style), SLH-DSA |
 | BN254 / alt_bn128 pairing (EVM precompiles, Groth16) | 🔴 Shor-broken | zk-proof | 14 | 309 | hash-based proof systems (STARK/FRI) |
 | Twisted ElGamal / Ristretto (confidential balances, Sigma proofs) | 🔴 Shor-broken | privacy | 18 | 218 | lattice-based or hash-based confidential-transfer schemes (research) |
 | X25519 / Curve25519 (key exchange, curve operations) | 🔴 Shor-broken | key-exchange | 6 | 113 | X25519MLKEM768 hybrid, ML-KEM |
@@ -73,15 +72,15 @@ Migration plan reference: https://solana.com/news/quantum-readiness
 
 | Layer | Code hits |
 |---|---|
-| consensus | 1866 |
+| consensus | 1860 |
 | wallet | 466 |
-| test | 401 |
+| test | 407 |
 | bench | 129 |
 | p2p-transport | 102 |
 | other | 86 |
 | example | 1 |
 
-## Call sites to migrate (top 40 of 295, by layer priority)
+## Call sites to migrate (top 40 of 292, by layer priority)
 
 - `feature-set/src/lib.rs` · BN254 / alt_bn128 pairing (EVM precompiles, Groth16) · consensus · lines 25, 26, 34, 44, 55, 56, 59, 106, 107, 108, 121, 122 …
 - `ledger/src/blockstore_processor.rs` · Ed25519 signatures · consensus · lines 2563, 2833, 2900, 2953, 2971, 3030, 3435, 3477, 3484, 3517, 3584, 3585 …

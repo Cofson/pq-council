@@ -1,0 +1,86 @@
+# Project profile for Arbitrum Nitro (github.com/OffchainLabs/nitro), an
+# optimistic rollup on Ethereum. The L1 rollup and bridge contracts live in
+# nitro-contracts (separate repository); the embedded go-ethereum fork is a
+# git submodule and is not part of a shallow clone.
+#
+# L2 profiles add two questions to the usual ones: does the proof system
+# rest on hashes or on pairings, and which keys control sequencing, data
+# availability and the bridge on L1?
+
+project: Arbitrum Nitro
+repo: https://github.com/OffchainLabs/nitro
+chain: arbitrum
+detect:
+  - arbos
+  - arbnode/batch_poster.go
+
+components:
+  - id: l2-accounts
+    name: L2 accounts and transaction signatures (secp256k1, EVM precompiles)
+    layer: consensus
+    globs: ["arbos/*", "execution/*", "precompiles/*", "gethhook/*"]
+    impact: >-
+      Same exposure as Ethereum: secp256k1 EOAs (exposed after the first
+      transaction) and the EVM precompiles, including P256VERIFY (RIP-7212).
+    migration: Account abstraction and PQ precompiles, following Ethereum's roadmap.
+    user_actions:
+      - Keep long-term L2 holdings in an address that has never sent a transaction, or in a smart account.
+
+  - id: fraud-proofs
+    name: Fraud proofs (BoLD) and the WAVM prover
+    layer: node-integrity
+    globs: ["bold/*", "staker/*", "validator/*", "crates/prover/*", "crates/*"]
+    impact: >-
+      Disputes bisect over Keccak-hashed execution states and are resolved by
+      one-step proofs, which is hash-based and not broken by Shor. Validators
+      and assertion posters still act through secp256k1 L1 accounts.
+    migration: Validator accounts follow Ethereum's account migration; the proof system itself needs no change.
+    user_actions: []
+
+  - id: sequencer-batch-posting
+    name: Sequencer feed, batch posting and blobs (ECDSA, KZG)
+    layer: consensus
+    globs: ["arbnode/*", "broadcaster/*", "broadcastclient/*", "broadcastclients/*", "relay/*", "timeboost/*",
+            "util/blobs/*", "util/headerreader/*"]
+    impact: >-
+      The sequencer signs its feed messages and the batch poster submits to
+      L1 with secp256k1 keys; batches are posted as KZG-committed blobs. A
+      forged sequencer key could equivocate on the feed, and the L1 inbox
+      trusts the batch poster's address.
+    migration: PQ sequencer and batch-poster keys (after Ethereum supports PQ accounts) and Ethereum's PQ blob commitments.
+    user_actions: []
+
+  - id: anytrust-das
+    name: AnyTrust data availability committee (BLS)
+    layer: consensus
+    globs: ["daprovider/*", "blsSignatures/*", "cmd/datool/*"]
+    impact: >-
+      AnyTrust chains (such as Arbitrum Nova) rely on a committee's aggregated
+      BLS signatures that data is available. Forged certificates could
+      finalise batches whose data nobody can retrieve.
+    migration: PQ committee signatures, or posting data to Ethereum.
+    user_actions: []
+
+  - id: l1-contracts
+    name: L1 rollup and bridge contracts (bindings in this repo)
+    layer: consensus
+    globs: ["solgen/*", "contracts*", "safe-smart-account/*"]
+    impact: >-
+      The rollup, inbox, outbox and bridge contracts on Ethereum are upgradable
+      by governance-controlled keys (Security Council multisig). Those keys
+      are secp256k1, so the bridge holding L2 deposits inherits their exposure.
+    migration: Move admin roles to PQ-verifying smart accounts once Ethereum supports them.
+    user_actions:
+      - Bridged funds depend on the L1 contracts' admin keys; watch for the Security Council's PQ plan.
+
+mitigations:
+  - id: hash-based-fraud-proofs
+    description: The fraud-proof system resolves disputes over Keccak-hashed state, which is not broken by Shor
+    points: 5
+  - id: hash-hidden-keys
+    description: An EOA that has never sent a transaction exposes only the Keccak hash of its key
+    points: 5
+
+migration_plan:
+  # No Arbitrum-specific PQ roadmap found; community forum discussion only.
+  status: none

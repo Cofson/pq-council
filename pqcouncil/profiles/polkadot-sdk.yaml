@@ -1,0 +1,81 @@
+# Project profile for the Polkadot SDK (github.com/paritytech/polkadot-sdk):
+# Substrate, the Polkadot relay-chain node and Cumulus.
+
+project: Polkadot SDK (Polkadot relay chain, Substrate, Cumulus)
+repo: https://github.com/paritytech/polkadot-sdk
+chain: polkadot
+detect:
+  - substrate/client/consensus/babe
+  - polkadot/node/core
+
+components:
+  - id: account-signatures
+    name: Account signatures (Sr25519, Ed25519, ECDSA)
+    layer: consensus
+    globs: ["substrate/primitives/*", "substrate/frame/*", "polkadot/runtime/*", "polkadot/primitives/*"]
+    impact: >-
+      Account IDs are the 32-byte public key itself (Sr25519/Ed25519), so keys
+      are exposed from creation. A quantum attacker could sign extrinsics for
+      any such account.
+    migration: >-
+      Web3 Foundation's PQ roadmap replaces signature and VRF primitives at
+      the consensus and account layers; a draft Fellowship RFC adds host calls
+      for FN-DSA/ML-DSA and hybrid post-quantum accounts.
+    user_actions:
+      - Use proxy or multisig set-ups that can be re-pointed to new keys when hybrid PQ accounts arrive.
+
+  - id: block-production-finality
+    name: BABE/SASSAFRAS block production, GRANDPA finality, BEEFY
+    layer: consensus
+    globs: ["substrate/client/consensus/*", "substrate/client/keystore/*", "substrate/primitives/consensus/*"]
+    impact: >-
+      BABE leader election uses an Sr25519 VRF; GRANDPA votes are Ed25519;
+      BEEFY commitments for bridges are signed with secp256k1 ECDSA. Forged
+      VRF outputs or votes could take over block production or finality, and
+      forged BEEFY signatures would mislead bridges.
+    migration: PQ VRF and signature replacements per the W3F roadmap; needs a coordinated runtime and client upgrade.
+    user_actions: []
+
+  - id: parachain-validation
+    name: Parachain backing, availability, approvals and disputes
+    layer: consensus
+    globs: ["polkadot/node/*"]
+    impact: >-
+      Validators sign backing statements and availability bitfields, and
+      approval assignments use VRFs. Forging them could get invalid parachain
+      blocks approved.
+    migration: Follows the validator key and VRF migration.
+    user_actions: []
+
+  - id: bridges
+    name: Bridges (Snowbridge Ethereum light client with BLS, BEEFY)
+    layer: consensus
+    globs: ["bridges/*"]
+    impact: >-
+      Snowbridge verifies Ethereum sync-committee BLS signatures on Polkadot,
+      and Ethereum verifies BEEFY ECDSA signatures. Both directions inherit
+      classical exposure.
+    migration: Follows Ethereum's PQ sync-committee plans and Polkadot's BEEFY replacement.
+    user_actions:
+      - Treat bridged assets as carrying the exposure of both chains' bridge signatures.
+
+  - id: cumulus
+    name: Cumulus (parachain collators and system parachains)
+    layer: consensus
+    globs: ["cumulus/*"]
+    impact: Collators and system chains (Asset Hub) use the same account and session keys.
+    migration: Follows the relay-chain migration.
+    user_actions: []
+
+  - id: networking
+    name: libp2p networking (Ed25519 peer IDs, Noise)
+    layer: p2p-transport
+    globs: ["substrate/client/network*", "substrate/client/authority-discovery/*", "polkadot/node/network/*"]
+    impact: Peer IDs are Ed25519 keys and sessions use Noise (X25519); identities could be forged and traffic decrypted later.
+    migration: PQ peer identities and hybrid handshakes.
+    user_actions: []
+
+migration_plan:
+  # W3F research roadmap (Polkadot forum) + draft Fellowship RFC for hybrid PQ accounts.
+  status: proposal
+  url: https://forum.polkadot.network/t/post-quantum-cryptography-roadmap-for-polkadot-and-jam/13232

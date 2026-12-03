@@ -1,0 +1,57 @@
+# Project profile for rusty-kaspa (github.com/kaspanet/rusty-kaspa).
+
+project: rusty-kaspa (Kaspa)
+repo: https://github.com/kaspanet/rusty-kaspa
+chain: kaspa
+detect:
+  - consensus/core
+  - crypto/txscript
+
+components:
+  - id: script-signatures
+    name: Script signatures (Schnorr and ECDSA over secp256k1) and ZK opcodes
+    layer: consensus
+    globs: ["crypto/txscript/*", "consensus/core/*", "consensus/src/processes/*"]
+    impact: >-
+      Kaspa addresses encode the public key directly (P2PK-style), so keys are
+      exposed from creation. txscript also verifies Groth16 proofs over BN254
+      for the KIP-16 ZK opcodes.
+    migration: >-
+      Community proposals only: an unmerged KIP-22 (P2MR-style outputs) and
+      PQ verification through ZK opcodes on testnet. A post-quantum output
+      type needs a hard fork.
+    user_actions:
+      - Funds at any used Kaspa address are exposed by design; watch for a hash-committed output type.
+
+  - id: utxo-commitments
+    name: UTXO-set commitments (MuHash)
+    layer: node-integrity
+    globs: ["consensus/src/pipeline/*", "crypto/muhash/*", "consensus/src/model/*"]
+    impact: >-
+      Block headers commit to the UTXO set with MuHash, whose collision
+      resistance rests on discrete log. A quantum attacker could forge UTXO
+      commitments, which pruned nodes syncing from headers would trust.
+    migration: Replace MuHash with a hash-based set commitment (hard fork).
+    user_actions: []
+
+  - id: wallet
+    name: Wallet keys and PSKT
+    layer: wallet
+    globs: ["wallet/*", "cli/*"]
+    impact: BIP32 secp256k1 keys; xpubs expose every derived address.
+    migration: PQ key types once the protocol supports them.
+    user_actions:
+      - Treat xpubs as sensitive.
+
+  - id: p2p-rpc
+    name: P2P and RPC
+    layer: p2p-transport
+    globs: ["protocol/*", "rpc/*", "kaspad/*"]
+    impact: No transport key exchange to break; consensus messages carry the signatures above.
+    migration: None required for PQ specifically.
+    user_actions: []
+
+migration_plan:
+  # Unmerged KIP-22 PR and KIP-16 PQ verification on testnet-10 only.
+  status: discussion
+  url: https://www.criptonoticias.com/tecnologia/kaspa-blindaje-cuantico-pruebas-conocimiento-cero/

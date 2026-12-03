@@ -3,7 +3,7 @@
 - **Revision:** `9fe73a4bd1433f9b90ee0ea5fc6e985b6702d343`
 - **Profile:** litecoin
 - **Source files scanned:** 1577
-- **Findings:** 300 total, 181 outside tests/benchmarks
+- **Findings:** 301 total, 181 outside tests/benchmarks
 
 ## Summary
 
@@ -11,7 +11,7 @@ Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside
 
 | Status | Primitives | Files | Code hits |
 |---|---|---|---|
-| 🔴 Shor-broken | 6 | 80 | 770 |
+| 🔴 Shor-broken | 6 | 80 | 794 |
 | 🟡 Grover-weakened | 2 | 14 | 38 |
 | 🟢 Quantum-safe | 6 | 42 | 198 |
 | ⚪ Non-security | 1 | 12 | 23 |
@@ -23,8 +23,7 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 | Factor | Points |
 |---|---|
 | baseline | 100 |
-| Shor-broken crypto in consensus | -45 |
-| Shor-broken crypto in wallet | -15 |
+| Shor-broken crypto authorises spends or consensus | -60 |
 | mitigation: P2PKH/P2WPKH/P2SH outputs hide the public key behind a hash until first spend | +5 |
 
 ## Exposure by protocol component
@@ -52,7 +51,7 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 |---|---|---|---|---|---|
 | Pedersen commitments and Bulletproofs (confidential amounts) | 🔴 Shor-broken | privacy | 41 | 450 | lattice-based commitments, STARK range proofs (research) |
 | secp256k1 key generation / tweaking (incl. BIP32 derivation) | 🔴 Shor-broken | key-management | 30 | 204 | PQ HD derivation (research) |
-| ECDSA over secp256k1 | 🔴 Shor-broken | signature | 20 | 80 | ML-DSA, SLH-DSA, FN-DSA |
+| ECDSA over secp256k1 | 🔴 Shor-broken | signature | 20 | 104 | ML-DSA, SLH-DSA, FN-DSA |
 | BIP340 Schnorr over secp256k1 | 🔴 Shor-broken | signature | 9 | 23 | ML-DSA, SLH-DSA, FN-DSA |
 | ECDH over secp256k1 (incl. ElligatorSwift / BIP324) | 🔴 Shor-broken | key-exchange | 5 | 7 | ML-KEM (hybrid with ECDH) |
 | MuSig2 multisignatures (secp256k1) | 🔴 Shor-broken | signature | 2 | 6 | threshold/multi-sig PQ schemes (research), SLH-DSA k-of-n |
@@ -77,19 +76,19 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 
 | Layer | Code hits |
 |---|---|
-| test | 613 |
-| other | 498 |
-| consensus | 186 |
-| wallet | 86 |
-| bench | 72 |
+| test | 621 |
+| other | 518 |
+| consensus | 188 |
+| wallet | 88 |
+| bench | 74 |
 
 ## Call sites to migrate (top 40 of 100, by layer priority)
 
 - `src/libmw/src/crypto/Pedersen.cpp` · Pedersen commitments and Bulletproofs (confidential amounts) · consensus · lines 4, 10, 15, 17, 18, 23, 24, 33, 51, 54, 72, 75 …
 - `src/libmw/src/crypto/Bulletproofs.cpp` · Pedersen commitments and Bulletproofs (confidential amounts) · consensus · lines 1, 17, 19, 22, 23, 36, 53, 56, 59, 65, 69, 93 …
 - `src/pubkey.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · consensus · lines 180, 187, 188, 197, 225, 235, 243, 248, 262, 265, 270, 275 …
+- `src/pubkey.cpp` · ECDSA over secp256k1 · consensus · lines 9, 36, 159, 165, 191, 205, 206, 209, 215, 217, 220, 307
 - `src/libmw/include/mw/consensus/KernelSumValidator.h` · Pedersen commitments and Bulletproofs (confidential amounts) · consensus · lines 5, 67, 100, 106, 108, 159, 160, 179, 183, 189
-- `src/pubkey.cpp` · ECDSA over secp256k1 · consensus · lines 9, 36, 159, 165, 191, 205, 206, 209, 220, 307
 - `src/libmw/src/crypto/ConversionUtil.cpp` · Pedersen commitments and Bulletproofs (confidential amounts) · consensus · lines 10, 13, 72, 74, 75, 87, 90, 102, 104
 - `src/libmw/src/crypto/PublicKeys.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · consensus · lines 12, 18, 39, 59, 69, 85, 91, 106, 112
 - `src/libmw/src/crypto/MuSig.cpp` · MuSig2 multisignatures (secp256k1) · consensus · lines 1, 11, 26, 56, 83

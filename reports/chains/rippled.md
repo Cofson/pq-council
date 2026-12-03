@@ -2,7 +2,7 @@
 
 - **Revision:** `7057cff33406a5bd77f9c89748057062d470b965`
 - **Profile:** rippled
-- **Source files scanned:** 1897
+- **Source files scanned:** 1892
 - **Findings:** 217 total, 58 outside tests/benchmarks
 
 ## Summary
@@ -21,8 +21,7 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 | Factor | Points |
 |---|---|
 | baseline | 100 |
-| Shor-broken crypto in consensus | -45 |
-| Shor-broken crypto in wallet | -15 |
+| Shor-broken crypto authorises spends or consensus | -60 |
 | mitigation: Account addresses hide the public key behind a hash until the first signed transaction | +5 |
 | mitigation: Regular keys and master-key disabling allow moving control to new keys without changing address | +5 |
 | migration plan: proposal | +8 |

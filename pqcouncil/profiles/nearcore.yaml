@@ -1,0 +1,70 @@
+# Project profile for nearcore (github.com/near/nearcore). NEAR's MPC network
+# for Chain Signatures lives in a separate repository and is not scanned.
+
+project: nearcore (NEAR Protocol)
+repo: https://github.com/near/nearcore
+chain: near
+detect:
+  - core/crypto
+  - runtime/near-vm-runner
+
+components:
+  - id: access-keys
+    name: Account access keys and transaction signatures (Ed25519, secp256k1, ML-DSA)
+    layer: consensus
+    globs: ["core/crypto/*", "core/primitives/*", "core/primitives-core/*", "runtime/runtime/*", "chain/pool/*"]
+    impact: >-
+      Access keys are stored on-chain in account state, so classical keys are
+      exposed from the moment they are added. Accounts can add and delete
+      keys at will, and since protocol 2.13 an ML-DSA key can replace them.
+    migration: >-
+      Activated: ML-DSA (FIPS 204) access keys on mainnet since July 2026;
+      users rotate with one transaction. Remaining work covers efficiency,
+      more schemes and consensus.
+    user_actions:
+      - Add an ML-DSA access key and delete Ed25519/secp256k1 full-access keys for accounts you want protected.
+
+  - id: consensus-validators
+    name: Block and chunk production, approvals and endorsements (Ed25519)
+    layer: consensus
+    globs: ["chain/chain/*", "chain/client/*", "chain/chunks/*", "chain/epoch-manager/*", "core/chain-configs/*"]
+    impact: >-
+      Block producers and chunk validators sign with Ed25519. Validators can
+      protect their staking accounts with ML-DSA, but the protocol still uses
+      Ed25519 for block production.
+    migration: Post-quantum consensus is targeted by the end of 2027 on NEAR's roadmap.
+    user_actions: []
+
+  - id: runtime-host-functions
+    name: Contract host functions (Ed25519 verify, secp256k1 ecrecover, BLS12-381, alt_bn128)
+    layer: consensus
+    globs: ["runtime/near-vm-runner/*", "core/parameters/*"]
+    impact: Contracts using classical signature checks or pairing-based ZK verification inherit their exposure.
+    migration: PQ verification host functions, then contract migrations.
+    user_actions: []
+
+  - id: network
+    name: Peer network (Ed25519 node keys)
+    layer: p2p-transport
+    globs: ["chain/network/*"]
+    impact: Node identities and handshakes are signed with Ed25519; forged identities enable eclipse attacks.
+    migration: PQ node keys.
+    user_actions: []
+
+  - id: rpc-tools
+    name: RPC, Rosetta and tooling
+    layer: rpc-api
+    globs: ["chain/jsonrpc*", "chain/rosetta-rpc/*", "tools/*", "genesis-tools/*"]
+    impact: Passes keys and signatures through; follows the key types above.
+    migration: Already supports ML-DSA in several paths.
+    user_actions: []
+
+mitigations:
+  - id: key-rotation
+    description: Accounts add and delete access keys natively, so control can move to new keys without changing the account
+    points: 5
+
+migration_plan:
+  # Protocol 2.13 (Jul 20, 2026): ML-DSA access keys live on mainnet.
+  status: activated
+  url: https://cryptobriefing.com/near-protocol-post-quantum-key-support/
