@@ -123,6 +123,16 @@ Migration plan reference: https://solana.com/news/quantum-readiness
 - `svm-feature-set/src/lib.rs` · BN254 / alt_bn128 pairing (EVM precompiles, Groth16) · consensus · lines 13, 14, 25, 26, 33, 34, 37, 65, 66, 77, 78, 85 …
 - `precompiles/src/secp256r1.rs` · NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH · consensus · lines 11, 174, 175, 360, 376, 411, 427, 467, 486, 522, 533, 549 …
 
+## Value behind already-revealed keys
+
+A Solana address is the Ed25519 public key itself, so every account that holds value is exposed from the moment it receives funds.
+
+Published estimates (PQ Council does not measure this; scopes differ, so the numbers do too):
+
+| Estimate | What is counted | Data | Source |
+|---|---|---|---|
+| 100% of SOL in key-controlled accounts (structural) | Follows from the address format rather than from counting; program derived accounts have no private key and are governed by their program. | not applicable | [Project Eleven: The Quantum Threat to Blockchains, 2026 report](https://blog.projecteleven.com/posts/the-quantum-threat-to-blockchains---2026-report) |
+
 ## What other chains have done for the same problems
 
 Prior art matched by what this scan found; a pointer, not a recommendation. Trade-offs and primary sources are in the [playbook](../../docs/playbook.md).
@@ -131,8 +141,8 @@ Prior art matched by what this scan found; a pointer, not a recommendation. Trad
   - [Algorand: Falcon accounts, first through logic signatures, then native](../../docs/playbook.md#algorand-falcon) (live on mainnet)
   - [NEAR: ML-DSA-65 access keys added to existing accounts](../../docs/playbook.md#near-ml-dsa-access-keys) (live on mainnet)
 - **Validator block and vote signatures** (found in: Consensus votes and certificates (Alpenglow BLS, vote program), Validator pipeline (banking, replay, ledger, snapshots))
+  - [Canton: ML-DSA-65 as an opt-in signing scheme next to existing key specs](../../docs/playbook.md#canton-ml-dsa) (released in software)
   - [Cosmos SDK / CometBFT: ML-DSA account keys and in-place validator key rotation](../../docs/playbook.md#cosmos-ml-dsa) (released in software)
-  - [Stellar: PQ verification in contract accounts first, protocol accounts next](../../docs/playbook.md#stellar-qpp) (specified)
 - **Aggregated consensus signatures (BLS)** (found in: Consensus votes and certificates (Alpenglow BLS, vote program), Signature precompiles and curve syscalls (Ed25519, secp256k1, secp256r1, BN254, BLS12-381, Curve25519), Transaction signature verification (Ed25519))
   - [Ethereum: Hash-based multi-signatures to replace BLS in consensus](../../docs/playbook.md#ethereum-hash-based-multisig) (research)
   - [Research: Designing for algorithm agility](../../docs/playbook.md#crypto-agility) (research)

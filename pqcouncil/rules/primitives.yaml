@@ -250,6 +250,8 @@ primitives:
       - '\b(secp256r1|prime256v1|secp384r1)\b|\b\w*_secp256r1\w*\b'
       - '\belliptic\.P(256|384|521)\(\)'
       - '\bP256VERIFY\b|\b[pP]256[_-]?[Vv]erify\b'
+      # JCA/Canton-style identifiers: EcP256, EcDsaP384, EcDsaSha256, ECIES on P-256.
+      - '\bEc(P256|P384|DsaP256|DsaP384|DsaSha256|DsaSha384)\b|\bEcies(P256|HkdfHmacSha256Aes128)\w*'
       - '\bsecp256r1\.\w+\b'
       - '\bSHA\d+withECDSA\b'
 

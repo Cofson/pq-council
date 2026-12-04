@@ -41,6 +41,13 @@ Hosts are filled in for 30 of the 42 tokens so far, and all 30 live on just five
 - Done in the same milestone: weekly registry refresh from the CoinGecko API, opened as a PR for review.
 - Not done: Bitcoin Cash (Bitcoin Cash Node is hosted on GitLab).
 
+### Status after M8 (v0.9)
+- Done: Canton (CC) is scanned. The scanner now reads Scala, C# and Move; Canton's code has Ed25519/ECDSA signing, ECIES/RSA view encryption and an experimental, opt-in ML-DSA-65 key spec (release 3.6.1). Canton Coin's own Daml code (Splice) is not scanned yet.
+- Done: on-chain exposure as published estimates (`rules/exposure.yaml`), each with scope, data date and source; shown on chain pages and in reports, without changing the score.
+- Done: RLUSD issuer review from Ripple's own repository at a pinned commit. Account pausing now counts as a freeze lever.
+- Not done: USDT and USD1. Their deployed source is only on block explorers, which the scanner cannot fetch, and USD1's published code has been reported to differ from the deployed contract.
+- Registry: no `verify: true` entries left. HYPE and PI stay closed (no published node source); LIT, OKB, BGB, WBT, WLFI, HTX, KCS and GT hosts confirmed from issuer documents.
+
 ### Status after M7 (v0.8)
 - Done: second clients. Solana is scanned as Agave + Firedancer (C), Ethereum as go-ethereum + reth (execution) and Lighthouse + Prysm (consensus). A chain scores as its weakest client; reth's signature and EVM code largely lives in the alloy/revm dependencies, which the scan does not include.
 - Fix: the FN-DSA/Falcon pattern no longer matches a bare lower-case "falcon" (a word list in Prysm scored as post-quantum code); a regression test covers code-like forms.
@@ -128,7 +135,8 @@ Exchange tokens, RWA funds and closed-source chains get a standard questionnaire
 | M5 | Remaining app chains and L2s, host chains for tokens and RWAs, parallel batch | 92 of 99 |
 | M6 | Migration playbook, disclosure checklist, more issuer reviews, MemeCore | 93 of 99, with sourced prior art |
 | M7 | Second clients (Firedancer, reth, Prysm), stricter detection, verified hosts | Depth rather than breadth |
-| M8 | On-chain exposure, explorer-verified issuer sources, remaining verification | Depth |
+| M8 | Canton, sourced on-chain exposure, RLUSD issuer review, all verification resolved | 95 of 99 |
+| M9 | USDT/USD1 issuer reviews, Canton Coin (Splice), exchange-token chains, more exposure estimates | Depth |
 
 ## Principles
 - Every claim links to code (path:line) or to a public source; uncertain items carry `verify: true` until checked.

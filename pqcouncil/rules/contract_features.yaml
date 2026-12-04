@@ -90,7 +90,7 @@ features:
     category: lever
     name: Freeze / blacklist accounts
     patterns:
-      - '\bblacklist\w*\b|\bBlacklist\w*\b|\b[Bb]locklist\w*\b|\bfreeze\w*\b|\bisFrozen\b|\bfrozen\b|\bsetIsBlocked\b'
+      - '\bblacklist\w*\b|\bBlacklist\w*\b|\b[Bb]locklist\w*\b|\bfreeze\w*\b|\bisFrozen\b|\bfrozen\b|\bsetIsBlocked\b|\bpauseAccounts?\b|\bAccountPausable\w*'
   - id: wipe-reissue
     category: lever
     name: Wipe frozen balances / issuer reissue

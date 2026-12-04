@@ -135,6 +135,19 @@ Migration plan reference: https://github.com/bitcoin/bips/blob/master/bip-0360.m
 - `src/key.cpp` · BIP340 Schnorr over secp256k1 · wallet · lines 274, 277, 415, 421, 426, 431
 - `src/key.cpp` · ECDH over secp256k1 (incl. ElligatorSwift / BIP324) · wallet · lines 313, 317, 319, 329, 336, 342
 
+## Value behind already-revealed keys
+
+Roughly a third of all bitcoin sits in outputs whose public key is already on-chain, mostly because addresses were reused; coins in fresh hashed addresses are only exposed while a spend is in flight.
+
+Published estimates (PQ Council does not measure this; scopes differ, so the numbers do too):
+
+| Estimate | What is counted | Data | Source |
+|---|---|---|---|
+| about 6.9M BTC (about one third of supply) | Project Eleven's Bitcoin Risq List: reused addresses (~4.99M BTC), pay-to-public-key outputs (~1.72M) and Taproot outputs (~0.2M). | 2026 (live list; snapshot date not stated in the report) | [Project Eleven: The Quantum Threat to Blockchains, 2026 report](https://blog.projecteleven.com/posts/the-quantum-threat-to-blockchains---2026-report) |
+| about 6.0M BTC (about 30% of supply), of which about 2.3M cannot be moved by owners | Exposed at rest, split into coins whose owners could migrate and coins presumed lost or dormant (early pay-to-public-key outputs). | not stated | [Quantum Horizon: an evaluation of quantum computing as a threat to Bitcoin and Ethereum (arXiv 2606.14484)](https://arxiv.org/abs/2606.14484) |
+| about 1.6M BTC in pay-to-public-key outputs; about 10,200 BTC in outputs large enough to move the market | Only legacy pay-to-public-key outputs; reused hashed addresses are left out on the grounds that owners can move them. | February 2026 | [CoinShares research on Bitcoin quantum exposure (reported by The Block)](https://www.theblock.co/post/388969/coinshares-says-only-10200-btc-face-real-quantum-risk) |
+| about 6.51M BTC (32.7% of supply) | Pay-to-public-key, bare multisig, Taproot and reused addresses. | 2025 | [Chaincode Labs: Bitcoin and quantum computing (Milton, Schickelmann)](https://chaincode.com/bitcoin-post-quantum.pdf) |
+
 ## What other chains have done for the same problems
 
 Prior art matched by what this scan found; a pointer, not a recommendation. Trade-offs and primary sources are in the [playbook](../../docs/playbook.md).

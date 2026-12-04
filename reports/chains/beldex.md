@@ -119,8 +119,8 @@ Prior art matched by what this scan found; a pointer, not a recommendation. Trad
   - [Bitcoin Cash: Hash-based vaults in script today, PQ signature opcodes proposed](../../docs/playbook.md#bch-quantumroot) (live on mainnet)
   - [Pearl: An XMSS signature opcode inside P2MR script trees from genesis](../../docs/playbook.md#pearl-xmss-opcode) (live on mainnet)
 - **Validator block and vote signatures** (found in: Master node quorums, POS block signing, flash transactions and uptime proofs (Ed25519))
+  - [Canton: ML-DSA-65 as an opt-in signing scheme next to existing key specs](../../docs/playbook.md#canton-ml-dsa) (released in software)
   - [Cosmos SDK / CometBFT: ML-DSA account keys and in-place validator key rotation](../../docs/playbook.md#cosmos-ml-dsa) (released in software)
-  - [Stellar: PQ verification in contract accounts first, protocol accounts next](../../docs/playbook.md#stellar-qpp) (specified)
 - **Shielded and confidential transactions** (found in: Confidential amounts (Pedersen commitments, Bulletproofs+), Master node quorums, POS block signing, flash transactions and uptime proofs (Ed25519), Spend authorisation and anonymity (CLSAG ring signatures, key images, FCMP++))
   - [Zcash: Quantum recoverability for shielded notes](../../docs/playbook.md#zcash-quantum-recoverability) (live on mainnet)
 

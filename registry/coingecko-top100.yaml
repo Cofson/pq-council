@@ -8,19 +8,19 @@ source: https://www.coingecko.com/
 coins:
   - {rank: 1, symbol: BTC, name: Bitcoin, kind: client, profile: bitcoin-core}
   - {rank: 2, symbol: ETH, name: Ethereum, kind: client, profiles: [go-ethereum, reth, lighthouse, prysm]}
-  - {rank: 3, symbol: USDT, name: Tether, kind: token, hosts: [tron, ethereum, solana]}
+  - {rank: 3, symbol: USDT, name: Tether, kind: token, hosts: [tron, ethereum, solana], note: 'mainnet source is verified only on block explorers, with no issuer repository the scanner can pin, so the contract is not reviewed here'}
   - {rank: 4, symbol: BNB, name: BNB, kind: fork, profile: bsc, fork_of: go-ethereum}
   - {rank: 5, symbol: USDC, name: USDC, kind: token, hosts: [ethereum, solana], contracts: {repo: 'https://github.com/circlefin/stablecoin-evm', include: [contracts/**]}}
   - {rank: 6, symbol: XRP, name: XRP, kind: client, profile: rippled}
   - {rank: 7, symbol: SOL, name: Solana, kind: client, profiles: [agave, firedancer]}
   - {rank: 8, symbol: TRX, name: TRON, kind: client, profile: java-tron}
-  - {rank: 10, symbol: HYPE, name: Hyperliquid, kind: closed, note: node not fully open source, verify: true}
+  - {rank: 10, symbol: HYPE, name: Hyperliquid, kind: closed, note: node distributed as a signed binary; source not published}
   - {rank: 11, symbol: ZEC, name: Zcash, kind: client, profile: zebra, note: 'privacy: retroactive deanonymisation + proof-system soundness'}
   - {rank: 12, symbol: DOGE, name: Dogecoin, kind: fork, profile: dogecoin, fork_of: bitcoin-core}
   - {rank: 13, symbol: XMR, name: Monero, kind: client, profile: monero, note: 'privacy: retroactive deanonymisation'}
   - {rank: 14, symbol: USDS, name: USDS, kind: token, hosts: [ethereum], contracts: {repo: 'https://github.com/sky-ecosystem/usds', include: [src/Usds.sol]}}
   - {rank: 15, symbol: LEO, name: LEO Token, kind: custodial, hosts: [ethereum]}
-  - {rank: 16, symbol: WBT, name: WhiteBIT Coin, kind: custodial, hosts: [ethereum, tron], verify: true}
+  - {rank: 16, symbol: WBT, name: WhiteBIT Coin, kind: custodial, hosts: [ethereum, tron], note: 'ERC-20 and TRC-20, and native gas token of Whitechain (moving to the OP Stack; not scanned)'}
   - {rank: 17, symbol: LINK, name: Chainlink, kind: token, hosts: [ethereum], note: oracle report signatures (OCR) off-chain, contracts: {repo: 'https://github.com/smartcontractkit/LinkToken', include: [contracts/v0.4/**]}}
   - {rank: 18, symbol: ADA, name: Cardano, kind: client, profile: cardano}
   - {rank: 19, symbol: XLM, name: Stellar, kind: client, profile: stellar-core}
@@ -29,14 +29,14 @@ coins:
   - {rank: 22, symbol: BCH, name: Bitcoin Cash, kind: fork, profile: bitcoin-cash-node, fork_of: bitcoin-core, note: node scanned from the GitHub mirror of the GitLab repository}
   - {rank: 23, symbol: NEAR, name: NEAR Protocol, kind: client, profile: nearcore}
   - {rank: 24, symbol: LTC, name: Litecoin, kind: fork, profile: litecoin, fork_of: bitcoin-core}
-  - {rank: 25, symbol: CC, name: Canton, kind: closed, verify: true}
+  - {rank: 25, symbol: CC, name: Canton, kind: client, profile: canton, note: 'Canton protocol scanned; Canton Coin itself is a Daml app (Splice), not scanned'}
   - {rank: 26, symbol: AVAX, name: Avalanche, kind: client, profile: avalanchego}
   - {rank: 27, symbol: UNI, name: Uniswap, kind: token, hosts: [ethereum], contracts: {repo: 'https://github.com/Uniswap/governance', include: [contracts/Uni.sol]}}
   - {rank: 28, symbol: XAUT, name: Tether Gold, kind: rwa, hosts: [ethereum]}
-  - {rank: 29, symbol: USD1, name: USD1, kind: token, hosts: [ethereum, bnb, solana, tron], note: World Liberty Financial; also Aptos and Mantle}
+  - {rank: 29, symbol: USD1, name: USD1, kind: token, hosts: [ethereum, bnb, solana, tron], note: 'World Liberty Financial; also Aptos and Mantle. Not reviewed: the issuer''s public code has been reported not to match the deployed contract'}
   - {rank: 30, symbol: GRAM, name: Gram (prev. Toncoin), kind: client, profile: ton}
   - {rank: 31, symbol: SUI, name: Sui, kind: client, profile: sui, note: zkLogin uses Groth16 over BN254}
-  - {rank: 32, symbol: RLUSD, name: Ripple USD, kind: token, hosts: [xrpl, ethereum]}
+  - {rank: 32, symbol: RLUSD, name: Ripple USD, kind: token, hosts: [xrpl, ethereum], contracts: {repo: 'https://github.com/ripple/RLUSD-Implementation@3632128f690aa8aaf1d23628adb54f4be60303f1', include: [contracts/**]}}
   - {rank: 33, symbol: USDG, name: Global Dollar, kind: token, hosts: [ethereum], note: issued by Paxos, contracts: {repo: 'https://github.com/paxosglobal/paxos-token-contracts', include: [contracts/*.sol, contracts/zeppelin/*, contracts/lib/*, contracts/delegates/*, contracts/stablecoins/USDG.sol]}}
   - {rank: 34, symbol: PYUSD, name: PayPal USD, kind: token, hosts: [ethereum, solana], contracts: {repo: 'https://github.com/paxosglobal/paxos-token-contracts', include: [contracts/*.sol, contracts/zeppelin/*, contracts/lib/*, contracts/delegates/*, contracts/stablecoins/PYUSD.sol]}}
   - {rank: 35, symbol: HBAR, name: Hedera, kind: client, profile: hedera}
@@ -49,7 +49,7 @@ coins:
   - {rank: 42, symbol: USYC, name: Circle USYC, kind: rwa, hosts: [ethereum, bnb, solana, near], note: Circle tokenized money market fund; most AUM on BNB Chain}
   - {rank: 43, symbol: EURSAFO, name: Spiko Amundi Overnight Swap Fund (EUR), kind: rwa, hosts: [stellar, arbitrum, polygon, ethereum, base], note: Spiko/Amundi UCITS fund; also Starknet and Etherlink}
   - {rank: 44, symbol: M, name: MemeCore, kind: fork, profile: memecore, fork_of: go-ethereum}
-  - {rank: 45, symbol: OKB, name: OKB, kind: custodial, hosts: [ethereum], note: also gas token of X Layer (not scanned), verify: true}
+  - {rank: 45, symbol: OKB, name: OKB, kind: custodial, hosts: [ethereum], note: 'ERC-20 on Ethereum (being phased out) and native gas token of X Layer, a Polygon CDK zk L2 (not scanned)'}
   - {rank: 46, symbol: PAXG, name: PAX Gold, kind: rwa, hosts: [ethereum], contracts: {repo: 'https://github.com/paxosglobal/paxos-token-contracts', include: [contracts/*.sol, contracts/zeppelin/*, contracts/lib/*, contracts/delegates/*, contracts/stablecoins/PAXG.sol]}}
   - {rank: 47, symbol: AAVE, name: Aave, kind: token, hosts: [ethereum], contracts: {repo: 'https://github.com/bgd-labs/aave-token-v3', include: [src/*.sol]}}
   - {rank: 48, symbol: USDF, name: Falcon USD, kind: token, hosts: [ethereum, bnb, xdc], note: Falcon Finance synthetic dollar}
@@ -58,19 +58,19 @@ coins:
   - {rank: 51, symbol: ENA, name: Ethena, kind: token, hosts: [ethereum], contracts: {repo: 'https://github.com/ethena-labs/bbp-public-assets', include: [contracts/contracts/ENA.sol]}}
   - {rank: 52, symbol: PEPE, name: Pepe, kind: token, hosts: [ethereum]}
   - {rank: 53, symbol: ONDO, name: Ondo, kind: token, hosts: [ethereum]}
-  - {rank: 54, symbol: WLFI, name: World Liberty Financial, kind: token, hosts: [ethereum], verify: true}
+  - {rank: 54, symbol: WLFI, name: World Liberty Financial, kind: token, hosts: [ethereum, bnb, solana], note: governance token; Chainlink CCIP between chains}
   - {rank: 55, symbol: USDD, name: USDD, kind: token, hosts: [tron]}
   - {rank: 56, symbol: PUMP, name: Pump.fun, kind: token, hosts: [solana]}
   - {rank: 57, symbol: ASTER, name: Aster, kind: token, hosts: [bnb], note: canonical BEP-20; Aster Chain L1 (Mar 2026) not scanned}
   - {rank: 58, symbol: BFUSD, name: BFUSD, kind: custodial, note: 'Binance-internal balance, not an on-chain token; nothing to scan'}
-  - {rank: 59, symbol: HTX, name: HTX DAO, kind: custodial, hosts: [tron, ethereum], verify: true}
+  - {rank: 59, symbol: HTX, name: HTX DAO, kind: custodial, hosts: [tron, ethereum, bnb], note: 'TRC-20 on TRON (fixed supply, no privileged roles per the ChainSecurity audit), bridged to Ethereum and BNB Chain'}
   - {rank: 60, symbol: SKY, name: Sky, kind: token, hosts: [ethereum], contracts: {repo: 'https://github.com/sky-ecosystem/sky', include: [src/Sky.sol]}}
   - {rank: 61, symbol: DOT, name: Polkadot, kind: client, profile: polkadot-sdk}
   - {rank: 62, symbol: ICP, name: Internet Computer, kind: client, profile: ic, note: threshold BLS + chain-key ECDSA/Schnorr}
   - {rank: 63, symbol: MORPHO, name: Morpho, kind: token, hosts: [ethereum]}
   - {rank: 64, symbol: MNT, name: Mantle, kind: l2, profile: mantle, fork_of: op-stack}
   - {rank: 65, symbol: JST, name: JUST, kind: token, hosts: [tron]}
-  - {rank: 66, symbol: BGB, name: Bitget Token, kind: custodial, hosts: [ethereum], verify: true}
+  - {rank: 66, symbol: BGB, name: Bitget Token, kind: custodial, hosts: [ethereum], note: 'ERC-20 on Ethereum and gas token of Morph, an Ethereum L2 (not scanned)'}
   - {rank: 67, symbol: USDGO, name: USDGO, kind: token, hosts: [solana], note: 'issued by Anchorage Digital Bank; Solana first, more chains planned'}
   - {rank: 68, symbol: WLD, name: Worldcoin, kind: token, hosts: [ethereum, optimism, worldchain], note: 'ERC-20 on Ethereum, bridged to OP Mainnet and World Chain (OP Stack)'}
   - {rank: 69, symbol: VVV, name: Venice Token, kind: token, hosts: [base], note: 'Venice token, deployed only on Base'}
@@ -78,17 +78,17 @@ coins:
   - {rank: 71, symbol: ETC, name: Ethereum Classic, kind: fork, profile: core-geth, fork_of: go-ethereum}
   - {rank: 72, symbol: ARB, name: Arbitrum, kind: l2, profile: nitro}
   - {rank: 73, symbol: JUP, name: Jupiter, kind: token, hosts: [solana]}
-  - {rank: 74, symbol: KCS, name: KuCoin, kind: custodial, hosts: [ethereum], note: also native to KCC (not scanned), verify: true}
+  - {rank: 74, symbol: KCS, name: KuCoin, kind: custodial, hosts: [ethereum], note: ERC-20 on Ethereum and native gas token of KCC (not scanned)}
   - {rank: 75, symbol: POL, name: POL (ex-MATIC), kind: client, profile: polygon-pos}
   - {rank: 76, symbol: NIGHT, name: Midnight, kind: client, profile: midnight, note: 'Cardano partner chain, ZK-heavy'}
-  - {rank: 77, symbol: GT, name: Gate, kind: custodial, hosts: [ethereum], note: also native to GateChain (not scanned), verify: true}
+  - {rank: 77, symbol: GT, name: Gate, kind: custodial, hosts: [ethereum], note: ERC-20 on Ethereum and native gas token of GateChain and the OP Stack L2 Gate Layer (neither scanned)}
   - {rank: 78, symbol: BTW, name: Bitway, kind: token, hosts: [bnb, ethereum], note: also native gas token of Bitway Ledger (not scanned)}
   - {rank: 79, symbol: RENDER, name: Render, kind: token, hosts: [solana]}
   - {rank: 80, symbol: KAS, name: Kaspa, kind: client, profile: rusty-kaspa}
-  - {rank: 81, symbol: PI, name: Pi Network, kind: fork, fork_of: stellar-core, verify: true}
+  - {rank: 81, symbol: PI, name: Pi Network, kind: closed, note: Stellar Core fork; core blockchain source not published}
   - {rank: 82, symbol: ALGO, name: Algorand, kind: client, profile: go-algorand, note: state proofs already use Falcon (PQ)}
   - {rank: 83, symbol: ATOM, name: Cosmos Hub, kind: client, profile: cosmos-hub}
-  - {rank: 84, symbol: LIT, name: Lighter, kind: l2, verify: true}
+  - {rank: 84, symbol: LIT, name: Lighter, kind: token, hosts: [ethereum], note: 'ERC-20 on Ethereum; Lighter itself is an app-specific ZK rollup with Plonky2 circuits, not scanned'}
   - {rank: 85, symbol: GHO, name: GHO, kind: token, hosts: [ethereum], contracts: {repo: 'https://github.com/aave/gho-core', include: [src/contracts/gho/*.sol]}}
   - {rank: 86, symbol: INJ, name: Injective, kind: closed, note: injective-core is not public; only binary releases are published}
   - {rank: 87, symbol: USTB, name: Invesco Short Duration US Government Securities Fund, kind: rwa, hosts: [ethereum, solana], note: Superstate; also Plume}

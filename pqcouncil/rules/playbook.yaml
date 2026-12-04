@@ -108,6 +108,30 @@ entries:
     sources:
       - {kind: spec, title: "Cosmos SDK: post-quantum keys", url: "https://docs.cosmos.network/sdk/latest/keys/post-quantum-keys"}
 
+  - id: canton-ml-dsa
+    own: [canton]
+    project: Canton
+    title: ML-DSA-65 as an opt-in signing scheme next to existing key specs
+    status: released
+    since: 2026-10
+    applies_to: [validator-signatures, account-signatures]
+    approach: >-
+      Canton 3.6.1 adds ML-DSA-65 as a signing key and algorithm spec (FIPS
+      204, via Bouncy Castle) in the same scheme registry as Ed25519 and
+      ECDSA. It is marked experimental and must be switched on per node with
+      crypto.enable-experimental; keys are then rotated through topology
+      transactions.
+    tradeoffs:
+      - Experimental and off by default, so no production synchronizer is protected yet.
+      - Only one parameter set; no post-quantum KEM yet for encrypted views.
+    lesson: >-
+      A scheme registry with explicit key and algorithm specs lets a new
+      signature type ship behind a flag and be tested in production builds
+      before anyone depends on it.
+    sources:
+      - {kind: spec, title: "Canton 3.6.1 release notes: experimental post-quantum cryptography", url: "https://github.com/digital-asset/canton/blob/main/release-notes/3.6.1.md"}
+      - {kind: spec, title: "Canton: supported cryptographic schemes", url: "https://docs.digitalasset.com/operate/3.5/reference/crypto_schemes.html"}
+
   - id: ethereum-hash-based-multisig
     own: [lighthouse, go-ethereum]
     project: Ethereum
