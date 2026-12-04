@@ -32,7 +32,19 @@
 
 ## Who holds the keys on Ethereum
 
-Read from Ethereum at block 26,559,091 (2026-12-04), token `0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d`.
+Read from Ethereum at block 26,559,403 (2026-12-04), token `0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d`.
+
+| Role | Holder | What controls it |
+|---|---|---|
+| owner | `0xee9b1a09aedaced9dcda74964ea447feb93861c2` | contract; its owner is Safe multisig, 3 of 6 (6 owners are single keys) |
+| proxy admin (EIP-1967) | `0xa032fe6c496732bdfc0d235066f55f171fa4aece` | contract; its owner is Safe multisig, 3 of 5 (5 owners are single keys) |
+
+A single key, or a multisig of single keys, is broken by a quantum attacker once its public key is known: secp256k1 on Ethereum and TRON after the key signs, Ed25519 on Solana from the start because the address is the public key. A key may sit in an HSM or with MPC custody, but on-chain it is still one key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it. A program-derived address has no key of its own; its exposure is that of whoever controls the program.
+
+
+## Who holds the keys on BNB Chain
+
+Read from BNB Chain at block 137,449,511 (2026-12-04), token `0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d`.
 
 | Role | Holder | What controls it |
 |---|---|---|
@@ -44,7 +56,7 @@ A single key, or a multisig of single keys, is broken by a quantum attacker once
 
 ## Who holds the keys on Solana
 
-Read from Solana at slot 477,503,697 (2026-12-04), mint `USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB`.
+Read from Solana at slot 477,521,590 (2026-12-04), mint `USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB`.
 
 | Role | Holder | What controls it |
 |---|---|---|

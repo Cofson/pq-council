@@ -95,7 +95,7 @@
 
 ## Who holds the keys on Ethereum
 
-Read from Ethereum at block 26,559,091 (2026-12-04), token `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48`.
+Read from Ethereum at block 26,559,403 (2026-12-04), token `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48`.
 
 | Role | Holder | What controls it |
 |---|---|---|
@@ -108,9 +108,20 @@ Read from Ethereum at block 26,559,091 (2026-12-04), token `0xA0b86991c6218b36c1
 A single key, or a multisig of single keys, is broken by a quantum attacker once its public key is known: secp256k1 on Ethereum and TRON after the key signs, Ed25519 on Solana from the start because the address is the public key. A key may sit in an HSM or with MPC custody, but on-chain it is still one key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it. A program-derived address has no key of its own; its exposure is that of whoever controls the program.
 
 
+## Who holds the keys on BNB Chain
+
+Read from BNB Chain at block 137,449,511 (2026-12-04), token `0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d`.
+
+| Role | Holder | What controls it |
+|---|---|---|
+| proxy admin (EIP-1967) | `0xd2f93484f2d319194cba95c5171b18c1d8cfd6c4` | single key (EOA, key revealed on-chain) |
+
+A single key, or a multisig of single keys, is broken by a quantum attacker once its public key is known: secp256k1 on Ethereum and TRON after the key signs, Ed25519 on Solana from the start because the address is the public key. A key may sit in an HSM or with MPC custody, but on-chain it is still one key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it. A program-derived address has no key of its own; its exposure is that of whoever controls the program.
+
+
 ## Who holds the keys on Solana
 
-Read from Solana at slot 477,503,697 (2026-12-04), mint `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`.
+Read from Solana at slot 477,521,590 (2026-12-04), mint `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`.
 
 | Role | Holder | What controls it |
 |---|---|---|

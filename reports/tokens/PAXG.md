@@ -57,7 +57,7 @@
 
 ## Who holds the keys on Ethereum
 
-Read from Ethereum at block 26,559,091 (2026-12-04), token `0x45804880De22913dAFE09f4980848ECE6EcbAf78`.
+Read from Ethereum at block 26,559,403 (2026-12-04), token `0x45804880De22913dAFE09f4980848ECE6EcbAf78`.
 
 | Role | Holder | What controls it |
 |---|---|---|

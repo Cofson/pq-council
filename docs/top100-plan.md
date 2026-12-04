@@ -41,6 +41,11 @@ Hosts are filled in for 30 of the 42 tokens so far, and all 30 live on just five
 - Done in the same milestone: weekly registry refresh from the CoinGecko API, opened as a PR for review.
 - Not done: Bitcoin Cash (Bitcoin Cash Node is hosted on GitLab).
 
+### Status after M14 (v0.15)
+- Done: BNB Chain key holders. USD1 has the same setup as on Ethereum (owner and proxy admin under 3-of-6 and 3-of-5 Safes). Binance-Peg USDT's owner and Binance-Peg USDC's proxy admin are single keys (Binance-Peg tokens are issued by Binance; who holds those keys is not shown on-chain).
+- Playbook: entries built on ML-DSA (NEAR, Cosmos, Canton, Cardano) now note Anthropic's module-lattice algorithm of 2026-11-30 and the review group's assessment (no practical threat to the standard parameters; lower long-term confidence in structured lattices). Pearl's XMSS uses SHAKE256, so the 2026 SHA-256 attack on LMS/XMSS (ePrint 2026/2635) does not apply to it.
+- INJ stays closed: `InjectiveFoundation/injective-core` now holds only a notice that the source is private from 2026-09-09.
+
 ### Status after M13 (v0.14)
 - Done: Solana. Mint and freeze authorities of USDC, USDT, PYUSD, USD1 and EURC are single Ed25519 keys (snapshot at slot 477,503,697). PYUSD is a Token-2022 mint whose extension authorities (permanent delegate, transfer hook, confidential transfers, metadata, transfer fees) are single keys too.
 - Done: TRON. USDT's owner is a 2-of-3 multisig wallet of single keys (block 88,580,236), against 3 of 6 on Ethereum.
@@ -172,7 +177,8 @@ Exchange tokens, RWA funds and closed-source chains get a standard questionnaire
 | M11 | Admin-key holders from on-chain state (Ethereum) | 12 of 18 tokens with holders |
 | M12 | Role registries (enumerable getters; event logs via Etherscan) | USDY roles listed; rest waits on the API key |
 | M13 | Key holders on Solana and TRON | 5 Solana mints, USDT on TRON |
-| M14 | Binary-only chains via disclosure, BNB Chain holders, more exposure | Depth |
+| M14 | BNB Chain holders; INJ re-checked | 3 BNB tokens |
+| M15 | Plain-language explainer and per-asset answers; GateChain via disclosure; more exposure | Reach |
 
 ## Principles
 - Every claim links to code (path:line) or to a public source; uncertain items carry `verify: true` until checked.

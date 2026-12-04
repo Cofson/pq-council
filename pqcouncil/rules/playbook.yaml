@@ -52,6 +52,7 @@ entries:
       stored on-chain as a SHA3-256 hash, so the 1,952-byte public key costs
       the same storage as an Ed25519 key.
     tradeoffs:
+      - "ML-DSA rests on module lattices. Anthropic's quasi-polynomial quantum algorithm for Module-LWE/Module-SIS (2026-11-30) does not threaten the standard parameter sets, which the review group calls galactically out of reach, but it lowers long-term confidence in structured lattices; keep a second scheme (hash-based or unstructured) ready."
       - ML-DSA-65 signatures are 3,309 bytes against 64 for Ed25519 (measured by Fireblocks on mainnet).
       - Opt-in; accounts stay exposed until their owners rotate.
       - Validator consensus keys are not covered; Near One targets post-quantum consensus by the end of 2027.
@@ -62,6 +63,7 @@ entries:
     sources:
       - {kind: spec, title: "NEP-645: ML-DSA-65 Post-Quantum Transaction Signatures", url: "https://github.com/near/neps/pull/645"}
       - {kind: report, title: "Fireblocks: rotating a funded NEAR account to ML-DSA-65", url: "https://www.fireblocks.com/blog/post-quantum-key-rotation-ml-dsa-near"}
+      - {kind: report, title: "Cryptography Incident Review Group: statement on Anthropic's module-lattice algorithm (2026-11-30)", url: "https://cirg.org/statements/1/"}
 
   - id: algorand-falcon
     own: [go-algorand]
@@ -100,6 +102,7 @@ entries:
       consensus key. Released in the stack; each chain decides when to upgrade
       and enable it.
     tradeoffs:
+      - "ML-DSA rests on module lattices. Anthropic's quasi-polynomial quantum algorithm for Module-LWE/Module-SIS (2026-11-30) does not threaten the standard parameter sets, which the review group calls galactically out of reach, but it lowers long-term confidence in structured lattices; keep a second scheme (hash-based or unstructured) ready."
       - BFT consensus is only post-quantum once validators with two thirds of voting power have rotated.
       - IBC light clients on counterparty chains must accept the new key types.
     lesson: >-
@@ -107,6 +110,7 @@ entries:
       once, but each chain's activation still has to be tracked.
     sources:
       - {kind: spec, title: "Cosmos SDK: post-quantum keys", url: "https://docs.cosmos.network/sdk/latest/keys/post-quantum-keys"}
+      - {kind: report, title: "Cryptography Incident Review Group: statement on Anthropic's module-lattice algorithm (2026-11-30)", url: "https://cirg.org/statements/1/"}
 
   - id: canton-ml-dsa
     own: [canton]
@@ -122,6 +126,7 @@ entries:
       crypto.enable-experimental; keys are then rotated through topology
       transactions.
     tradeoffs:
+      - "ML-DSA rests on module lattices. Anthropic's quasi-polynomial quantum algorithm for Module-LWE/Module-SIS (2026-11-30) does not threaten the standard parameter sets, which the review group calls galactically out of reach, but it lowers long-term confidence in structured lattices; keep a second scheme (hash-based or unstructured) ready."
       - Experimental and off by default, so no production synchronizer is protected yet.
       - Only one parameter set; no post-quantum KEM yet for encrypted views.
     lesson: >-
@@ -131,6 +136,7 @@ entries:
     sources:
       - {kind: spec, title: "Canton 3.6.1 release notes: experimental post-quantum cryptography", url: "https://github.com/digital-asset/canton/blob/main/release-notes/3.6.1.md"}
       - {kind: spec, title: "Canton: supported cryptographic schemes", url: "https://docs.digitalasset.com/operate/3.5/reference/crypto_schemes.html"}
+      - {kind: report, title: "Cryptography Incident Review Group: statement on Anthropic's module-lattice algorithm (2026-11-30)", url: "https://cirg.org/statements/1/"}
 
   - id: eddsa-seed-proofs
     own: [sui]
@@ -254,6 +260,7 @@ entries:
       and P2MR outputs, so a coin can require a hash-based signature from the
       first block. Mining proofs use hash-based (FRI) proof systems.
     tradeoffs:
+      - "Pearl's XMSS uses SHAKE256, not SHA-2, so the 2026 multi-target attack on SHA-256 message hashing in LMS and XMSS (ePrint 2026/2635) does not apply to it."
       - XMSS is stateful; wallets must never reuse a key index.
       - secp256k1 spending is still allowed and is what most outputs use.
     lesson: >-
@@ -261,6 +268,7 @@ entries:
       is a working reference for BIP-360-style script leaves.
     sources:
       - {kind: code, title: "pearl-research-labs/pearl: xmss and node/txscript", url: "https://github.com/pearl-research-labs/pearl"}
+      - {kind: paper, title: "Strenzke: A Kelsey-Kohno Attack Variant against SHA-2 Message Digests in HSS/LMS and XMSS (IACR ePrint 2026/2635)", url: "https://eprint.iacr.org/2026/2635"}
 
   - id: solana-winternitz-vault
     own: [agave]
@@ -378,6 +386,7 @@ entries:
       versioned encoding that names the scheme, so script credentials can
       require a PQ signature.
     tradeoffs:
+      - "ML-DSA rests on module lattices. Anthropic's quasi-polynomial quantum algorithm for Module-LWE/Module-SIS (2026-11-30) does not threaten the standard parameter sets, which the review group calls galactically out of reach, but it lowers long-term confidence in structured lattices; keep a second scheme (hash-based or unstructured) ready."
       - Only covers script-based credentials; key-hash credentials and block signing (KES, VRF) need separate work.
     lesson: >-
       Offering two schemes from different hardness families hedges against a
@@ -385,6 +394,7 @@ entries:
     sources:
       - {kind: spec, title: "CIP-0206: ML-DSA and SLH-DSA Signature Verification Builtins (PR #1300)", url: "https://github.com/cardano-foundation/CIPs/pull/1300"}
       - {kind: spec, title: "CPS-0027: post-quantum signatures", url: "https://github.com/cardano-foundation/CIPs/tree/master/CPS-0027"}
+      - {kind: report, title: "Cryptography Incident Review Group: statement on Anthropic's module-lattice algorithm (2026-11-30)", url: "https://cirg.org/statements/1/"}
 
   - id: lattice-threshold-signing
     project: Research
@@ -433,9 +443,11 @@ entries:
       so schemes can be swapped later, with block size, not computation,
       identified elsewhere as the limiting factor for larger PQ signatures.
     tradeoffs:
+      - "The 2026-11-30 review of Anthropic's lattice result recommends exactly this: hybrids of different math and systems that can swap a scheme quickly."
       - Agility adds code paths and test surface.
     lesson: >-
       Version keys and signatures with an explicit scheme identifier from the
       start; it is what makes the next migration cheap.
     sources:
       - {kind: paper, title: "Santos, Ferrin, Kahat, Lodder: Post-Quantum Blockchains with Agility in Mind (ePrint 2026/609)", url: "https://eprint.iacr.org/2026/609"}
+      - {kind: report, title: "Cryptography Incident Review Group: statement on Anthropic's module-lattice algorithm (2026-11-30)", url: "https://cirg.org/statements/1/"}
