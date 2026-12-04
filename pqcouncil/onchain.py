@@ -111,6 +111,10 @@ def _addr_from_word(word: str) -> str | None:
     return None if a == ZERO else a
 
 
+def _is_word(v: str | None) -> bool:
+    return bool(v) and len(v) == 66
+
+
 def _call(rpc: Rpc, to: str, data: str, block: str) -> str | None:
     try:
         return rpc.call("eth_call", [{"to": to, "data": data}, block])
@@ -135,14 +139,14 @@ def classify(rpc: Rpc, addr: str, block: str, depth: int = 0) -> Holder:
         return Holder(addr, "eip7702", revealed=True)
     thr = _call(rpc, addr, selector("getThreshold()"), block)
     own = _call(rpc, addr, selector("getOwners()"), block)
-    if thr and own and len(own) >= 130:
+    if _is_word(thr) and own and len(own) >= 130 and int(own[2:66], 16) == 32:
         raw = own[2:]
         n = int(raw[64:128], 16)
         owners = ["0x" + raw[128 + 64 * i + 24:128 + 64 * (i + 1)] for i in range(min(n, 50))]
         sub = [classify(rpc, o, block, depth + 1) if depth < 2 else Holder(o, "unknown") for o in owners]
         return Holder(addr, "safe", threshold=int(thr, 16), owners=sub)
     delay = _call(rpc, addr, selector("getMinDelay()"), block) or _call(rpc, addr, selector("delay()"), block)
-    if delay and len(delay) >= 66:
+    if _is_word(delay):
         return Holder(addr, "timelock", delay_seconds=int(delay, 16))
     h = Holder(addr, "contract")
     if depth < 2:
@@ -183,7 +187,10 @@ def snapshot(rpc_url: str, targets: list[dict] | None = None) -> dict:
     out = {"chain": "ethereum", "block": int(block, 16), "read_at": time.strftime("%Y-%m-%d", time.gmtime()),
            "tokens": {}}
     for t in targets if targets is not None else load_targets():
-        tk = read_token(rpc, t, block)
+        try:
+            tk = read_token(rpc, t, block)
+        except (RpcError, OSError, ValueError) as e:  # one bad token must not lose the rest
+            tk = TokenKeys(t["symbol"], t.get("chain", "ethereum"), t["address"], error=f"read failed: {e}")
         out["tokens"][tk.symbol] = asdict(tk)
     return out
 
