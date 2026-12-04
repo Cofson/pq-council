@@ -1,0 +1,61 @@
+{
+  "chain": "tron",
+  "block": 88580236,
+  "read_at": "2026-12-04",
+  "tokens": {
+    "USDT": {
+      "symbol": "USDT",
+      "chain": "tron",
+      "token": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+      "roles": {
+        "owner": {
+          "address": "TBPxhVAsuzoFnKyXtc1o2UySEydPHgATto",
+          "kind": "safe",
+          "revealed": null,
+          "threshold": 2,
+          "owners": [
+            {
+              "address": "TYn9kGVaNbXCsdqDCvKu4ubDvj3ZSxmyN1",
+              "kind": "eoa",
+              "revealed": null,
+              "threshold": null,
+              "owners": [],
+              "delay_seconds": null,
+              "controller": null,
+              "label": "",
+              "proposers": []
+            },
+            {
+              "address": "TKHuVq1oKVruCGLvqVexFs6dawKv6fQgFs",
+              "kind": "eoa",
+              "revealed": null,
+              "threshold": null,
+              "owners": [],
+              "delay_seconds": null,
+              "controller": null,
+              "label": "",
+              "proposers": []
+            },
+            {
+              "address": "TRLi4KskHxfACnxKzLrf2wNHauWUQpwziN",
+              "kind": "eoa",
+              "revealed": null,
+              "threshold": null,
+              "owners": [],
+              "delay_seconds": null,
+              "controller": null,
+              "label": "",
+              "proposers": []
+            }
+          ],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "multisig wallet",
+          "proposers": []
+        }
+      },
+      "error": "",
+      "note": ""
+    }
+  }
+}

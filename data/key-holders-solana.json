@@ -1,0 +1,228 @@
+{
+  "chain": "solana",
+  "slot": 477503697,
+  "read_at": "2026-12-04",
+  "tokens": {
+    "USDC": {
+      "symbol": "USDC",
+      "chain": "solana",
+      "token": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "roles": {
+        "mint authority": {
+          "address": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
+          "kind": "solana-key",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "freeze authority": {
+          "address": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar",
+          "kind": "solana-key",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        }
+      },
+      "error": "",
+      "note": ""
+    },
+    "USDT": {
+      "symbol": "USDT",
+      "chain": "solana",
+      "token": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "roles": {
+        "mint authority": {
+          "address": "Q6XprfkF8RQQKoQVG33xT88H7wi8Uk1B1CC7YAs69Gi",
+          "kind": "solana-key",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "freeze authority": {
+          "address": "Q6XprfkF8RQQKoQVG33xT88H7wi8Uk1B1CC7YAs69Gi",
+          "kind": "solana-key",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        }
+      },
+      "error": "",
+      "note": ""
+    },
+    "PYUSD": {
+      "symbol": "PYUSD",
+      "chain": "solana",
+      "token": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+      "roles": {
+        "mint authority": {
+          "address": "DRXA1H9SjZPyPCEeuAWpfwk8GqVW6dZsKFAtdfpFwApX",
+          "kind": "solana-key",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "freeze authority": {
+          "address": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+          "kind": "solana-key",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "permanentDelegate delegate": {
+          "address": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+          "kind": "solana-key",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "transferHook authority": {
+          "address": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+          "kind": "solana-key",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "confidentialTransferMint authority": {
+          "address": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+          "kind": "solana-key",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "metadataPointer authority": {
+          "address": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+          "kind": "solana-key",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "tokenMetadata updateAuthority": {
+          "address": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+          "kind": "solana-key",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "transferFeeConfig transferFeeConfigAuthority": {
+          "address": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+          "kind": "solana-key",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        }
+      },
+      "error": "",
+      "note": "Token-2022 mint"
+    },
+    "USD1": {
+      "symbol": "USD1",
+      "chain": "solana",
+      "token": "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB",
+      "roles": {
+        "mint authority": {
+          "address": "BQh68x9D7TDqgJUXiJX1BsD1eR7kkV978owqwBEftpwK",
+          "kind": "solana-key",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "freeze authority": {
+          "address": "84ssq8Ud2WRzxVCuEmPa9xLPBUt4odmB8wuE8svZkh71",
+          "kind": "solana-key",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        }
+      },
+      "error": "",
+      "note": ""
+    },
+    "EURC": {
+      "symbol": "EURC",
+      "chain": "solana",
+      "token": "HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr",
+      "roles": {
+        "mint authority": {
+          "address": "Hy9168u7b2Toujh8SJKtKK8DWbyaBbXPzxm337R4o4XY",
+          "kind": "solana-key",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "freeze authority": {
+          "address": "6FF2CPcL6fat16QVJH6W27DeBcX7TSqbwY3a5wtyVJLC",
+          "kind": "solana-key",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        }
+      },
+      "error": "",
+      "note": ""
+    }
+  }
+}

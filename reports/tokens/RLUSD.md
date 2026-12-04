@@ -38,9 +38,9 @@
 
 **Not found:** Single owner / admin role; Ward-based auth (Maker rely/deny); EIP-3009 transfer/receive with authorization; Governance delegation or votes by signature; Issuer-specific signed transfers; ERC-1271 smart-contract signatures accepted
 
-## Who holds the keys (on-chain)
+## Who holds the keys on Ethereum
 
-Read from Ethereum at block 26,558,862 (2026-12-04), token `0x8292Bb45bf1Ee4d140127049757C2E0fF06317eD`.
+Read from Ethereum at block 26,559,091 (2026-12-04), token `0x8292Bb45bf1Ee4d140127049757C2E0fF06317eD`.
 
 | Role | Holder | What controls it |
 |---|---|---|
@@ -65,5 +65,5 @@ Read from Ethereum at block 26,558,862 (2026-12-04), token `0x8292Bb45bf1Ee4d140
 | BURNER (13/14) | `0xf8a1c5c010c4028123fcbe75391f588b74e69b83` | contract |
 | BURNER (14/14) | `0xfbca8b5f5794456b59ad4177e5b212d0db600bb6` | contract |
 
-A single key (EOA) or a multisig of single keys is secp256k1: once its public key is on-chain, a quantum attacker could act in that role. An EOA may be held in an HSM or by MPC custody, but on-chain it is still one secp256k1 key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it.
+A single key, or a multisig of single keys, is broken by a quantum attacker once its public key is known: secp256k1 on Ethereum and TRON after the key signs, Ed25519 on Solana from the start because the address is the public key. A key may sit in an HSM or with MPC custody, but on-chain it is still one key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it. A program-derived address has no key of its own; its exposure is that of whoever controls the program.
 
