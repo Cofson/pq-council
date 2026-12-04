@@ -128,6 +128,22 @@ Migration plan reference: https://github.com/cardano-foundation/CIPs/tree/master
 - `cardano-ledger/libs/cardano-ledger-core/src/Cardano/Ledger/Hashes.hs` · Elliptic-curve VRF (ECVRF) · consensus · lines 61, 62, 63, 64, 97, 205, 206, 207, 208, 211, 212, 227 …
 - `cardano-ledger/eras/dijkstra/impl/src/Cardano/Ledger/Dijkstra/Rules/Pool.hs` · Elliptic-curve VRF (ECVRF) · consensus · lines 74, 78, 104, 132, 158, 214, 268, 269, 278, 290, 292, 293 …
 
+## What other chains have done for the same problems
+
+Prior art matched by what this scan found; a pointer, not a recommendation. Trade-offs and primary sources are in the [playbook](../../docs/playbook.md).
+
+- **Spend authorisation in a UTXO / script model** (found in: HD wallet keys (BIP32-Ed25519), Peras / Leios voting crypto (in development), Smart-contract crypto builtins (secp256k1 ECDSA/Schnorr, BLS12-381, Ed25519))
+  - [Bitcoin Cash: Hash-based vaults in script today, PQ signature opcodes proposed](../../docs/playbook.md#bch-quantumroot) (live on mainnet)
+  - [Pearl: An XMSS signature opcode inside P2MR script trees from genesis](../../docs/playbook.md#pearl-xmss-opcode) (live on mainnet)
+- **Validator block and vote signatures** (found in: Praos block production (VRF leader election, KES block signatures, operational certificates))
+  - [Cosmos SDK / CometBFT: ML-DSA account keys and in-place validator key rotation](../../docs/playbook.md#cosmos-ml-dsa) (released in software)
+  - [Stellar: PQ verification in contract accounts first, protocol accounts next](../../docs/playbook.md#stellar-qpp) (specified)
+- **Aggregated consensus signatures (BLS)** (found in: Peras / Leios voting crypto (in development), Praos block production (VRF leader election, KES block signatures, operational certificates), Smart-contract crypto builtins (secp256k1 ECDSA/Schnorr, BLS12-381, Ed25519))
+  - [Ethereum: Hash-based multi-signatures to replace BLS in consensus](../../docs/playbook.md#ethereum-hash-based-multisig) (research)
+  - [Research: Designing for algorithm agility](../../docs/playbook.md#crypto-agility) (research)
+- **Shielded and confidential transactions** (found in: Praos block production (VRF leader election, KES block signatures, operational certificates))
+  - [Zcash: Quantum recoverability for shielded notes](../../docs/playbook.md#zcash-quantum-recoverability) (live on mainnet)
+
 ## Method and limits
 
 Deterministic pattern scan over source files (C/C++, Rust, Go, Solidity, TS/JS, Python, Haskell, Java/Kotlin, Swift) against a curated primitive catalogue. It reports where a primitive is *referenced*, not proof that a path is reachable in production. Components and impact statements come from the project profile. Matches in comments are counted separately as low confidence. Purposes, when present, come from the optional LLM classifier and should be reviewed by a human.

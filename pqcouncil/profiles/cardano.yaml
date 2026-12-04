@@ -6,6 +6,7 @@
 # not scanned yet.
 
 project: Cardano (cardano-node, ledger, consensus, base)
+model: utxo
 chain: cardano
 repos:
   cardano-node: https://github.com/IntersectMBO/cardano-node

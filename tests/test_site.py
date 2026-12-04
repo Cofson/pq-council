@@ -41,7 +41,7 @@ def _build(tmp_path, monkeypatch):
 
 def test_site_builds_every_page(tmp_path, monkeypatch):
     out = _build(tmp_path, monkeypatch)
-    for name in ["index.html", "portfolio.html", "method.html", "style.css", "data.json",
+    for name in ["index.html", "portfolio.html", "method.html", "playbook.html", "disclosure.html", "style.css", "data.json",
                  "asset-mini.html", "asset-tok.html", "asset-shut.html"]:
         assert (out / name).exists(), name
     chain = (out / "asset-mini.html").read_text()
@@ -77,3 +77,10 @@ def test_hosts_with_a_coin_link_to_its_page(tmp_path, monkeypatch):
     monkeypatch.setitem(batch_mod.HOST_COINS, "minichain", "MINI")
     out = _build(tmp_path, monkeypatch)
     assert 'href="asset-mini.html"' in (out / "asset-tok.html").read_text()
+
+
+def test_uncovered_and_hosted_pages_carry_the_disclosure_checklist(tmp_path, monkeypatch):
+    out = _build(tmp_path, monkeypatch)
+    assert "Questions to ask the project" in (out / "asset-shut.html").read_text()
+    assert "Questions to ask the issuer" in (out / "asset-tok.html").read_text()
+    assert "Hash-based multi-signatures" in (out / "playbook.html").read_text()

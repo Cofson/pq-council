@@ -125,6 +125,16 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 - `src/pubkey.h` · ECDSA over secp256k1 · consensus · lines 201
 - `src/script/sigcache.h` · ECDSA over secp256k1 · consensus · lines 52
 
+## What other chains have done for the same problems
+
+Prior art matched by what this scan found; a pointer, not a recommendation. Trade-offs and primary sources are in the [playbook](../../docs/playbook.md).
+
+- **Spend authorisation in a UTXO / script model** (found in: Key generation, signing, PSBT/MuSig2 and BIP32 derivation, MimbleWimble Extension Blocks (MWEB), Script signature verification (ECDSA, Taproot))
+  - [Bitcoin Cash: Hash-based vaults in script today, PQ signature opcodes proposed](../../docs/playbook.md#bch-quantumroot) (live on mainnet)
+  - [Pearl: An XMSS signature opcode inside P2MR script trees from genesis](../../docs/playbook.md#pearl-xmss-opcode) (live on mainnet)
+- **Shielded and confidential transactions** (found in: MimbleWimble Extension Blocks (MWEB))
+  - [Zcash: Quantum recoverability for shielded notes](../../docs/playbook.md#zcash-quantum-recoverability) (live on mainnet)
+
 ## Method and limits
 
 Deterministic pattern scan over source files (C/C++, Rust, Go, Solidity, TS/JS, Python, Haskell, Java/Kotlin, Swift) against a curated primitive catalogue. It reports where a primitive is *referenced*, not proof that a path is reachable in production. Components and impact statements come from the project profile. Matches in comments are counted separately as low confidence. Purposes, when present, come from the optional LLM classifier and should be reviewed by a human.

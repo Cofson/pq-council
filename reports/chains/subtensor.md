@@ -122,6 +122,21 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 - `primitives/hashed/src/mldsa.rs` · Twisted ElGamal / Ristretto (confidential balances, Sigma proofs) · consensus · lines 7, 309
 - `runtime/src/hashed_extrinsic.rs` · Sapling-style shielded transactions (Groth16 / BLS12-381 / Jubjub) · consensus · lines 412, 420
 
+## What other chains have done for the same problems
+
+Prior art matched by what this scan found; a pointer, not a recommendation. Trade-offs and primary sources are in the [playbook](../../docs/playbook.md).
+
+- **Transaction signatures in an account model** (found in: Coldkeys, hotkeys and extrinsic signatures (Sr25519 / Ed25519), EVM compatibility (Frontier precompiles, ECDSA accounts), Node service (Aura/GRANDPA block production, networking))
+  - [Algorand: Falcon accounts, first through logic signatures, then native](../../docs/playbook.md#algorand-falcon) (live on mainnet)
+  - [NEAR: ML-DSA-65 access keys added to existing accounts](../../docs/playbook.md#near-ml-dsa-access-keys) (live on mainnet)
+- **Aggregated consensus signatures (BLS)** (found in: Coldkeys, hotkeys and extrinsic signatures (Sr25519 / Ed25519), EVM compatibility (Frontier precompiles, ECDSA accounts), Node service (Aura/GRANDPA block production, networking))
+  - [Ethereum: Hash-based multi-signatures to replace BLS in consensus](../../docs/playbook.md#ethereum-hash-based-multisig) (research)
+  - [Research: Designing for algorithm agility](../../docs/playbook.md#crypto-agility) (research)
+- **Pairing- or curve-based proof systems** (found in: Coldkeys, hotkeys and extrinsic signatures (Sr25519 / Ed25519))
+  - [Pearl and Ethereum research: Hash-based (FRI/STARK) proofs and commitments instead of pairings](../../docs/playbook.md#hash-based-proofs) (live on mainnet)
+- **Shielded and confidential transactions** (found in: Coldkeys, hotkeys and extrinsic signatures (Sr25519 / Ed25519))
+  - [Zcash: Quantum recoverability for shielded notes](../../docs/playbook.md#zcash-quantum-recoverability) (live on mainnet)
+
 ## Method and limits
 
 Deterministic pattern scan over source files (C/C++, Rust, Go, Solidity, TS/JS, Python, Haskell, Java/Kotlin, Swift) against a curated primitive catalogue. It reports where a primitive is *referenced*, not proof that a path is reachable in production. Components and impact statements come from the project profile. Matches in comments are counted separately as low confidence. Purposes, when present, come from the optional LLM classifier and should be reviewed by a human.

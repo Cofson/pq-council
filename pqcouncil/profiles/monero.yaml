@@ -2,6 +2,7 @@
 
 project: Monero
 repo: https://github.com/monero-project/monero
+model: utxo
 chain: monero
 detect:
   - src/ringct

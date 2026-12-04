@@ -1,0 +1,21 @@
+# Issuer contract review: Sky (SKY)
+
+- **Source:** https://github.com/sky-ecosystem/sky at `db6687a5e8dca8de1f3e86887d6ab5b66921b9af`
+- **Files reviewed:** 1 (include: src/Sky.sol)
+- **Caveat:** source from a public repository; the deployed bytecode and the current role holders (on-chain state) are not verified here.
+
+## Assessment
+
+- Privileged roles exist (ward-based auth (maker rely/deny)). Where a role is held by an EOA or a multisig of EOAs (secp256k1), a quantum attacker who knows the holder's public key could use it to mint, upgrade, pause or freeze, depending on the role. Roles held by governance contracts move the exposure to whoever controls governance. Who holds each role is on-chain state, not checked here.
+- Signature-based paths also accept ERC-1271 smart-contract signatures, so holders using PQ-verifying smart accounts can keep using them; EOA signatures remain exposed.
+
+## Features found
+
+| Category | Feature | Locations |
+|---|---|---|
+| admin | Ward-based auth (Maker rely/deny) | `src/Sky.sol`: 31, 55, 56, 61, 85, 86, 90, 91 … |
+| signature | Raw ecrecover / ECDSA.recover | `src/Sky.sol`: 194 |
+| signature | EIP-2612 permit (approval by signature) | `src/Sky.sol`: 53, 209, 227, 242 |
+| pq-ready | ERC-1271 smart-contract signatures accepted | `src/Sky.sol`: 23, 24, 201, 205 |
+
+**Not found:** Single owner / admin role; Role-based access control; Minting authority (master minter, minters, supply controller); Asset-protection roles (pauser, blacklister, rescuer); Proxy upgrade authority; EIP-3009 transfer/receive with authorization; Governance delegation or votes by signature; Issuer-specific signed transfers; Upgradeable implementation (logic can change); Pausable; Freeze / blacklist accounts; Wipe frozen balances / issuer reissue

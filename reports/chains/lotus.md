@@ -106,6 +106,22 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 - `chain/consensus/common.go` · BLS signatures (BLS12-381 / BN254 pairings) · consensus · lines 385
 - `chain/consensus/filcns/filecoin.go` · Pairing-based SNARKs (Groth16, PLONK-KZG) · consensus · lines 393
 
+## What other chains have done for the same problems
+
+Prior art matched by what this scan found; a pointer, not a recommendation. Trade-offs and primary sources are in the [playbook](../../docs/playbook.md).
+
+- **Transaction signatures in an account model** (found in: FEVM (Ethereum-compatible accounts and precompiles), Message signatures (BLS and secp256k1 addresses), Storage proofs (PoRep, WinningPoSt, WindowPoSt; Groth16 over BLS12-381))
+  - [Algorand: Falcon accounts, first through logic signatures, then native](../../docs/playbook.md#algorand-falcon) (live on mainnet)
+  - [NEAR: ML-DSA-65 access keys added to existing accounts](../../docs/playbook.md#near-ml-dsa-access-keys) (live on mainnet)
+- **Validator block and vote signatures** (found in: Block production (election tickets, drand beacon, F3 finality))
+  - [Cosmos SDK / CometBFT: ML-DSA account keys and in-place validator key rotation](../../docs/playbook.md#cosmos-ml-dsa) (released in software)
+  - [Stellar: PQ verification in contract accounts first, protocol accounts next](../../docs/playbook.md#stellar-qpp) (specified)
+- **Aggregated consensus signatures (BLS)** (found in: Block production (election tickets, drand beacon, F3 finality), FEVM (Ethereum-compatible accounts and precompiles), Message signatures (BLS and secp256k1 addresses))
+  - [Ethereum: Hash-based multi-signatures to replace BLS in consensus](../../docs/playbook.md#ethereum-hash-based-multisig) (research)
+  - [Research: Designing for algorithm agility](../../docs/playbook.md#crypto-agility) (research)
+- **Pairing- or curve-based proof systems** (found in: Block production (election tickets, drand beacon, F3 finality), Storage proofs (PoRep, WinningPoSt, WindowPoSt; Groth16 over BLS12-381))
+  - [Pearl and Ethereum research: Hash-based (FRI/STARK) proofs and commitments instead of pairings](../../docs/playbook.md#hash-based-proofs) (live on mainnet)
+
 ## Method and limits
 
 Deterministic pattern scan over source files (C/C++, Rust, Go, Solidity, TS/JS, Python, Haskell, Java/Kotlin, Swift) against a curated primitive catalogue. It reports where a primitive is *referenced*, not proof that a path is reachable in production. Components and impact statements come from the project profile. Matches in comments are counted separately as low confidence. Purposes, when present, come from the optional LLM classifier and should be reviewed by a human.

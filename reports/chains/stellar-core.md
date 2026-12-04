@@ -101,6 +101,16 @@ Migration plan reference: https://stellar.org/blog/foundation-news/introducing-t
 - `src/simulation/TxGenerator.cpp` · Ed25519 signatures · other · lines 985
 - `src/util/xdrquery/XDRFieldResolver.h` · Ed25519 signatures · other · lines 121
 
+## What other chains have done for the same problems
+
+Prior art matched by what this scan found; a pointer, not a recommendation. Trade-offs and primary sources are in the [playbook](../../docs/playbook.md).
+
+- **Transaction signatures in an account model** (found in: Soroban host crypto (Ed25519, secp256k1/r1, BN254, BLS12-381), Transaction signatures and account signers)
+  - [Algorand: Falcon accounts, first through logic signatures, then native](../../docs/playbook.md#algorand-falcon) (live on mainnet)
+  - [NEAR: ML-DSA-65 access keys added to existing accounts](../../docs/playbook.md#near-ml-dsa-access-keys) (live on mainnet)
+- **Pairing- or curve-based proof systems** (found in: Transaction signatures and account signers)
+  - [Pearl and Ethereum research: Hash-based (FRI/STARK) proofs and commitments instead of pairings](../../docs/playbook.md#hash-based-proofs) (live on mainnet)
+
 ## Method and limits
 
 Deterministic pattern scan over source files (C/C++, Rust, Go, Solidity, TS/JS, Python, Haskell, Java/Kotlin, Swift) against a curated primitive catalogue. It reports where a primitive is *referenced*, not proof that a path is reachable in production. Components and impact statements come from the project profile. Matches in comments are counted separately as low confidence. Purposes, when present, come from the optional LLM classifier and should be reviewed by a human.

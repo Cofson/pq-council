@@ -112,6 +112,32 @@ def _shor_files(inv: Inventory) -> int:
     )
 
 
+def _insert_before(doc: str, section: str, marker: str) -> str:
+    if not section:
+        return doc
+    i = doc.find(marker)
+    return doc + section if i < 0 else doc[:i] + section + doc[i:]
+
+
+def _playbook_section(profile: Profile, payload: dict) -> str:
+    """Prior art from other chains for the problems this scan found (see docs/playbook.md)."""
+    from pqcouncil.playbook import advice, chain_problems, load_playbook
+
+    pb = load_playbook()
+    problems = chain_problems(profile, payload)
+    groups = advice(pb, set(problems), {profile.id})
+    if not groups:
+        return ""
+    lines = ["", "## What other chains have done for the same problems", "",
+             "Prior art matched by what this scan found; a pointer, not a recommendation. "
+             "Trade-offs and primary sources are in the [playbook](../../docs/playbook.md).", ""]
+    for tag, entries in groups:
+        lines.append(f"- **{pb.problems[tag]}** (found in: {', '.join(sorted(problems[tag])[:3])})")
+        for e in entries:
+            lines.append(f"  - [{e.project}: {e.title}](../../docs/playbook.md#{e.id}) ({e.status_label.lower()})")
+    return "\n".join(lines) + "\n"
+
+
 def _inventory_job(dest: str, profile, primitives) -> Inventory:
     # Top-level so a process pool can pickle it.
     return run_inventory(Path(dest), profile=profile, primitives=primitives)
@@ -250,10 +276,10 @@ class Runner:
     def _write_chain_report(self, r: ScanResult) -> None:
         chains = self.out / "chains"
         chains.mkdir(parents=True, exist_ok=True)
-        (chains / f"{r.profile.id}.md").write_text(
-            render(r.inventory, self.primitives, r.profile, score=r.score), encoding="utf-8"
-        )
         payload = r.inventory.to_dict()
+        md = _insert_before(render(r.inventory, self.primitives, r.profile, score=r.score),
+                            _playbook_section(r.profile, payload), "\n## Method and limits")
+        (chains / f"{r.profile.id}.md").write_text(md, encoding="utf-8")
         payload["target"] = split_ref(r.profile.repo)[0]  # do not leak local paths
         payload["readiness"] = {"score": r.score.value, "grade": r.score.grade, "breakdown": r.score.breakdown}
         (chains / f"{r.profile.id}.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")

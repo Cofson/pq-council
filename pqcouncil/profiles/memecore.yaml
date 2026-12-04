@@ -1,0 +1,33 @@
+# Project profile for MemeCore (github.com/memecore-foundation/go-memecore,
+# "gmeme"), a go-ethereum fork with a proof-of-staked-authority (PoSA)
+# consensus engine. Inherits the go-ethereum profile.
+
+extends: go-ethereum
+project: MemeCore (go-memecore)
+repo: https://github.com/memecore-foundation/go-memecore
+chain: memecore
+detect:
+  - consensus/posa/posa.go
+
+components:
+  - id: posa-sealing
+    name: PoSA block sealing (validator secp256k1 signatures)
+    layer: consensus
+    globs: ["consensus/posa/*"]
+    impact: >-
+      An authorised validator set seals blocks with secp256k1 signatures in
+      the header. Forging a validator's signature lets an attacker produce
+      blocks in its slots.
+    migration: PQ sealing keys for validators, coordinated through the staking contracts.
+    user_actions: []
+
+  - id: beacon-light-client
+    name: Beacon light client (inherited; not used by PoSA)
+    layer: consensus
+
+migration_plan:
+  status: none   # no MemeCore post-quantum plan found
+
+briefing:
+  headline: MemeCore uses Ethereum-style account keys, and its validators seal blocks with secp256k1 signatures.
+  plan: No public post-quantum plan found.

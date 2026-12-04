@@ -113,6 +113,24 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 - `nitro-reth/crates/arb-precompiles/src/lib.rs` · NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH · other · lines 93, 94, 99, 100, 495, 509
 - `nitro-reth/crates/arb-test-harness/src/messaging/signed_tx.rs` · Ed25519 signatures · other · lines 3, 118, 134, 151, 187, 201
 
+## What other chains have done for the same problems
+
+Prior art matched by what this scan found; a pointer, not a recommendation. Trade-offs and primary sources are in the [playbook](../../docs/playbook.md).
+
+- **Transaction signatures in an account model** (found in: , AnyTrust data availability committee (BLS), L2 accounts and transaction signatures (secp256k1, EVM precompiles))
+  - [Algorand: Falcon accounts, first through logic signatures, then native](../../docs/playbook.md#algorand-falcon) (live on mainnet)
+  - [NEAR: ML-DSA-65 access keys added to existing accounts](../../docs/playbook.md#near-ml-dsa-access-keys) (live on mainnet)
+- **Validator block and vote signatures** (found in: Sequencer feed, batch posting and blobs (ECDSA, KZG))
+  - [Cosmos SDK / CometBFT: ML-DSA account keys and in-place validator key rotation](../../docs/playbook.md#cosmos-ml-dsa) (released in software)
+  - [Stellar: PQ verification in contract accounts first, protocol accounts next](../../docs/playbook.md#stellar-qpp) (specified)
+- **Aggregated consensus signatures (BLS)** (found in: AnyTrust data availability committee (BLS))
+  - [Ethereum: Hash-based multi-signatures to replace BLS in consensus](../../docs/playbook.md#ethereum-hash-based-multisig) (research)
+  - [Research: Designing for algorithm agility](../../docs/playbook.md#crypto-agility) (research)
+- **Pairing- or curve-based proof systems** (found in: AnyTrust data availability committee (BLS), L2 accounts and transaction signatures (secp256k1, EVM precompiles), Sequencer feed, batch posting and blobs (ECDSA, KZG))
+  - [Pearl and Ethereum research: Hash-based (FRI/STARK) proofs and commitments instead of pairings](../../docs/playbook.md#hash-based-proofs) (live on mainnet)
+- **Rollup sequencer, bridge and admin keys** (found in: Sequencer feed, batch posting and blobs (ECDSA, KZG))
+  - [Ethereum and the OP Stack: Post-quantum accounts through account abstraction, then an ECDSA sunset](../../docs/playbook.md#ethereum-account-abstraction) (specified)
+
 ## Method and limits
 
 Deterministic pattern scan over source files (C/C++, Rust, Go, Solidity, TS/JS, Python, Haskell, Java/Kotlin, Swift) against a curated primitive catalogue. It reports where a primitive is *referenced*, not proof that a path is reachable in production. Components and impact statements come from the project profile. Matches in comments are counted separately as low confidence. Purposes, when present, come from the optional LLM classifier and should be reviewed by a human.

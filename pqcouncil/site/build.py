@@ -13,6 +13,7 @@ from pathlib import Path
 import yaml
 
 from pqcouncil.catalog import Profile, load_profiles, split_ref
+from pqcouncil.playbook import STATUS_LABELS, advice, chain_problems, load_playbook
 
 REPO_URL = "https://github.com/Cofson/pq-council"
 
@@ -221,7 +222,8 @@ LOGO = ('<svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rec
 
 
 def page(title: str, current: str, body: str, ctx: dict, *, scripts: str = "") -> str:
-    nav = [("index.html", "Overview"), ("portfolio.html", "Portfolio report"), ("method.html", "Method")]
+    nav = [("index.html", "Overview"), ("portfolio.html", "Portfolio report"), ("playbook.html", "Playbook"),
+           ("method.html", "Method")]
     cur = ' aria-current="page"'
     links = "".join(f'<a href="{h}"{cur if h == current else ""}>{t}</a>' for h, t in nav)
     commit = ctx.get("commit") or ""
@@ -379,6 +381,50 @@ def _revision_links(profile: Profile, report: dict) -> str:
     return f'<a href="{_e(split_ref(profile.repo)[0])}/commit/{_e(rev)}">{_e(rev[:7])}</a>' if rev else "not recorded"
 
 
+PB_STATUS_CLASS = {"mainnet": "live", "released": "released", "testnet": "released", "spec": "plan", "research": "discussion"}
+
+
+def pb_chip(status: str) -> str:
+    return f'<span class="chip s-{PB_STATUS_CLASS.get(status, "none")}">{_e(STATUS_LABELS.get(status, status))}</span>'
+
+
+def render_advice(groups, problems: dict[str, set[str]], ctx: dict) -> str:
+    if not groups:
+        return ""
+    pb = ctx["playbook"]
+    parts = []
+    for tag, entries in groups:
+        comps = sorted(problems.get(tag, ()))
+        why = f'<p class="small muted">Found in: {_e(", ".join(comps[:3]))}{" and more" if len(comps) > 3 else ""}.</p>' if comps else ""
+        items = "".join(
+            f'<li><div class="row" style="gap:8px">{pb_chip(e.status)}<a href="playbook.html#{_e(e.id)}"><b>{_e(e.project)}</b>: {_e(e.title)}</a></div>'
+            f'<p class="small" style="color:var(--ink-3);margin-top:4px">{_e(e.lesson)}</p></li>' for e in entries)
+        parts.append(f'<div class="stack" style="gap:8px"><h3>{_e(pb.problems[tag])}</h3>{why}<ul class="plain bare">{items}</ul></div>')
+    return (f'<section class="card stack" aria-labelledby="pb-h"><h2 id="pb-h">What other chains have done for the same problems</h2>'
+            f'<p class="small muted">Prior art matched to this chain by what the scan found. A pointer, not a recommendation: '
+            f'read the trade-offs and sources in the <a href="playbook.html">playbook</a>.</p>'
+            f'<div class="grid wide">{"".join(parts)}</div></section>')
+
+
+def disclosure_groups(kind: str, ctx: dict) -> list[dict]:
+    k = kind if kind in ("custodial", "rwa", "closed", "token") else "closed"
+    return [g for g in ctx["disclosure"]["groups"] if k in g["kinds"]]
+
+
+def render_disclosure(kind: str, ctx: dict, title: str = "Questions to ask the issuer") -> str:
+    groups = disclosure_groups(kind, ctx)
+    k = kind if kind in ("custodial", "rwa", "closed", "token") else "closed"
+    body = "".join(
+        f'<div class="stack" style="gap:8px"><h3>{_e(g["title"])}</h3><ol class="plain small">' +
+        "".join(f'<li><b>{_e(q["q"])}</b><br><span class="muted">{_e(q["why"])}</span></li>'
+                for q in g["questions"] if k in q.get("kinds", g["kinds"])) +
+        "</ol></div>" for g in groups)
+    return (f'<section class="card stack" aria-labelledby="dc-h"><h2 id="dc-h">{_e(title)}</h2>'
+            f'<p class="small muted">Its exposure cannot be read from public code alone. These questions come from the '
+            f'<a href="disclosure.html">disclosure checklist</a>; each says why the answer matters.</p>'
+            f'<div class="grid wide">{body}</div></section>')
+
+
 def render_chain(a: Asset, ctx: dict) -> str:
     risk_cards = "".join(
         f'<div class="card risk"><div class="row"><h3>{_e(r.title)}</h3><span class="chip l-{r.level}">{r.level}</span></div>'
@@ -403,6 +449,11 @@ def render_chain(a: Asset, ctx: dict) -> str:
 <dt>Full report</dt><dd><a href="{_e(ctx["repo_url"])}/blob/main/reports/chains/{_e(p.id)}.md">code locations to migrate</a></dd>
 </dl><div class="breakdown">{_breakdown(rep)}</div></div>""")
     note = f'<p class="small muted">Note: {_e(a.note)}.</p>' if a.note else ""
+    problems: dict[str, set[str]] = {}
+    for p, rep in zip(a.profiles, a.chain_reports):
+        for tag, comps in chain_problems(p, rep).items():
+            problems.setdefault(tag, set()).update(comps)
+    advice_html = render_advice(advice(ctx["playbook"], set(problems), {p.id for p in a.profiles}), problems, ctx)
     body = f"""
 <a href="index.html" class="no-print small">← All chains</a>
 <section class="row between" style="gap:24px">
@@ -432,6 +483,7 @@ def render_chain(a: Asset, ctx: dict) -> str:
 <li>Keep admin and upgrade keys in multisigs or smart accounts that can switch to new signature schemes.</li>
 <li>Avoid designs that make a key permanent, such as fixed signer sets in contracts and bridges.</li></ul></div>
 </div></section>
+{advice_html}
 <section class="card stack" aria-labelledby="tech-h"><h2 id="tech-h">Technical details</h2>
 {"".join(tech)}
 <p class="muted small">{_e(DISCLAIMER)}</p></section>
@@ -501,6 +553,7 @@ def render_hosted(a: Asset, ctx: dict) -> str:
 <div><span class="who">Treasuries and custodians</span><ul class="plain small">
 <li>Ask {_e(a.name)}'s issuer how and when its admin keys will move to post-quantum keys, and how balances would be protected or restored after a key compromise.</li></ul></div>
 </div></section>
+{render_disclosure(a.kind, ctx) if a.kind in ("rwa", "custodial") or not a.issuer else ""}
 """
     return page(a.name, "", body, ctx)
 
@@ -518,11 +571,70 @@ def render_uncovered(a: Asset, ctx: dict) -> str:
 <div class="row"><h1>{_e(a.name)}</h1><span class="muted">{_e(a.symbol)} · rank {a.rank} · {_e(KIND_LABELS.get(a.kind, a.kind))}</span>{chip("na", "Not covered yet")}</div>
 <p class="lede">{_e(reason)}</p>
 {f'<p class="small muted">Note: {_e(a.note)}.</p>' if a.note else ""}
-<p>Until it is covered, ask the project or issuer three questions: which signature schemes control funds and consensus, whether keys can be rotated without moving funds, and whether a dated post-quantum plan exists.</p>
 <p class="small"><a href="{_e(ctx["repo_url"])}/blob/main/docs/top100-plan.md">Coverage plan</a></p>
 </section>
+{render_disclosure(a.kind, ctx, "Questions to ask the project")}
 """
     return page(a.name, "", body, ctx)
+
+
+def render_playbook(ctx: dict) -> str:
+    pb = ctx["playbook"]
+    order = {"mainnet": 0, "released": 1, "testnet": 2, "spec": 3, "research": 4}
+    toc = "".join(
+        f'<li><a href="#p-{_e(tag)}">{_e(title)}</a> <span class="muted small">({sum(1 for e in pb.entries if tag in e.applies_to)})</span></li>'
+        for tag, title in pb.problems.items() if any(tag in e.applies_to for e in pb.entries))
+    by_problem = []
+    for tag, title in pb.problems.items():
+        es = sorted((e for e in pb.entries if tag in e.applies_to), key=lambda e: (order[e.status], e.project))
+        if es:
+            rows = "".join(f'<tr><td>{pb_chip(e.status)}</td><td><a href="#{_e(e.id)}">{_e(e.project)}: {_e(e.title)}</a></td></tr>' for e in es)
+            by_problem.append(f'<div class="card stack" id="p-{_e(tag)}"><h2>{_e(title)}</h2><div class="table"><table><tbody>{rows}</tbody></table></div></div>')
+    cards = []
+    for e in sorted(pb.entries, key=lambda e: (order[e.status], e.project)):
+        trade = "".join(f"<li>{_e(t)}</li>" for t in e.tradeoffs)
+        src = "".join(f'<li><a href="{_e(x["url"])}">{_e(x["title"])}</a> <span class="muted">({_e(x["kind"])})</span></li>' for x in e.sources)
+        probs = ", ".join(pb.problems[t].lower() for t in e.applies_to)
+        cards.append(f"""<article class="card stack" id="{_e(e.id)}">
+<div class="row">{pb_chip(e.status)}<span class="muted small">{_e(e.project)}{" · since " + _e(e.since) if e.since else ""}</span></div>
+<h2>{_e(e.title)}</h2>
+<p class="small muted">Addresses: {_e(probs)}</p>
+<p>{_e(e.approach)}</p>
+{f'<div><h3>Trade-offs and limits</h3><ul class="plain small">{trade}</ul></div>' if trade else ""}
+<p><b>What others can take from it.</b> {_e(e.lesson)}</p>
+<div><h3>Sources</h3><ul class="plain small">{src}</ul></div>
+</article>""")
+    body = f"""
+<section class="stack" style="max-width:860px">
+<p class="eyebrow">Migration playbook</p>
+<h1>What other chains have already done</h1>
+<p class="lede">Post-quantum approaches that projects have shipped, specified or published, grouped by the problem they solve. Each chain's page links the entries that match what its scan found.</p>
+<p class="small muted">Every entry cites primary sources: specifications, papers, merged code or the project's own announcement. Status reflects what the source shows, not what was promised. A match is prior art to study, not advice to copy: the trade-offs matter as much as the approach.</p>
+<ul class="plain small">{toc}</ul>
+</section>
+<section class="grid wide">{"".join(by_problem)}</section>
+{"".join(cards)}
+"""
+    return page("Playbook", "playbook.html", body, ctx)
+
+
+def render_disclosure_page(ctx: dict) -> str:
+    kinds = {"custodial": "Exchange tokens", "rwa": "Tokenized real-world assets", "closed": "Chains with closed node software",
+             "token": "Tokens without a reviewed contract"}
+    groups = "".join(
+        f'<article class="card stack" id="{_e(g["id"])}"><h2>{_e(g["title"])}</h2>'
+        f'<p class="small muted">For: {_e(", ".join(kinds[k].lower() for k in g["kinds"]))}</p><ol class="plain">' +
+        "".join(f'<li><b>{_e(q["q"])}</b><br><span class="small muted">{_e(q["why"])}</span></li>' for q in g["questions"]) +
+        "</ol></article>" for g in ctx["disclosure"]["groups"])
+    body = f"""
+<section class="stack" style="max-width:860px">
+<p class="eyebrow">Disclosure checklist</p>
+<h1>Questions for assets that code alone cannot answer</h1>
+<p class="lede">Exchange tokens, tokenized funds and chains with closed node software depend on keys and processes that are not public. These questions let a holder, treasury or analyst ask for what a scan would otherwise show.</p>
+</section>
+{groups}
+"""
+    return page("Disclosure checklist", "", body, ctx)
 
 
 def render_method(ctx: dict) -> str:
@@ -645,13 +757,18 @@ def render_portfolio(assets: list[Asset], ctx: dict) -> str:
 
 # ---------------------------------------------------------------- entry point
 
+def _load_rule(name: str) -> dict:
+    return yaml.safe_load(resources.files("pqcouncil.rules").joinpath(name).read_text(encoding="utf-8"))
+
+
 def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str = REPO_URL,
                commit: str = "", now: datetime | None = None,
                profiles: list[Profile] | None = None) -> list[Path]:
     registry = yaml.safe_load(registry_path.read_text(encoding="utf-8"))
     assets = load_assets(reports, registry, profiles)
     now = now or datetime.now(timezone.utc)
-    ctx = {"repo_url": repo_url.rstrip("/"), "commit": commit, "snapshot": str(registry.get("snapshot", "")),
+    ctx = {"playbook": load_playbook(), "disclosure": _load_rule("disclosure.yaml"),
+           "repo_url": repo_url.rstrip("/"), "commit": commit, "snapshot": str(registry.get("snapshot", "")),
            "snapshot_h": _fmt_date(str(registry.get("snapshot", ""))), "built_h": now.strftime("%-d %b %Y %H:%M UTC")}
     out.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
@@ -663,6 +780,8 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
 
     w("index.html", render_index(assets, ctx))
     w("method.html", render_method(ctx))
+    w("playbook.html", render_playbook(ctx))
+    w("disclosure.html", render_disclosure_page(ctx))
     w("portfolio.html", render_portfolio(assets, ctx))
     for a in assets:
         if a.coverage == "client":

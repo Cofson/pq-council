@@ -126,6 +126,22 @@ Migration plan reference: https://forum.polkadot.network/t/post-quantum-cryptogr
 - `cumulus/parachains/runtimes/people/people-westend/src/genesis_config_presets.rs` · Sr25519 (Schnorrkel, Schnorr over Ristretto25519) · consensus · lines 24, 75, 76, 77, 80, 81, 82, 85, 92, 93, 94, 97 …
 - `substrate/primitives/runtime/src/lib.rs` · ECDSA over secp256k1 · consensus · lines 276, 315, 316, 321, 343, 439, 440, 445, 482, 492, 1213, 1216 …
 
+## What other chains have done for the same problems
+
+Prior art matched by what this scan found; a pointer, not a recommendation. Trade-offs and primary sources are in the [playbook](../../docs/playbook.md).
+
+- **Transaction signatures in an account model** (found in: Account signatures (Sr25519, Ed25519, ECDSA), Bridges (Snowbridge Ethereum light client with BLS, BEEFY), Cumulus (parachain collators and system parachains))
+  - [Algorand: Falcon accounts, first through logic signatures, then native](../../docs/playbook.md#algorand-falcon) (live on mainnet)
+  - [NEAR: ML-DSA-65 access keys added to existing accounts](../../docs/playbook.md#near-ml-dsa-access-keys) (live on mainnet)
+- **Validator block and vote signatures** (found in: BABE/SASSAFRAS block production, GRANDPA finality, BEEFY)
+  - [Cosmos SDK / CometBFT: ML-DSA account keys and in-place validator key rotation](../../docs/playbook.md#cosmos-ml-dsa) (released in software)
+  - [Stellar: PQ verification in contract accounts first, protocol accounts next](../../docs/playbook.md#stellar-qpp) (specified)
+- **Aggregated consensus signatures (BLS)** (found in: Account signatures (Sr25519, Ed25519, ECDSA), BABE/SASSAFRAS block production, GRANDPA finality, BEEFY, Bridges (Snowbridge Ethereum light client with BLS, BEEFY))
+  - [Ethereum: Hash-based multi-signatures to replace BLS in consensus](../../docs/playbook.md#ethereum-hash-based-multisig) (research)
+  - [Research: Designing for algorithm agility](../../docs/playbook.md#crypto-agility) (research)
+- **Pairing- or curve-based proof systems** (found in: Account signatures (Sr25519, Ed25519, ECDSA))
+  - [Pearl and Ethereum research: Hash-based (FRI/STARK) proofs and commitments instead of pairings](../../docs/playbook.md#hash-based-proofs) (live on mainnet)
+
 ## Method and limits
 
 Deterministic pattern scan over source files (C/C++, Rust, Go, Solidity, TS/JS, Python, Haskell, Java/Kotlin, Swift) against a curated primitive catalogue. It reports where a primitive is *referenced*, not proof that a path is reachable in production. Components and impact statements come from the project profile. Matches in comments are counted separately as low confidence. Purposes, when present, come from the optional LLM classifier and should be reviewed by a human.

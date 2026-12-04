@@ -1,0 +1,53 @@
+# Disclosure checklist: questions for assets whose quantum exposure cannot be
+# read from public code (exchange tokens, tokenized real-world assets, chains
+# with closed or partly closed node software, off-chain balances).
+#
+# Each question says why it matters, so a holder, treasury or analyst can judge
+# the answer. `kinds` on a group (or on a single question) lists the registry
+# kinds it applies to.
+
+groups:
+  - id: keys
+    title: Keys that control the asset
+    kinds: [custodial, rwa, closed, token]
+    questions:
+      - q: Which signature schemes protect the keys that can mint, burn, freeze, upgrade or move reserves?
+        why: These keys are the asset's real point of failure; a forged admin signature can create or seize supply.
+      - q: Are those keys held in HSMs, MPC or multisig, and can each scheme be replaced without moving the asset?
+        why: Threshold (MPC) signing has no standard post-quantum replacement yet; a hardware or multisig setup may be easier to migrate.
+      - q: Is there an inventory of every system that holds such a key, including bridges, oracles and custodians?
+        why: Migration plans fail on the keys nobody listed.
+
+  - id: plan
+    title: Migration plan
+    kinds: [custodial, rwa, closed, token]
+    questions:
+      - q: Is there a written post-quantum migration plan with dates and an owner?
+        why: Institutional clients and supervisors increasingly ask for one; for US national security systems the NSA's CNSA 2.0 already sets dates.
+      - q: Which standards does it target (ML-DSA, SLH-DSA, FN-DSA for signatures; ML-KEM for key exchange), and is hybrid (classical plus PQ) signing planned during the transition?
+        why: Naming NIST standards and a hybrid phase shows the plan is concrete; a single unnamed "quantum-resistant" scheme does not.
+      - q: What happens on an early "Q-Day" — is there an emergency procedure to freeze, migrate or reissue?
+        why: Several chains now publish contingency plans; an issuer without one may have to improvise with holders' funds at stake.
+
+  - id: holders
+    title: Holders' balances and records
+    kinds: [custodial, rwa, closed]
+    questions:
+      - q: Is the record of who owns what kept on a public chain, a private ledger, or both, and which one is legally authoritative?
+        why: For tokenized funds the transfer agent's book often prevails; a forged on-chain transfer may be reversible.
+      - q: Can holders' balances be restored or reissued after a key compromise, and under what process?
+        why: Freeze-and-reissue powers protect holders after an attack but concentrate trust in the issuer.
+      - q: Are customer withdrawals and deposit addresses on chains whose migration the exchange tracks?
+        why: An exchange is exposed through every chain it holds reserves on, not only its own token.
+        kinds: [custodial]
+
+  - id: chain
+    title: Chain and node software
+    kinds: [closed]
+    questions:
+      - q: Will the node software, or at least its consensus and signature-verification code, be published for review?
+        why: Without code, outsiders cannot check which primitives authorise spending or consensus.
+      - q: Which schemes do validators use for block and vote signatures, and can validator keys be rotated in place?
+        why: In-place rotation (as in the Cosmos stack) lets a network move to PQ keys without re-registering validators.
+      - q: Does the chain verify zero-knowledge proofs or bridge messages with pairing-based cryptography?
+        why: Pairing-based proofs are broken by Shor; bridges and rollups that accept them could release funds on a forged proof.

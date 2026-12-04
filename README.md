@@ -15,7 +15,7 @@ PQ Council scans the source code of blockchain clients and produces, for each ch
 
 It runs across the **CoinGecko top 100** from a reviewed registry and publishes a leaderboard, plus a **dashboard for business readers**: a plain-language briefing per asset and a portfolio exposure report that exports to PDF.
 
-> **Status: v0.6, early.** 35 top-100 chains are scanned directly (plus the OP Stack as host for Base and OP Mainnet tokens), from 48 repositories. 92 of the 99 tracked assets are covered: 35 directly and 57 through their host chains, 8 of which also have an issuer contract review. See the [roadmap](#roadmap).
+> **Status: v0.7, early.** 36 top-100 chains are scanned directly (plus the OP Stack as host for Base and OP Mainnet tokens), from 49 repositories. 93 of the 99 tracked assets are covered: 36 directly and 57 through their host chains, 15 of which also have an issuer contract review. Every chain report links prior art from the [migration playbook](docs/playbook.md). See the [roadmap](#roadmap).
 
 ---
 
@@ -46,6 +46,7 @@ Full table with per-asset coverage: [`reports/index.md`](reports/index.md).
 | ADA | [cardano](reports/chains/cardano.md) | 51 | 228 | discussion |
 | SOL | [agave](reports/chains/agave.md) | 51 | 231 | proposal |
 | BNB | [bsc](reports/chains/bsc.md) | 50 | 170 | none found |
+| M | [memecore](reports/chains/memecore.md) | 50 | 158 | none found |
 | POL | [polygon-pos](reports/chains/polygon-pos.md) | 50 | 186 | none found |
 | TAO | [subtensor](reports/chains/subtensor.md) | 50 | 181 | none found |
 | DOT | [polkadot-sdk](reports/chains/polkadot-sdk.md) | 48 | 316 | proposal |
@@ -98,8 +99,14 @@ Tokens inherit their host chain's exposure and add their own: privileged keys, a
 | DAI (Maker `dss`) | wards | permit, ecrecover | no | no | no |
 | UNI | minter | permit, delegateBySig, ecrecover | no | no | no |
 | LINK | none | none | no | no | no |
+| USDS, SKY (Sky) | wards (+ proxy upgrade for USDS) | permit, ecrecover | yes | USDS only | no |
+| USDe (Ethena) | owner, roles, minter | permit, ecrecover (minting orders) | no | no | no |
+| ENA | owner | permit | no | no | no |
+| GHO (Aave) | roles (facilitators) | permit, ecrecover | no | yes (upgradeable variant) | no |
+| AAVE | none | permit, ecrecover (delegation by signature) | no | no | no |
+| USDY (Ondo) | owner, roles, minter | ecrecover | no | yes | yes (blocklist) |
 
-Circle and Paxos accept ERC-1271 in permit and EIP-3009, so holders who move to post-quantum smart accounts keep those features, and both can upgrade, freeze and reissue. Their quantum risk is concentrated in the keys that hold those roles. DAI and UNI only accept EOA signatures and cannot be upgraded, so their signature paths stay exposed for as long as the contracts exist. LINK has no admin and no signature paths, so its exposure equals Ethereum's.
+Circle and Paxos accept ERC-1271 in permit and EIP-3009, so holders who move to post-quantum smart accounts keep those features, and both can upgrade, freeze and reissue. Their quantum risk is concentrated in the keys that hold those roles. DAI and UNI only accept EOA signatures and cannot be upgraded, so their signature paths stay exposed for as long as the contracts exist. LINK has no admin and no signature paths, so its exposure equals Ethereum's. Sky's USDS and SKY follow Circle's pattern of accepting ERC-1271 in permit. USDe and USDY concentrate power in minting and admin roles (for USDY, also blocklist and reissue), so their issuers' key management matters most; AAVE has no admin path, so its remaining exposure is permit and delegation by EOA signature. Reviews cover source in public repositories (Ethena's bug-bounty assets, BGD Labs' aave-token-v3); deployed bytecode and current role holders are not verified.
 
 ## How it works
 
@@ -159,6 +166,18 @@ Transport encryption is reported but **not scored**, so that a chain without P2P
 
 Each profile carries a two-sentence `briefing:` (headline and plan) that the dashboard uses; everything else comes from the profile components and the scan.
 
+## Migration playbook
+
+[`docs/playbook.md`](docs/playbook.md) collects what other projects have already shipped or specified for each post-quantum problem: NEAR's ML-DSA access keys, Algorand's Falcon accounts, the Cosmos stack's ML-DSA keys and in-place validator rotation, Bitcoin Cash's Quantumroot vaults, Pearl's XMSS opcode, Zcash's quantum recoverability, Ethereum's hash-based multi-signatures and account-abstraction path, Bitcoin's P2MR, Cardano's proposed PQ Plutus builtins, Stellar's and XRPL's plans, and research on lattice threshold signing and algorithm agility.
+
+- **Sources.** Every entry cites specifications, papers, merged code or the project's own announcement (BIPs, EIPs, NEPs, CIPs, ZIPs, CHIPs, IACR ePrint). Press coverage is not used as a source, and an entry's status reflects what the source shows.
+- **Matching.** Each chain's problems are derived from its scan (for example, Ed25519 in a validator component is a validator-signature problem, BLS in consensus is an aggregation problem), and the chain's page and report list prior art from *other* projects for each problem, with the components that triggered it. It is a pointer to study, not a recommendation.
+- Edit [`pqcouncil/rules/playbook.yaml`](pqcouncil/rules/playbook.yaml) and run `pqcouncil playbook`; a test fails if the document is stale or an entry has no source.
+
+## Disclosure checklist
+
+Six top-100 assets cannot be assessed from public code (closed node software, an off-chain exchange balance), and tokenized funds and exchange tokens depend on keys nobody can see. [`docs/disclosure-checklist.md`](docs/disclosure-checklist.md) lists the questions to ask their issuers (who holds mint, freeze and upgrade keys and under which schemes, whether a dated plan names NIST standards and a hybrid phase, what happens on an early Q-Day, which ledger is legally authoritative), each with the reason it matters. The dashboard shows the relevant questions on those assets' pages.
+
 ## Quick start
 
 ```bash
@@ -182,6 +201,7 @@ python -m http.server -d site 8000
 # keep the registry current
 pqcouncil registry-refresh registry/coingecko-top100.yaml
 pqcouncil profiles
+pqcouncil playbook                          # validate the playbook, regenerate docs/playbook.md
 ```
 
 ### Automation
@@ -229,6 +249,9 @@ pqcouncil/
   rules/primitives.yaml    primitive catalogue (patterns, status, replacements)
   rules/layers.yaml        generic path → layer heuristics
   rules/contract_features.yaml   admin / signature / ERC-1271 / lever features
+  rules/playbook.yaml      prior art: what other chains shipped, with sources
+  rules/disclosure.yaml    questions for closed, custodial and RWA assets
+  playbook.py              problem detection and playbook matching
   profiles/*.yaml          per-chain protocol knowledge (supports extends:)
   scoring.py               readiness score
   batch.py                 registry runner and leaderboard
@@ -238,6 +261,8 @@ pqcouncil/
 registry/coingecko-top100.yaml   classified top-100 snapshot
 reports/                         generated reports (index.md + chains/)
 docs/top100-plan.md              coverage plan and milestones
+docs/playbook.md                 migration playbook (generated)
+docs/disclosure-checklist.md     disclosure checklist (generated)
 tests/                           fixtures and tests
 ```
 
@@ -252,7 +277,8 @@ Coverage milestones are listed in [`docs/top100-plan.md`](docs/top100-plan.md):
 | M3 | 18 more L1s (Zcash, Monero, Stellar, NEAR, Avalanche, TON, Sui, Hedera, Polkadot SDK, Cosmos Hub, ICP, Kaspa, Algorand, Filecoin, Stacks, ETC, XDC, Polygon PoS, Bittensor) and the first L2 profile (Arbitrum Nitro) | ✅ |
 | M4 | Dashboard for business readers: overview by migration stage, plain-language page per asset, portfolio report with PDF export, weekly deploy to GitHub Pages | ✅ |
 | M5 | Bitcoin Cash, Cronos, Mantle, Beldex, Midnight, Pearl, OP Stack as host (Base, OP Mainnet); host chains for 22 more tokens, RWAs and exchange tokens; parallel batch; pinned dependency commits | ✅ |
-| M6 | Migration playbook (what other chains shipped, matched to each chain's problems); disclosure checklist for exchange tokens, RWAs and closed-source chains; more issuer reviews | next |
+| M6 | Migration playbook with primary sources, matched to each chain's problems; disclosure checklist for closed, custodial and RWA assets; MemeCore; issuer reviews for USDe, ENA, USDS, SKY, GHO, AAVE and USDY | ✅ |
+| M7 | Consensus-client diversity (second clients per chain), on-chain exposure (value behind revealed keys), issuer reviews from verified explorer sources (USDT, RLUSD, USD1) | next |
 
 Agents beyond the inventory:
 
