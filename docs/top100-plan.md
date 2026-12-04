@@ -41,6 +41,12 @@ Hosts are filled in for 30 of the 42 tokens so far, and all 30 live on just five
 - Done in the same milestone: weekly registry refresh from the CoinGecko API, opened as a PR for review.
 - Not done: Bitcoin Cash (Bitcoin Cash Node is hosted on GitLab).
 
+### Status after M12 (v0.13)
+- Done: AccessControlEnumerable members are read directly. USDY now shows its roles: DEFAULT_ADMIN_ROLE and LIST_CONFIGURER_ROLE held by a 4-of-7 Safe, four minters, and two pausers (a 4-of-7 Safe and a 1-of-9 Safe).
+- Done: AccessControl members, Maker-style wards (Rely and DAI's LogNote) and timelock proposers from event logs, confirmed with hasRole()/wards(). Public RPC nodes refuse whole-history eth_getLogs (one allowed 50 blocks), so logs come from Etherscan's API when `ETHERSCAN_API_KEY` is set as a repository secret.
+- Waiting on the key: RLUSD, GHO, DAI, USDS, SKY roles and the proposers of the USDG, PAXG, USDe and ENA timelocks. Reports say so instead of showing nothing.
+- `--rpc` takes several endpoints and falls back between them.
+
 ### Status after M11 (v0.12)
 - Done: `pqcouncil keyholders` and `data/key-holders.json` (Ethereum, block 26,557,996, 2026-12-04). Token reports and token pages show who holds each role.
 - Holders found for 12 of 18 tokens. Examples: USDT's owner is a 3-of-6 multisig wallet; USDC and EURC roles are single keys, some never used; PYUSD's roles are single keys; USDG, PAXG, USDe and ENA sit behind 1-day timelocks; USD1 and USDY are controlled through Safes (3 of 6 and 3 of 5; 4 of 7).
@@ -158,7 +164,8 @@ Exchange tokens, RWA funds and closed-source chains get a standard questionnaire
 | M9 | Canton Coin (Splice), exchange-token host chains (X Layer, Whitechain, Morph, KCC), more sourced exposure | 95 of 99, deeper hosts |
 | M10 | USDT/USD1 from explorer-verified source in the repository | Issuer reviews 16 → 18 |
 | M11 | Admin-key holders from on-chain state (Ethereum) | 12 of 18 tokens with holders |
-| M12 | Role registries via event logs, TRON/Solana holders, binary-only chains via disclosure, more exposure | Depth |
+| M12 | Role registries (enumerable getters; event logs via Etherscan) | USDY roles listed; rest waits on the API key |
+| M13 | TRON/Solana holders, binary-only chains via disclosure, more exposure | Depth |
 
 ## Principles
 - Every claim links to code (path:line) or to a public source; uncertain items carry `verify: true` until checked.

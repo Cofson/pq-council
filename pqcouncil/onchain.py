@@ -236,7 +236,7 @@ def _logs(rpc: Rpc, address: str, topics: list, start: int, end: int) -> list[di
     import os
 
     if not os.environ.get("ETHERSCAN_API_KEY"):
-        raise LogsUnavailable("set ETHERSCAN_API_KEY to list role members from event logs")
+        raise LogsUnavailable("members are listed from event logs, and no log source (ETHERSCAN_API_KEY) was set for this snapshot")
     return _etherscan_logs(address, topics[0], start, end)
 
 

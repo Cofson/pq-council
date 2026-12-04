@@ -57,7 +57,9 @@
 
 ## Who holds the keys (on-chain)
 
-Read from Ethereum at block 26,557,996 (2026-12-04), token `0x45804880De22913dAFE09f4980848ECE6EcbAf78`.
+Read from Ethereum at block 26,558,280 (2026-12-04), token `0x45804880De22913dAFE09f4980848ECE6EcbAf78`.
+
+Note: role registry not listed: members are listed from event logs, and no log source (ETHERSCAN_API_KEY) was set for this snapshot.
 
 | Role | Holder | What controls it |
 |---|---|---|

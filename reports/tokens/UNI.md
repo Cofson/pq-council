@@ -22,7 +22,7 @@
 
 ## Who holds the keys (on-chain)
 
-Read from Ethereum at block 26,557,996 (2026-12-04), token `0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984`.
+Read from Ethereum at block 26,558,280 (2026-12-04), token `0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984`.
 
 | Role | Holder | What controls it |
 |---|---|---|
