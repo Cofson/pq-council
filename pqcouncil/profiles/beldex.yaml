@@ -1,0 +1,46 @@
+# Project profile for Beldex (github.com/Beldex-Coin/beldex), a CryptoNote
+# chain derived from Monero (via Loki/Oxen). It adds master nodes that run
+# proof-of-stake block production (POS quorums), instant "flash" transactions
+# and the Beldex Name System. Inherits the monero profile.
+
+extends: monero
+project: Beldex
+repo: https://github.com/Beldex-Coin/beldex
+chain: beldex
+detect:
+  - src/cryptonote_core/master_node_list.cpp
+  - src/ringct
+
+components:
+  - id: spend-authorization
+    migration: >-
+      No Beldex-specific plan. Beldex's 2026 roadmap lists post-quantum
+      research (mainly for BChat messaging) without a protocol design or date;
+      Monero's FCMP++/Jamtis-PQ research is the nearest reference.
+
+  - id: master-node-consensus
+    name: Master node quorums, POS block signing, flash transactions and uptime proofs (Ed25519)
+    layer: consensus
+    globs: ["src/cryptonote_core/master_node*", "src/cryptonote_core/pos*", "src/cryptonote_core/tx_flash*",
+            "src/cryptonote_core/uptime_proof*", "src/cryptonote_basic/*"]
+    impact: >-
+      Master nodes sign blocks, quorum votes and instant-confirmation (flash)
+      approvals with Ed25519 keys. Forging them would let an attacker produce
+      blocks or approve conflicting flash transactions.
+    migration: PQ master-node keys and a hard fork; none proposed.
+    user_actions: []
+
+  - id: name-system
+    name: Beldex Name System (BNS) ownership signatures
+    layer: wallet
+    globs: ["src/cryptonote_core/beldex_name_system*"]
+    impact: Name ownership and updates are authorised with Ed25519 signatures, which a quantum attacker could forge.
+    migration: Follows the account migration.
+    user_actions: []
+
+migration_plan:
+  status: discussion   # research items in the 2026 roadmap only
+
+briefing:
+  headline: Beldex inherits Monero's elliptic-curve spend and privacy model, and its master nodes sign blocks with Ed25519.
+  plan: Post-quantum research is listed in the 2026 roadmap (mainly for messaging); no protocol plan or date.

@@ -340,3 +340,35 @@ def test_l2_kind_is_scanned_like_a_chain(tmp_path, monkeypatch):
     runner.profiles["minichain"] = PROFILE
     rows = runner.run({"coins": [{"rank": 1, "symbol": "L2X", "name": "L2", "kind": "l2", "profile": "minichain"}]})
     assert rows[0].coverage == "client"
+
+
+def test_split_ref_pins_commits():
+    from pqcouncil.catalog import split_ref
+
+    assert split_ref("https://github.com/a/b") == ("https://github.com/a/b", "")
+    sha = "14b7b93046e302364e62ab0f9031a1b8bc27acff"
+    assert split_ref(f"https://github.com/a/b@{sha}") == ("https://github.com/a/b", sha)
+    assert split_ref("git@github.com:a/b") == ("git@github.com:a/b", "")  # ssh user, not a ref
+
+
+def test_parallel_batch_matches_sequential(tmp_path, monkeypatch):
+    from dataclasses import replace
+
+    work = tmp_path / "work"
+    work.mkdir()
+    for pid in ("mini-a", "mini-b"):
+        (work / pid).symlink_to(ROOT.resolve(), target_is_directory=True)
+    registry = {
+        "snapshot": "test",
+        "coins": [
+            {"rank": 1, "symbol": "A", "name": "A", "kind": "client", "profile": "mini-a"},
+            {"rank": 2, "symbol": "B", "name": "B", "kind": "client", "profile": "mini-b"},
+        ],
+    }
+    results = []
+    for jobs in (1, 2):
+        runner = batch_mod.Runner(work, tmp_path / f"out{jobs}", clone=False, log=lambda m: None, jobs=jobs)
+        for pid in ("mini-a", "mini-b"):
+            runner.profiles[pid] = replace(PROFILE, id=pid)
+        results.append([(r.symbol, r.score, r.shor_files) for r in runner.run(registry)])
+    assert results[0] == results[1] and results[0][0][1] is not None

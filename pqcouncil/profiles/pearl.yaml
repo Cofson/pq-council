@@ -1,0 +1,69 @@
+# Project profile for Pearl (github.com/pearl-research-labs/pearl), a
+# proof-of-useful-work L1 launched in April 2026. Its node (pearld) is a fork of
+# btcd. Mining is verified with Plonky2/STARKy proofs (hash-based), and the
+# script engine has an XMSS signature opcode usable inside P2MR/tapscript.
+
+project: Pearl (pearld, Oyster wallet)
+repo: https://github.com/pearl-research-labs/pearl
+chain: pearl
+detect:
+  - node/txscript
+  - xmss
+
+components:
+  - id: script-signature-verification
+    name: Script signature verification (Schnorr/ECDSA over secp256k1, OP_CHECKXMSSSIG)
+    layer: consensus
+    globs: ["node/txscript/*", "node/btcec/*", "node/blockchain/*", "node/mempool/*"]
+    impact: >-
+      Most outputs are still spent with secp256k1 signatures (Taproot key
+      path or ECDSA), which a quantum attacker could forge. Outputs whose
+      script path requires OP_CHECKXMSSSIG (XMSS, hash-based) inside a P2MR
+      tree are not exposed that way.
+    migration: >-
+      The post-quantum path already exists in consensus: P2MR outputs with
+      XMSS script leaves. Remaining work is wallet defaults and, eventually,
+      retiring secp256k1 spending.
+    user_actions:
+      - Use P2MR outputs with an XMSS leaf for long-term holdings, where your wallet supports it.
+      - XMSS keys are stateful; never reuse a one-time key index (follow the wallet's guidance).
+
+  - id: wallet-keys
+    name: Oyster wallet keys and HD derivation (secp256k1)
+    layer: wallet
+    globs: ["wallet/*", "spv/*"]
+    impact: The wallet derives secp256k1 keys with BIP32; addresses that reveal those keys are exposed.
+    migration: Wallet support for XMSS state management and PQ-default addresses.
+    user_actions: []
+
+  - id: zk-pow
+    name: ZK proof-of-useful-work (Plonky2/STARKy, Blake3)
+    layer: node-integrity
+    globs: ["zk-pow/*", "node/zkpow/*", "plonky2/*", "pearl-blake3/*"]
+    impact: Mining proofs use hash-based (FRI) proof systems; Shor does not break them.
+    migration: No change required.
+    user_actions: []
+
+  - id: p2p-transport
+    name: P2P v2 transport (ElligatorSwift ECDH)
+    layer: p2p-transport
+    globs: ["node/v2transport/*", "node/peer/*", "node/connmgr/*"]
+    impact: Encrypted transport keyed with secp256k1 ECDH; recorded traffic could be decrypted later.
+    migration: Hybrid ML-KEM key exchange.
+    user_actions: []
+
+mitigations:
+  - id: hash-hidden-keys
+    description: P2MR outputs commit only to a Merkle root of scripts; keys are revealed at spend time
+    points: 5
+  - id: xmss-script-path
+    description: OP_CHECKXMSSSIG lets outputs require a hash-based (XMSS) signature, live since genesis
+    points: 10
+
+migration_plan:
+  status: activated   # OP_CHECKXMSSSIG and P2MR in consensus since the April 2026 genesis
+  url: https://github.com/pearl-research-labs/pearl/tree/master/xmss
+
+briefing:
+  headline: Pearl outputs are mostly still spent with secp256k1 keys, but its consensus already accepts hash-based XMSS signatures in P2MR scripts.
+  plan: Post-quantum XMSS signatures and P2MR outputs are live since the April 2026 launch; users must opt in, and secp256k1 spending is not retired.

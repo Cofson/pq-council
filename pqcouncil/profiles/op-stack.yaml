@@ -1,0 +1,107 @@
+# Project profile for the OP Stack: the optimism monorepo (op-node, op-batcher,
+# op-proposer, fault proofs, L1 contracts) plus op-geth, the execution client.
+# It covers OP Mainnet and is the host profile for Base, World Chain and other
+# Superchain L2s, which run the same software with their own keys.
+#
+# L2 questions: which keys sign sequencer blocks and L1 submissions, do the
+# proofs rest on hashes or pairings, and who can upgrade the bridge on L1?
+
+project: OP Stack (optimism monorepo + op-geth)
+chain: optimism
+repos:
+  optimism: https://github.com/ethereum-optimism/optimism
+  op-geth: https://github.com/ethereum-optimism/op-geth
+detect:
+  - optimism/op-node
+  - op-geth/core
+
+components:
+  - id: l2-accounts
+    name: L2 accounts and transaction signatures (secp256k1, EVM precompiles)
+    layer: consensus
+    globs: ["op-geth/core/types/*", "op-geth/core/vm/*", "op-geth/core/txpool/*", "op-geth/accounts/*",
+            "op-geth/crypto/*"]
+    impact: >-
+      Same exposure as Ethereum: secp256k1 externally owned accounts (exposed
+      after the first transaction) and the EVM precompiles, including the
+      secp256r1 (P-256) verifier.
+    migration: >-
+      OP Labs' Superchain roadmap (January 2026) moves users to post-quantum
+      smart accounts and deprecates ECDSA-signed EOA transactions after a
+      ten-year window, with pluggable PQ schemes.
+    user_actions:
+      - Keep long-term L2 holdings in an address that has never sent a transaction, or in a smart account that can switch signature schemes.
+
+  - id: sequencer-signing
+    name: Sequencer block gossip signatures (op-node, op-conductor)
+    layer: consensus
+    globs: ["optimism/op-node/p2p/*", "optimism/op-conductor/*", "optimism/op-service/signer/*",
+            "optimism/op-service/crypto/*"]
+    impact: >-
+      The sequencer signs unsafe blocks it gossips to other nodes with a
+      secp256k1 key. A forged key could feed nodes conflicting pre-confirmed
+      blocks until L1 data settles them.
+    migration: PQ sequencer keys, listed in the Superchain roadmap.
+    user_actions: []
+
+  - id: batcher-proposer
+    name: Batch submission and output proposals to L1 (ECDSA, blobs)
+    layer: consensus
+    globs: ["optimism/op-batcher/*", "optimism/op-proposer/*", "optimism/op-alt-da/*",
+            "optimism/op-service/txmgr/*"]
+    impact: >-
+      The batcher posts L2 data to Ethereum as KZG-committed blobs from a
+      secp256k1 account the rollup trusts; the proposer posts output roots.
+      Both inherit Ethereum's account and blob exposure.
+    migration: PQ batcher and proposer keys once Ethereum supports PQ accounts, and Ethereum's PQ blob commitments.
+    user_actions: []
+
+  - id: fault-proofs
+    name: Fault proofs (Cannon MIPS VM, op-challenger, preimage oracle)
+    layer: node-integrity
+    globs: ["optimism/cannon/*", "optimism/op-challenger/*", "optimism/op-preimage/*", "optimism/op-program/*",
+            "optimism/op-dispute-mon/*"]
+    impact: >-
+      Disputes bisect over Keccak-hashed execution traces and finish in a
+      one-step MIPS proof, which Shor does not break. Challengers and
+      proposers still act through secp256k1 L1 accounts. The KZG point
+      evaluation precompile is used to read blob data.
+    migration: Accounts follow Ethereum; the proof game itself needs no change.
+    user_actions: []
+
+  - id: l1-contracts
+    name: L1 bridge, portal and upgrade contracts (contracts-bedrock)
+    layer: consensus
+    globs: ["optimism/packages/contracts-bedrock/src/*"]
+    impact: >-
+      OptimismPortal, the standard bridge and the system config on Ethereum
+      are upgradable by governance and Security Council multisigs (Safe), and
+      several roles are single secp256k1 keys. Deposits held by the bridge
+      inherit those keys' exposure.
+    migration: Move admin roles to PQ-verifying smart accounts once Ethereum supports them.
+    user_actions:
+      - Bridged funds depend on the L1 contracts' admin keys; check each chain's Security Council or owner setup.
+
+  - id: node-p2p
+    name: Node networking (libp2p secp256k1 identities, devp2p)
+    layer: p2p-transport
+    globs: ["optimism/op-node/p2p/*", "op-geth/p2p/*"]
+    impact: Peer identities and handshakes use secp256k1 and X25519; recorded traffic could be decrypted later.
+    migration: PQ or hybrid transport once libp2p supports it.
+    user_actions: []
+
+mitigations:
+  - id: hash-hidden-keys
+    description: An EOA that has never sent a transaction exposes only the Keccak hash of its key
+    points: 5
+  - id: hash-based-fault-proofs
+    description: The fault-proof game resolves disputes over Keccak-hashed traces, which is not broken by Shor
+    points: 5
+
+migration_plan:
+  status: proposal   # OP Labs "A Post-Quantum Roadmap for the Superchain", 14 Jan 2026
+  url: https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain
+
+briefing:
+  headline: OP Stack chains such as OP Mainnet and Base use Ethereum-style account keys, plus a sequencer key and L1 bridge admin keys.
+  plan: OP Labs' Superchain roadmap moves users to post-quantum smart accounts and phases out ECDSA accounts over ten years; schemes not chosen yet.

@@ -1,0 +1,76 @@
+# Project profile for Bitcoin Cash Node (github.com/bitcoin-cash-node/bitcoin-cash-node,
+# the GitHub mirror of the GitLab repository). Bitcoin Cash forked from Bitcoin
+# in 2017: no SegWit, no Taproot, no BIP324. It adds Schnorr signatures (2019),
+# CashTokens and an extended script VM (loops, functions, P2S since the May 2026
+# "Layla" upgrade), double-spend proofs and an elliptic-curve multiset hash.
+
+extends: bitcoin-core
+project: Bitcoin Cash Node
+repo: https://github.com/bitcoin-cash-node/bitcoin-cash-node
+chain: bitcoin-cash
+detect:
+  - src/cashaddr.cpp
+  - src/dsproof
+
+remove_components: [p2p-encryption, silent-payments, utxo-set-hash]
+
+components:
+  - id: script-signature-verification
+    name: Script signature verification (ECDSA and Schnorr over secp256k1)
+    layer: consensus
+    globs: ["src/script/interpreter.*", "src/script/sigcache.*", "src/script/sigencoding.*", "src/pubkey.*",
+            "src/script/script_execution_context.*"]
+    impact: >-
+      Coins are spent with ECDSA or Schnorr signatures over secp256k1.
+      P2PKH outputs reveal the key at first spend, so reused addresses leave
+      the remaining coins exposed. Bitcoin Cash has no Taproot, so key-path
+      exposure does not apply.
+    migration: >-
+      CHIP-2026-06 proposes post-quantum (SLH-DSA first) and hybrid signatures
+      in the check-signature opcodes, with a May 2027 activation target if it
+      locks in. Quantumroot vaults already allow hash-based (LM-OTS)
+      protection in script today.
+    user_actions:
+      - For long-term savings, use a wallet that supports Quantumroot vaults (hash-based signatures, live since the May 2026 upgrade).
+      - Avoid address reuse so public keys stay hidden until spending.
+
+  - id: key-management
+    name: Key generation, signing and BIP32 derivation
+
+  - id: double-spend-proofs
+    name: Double-spend proofs (DSProof)
+    layer: node-integrity
+    globs: ["src/dsproof/*"]
+    impact: >-
+      Double-spend proofs relay two conflicting signed spends. They rely on the
+      same secp256k1 signatures, so a quantum attacker who can forge those
+      could also fabricate proofs; merchants using 0-conf would be misled.
+    migration: Follows the signature migration.
+    user_actions: []
+
+  - id: utxo-commitment-hash
+    name: Elliptic-curve multiset hash (ECMH) for UTXO commitments
+    layer: node-integrity
+    globs: ["src/ec_multiset.*", "src/coinstats.*", "src/index/coinstatsindex.*", "src/crypto/muhash.*"]
+    impact: >-
+      The UTXO set hash used for fast-sync snapshots adds points on secp256k1.
+      With discrete logarithms, collisions can be constructed, so a forged
+      snapshot could match a published commitment.
+    migration: Switch to a hash-based multiset (MuHash or LtHash), as Bitcoin Core did.
+    user_actions: []
+
+mitigations:
+  - id: hash-hidden-keys
+    description: P2PKH and P2SH outputs hide the public key behind a hash until first spend
+    points: 5
+  - id: quantumroot-vaults
+    description: Quantumroot vaults let users protect coins with hash-based (LM-OTS) signatures in script, live since the May 2026 upgrade
+    points: 5
+
+migration_plan:
+  status: proposal   # CHIP-2026-06 (post-quantum and hybrid signatures); lock-in for May 2027 not confirmed here
+  url: https://bitcoincashresearch.org/t/chip-2026-06-post-quantum-and-hybrid-signatures/1864
+
+briefing:
+  headline: Bitcoin Cash coins are spent with secp256k1 signatures, and reused addresses have their keys on-chain.
+  plan: Quantumroot hash-based vaults are already usable; CHIP-2026-06 proposes post-quantum signatures for the May 2027 upgrade, lock-in not confirmed.

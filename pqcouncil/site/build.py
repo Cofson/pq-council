@@ -12,7 +12,7 @@ from pathlib import Path
 
 import yaml
 
-from pqcouncil.catalog import Profile, load_profiles
+from pqcouncil.catalog import Profile, load_profiles, split_ref
 
 REPO_URL = "https://github.com/Cofson/pq-council"
 
@@ -33,10 +33,7 @@ STAGE_HELP = {
     "none": "No public post-quantum plan was found.",
 }
 
-# Registry host names -> the coin whose page describes that chain.
-HOST_COINS = {"bitcoin": "BTC", "ethereum": "ETH", "solana": "SOL", "tron": "TRX", "bnb": "BNB", "xrpl": "XRP"}
-HOST_NAMES = {"bitcoin": "Bitcoin", "ethereum": "Ethereum", "solana": "Solana", "tron": "TRON", "bnb": "BNB Chain",
-              "xrpl": "XRP Ledger"}
+from pqcouncil.batch import HOST_COINS, HOST_NAMES, HOST_PROFILES  # noqa: E402
 
 KIND_LABELS = {
     "client": "Layer 1", "fork": "Layer 1", "l2": "Layer 2", "token": "Token", "rwa": "Tokenized real-world asset",
@@ -61,6 +58,18 @@ class Risk:
 
 
 @dataclass
+class HostInfo:
+    key: str
+    name: str
+    stage: str
+    score: int | None
+    plan: str
+    plan_url: str = ""
+    page: str = ""       # asset page on this site, when the host has a top-100 coin
+    report: str = ""     # profile id of the chain report otherwise
+
+
+@dataclass
 class Asset:
     rank: int
     symbol: str
@@ -80,6 +89,7 @@ class Asset:
     actions: list[str] = field(default_factory=list)
     risks: list[Risk] = field(default_factory=list)
     planned_profile: str = ""
+    host_infos: list[HostInfo] = field(default_factory=list)
 
     @property
     def slug(self) -> str:
@@ -148,17 +158,42 @@ def load_assets(reports: Path, registry: dict, profiles: list[Profile] | None = 
         else:
             a.planned_profile = next((p for p in pids if p not in by_id), "")
         assets.append(a)
-    # Token pages describe their hosts through the host chain's asset.
+    # Token pages describe their hosts through the host chain's asset, or
+    # through the host's chain report when it has no top-100 coin (e.g. Base).
     by_sym = {a.symbol: a for a in assets}
+    infos: dict[str, HostInfo | None] = {}
+
+    def host_info(h: str) -> HostInfo | None:
+        if h in infos:
+            return infos[h]
+        info = None
+        c = by_sym.get(HOST_COINS.get(h, ""))
+        name = HOST_NAMES.get(h, h)
+        if c and c.coverage == "client":
+            info = HostInfo(h, c.name, c.stage, c.score, c.plan, c.plan_url, page=c.slug)
+        else:
+            cands = []
+            for pid in HOST_PROFILES.get(h, ()):
+                rep, prof = _load_reports(reports, pid), by_id.get(pid)
+                if rep and prof:
+                    cands.append((rep.get("readiness", {}).get("score"), prof))
+            if cands:
+                score, prof = min(cands, key=lambda sp: sp[0] if sp[0] is not None else 999)
+                info = HostInfo(h, name, _stage(prof.migration_plan_status), score, prof.plan_note,
+                                prof.migration_plan_url, report=prof.id)
+        infos[h] = info
+        return info
+
     for a in assets:
         if a.coverage == "host":
             names = [HOST_NAMES.get(h, h) for h in a.hosts]
             a.headline = (f"{a.name} lives on {_join(names)}. Its quantum exposure has two parts: the host "
                           f"{'chain' if len(names) == 1 else 'chains'} it runs on, and the keys its issuer uses "
                           "to mint, freeze or upgrade it.")
-            weakest = min((by_sym[HOST_COINS[h]] for h in a.hosts if HOST_COINS.get(h) in by_sym
-                           and by_sym[HOST_COINS[h]].score is not None), key=lambda x: x.score, default=None)
-            if weakest:
+            a.host_infos = [host_info(h) or HostInfo(h, HOST_NAMES.get(h, h), "na", None, "") for h in a.hosts]
+            scored = [i for i in a.host_infos if i.score is not None]
+            if scored:
+                weakest = min(scored, key=lambda i: i.score)
                 a.plan = f"Follows {weakest.name}, its least prepared host: {weakest.plan}"
                 a.plan_url = weakest.plan_url
     return assets
@@ -336,12 +371,12 @@ def _breakdown(report: dict | None) -> str:
 
 def _revision_links(profile: Profile, report: dict) -> str:
     if report.get("revisions"):
-        repos = dict(profile.repos)
+        repos = {n: split_ref(u)[0] for n, u in profile.repos}
         return ", ".join(
             f'<a href="{_e(repos.get(n, ""))}/commit/{_e(r)}">{_e(n)} {_e(r[:7])}</a>'
             for n, r in report["revisions"].items())
     rev = report.get("revision")
-    return f'<a href="{_e(profile.repo)}/commit/{_e(rev)}">{_e(rev[:7])}</a>' if rev else "not recorded"
+    return f'<a href="{_e(split_ref(profile.repo)[0])}/commit/{_e(rev)}">{_e(rev[:7])}</a>' if rev else "not recorded"
 
 
 def render_chain(a: Asset, ctx: dict) -> str:
@@ -409,15 +444,19 @@ def _host(url: str) -> str:
     return m.group(1).removeprefix("www.") if m else url
 
 
-def render_hosted(a: Asset, by_sym: dict[str, Asset], ctx: dict) -> str:
+def render_hosted(a: Asset, ctx: dict) -> str:
     host_rows = []
-    for h in a.hosts:
-        c = by_sym.get(HOST_COINS.get(h, ""))
-        if c:
-            host_rows.append(f'<tr><td class="name"><a href="{_e(c.slug)}">{_e(c.name)}</a></td><td>{chip(c.stage)}</td>'
-                             f'<td>{_e(c.plan)}</td><td class="num">{_e(c.score)}</td></tr>')
+    for i in a.host_infos:
+        if i.page:
+            name = f'<a href="{_e(i.page)}">{_e(i.name)}</a>'
+        elif i.report:
+            name = (f'<a href="{_e(ctx["repo_url"])}/blob/main/reports/chains/{_e(i.report)}.md">{_e(i.name)}</a>'
+                    f'<div class="sub">chain report</div>')
         else:
-            host_rows.append(f'<tr><td class="name">{_e(HOST_NAMES.get(h, h))}</td><td>{chip("na", "Not covered yet")}</td><td></td><td class="num">–</td></tr>')
+            name = _e(i.name)
+        stage = chip(i.stage) if i.stage != "na" else chip("na", "Not covered yet")
+        host_rows.append(f'<tr><td class="name">{name}</td><td>{stage}</td><td>{_e(i.plan)}</td>'
+                         f'<td class="num">{_e(i.score if i.score is not None else "–")}</td></tr>')
     iss = a.issuer
     if iss:
         lines = [f"{iss.get('admin_roles', 0)} kinds of admin role (such as minting, pausing or upgrading) exist. If they are held by ordinary keys or multisigs, a quantum attacker could take them over unless they move to post-quantum keys first. Who holds them on-chain is not checked here."]
@@ -622,7 +661,6 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
         p.write_text(html, encoding="utf-8")
         written.append(p)
 
-    by_sym = {a.symbol: a for a in assets}
     w("index.html", render_index(assets, ctx))
     w("method.html", render_method(ctx))
     w("portfolio.html", render_portfolio(assets, ctx))
@@ -630,7 +668,7 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
         if a.coverage == "client":
             w(a.slug, render_chain(a, ctx))
         elif a.coverage == "host":
-            w(a.slug, render_hosted(a, by_sym, ctx))
+            w(a.slug, render_hosted(a, ctx))
         else:
             w(a.slug, render_uncovered(a, ctx))
     css = resources.files("pqcouncil.site").joinpath("static/style.css").read_text(encoding="utf-8")
