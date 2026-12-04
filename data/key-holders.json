@@ -1,6 +1,6 @@
 {
   "chain": "ethereum",
-  "block": 26558280,
+  "block": 26558862,
   "read_at": "2026-12-04",
   "tokens": {
     "USDT": {
@@ -375,10 +375,43 @@
           "controller": null,
           "label": "",
           "proposers": []
+        },
+        "DEFAULT_ADMIN_ROLE": {
+          "address": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
+          "kind": "eoa",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "PAUSE_ROLE": {
+          "address": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
+          "kind": "eoa",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "ASSET_PROTECTION_ROLE": {
+          "address": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
+          "kind": "eoa",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
         }
       },
       "error": "",
-      "note": "role registry not listed: members are listed from event logs, and no log source (ETHERSCAN_API_KEY) was set for this snapshot"
+      "note": ""
     },
     "USDG": {
       "symbol": "USDG",
@@ -394,7 +427,19 @@
           "delay_seconds": 86400,
           "controller": null,
           "label": "",
-          "proposers": []
+          "proposers": [
+            {
+              "address": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
+              "kind": "eoa",
+              "revealed": true,
+              "threshold": null,
+              "owners": [],
+              "delay_seconds": null,
+              "controller": null,
+              "label": "",
+              "proposers": []
+            }
+          ]
         },
         "defaultAdmin": {
           "address": "0x9036566eaa5f83e0b9e1161c6c602b0adf997654",
@@ -405,19 +450,414 @@
           "delay_seconds": 86400,
           "controller": null,
           "label": "",
+          "proposers": [
+            {
+              "address": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
+              "kind": "eoa",
+              "revealed": true,
+              "threshold": null,
+              "owners": [],
+              "delay_seconds": null,
+              "controller": null,
+              "label": "",
+              "proposers": []
+            }
+          ]
+        },
+        "PAUSE_ROLE": {
+          "address": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
+          "kind": "eoa",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "ASSET_PROTECTION_ROLE": {
+          "address": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
+          "kind": "eoa",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "DEFAULT_ADMIN_ROLE": {
+          "address": "0x9036566eaa5f83e0b9e1161c6c602b0adf997654",
+          "kind": "timelock",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": 86400,
+          "controller": null,
+          "label": "",
+          "proposers": [
+            {
+              "address": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
+              "kind": "eoa",
+              "revealed": true,
+              "threshold": null,
+              "owners": [],
+              "delay_seconds": null,
+              "controller": null,
+              "label": "",
+              "proposers": []
+            }
+          ]
+        },
+        "role 0xf8708381\u2026": {
+          "address": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
+          "kind": "eoa",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "role 0x14682d18\u2026 (1/2)": {
+          "address": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
+          "kind": "eoa",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "role 0x14682d18\u2026 (2/2)": {
+          "address": "0x4e4336d068df68000d6d6ab326feef9ad4faeef8",
+          "kind": "eoa",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "role 0x2a0ee64a\u2026": {
+          "address": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
+          "kind": "eoa",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "role 0xf5c39a02\u2026": {
+          "address": "0x55f78e37adb9d1f6931c1da7314b374558ae9684",
+          "kind": "eoa",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "role 0x36dc7495\u2026": {
+          "address": "0x5fd949b0fd3a994a6d7e364c82e43be23de22e38",
+          "kind": "eoa",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "role 0xb552f1be\u2026": {
+          "address": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
+          "kind": "eoa",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
           "proposers": []
         }
       },
       "error": "",
-      "note": "role registry not listed: members are listed from event logs, and no log source (ETHERSCAN_API_KEY) was set for this snapshot"
+      "note": ""
     },
     "RLUSD": {
       "symbol": "RLUSD",
       "chain": "ethereum",
       "token": "0x8292Bb45bf1Ee4d140127049757C2E0fF06317eD",
-      "roles": {},
+      "roles": {
+        "DEFAULT_ADMIN_ROLE": {
+          "address": "0x66fc2d9e4897cf3886a340a4cabc23cca2ac6a0e",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "MINTER (1/2)": {
+          "address": "0x2a71afb11f4633a2681eaa19a01c47990f67e938",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": {
+            "address": "0x395886e76217ae8ac89340a51083667582d68722",
+            "kind": "contract",
+            "revealed": null,
+            "threshold": null,
+            "owners": [],
+            "delay_seconds": null,
+            "controller": {
+              "address": "0x863c8754c298d3efec3863f2a46f1c71a355ce6c",
+              "kind": "contract",
+              "revealed": null,
+              "threshold": null,
+              "owners": [],
+              "delay_seconds": null,
+              "controller": null,
+              "label": "",
+              "proposers": []
+            },
+            "label": "",
+            "proposers": []
+          },
+          "label": "",
+          "proposers": []
+        },
+        "MINTER (2/2)": {
+          "address": "0x97e9d0b0bcbe86e1e230b0ffd3a5f1f9b8428591",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "UPGRADER": {
+          "address": "0x863c8754c298d3efec3863f2a46f1c71a355ce6c",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "PAUSER": {
+          "address": "0x83f7f1c6a1547afe2841943f428cf6ff28541fa9",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "CLAWBACKER": {
+          "address": "0x83f7f1c6a1547afe2841943f428cf6ff28541fa9",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "BURNER (1/14)": {
+          "address": "0x1073d55dfb892ed86151015402db8b1cdb6ede78",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "BURNER (2/14)": {
+          "address": "0x2a71afb11f4633a2681eaa19a01c47990f67e938",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": {
+            "address": "0x395886e76217ae8ac89340a51083667582d68722",
+            "kind": "contract",
+            "revealed": null,
+            "threshold": null,
+            "owners": [],
+            "delay_seconds": null,
+            "controller": {
+              "address": "0x863c8754c298d3efec3863f2a46f1c71a355ce6c",
+              "kind": "contract",
+              "revealed": null,
+              "threshold": null,
+              "owners": [],
+              "delay_seconds": null,
+              "controller": null,
+              "label": "",
+              "proposers": []
+            },
+            "label": "",
+            "proposers": []
+          },
+          "label": "",
+          "proposers": []
+        },
+        "BURNER (3/14)": {
+          "address": "0x7272b2a0d2e9ae6f381677887760e953bc9f2cec",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "BURNER (4/14)": {
+          "address": "0x7463f8deb5767df59dbec2a20c9fa5bb92f9cc86",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "BURNER (5/14)": {
+          "address": "0x860a80bd349dc4e46dc7345600eb627552ff898e",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "BURNER (6/14)": {
+          "address": "0x9b8a83e875023c3fefd8354044e011d8bc847a34",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "BURNER (7/14)": {
+          "address": "0xa2eea193444b16fe2d18cfe977aceeea6dd9c367",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "BURNER (8/14)": {
+          "address": "0xb723d5ef303711d774fed6435ed6f5e82ed155ea",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "BURNER (9/14)": {
+          "address": "0xc2a26188e4d7521960c2ddd31947afa9b2fdd8ac",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "BURNER (10/14)": {
+          "address": "0xd4707b518a03d3a05dd2a33df5d1fb33690385d1",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "BURNER (11/14)": {
+          "address": "0xd48ede10152fcad67621fc5a6ae30b5b79fedd68",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "BURNER (12/14)": {
+          "address": "0xd65556e97fea8e392be86a79b1c885d3737202fc",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "BURNER (13/14)": {
+          "address": "0xf8a1c5c010c4028123fcbe75391f588b74e69b83",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "BURNER (14/14)": {
+          "address": "0xfbca8b5f5794456b59ad4177e5b212d0db600bb6",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        }
+      },
       "error": "",
-      "note": "role registry not listed: members are listed from event logs, and no log source (ETHERSCAN_API_KEY) was set for this snapshot"
+      "note": ""
     },
     "PAXG": {
       "symbol": "PAXG",
@@ -433,7 +873,19 @@
           "delay_seconds": 86400,
           "controller": null,
           "label": "",
-          "proposers": []
+          "proposers": [
+            {
+              "address": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
+              "kind": "eoa",
+              "revealed": true,
+              "threshold": null,
+              "owners": [],
+              "delay_seconds": null,
+              "controller": null,
+              "label": "",
+              "proposers": []
+            }
+          ]
         },
         "defaultAdmin": {
           "address": "0x6d8b8f7ebd9860e80694665f05033df06ddc3acc",
@@ -444,7 +896,19 @@
           "delay_seconds": 86400,
           "controller": null,
           "label": "",
-          "proposers": []
+          "proposers": [
+            {
+              "address": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
+              "kind": "eoa",
+              "revealed": true,
+              "threshold": null,
+              "owners": [],
+              "delay_seconds": null,
+              "controller": null,
+              "label": "",
+              "proposers": []
+            }
+          ]
         },
         "proxy admin (ZeppelinOS)": {
           "address": "0x4a515afe11581fd87ba90d6459dc93db6591f5e3",
@@ -455,11 +919,68 @@
           "delay_seconds": 86400,
           "controller": null,
           "label": "",
+          "proposers": [
+            {
+              "address": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
+              "kind": "eoa",
+              "revealed": true,
+              "threshold": null,
+              "owners": [],
+              "delay_seconds": null,
+              "controller": null,
+              "label": "",
+              "proposers": []
+            }
+          ]
+        },
+        "DEFAULT_ADMIN_ROLE": {
+          "address": "0x6d8b8f7ebd9860e80694665f05033df06ddc3acc",
+          "kind": "timelock",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": 86400,
+          "controller": null,
+          "label": "",
+          "proposers": [
+            {
+              "address": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
+              "kind": "eoa",
+              "revealed": true,
+              "threshold": null,
+              "owners": [],
+              "delay_seconds": null,
+              "controller": null,
+              "label": "",
+              "proposers": []
+            }
+          ]
+        },
+        "PAUSE_ROLE": {
+          "address": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
+          "kind": "eoa",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "ASSET_PROTECTION_ROLE": {
+          "address": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
+          "kind": "eoa",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
           "proposers": []
         }
       },
       "error": "",
-      "note": "role registry not listed: members are listed from event logs, and no log source (ETHERSCAN_API_KEY) was set for this snapshot"
+      "note": ""
     },
     "EURC": {
       "symbol": "EURC",
@@ -560,7 +1081,130 @@
           "delay_seconds": 86400,
           "controller": null,
           "label": "",
-          "proposers": []
+          "proposers": [
+            {
+              "address": "0x3b0aaf6e6fcd4a7ceef8c92c32dfea9e64dc1862",
+              "kind": "safe",
+              "revealed": null,
+              "threshold": 5,
+              "owners": [
+                {
+                  "address": "0x66096e581863ec2682e4e317da41b80510a274f6",
+                  "kind": "eoa",
+                  "revealed": true,
+                  "threshold": null,
+                  "owners": [],
+                  "delay_seconds": null,
+                  "controller": null,
+                  "label": "",
+                  "proposers": []
+                },
+                {
+                  "address": "0x18d32b1ab042b5e9a3430e77fde8b4783a019234",
+                  "kind": "eoa",
+                  "revealed": true,
+                  "threshold": null,
+                  "owners": [],
+                  "delay_seconds": null,
+                  "controller": null,
+                  "label": "",
+                  "proposers": []
+                },
+                {
+                  "address": "0xb93c042c688f1cf038bab03c4f832f2630bb7d8f",
+                  "kind": "eoa",
+                  "revealed": true,
+                  "threshold": null,
+                  "owners": [],
+                  "delay_seconds": null,
+                  "controller": null,
+                  "label": "",
+                  "proposers": []
+                },
+                {
+                  "address": "0x66892c66711b2640360c3123e6c23c0cfa50550f",
+                  "kind": "eoa",
+                  "revealed": true,
+                  "threshold": null,
+                  "owners": [],
+                  "delay_seconds": null,
+                  "controller": null,
+                  "label": "",
+                  "proposers": []
+                },
+                {
+                  "address": "0xe3f95f2e1adec092337fb5d93c1fe87558658b11",
+                  "kind": "eoa",
+                  "revealed": true,
+                  "threshold": null,
+                  "owners": [],
+                  "delay_seconds": null,
+                  "controller": null,
+                  "label": "",
+                  "proposers": []
+                },
+                {
+                  "address": "0x99682f56f4cccf61bd7e449924f2f62d395e1e45",
+                  "kind": "eoa",
+                  "revealed": true,
+                  "threshold": null,
+                  "owners": [],
+                  "delay_seconds": null,
+                  "controller": null,
+                  "label": "",
+                  "proposers": []
+                },
+                {
+                  "address": "0x980742edea6b0df3566c19ff4945c57e95449a13",
+                  "kind": "eoa",
+                  "revealed": false,
+                  "threshold": null,
+                  "owners": [],
+                  "delay_seconds": null,
+                  "controller": null,
+                  "label": "",
+                  "proposers": []
+                },
+                {
+                  "address": "0x54d0d64f7326b128959bf37ed7b5f2510656a471",
+                  "kind": "eoa",
+                  "revealed": true,
+                  "threshold": null,
+                  "owners": [],
+                  "delay_seconds": null,
+                  "controller": null,
+                  "label": "",
+                  "proposers": []
+                },
+                {
+                  "address": "0xe987e14b2e204fdf5827a3cfca7d476e8df6a99e",
+                  "kind": "eoa",
+                  "revealed": true,
+                  "threshold": null,
+                  "owners": [],
+                  "delay_seconds": null,
+                  "controller": null,
+                  "label": "",
+                  "proposers": []
+                },
+                {
+                  "address": "0xe5ca87da3a209ad85fdcbb515e1bd92644e9e1a6",
+                  "kind": "eoa",
+                  "revealed": true,
+                  "threshold": null,
+                  "owners": [],
+                  "delay_seconds": null,
+                  "controller": null,
+                  "label": "",
+                  "proposers": []
+                }
+              ],
+              "delay_seconds": null,
+              "controller": null,
+              "label": "Safe multisig",
+              "proposers": []
+            }
+          ]
         },
         "minter": {
           "address": "0xe3490297a08d6fc8da46edb7b6142e4f461b62d3",
@@ -585,7 +1229,7 @@
         }
       },
       "error": "",
-      "note": "role registry not listed: members are listed from event logs, and no log source (ETHERSCAN_API_KEY) was set for this snapshot"
+      "note": ""
     },
     "ENA": {
       "symbol": "ENA",
@@ -601,11 +1245,134 @@
           "delay_seconds": 86400,
           "controller": null,
           "label": "",
-          "proposers": []
+          "proposers": [
+            {
+              "address": "0x3b0aaf6e6fcd4a7ceef8c92c32dfea9e64dc1862",
+              "kind": "safe",
+              "revealed": null,
+              "threshold": 5,
+              "owners": [
+                {
+                  "address": "0x66096e581863ec2682e4e317da41b80510a274f6",
+                  "kind": "eoa",
+                  "revealed": true,
+                  "threshold": null,
+                  "owners": [],
+                  "delay_seconds": null,
+                  "controller": null,
+                  "label": "",
+                  "proposers": []
+                },
+                {
+                  "address": "0x18d32b1ab042b5e9a3430e77fde8b4783a019234",
+                  "kind": "eoa",
+                  "revealed": true,
+                  "threshold": null,
+                  "owners": [],
+                  "delay_seconds": null,
+                  "controller": null,
+                  "label": "",
+                  "proposers": []
+                },
+                {
+                  "address": "0xb93c042c688f1cf038bab03c4f832f2630bb7d8f",
+                  "kind": "eoa",
+                  "revealed": true,
+                  "threshold": null,
+                  "owners": [],
+                  "delay_seconds": null,
+                  "controller": null,
+                  "label": "",
+                  "proposers": []
+                },
+                {
+                  "address": "0x66892c66711b2640360c3123e6c23c0cfa50550f",
+                  "kind": "eoa",
+                  "revealed": true,
+                  "threshold": null,
+                  "owners": [],
+                  "delay_seconds": null,
+                  "controller": null,
+                  "label": "",
+                  "proposers": []
+                },
+                {
+                  "address": "0xe3f95f2e1adec092337fb5d93c1fe87558658b11",
+                  "kind": "eoa",
+                  "revealed": true,
+                  "threshold": null,
+                  "owners": [],
+                  "delay_seconds": null,
+                  "controller": null,
+                  "label": "",
+                  "proposers": []
+                },
+                {
+                  "address": "0x99682f56f4cccf61bd7e449924f2f62d395e1e45",
+                  "kind": "eoa",
+                  "revealed": true,
+                  "threshold": null,
+                  "owners": [],
+                  "delay_seconds": null,
+                  "controller": null,
+                  "label": "",
+                  "proposers": []
+                },
+                {
+                  "address": "0x980742edea6b0df3566c19ff4945c57e95449a13",
+                  "kind": "eoa",
+                  "revealed": false,
+                  "threshold": null,
+                  "owners": [],
+                  "delay_seconds": null,
+                  "controller": null,
+                  "label": "",
+                  "proposers": []
+                },
+                {
+                  "address": "0x54d0d64f7326b128959bf37ed7b5f2510656a471",
+                  "kind": "eoa",
+                  "revealed": true,
+                  "threshold": null,
+                  "owners": [],
+                  "delay_seconds": null,
+                  "controller": null,
+                  "label": "",
+                  "proposers": []
+                },
+                {
+                  "address": "0xe987e14b2e204fdf5827a3cfca7d476e8df6a99e",
+                  "kind": "eoa",
+                  "revealed": true,
+                  "threshold": null,
+                  "owners": [],
+                  "delay_seconds": null,
+                  "controller": null,
+                  "label": "",
+                  "proposers": []
+                },
+                {
+                  "address": "0xe5ca87da3a209ad85fdcbb515e1bd92644e9e1a6",
+                  "kind": "eoa",
+                  "revealed": true,
+                  "threshold": null,
+                  "owners": [],
+                  "delay_seconds": null,
+                  "controller": null,
+                  "label": "",
+                  "proposers": []
+                }
+              ],
+              "delay_seconds": null,
+              "controller": null,
+              "label": "Safe multisig",
+              "proposers": []
+            }
+          ]
         }
       },
       "error": "",
-      "note": "role registry not listed: members are listed from event logs, and no log source (ETHERSCAN_API_KEY) was set for this snapshot"
+      "note": ""
     },
     "USDY": {
       "symbol": "USDY",
@@ -1307,33 +2074,236 @@
       "symbol": "USDS",
       "chain": "ethereum",
       "token": "0xdC035D45d973E3EC169d2276DDab16f1e407384F",
-      "roles": {},
+      "roles": {
+        "ward (1/2)": {
+          "address": "0x3c0f895007ca717aa01c8693e59df1e8c3777feb",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "ward (2/2)": {
+          "address": "0xbe8e3e3618f7474f8cb1d074a26affef007e98fb",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": {
+            "address": "0xbe286431454714f511008713973d3b053a2d38f3",
+            "kind": "timelock",
+            "revealed": null,
+            "threshold": null,
+            "owners": [],
+            "delay_seconds": 172800,
+            "controller": null,
+            "label": "",
+            "proposers": []
+          },
+          "label": "",
+          "proposers": []
+        }
+      },
       "error": "",
-      "note": "role registry not listed: members are listed from event logs, and no log source (ETHERSCAN_API_KEY) was set for this snapshot"
+      "note": ""
     },
     "DAI": {
       "symbol": "DAI",
       "chain": "ethereum",
       "token": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
-      "roles": {},
+      "roles": {
+        "ward": {
+          "address": "0x9759a6ac90977b93b58547b4a71c78317f391a28",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        }
+      },
       "error": "",
-      "note": "role registry not listed: members are listed from event logs, and no log source (ETHERSCAN_API_KEY) was set for this snapshot"
+      "note": ""
     },
     "SKY": {
       "symbol": "SKY",
       "chain": "ethereum",
       "token": "0x56072C95FAA701256059aa122697B133aDEd9279",
-      "roles": {},
+      "roles": {
+        "ward (1/2)": {
+          "address": "0xb313eab3fde99b2bb4ba9750c2ddfbe2729d1ce9",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        },
+        "ward (2/2)": {
+          "address": "0xbe8e3e3618f7474f8cb1d074a26affef007e98fb",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": {
+            "address": "0xbe286431454714f511008713973d3b053a2d38f3",
+            "kind": "timelock",
+            "revealed": null,
+            "threshold": null,
+            "owners": [],
+            "delay_seconds": 172800,
+            "controller": null,
+            "label": "",
+            "proposers": []
+          },
+          "label": "",
+          "proposers": []
+        }
+      },
       "error": "",
-      "note": "role registry not listed: members are listed from event logs, and no log source (ETHERSCAN_API_KEY) was set for this snapshot"
+      "note": ""
     },
     "GHO": {
       "symbol": "GHO",
       "chain": "ethereum",
       "token": "0x40D16FC0246aD3160Ccc09B8D0D3A2cD28aE6C2f",
-      "roles": {},
+      "roles": {
+        "DEFAULT_ADMIN_ROLE": {
+          "address": "0x5300a1a15135ea4dc7ad5a167152c01efc9b192a",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": {
+            "address": "0xdabad81af85554e9ae636395611c58f7ec1aaec5",
+            "kind": "contract",
+            "revealed": null,
+            "threshold": null,
+            "owners": [],
+            "delay_seconds": null,
+            "controller": {
+              "address": "0x5300a1a15135ea4dc7ad5a167152c01efc9b192a",
+              "kind": "contract",
+              "revealed": null,
+              "threshold": null,
+              "owners": [],
+              "delay_seconds": null,
+              "controller": null,
+              "label": "",
+              "proposers": []
+            },
+            "label": "",
+            "proposers": []
+          },
+          "label": "",
+          "proposers": []
+        },
+        "FACILITATOR_MANAGER_ROLE": {
+          "address": "0x5300a1a15135ea4dc7ad5a167152c01efc9b192a",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": {
+            "address": "0xdabad81af85554e9ae636395611c58f7ec1aaec5",
+            "kind": "contract",
+            "revealed": null,
+            "threshold": null,
+            "owners": [],
+            "delay_seconds": null,
+            "controller": {
+              "address": "0x5300a1a15135ea4dc7ad5a167152c01efc9b192a",
+              "kind": "contract",
+              "revealed": null,
+              "threshold": null,
+              "owners": [],
+              "delay_seconds": null,
+              "controller": null,
+              "label": "",
+              "proposers": []
+            },
+            "label": "",
+            "proposers": []
+          },
+          "label": "",
+          "proposers": []
+        },
+        "BUCKET_MANAGER_ROLE (1/2)": {
+          "address": "0x46aa1063e5265b43663e81329333b47c517a5409",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": {
+            "address": "0x5300a1a15135ea4dc7ad5a167152c01efc9b192a",
+            "kind": "contract",
+            "revealed": null,
+            "threshold": null,
+            "owners": [],
+            "delay_seconds": null,
+            "controller": {
+              "address": "0xdabad81af85554e9ae636395611c58f7ec1aaec5",
+              "kind": "contract",
+              "revealed": null,
+              "threshold": null,
+              "owners": [],
+              "delay_seconds": null,
+              "controller": null,
+              "label": "",
+              "proposers": []
+            },
+            "label": "",
+            "proposers": []
+          },
+          "label": "",
+          "proposers": []
+        },
+        "BUCKET_MANAGER_ROLE (2/2)": {
+          "address": "0x5300a1a15135ea4dc7ad5a167152c01efc9b192a",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": {
+            "address": "0xdabad81af85554e9ae636395611c58f7ec1aaec5",
+            "kind": "contract",
+            "revealed": null,
+            "threshold": null,
+            "owners": [],
+            "delay_seconds": null,
+            "controller": {
+              "address": "0x5300a1a15135ea4dc7ad5a167152c01efc9b192a",
+              "kind": "contract",
+              "revealed": null,
+              "threshold": null,
+              "owners": [],
+              "delay_seconds": null,
+              "controller": null,
+              "label": "",
+              "proposers": []
+            },
+            "label": "",
+            "proposers": []
+          },
+          "label": "",
+          "proposers": []
+        }
+      },
       "error": "",
-      "note": "role registry not listed: members are listed from event logs, and no log source (ETHERSCAN_API_KEY) was set for this snapshot"
+      "note": ""
     },
     "AAVE": {
       "symbol": "AAVE",

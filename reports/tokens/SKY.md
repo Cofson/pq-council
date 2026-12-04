@@ -22,9 +22,12 @@
 
 ## Who holds the keys (on-chain)
 
-Read from Ethereum at block 26,558,280 (2026-12-04), token `0x56072C95FAA701256059aa122697B133aDEd9279`.
+Read from Ethereum at block 26,558,862 (2026-12-04), token `0x56072C95FAA701256059aa122697B133aDEd9279`.
 
-Note: role registry not listed: members are listed from event logs, and no log source (ETHERSCAN_API_KEY) was set for this snapshot.
+| Role | Holder | What controls it |
+|---|---|---|
+| ward (1/2) | `0xb313eab3fde99b2bb4ba9750c2ddfbe2729d1ce9` | contract |
+| ward (2/2) | `0xbe8e3e3618f7474f8cb1d074a26affef007e98fb` | contract; its owner is timelock (delay 2 d) |
 
-No role getter or proxy-admin slot returned an address (roles may be held through a role registry this reader does not enumerate).
+A single key (EOA) or a multisig of single keys is secp256k1: once its public key is on-chain, a quantum attacker could act in that role. An EOA may be held in an HSM or by MPC custody, but on-chain it is still one secp256k1 key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it.
 

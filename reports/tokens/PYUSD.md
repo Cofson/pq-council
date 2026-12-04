@@ -57,15 +57,16 @@
 
 ## Who holds the keys (on-chain)
 
-Read from Ethereum at block 26,558,280 (2026-12-04), token `0x6c3ea9036406852006290770BEdFcAbA0e23A0e8`.
-
-Note: role registry not listed: members are listed from event logs, and no log source (ETHERSCAN_API_KEY) was set for this snapshot.
+Read from Ethereum at block 26,558,862 (2026-12-04), token `0x6c3ea9036406852006290770BEdFcAbA0e23A0e8`.
 
 | Role | Holder | What controls it |
 |---|---|---|
 | owner | `0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b` | single key (EOA, key revealed on-chain) |
 | defaultAdmin | `0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b` | single key (EOA, key revealed on-chain) |
 | proxy admin (ZeppelinOS) | `0xc94bcf6e1d8b3558e3b62e743630d50497e3851c` | single key (EOA, key revealed on-chain) |
+| DEFAULT_ADMIN_ROLE | `0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b` | single key (EOA, key revealed on-chain) |
+| PAUSE_ROLE | `0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b` | single key (EOA, key revealed on-chain) |
+| ASSET_PROTECTION_ROLE | `0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b` | single key (EOA, key revealed on-chain) |
 
 A single key (EOA) or a multisig of single keys is secp256k1: once its public key is on-chain, a quantum attacker could act in that role. An EOA may be held in an HSM or by MPC custody, but on-chain it is still one secp256k1 key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it.
 

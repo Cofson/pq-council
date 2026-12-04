@@ -57,15 +57,16 @@
 
 ## Who holds the keys (on-chain)
 
-Read from Ethereum at block 26,558,280 (2026-12-04), token `0x45804880De22913dAFE09f4980848ECE6EcbAf78`.
-
-Note: role registry not listed: members are listed from event logs, and no log source (ETHERSCAN_API_KEY) was set for this snapshot.
+Read from Ethereum at block 26,558,862 (2026-12-04), token `0x45804880De22913dAFE09f4980848ECE6EcbAf78`.
 
 | Role | Holder | What controls it |
 |---|---|---|
-| owner | `0x6d8b8f7ebd9860e80694665f05033df06ddc3acc` | timelock (delay 1 d) |
-| defaultAdmin | `0x6d8b8f7ebd9860e80694665f05033df06ddc3acc` | timelock (delay 1 d) |
-| proxy admin (ZeppelinOS) | `0x4a515afe11581fd87ba90d6459dc93db6591f5e3` | timelock (delay 1 d) |
+| owner | `0x6d8b8f7ebd9860e80694665f05033df06ddc3acc` | timelock (delay 1 d); proposers: single key (EOA, key revealed on-chain) |
+| defaultAdmin | `0x6d8b8f7ebd9860e80694665f05033df06ddc3acc` | timelock (delay 1 d); proposers: single key (EOA, key revealed on-chain) |
+| proxy admin (ZeppelinOS) | `0x4a515afe11581fd87ba90d6459dc93db6591f5e3` | timelock (delay 1 d); proposers: single key (EOA, key revealed on-chain) |
+| DEFAULT_ADMIN_ROLE | `0x6d8b8f7ebd9860e80694665f05033df06ddc3acc` | timelock (delay 1 d); proposers: single key (EOA, key revealed on-chain) |
+| PAUSE_ROLE | `0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b` | single key (EOA, key revealed on-chain) |
+| ASSET_PROTECTION_ROLE | `0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b` | single key (EOA, key revealed on-chain) |
 
 A single key (EOA) or a multisig of single keys is secp256k1: once its public key is on-chain, a quantum attacker could act in that role. An EOA may be held in an HSM or by MPC custody, but on-chain it is still one secp256k1 key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it.
 

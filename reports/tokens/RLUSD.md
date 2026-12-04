@@ -40,9 +40,30 @@
 
 ## Who holds the keys (on-chain)
 
-Read from Ethereum at block 26,558,280 (2026-12-04), token `0x8292Bb45bf1Ee4d140127049757C2E0fF06317eD`.
+Read from Ethereum at block 26,558,862 (2026-12-04), token `0x8292Bb45bf1Ee4d140127049757C2E0fF06317eD`.
 
-Note: role registry not listed: members are listed from event logs, and no log source (ETHERSCAN_API_KEY) was set for this snapshot.
+| Role | Holder | What controls it |
+|---|---|---|
+| DEFAULT_ADMIN_ROLE | `0x66fc2d9e4897cf3886a340a4cabc23cca2ac6a0e` | contract |
+| MINTER (1/2) | `0x2a71afb11f4633a2681eaa19a01c47990f67e938` | contract; its owner is contract; its owner is contract |
+| MINTER (2/2) | `0x97e9d0b0bcbe86e1e230b0ffd3a5f1f9b8428591` | contract |
+| UPGRADER | `0x863c8754c298d3efec3863f2a46f1c71a355ce6c` | contract |
+| PAUSER | `0x83f7f1c6a1547afe2841943f428cf6ff28541fa9` | contract |
+| CLAWBACKER | `0x83f7f1c6a1547afe2841943f428cf6ff28541fa9` | contract |
+| BURNER (1/14) | `0x1073d55dfb892ed86151015402db8b1cdb6ede78` | contract |
+| BURNER (2/14) | `0x2a71afb11f4633a2681eaa19a01c47990f67e938` | contract; its owner is contract; its owner is contract |
+| BURNER (3/14) | `0x7272b2a0d2e9ae6f381677887760e953bc9f2cec` | contract |
+| BURNER (4/14) | `0x7463f8deb5767df59dbec2a20c9fa5bb92f9cc86` | contract |
+| BURNER (5/14) | `0x860a80bd349dc4e46dc7345600eb627552ff898e` | contract |
+| BURNER (6/14) | `0x9b8a83e875023c3fefd8354044e011d8bc847a34` | contract |
+| BURNER (7/14) | `0xa2eea193444b16fe2d18cfe977aceeea6dd9c367` | contract |
+| BURNER (8/14) | `0xb723d5ef303711d774fed6435ed6f5e82ed155ea` | contract |
+| BURNER (9/14) | `0xc2a26188e4d7521960c2ddd31947afa9b2fdd8ac` | contract |
+| BURNER (10/14) | `0xd4707b518a03d3a05dd2a33df5d1fb33690385d1` | contract |
+| BURNER (11/14) | `0xd48ede10152fcad67621fc5a6ae30b5b79fedd68` | contract |
+| BURNER (12/14) | `0xd65556e97fea8e392be86a79b1c885d3737202fc` | contract |
+| BURNER (13/14) | `0xf8a1c5c010c4028123fcbe75391f588b74e69b83` | contract |
+| BURNER (14/14) | `0xfbca8b5f5794456b59ad4177e5b212d0db600bb6` | contract |
 
-No role getter or proxy-admin slot returned an address (roles may be held through a role registry this reader does not enumerate).
+A single key (EOA) or a multisig of single keys is secp256k1: once its public key is on-chain, a quantum attacker could act in that role. An EOA may be held in an HSM or by MPC custody, but on-chain it is still one secp256k1 key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it.
 
