@@ -194,7 +194,8 @@ def read_token(rpc: Rpc, t: dict, block: str) -> TokenKeys:
 
 def snapshot(rpc_url: str, targets: list[dict] | None = None) -> dict:
     rpc = Rpc(rpc_url)
-    block = rpc.call("eth_blockNumber", [])
+    # A few blocks behind the head, so every node behind a load-balanced public RPC has it.
+    block = hex(int(rpc.call("eth_blockNumber", []), 16) - 8)
     out = {"chain": "ethereum", "block": int(block, 16), "read_at": time.strftime("%Y-%m-%d", time.gmtime()),
            "tokens": {}}
     for t in targets if targets is not None else load_targets():
