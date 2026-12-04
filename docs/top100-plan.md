@@ -42,7 +42,7 @@ Hosts are filled in for 30 of the 42 tokens so far, and all 30 live on just five
 - Not done: Bitcoin Cash (Bitcoin Cash Node is hosted on GitLab).
 
 ### Status after M14 (v0.15)
-- Done: BNB Chain key holders. USD1 has the same setup as on Ethereum (owner and proxy admin under 3-of-6 and 3-of-5 Safes). Binance-Peg USDT's owner and Binance-Peg USDC's proxy admin are single keys held by Binance.
+- Done: BNB Chain key holders. USD1 has the same setup as on Ethereum (owner and proxy admin under 3-of-6 and 3-of-5 Safes). Binance-Peg USDT's owner and Binance-Peg USDC's proxy admin are single keys (Binance-Peg tokens are issued by Binance; who holds those keys is not shown on-chain).
 - INJ stays closed: `InjectiveFoundation/injective-core` now holds only a notice that the source is private from 2026-09-09.
 
 ### Status after M13 (v0.14)
