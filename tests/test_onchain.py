@@ -1,0 +1,139 @@
+from pqcouncil.keccak import keccak256, selector
+from pqcouncil.onchain import ADMIN_SLOTS, Holder, read_token, render_markdown_section
+
+
+def test_keccak_vectors():
+    assert keccak256(b"").hex() == "c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
+    assert selector("transfer(address,uint256)") == "0xa9059cbb"
+    assert ADMIN_SLOTS["proxy admin (EIP-1967)"] == "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103"
+
+
+TOKEN = "0x" + "11" * 20
+SAFE = "0x" + "22" * 20
+EOA1 = "0x" + "33" * 20
+EOA2 = "0x" + "44" * 20
+ADMIN = "0x" + "55" * 20
+
+
+def word(addr: str) -> str:
+    return "0x" + "0" * 24 + addr[2:]
+
+
+def abi_string(s: str) -> str:
+    b = s.encode()
+    return "0x" + (32).to_bytes(32, "big").hex() + len(b).to_bytes(32, "big").hex() + b.ljust(32, b"\0").hex()
+
+
+class FakeRpc:
+    def __init__(self, symbol="USDT"):
+        self.symbol = symbol
+
+    def call(self, method, params):
+        from pqcouncil.onchain import RpcError
+
+        if method == "eth_call":
+            to, data = params[0]["to"], params[0]["data"]
+            table = {
+                (TOKEN, selector("symbol()")): abi_string(self.symbol),
+                (TOKEN, selector("owner()")): word(SAFE),
+                (TOKEN, selector("pauser()")): word(EOA2),
+                (SAFE, selector("getThreshold()")): "0x" + (2).to_bytes(32, "big").hex(),
+                (SAFE, selector("getOwners()")): "0x" + (32).to_bytes(32, "big").hex() + (2).to_bytes(32, "big").hex()
+                + word(EOA1)[2:] + word(EOA2)[2:],
+                (ADMIN, selector("getMinDelay()")): "0x" + (172800).to_bytes(32, "big").hex(),
+            }
+            if (to, data) in table:
+                return table[(to, data)]
+            raise RpcError("execution reverted")
+        if method == "eth_getStorageAt":
+            return word(ADMIN) if params[1] == ADMIN_SLOTS["proxy admin (EIP-1967)"] else "0x" + "0" * 64
+        if method == "eth_getCode":
+            return "0x6080" if params[0] in (SAFE, ADMIN) else "0x"
+        if method == "eth_getTransactionCount":
+            return "0x5" if params[0] == EOA1 else "0x0"
+        raise AssertionError(method)
+
+
+def test_read_token_classifies_holders():
+    tk = read_token(FakeRpc(), {"symbol": "USDT", "address": TOKEN}, "0x10")
+    assert tk.error == ""
+    assert set(tk.roles) == {"owner", "pauser", "proxy admin (EIP-1967)"}
+    owner = tk.roles["owner"]
+    assert owner.kind == "safe" and owner.threshold == 2
+    assert [o.revealed for o in owner.owners] == [True, False]
+    assert tk.roles["pauser"].kind == "eoa" and tk.roles["pauser"].revealed is False
+    assert tk.roles["proxy admin (EIP-1967)"].kind == "timelock"
+    assert "2 d" in tk.roles["proxy admin (EIP-1967)"].summary()
+
+
+def test_wrong_symbol_is_not_trusted():
+    tk = read_token(FakeRpc(symbol="FAKE"), {"symbol": "USDT", "address": TOKEN}, "0x10")
+    assert tk.error and not tk.roles
+
+
+def test_markdown_section():
+    from dataclasses import asdict
+
+    tk = read_token(FakeRpc(), {"symbol": "USDT", "address": TOKEN}, "0x10")
+    snap = {"block": 16, "read_at": "2026-12-04", "tokens": {"USDT": asdict(tk)}}
+    md = render_markdown_section(snap, "USDT")
+    assert "## Who holds the keys (on-chain)" in md and "Safe multisig, 2 of 2" in md
+    assert render_markdown_section(snap, "USDC") == "" and render_markdown_section(None, "USDT") == ""
+    assert Holder(EOA1, "eoa", revealed=True).summary().startswith("single key")
+
+
+def test_site_shows_key_holders():
+    from dataclasses import asdict
+
+    from pqcouncil.site.build import _key_holders_html
+
+    tk = read_token(FakeRpc(), {"symbol": "USDT", "address": TOKEN}, "0x10")
+    ctx = {"key_holders": {"block": 16, "read_at": "2026-12-04", "tokens": {"USDT": asdict(tk)}}}
+    html = _key_holders_html("USDT", ctx)
+    assert "Who holds the keys on Ethereum" in html and "timelock (delay 2 d)" in html
+    assert _key_holders_html("USDC", ctx) == ""
+
+
+def _fake_logs(rpc, address, topics, start, end):
+    from pqcouncil.onchain import RELY, RELY_NOTE, ROLE_GRANTED
+
+    t0 = topics[0]
+    minter = "0x" + keccak256(b"MINTER_ROLE").hex()
+    if t0 == ROLE_GRANTED:
+        return [{"topics": [t0, minter, "0x" + "0" * 24 + EOA1[2:], "0x"]},
+                {"topics": [t0, minter, "0x" + "0" * 24 + EOA2[2:], "0x"]}]
+    if t0 == RELY:
+        return [{"topics": [t0, "0x" + "0" * 24 + EOA1[2:]]}]
+    if t0 == RELY_NOTE:
+        return [{"topics": [t0, "0x" + "0" * 64, "0x" + "0" * 24 + EOA2[2:]]}]
+    return []
+
+
+class LogRpc(FakeRpc):
+    """Adds hasRole / wards answers (logs come from _fake_logs)."""
+
+    def call(self, method, params):
+        if method == "eth_call":
+            data = params[0]["data"]
+            if data.startswith(selector("hasRole(bytes32,address)")):
+                return "0x" + (1 if data.endswith(EOA1[2:]) else 0).to_bytes(32, "big").hex()
+            if data.startswith(selector("wards(address)")):
+                return "0x" + (1).to_bytes(32, "big").hex()
+        return super().call(method, params)
+
+
+def test_role_and_ward_members_from_logs(monkeypatch):
+    import pqcouncil.onchain as oc
+
+    monkeypatch.setattr(oc, "_logs", _fake_logs)
+    rpc = LogRpc()
+    assert oc.role_members(rpc, TOKEN, 0, hex(3_000_000)) == {"MINTER_ROLE": [EOA1]}  # EOA2 was revoked
+    assert oc.ward_members(rpc, TOKEN, 0, hex(3_000_000)) == sorted([EOA1, EOA2])
+    tk = read_token(rpc, {"symbol": "USDT", "address": TOKEN, "registry": "accesscontrol", "from_block": 1}, hex(3_000_000))
+    assert tk.roles["MINTER_ROLE"].kind == "eoa"
+
+
+def test_without_log_source_getters_still_count(monkeypatch):
+    monkeypatch.delenv("ETHERSCAN_API_KEY", raising=False)
+    tk = read_token(FakeRpc(), {"symbol": "USDT", "address": TOKEN, "registry": "wards", "from_block": 1}, "0x10")
+    assert "owner" in tk.roles and "ETHERSCAN_API_KEY" in tk.note

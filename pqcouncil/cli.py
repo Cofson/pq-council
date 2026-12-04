@@ -120,6 +120,30 @@ def site(registry, reports, out, repo_url, commit):
 
 
 @main.command()
+@click.option("--rpc", envvar="PQC_ETH_RPC",
+              default="https://ethereum-rpc.publicnode.com,https://eth.drpc.org,https://1rpc.io/eth",
+              show_default=True, help="Ethereum JSON-RPC endpoints, comma-separated (read-only calls only).")
+@click.option("--out", type=click.Path(dir_okay=False, path_type=Path), default=Path("data/key-holders.json"),
+              show_default=True)
+def keyholders(rpc, out):
+    """Read who holds issuer admin keys on Ethereum (rules/key_holders.yaml) into a dated JSON snapshot."""
+    import json
+
+    from pqcouncil.onchain import _holder_from_dict, snapshot
+
+    snap = snapshot(rpc)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(snap, indent=2) + "\n", encoding="utf-8")
+    for sym, t in snap["tokens"].items():
+        if t["error"]:
+            click.echo(f"{sym}: {t['error']}", err=True)
+            continue
+        roles = "; ".join(f"{r}: {_holder_from_dict(h).summary()}" for r, h in t["roles"].items()) or "no getter returned an address"
+        click.echo(f"{sym}: {roles}", err=True)
+    click.echo(f"block {snap['block']} -> {out}", err=True)
+
+
+@main.command()
 @click.option("--markdown", "markdown_out", type=click.Path(dir_okay=False, path_type=Path),
               default=Path("docs/playbook.md"), show_default=True)
 def playbook(markdown_out):

@@ -152,6 +152,20 @@ def _playbook_section(profile: Profile, payload: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+KEY_HOLDERS = Path(__file__).resolve().parent.parent / "data" / "key-holders.json"
+
+
+def _key_holders_section(symbol: str) -> str:
+    """On-chain key-holder snapshot (data/key-holders.json, written by `pqcouncil keyholders`)."""
+    import json
+
+    from pqcouncil.onchain import render_markdown_section
+
+    if not KEY_HOLDERS.exists():
+        return ""
+    return render_markdown_section(json.loads(KEY_HOLDERS.read_text(encoding="utf-8")), symbol)
+
+
 def _explorer_scan(rel: Path, include):
     """Scan an explorer-verified copy under explorer-sources/, after checking its recorded hashes."""
     import hashlib
@@ -307,7 +321,9 @@ class Runner:
         tokens = self.out / "tokens"
         tokens.mkdir(parents=True, exist_ok=True)
         (tokens / f"{coin['symbol']}.md").write_text(
-            contract_agent.render(coin["symbol"], coin["name"], merged, includes or None), encoding="utf-8"
+            contract_agent.render(coin["symbol"], coin["name"], merged, includes or None)
+            + _key_holders_section(coin["symbol"]),
+            encoding="utf-8",
         )
         a = contract_agent.assess(merged)
         return {

@@ -57,3 +57,17 @@
 | lever | Wipe frozen balances / issuer reissue | `contracts/PaxosTokenV2.sol`: 289 |
 
 **Not found:** Single owner / admin role; Ward-based auth (Maker rely/deny); Governance delegation or votes by signature; Issuer-specific signed transfers
+
+## Who holds the keys (on-chain)
+
+Read from Ethereum at block 26,558,280 (2026-12-04), token `0xe343167631d89B6Ffc58B88d6b7fB0228795491D`.
+
+Note: role registry not listed: members are listed from event logs, and no log source (ETHERSCAN_API_KEY) was set for this snapshot.
+
+| Role | Holder | What controls it |
+|---|---|---|
+| owner | `0x9036566eaa5f83e0b9e1161c6c602b0adf997654` | timelock (delay 1 d) |
+| defaultAdmin | `0x9036566eaa5f83e0b9e1161c6c602b0adf997654` | timelock (delay 1 d) |
+
+A single key (EOA) or a multisig of single keys is secp256k1: once its public key is on-chain, a quantum attacker could act in that role. An EOA may be held in an HSM or by MPC custody, but on-chain it is still one secp256k1 key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it.
+

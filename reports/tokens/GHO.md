@@ -23,3 +23,12 @@
 | lever | Upgradeable implementation (logic can change) | `src/contracts/gho/UpgradeableGhoToken.sol`: 6, 14 |
 
 **Not found:** Single owner / admin role; Ward-based auth (Maker rely/deny); Minting authority (master minter, minters, supply controller); Asset-protection roles (pauser, blacklister, rescuer); Proxy upgrade authority; EIP-3009 transfer/receive with authorization; Governance delegation or votes by signature; Issuer-specific signed transfers; ERC-1271 smart-contract signatures accepted; Pausable; Freeze / blacklist accounts; Wipe frozen balances / issuer reissue
+
+## Who holds the keys (on-chain)
+
+Read from Ethereum at block 26,558,280 (2026-12-04), token `0x40D16FC0246aD3160Ccc09B8D0D3A2cD28aE6C2f`.
+
+Note: role registry not listed: members are listed from event logs, and no log source (ETHERSCAN_API_KEY) was set for this snapshot.
+
+No role getter or proxy-admin slot returned an address (roles may be held through a role registry this reader does not enumerate).
+

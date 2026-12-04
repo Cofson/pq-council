@@ -31,3 +31,24 @@ jobs:
       - run: test -s /tmp/reports/chains/bitcoin-core.md
       - run: pqcouncil site registry/coingecko-top100.yaml --reports /tmp/reports --out /tmp/site
       - run: test -s /tmp/site/asset-btc.html
+
+  keyholders:
+    # Reads issuer admin-key holders from Ethereum through a public RPC and prints them,
+    # so a PR shows the current on-chain state. Read-only; a flaky RPC does not fail CI.
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: pqcouncil keyholders --out /tmp/key-holders.json
+        env:
+          # Optional: lets role registries be listed from event logs. Without it only getters are used.
+          ETHERSCAN_API_KEY: ${{ secrets.ETHERSCAN_API_KEY }}
+      - run: cat /tmp/key-holders.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: key-holders
+          path: /tmp/key-holders.json

@@ -21,3 +21,14 @@
 | lever | Wipe frozen balances / issuer reissue | `TetherToken.sol`: 287 |
 
 **Not found:** Role-based access control; Ward-based auth (Maker rely/deny); Minting authority (master minter, minters, supply controller); Asset-protection roles (pauser, blacklister, rescuer); Proxy upgrade authority; EIP-2612 permit (approval by signature); EIP-3009 transfer/receive with authorization; Governance delegation or votes by signature; Issuer-specific signed transfers; Raw ecrecover / ECDSA.recover; ERC-1271 smart-contract signatures accepted
+
+## Who holds the keys (on-chain)
+
+Read from Ethereum at block 26,558,280 (2026-12-04), token `0xdAC17F958D2ee523a2206206994597C13D831ec7`.
+
+| Role | Holder | What controls it |
+|---|---|---|
+| owner | `0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828` | multisig wallet, 3 of 6 (6 owners are single keys) |
+
+A single key (EOA) or a multisig of single keys is secp256k1: once its public key is on-chain, a quantum attacker could act in that role. An EOA may be held in an HSM or by MPC custody, but on-chain it is still one secp256k1 key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it.
+

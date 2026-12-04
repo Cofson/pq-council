@@ -18,3 +18,12 @@
 | signature | EIP-2612 permit (approval by signature) | `src/dai.sol`: 61, 124, 131 |
 
 **Not found:** Single owner / admin role; Role-based access control; Minting authority (master minter, minters, supply controller); Asset-protection roles (pauser, blacklister, rescuer); Proxy upgrade authority; EIP-3009 transfer/receive with authorization; Governance delegation or votes by signature; Issuer-specific signed transfers; ERC-1271 smart-contract signatures accepted; Upgradeable implementation (logic can change); Pausable; Freeze / blacklist accounts; Wipe frozen balances / issuer reissue
+
+## Who holds the keys (on-chain)
+
+Read from Ethereum at block 26,558,280 (2026-12-04), token `0x6B175474E89094C44Da98b954EedeAC495271d0F`.
+
+Note: role registry not listed: members are listed from event logs, and no log source (ETHERSCAN_API_KEY) was set for this snapshot.
+
+No role getter or proxy-admin slot returned an address (roles may be held through a role registry this reader does not enumerate).
+

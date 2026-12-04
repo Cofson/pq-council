@@ -92,3 +92,18 @@
 | lever | Upgradeable implementation (logic can change) | `contracts/v2/upgrader/V2_2Upgrader.sol`: 118 |
 
 **Not found:** Role-based access control; Ward-based auth (Maker rely/deny); Governance delegation or votes by signature; Issuer-specific signed transfers; Wipe frozen balances / issuer reissue
+
+## Who holds the keys (on-chain)
+
+Read from Ethereum at block 26,558,280 (2026-12-04), token `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48`.
+
+| Role | Holder | What controls it |
+|---|---|---|
+| owner | `0xfcb19e6a322b27c06842a71e8c725399f049ae3a` | single key (EOA, key revealed on-chain) |
+| masterMinter | `0xe982615d461dd5cd06575bbea87624fda4e3de17` | contract; its owner is single key (EOA, key revealed on-chain) |
+| pauser | `0x4914f61d25e5c567143774b76edbf4d5109a8566` | single key (EOA, no transaction sent yet) |
+| blacklister | `0x0a06be16275b95a7d2567fbdae118b36c7da78f9` | single key (EOA, key revealed on-chain) |
+| proxy admin (ZeppelinOS) | `0x807a96288a1a408dbc13de2b1d087d10356395d2` | single key (EOA, key revealed on-chain) |
+
+A single key (EOA) or a multisig of single keys is secp256k1: once its public key is on-chain, a quantum attacker could act in that role. An EOA may be held in an HSM or by MPC custody, but on-chain it is still one secp256k1 key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it.
+
