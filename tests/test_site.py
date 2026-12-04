@@ -86,18 +86,31 @@ def test_uncovered_and_hosted_pages_carry_the_disclosure_checklist(tmp_path, mon
     assert "Hash-based multi-signatures" in (out / "playbook.html").read_text()
 
 
-def test_plain_words_on_asset_pages(tmp_path):
-    import re
 
-    from pqcouncil.site.build import plain_chain, plain_token  # noqa: F401  (imported to catch errors early)
+def test_plain_words():
+    from types import SimpleNamespace as NS
 
-    out = tmp_path / "site"
-    from click.testing import CliRunner
+    from pqcouncil.exposure import load_exposure
+    from pqcouncil.playbook import load_playbook
+    from pqcouncil.site.build import Asset, HostInfo, plain_chain, plain_token
 
-    from pqcouncil.cli import main
-    r = CliRunner().invoke(main, ["site", "registry/coingecko-top100.yaml", "--out", str(out)])
-    assert r.exit_code == 0, r.output
-    btc = (out / "asset-btc.html").read_text()
-    sol = (out / "asset-sol.html").read_text()
-    assert "In plain words" in btc and "Using each address" in btc
-    assert re.search(r"On Solana, an address is its public key", sol)
+    ctx = {"exposure": load_exposure(), "playbook": load_playbook(), "key_holders": []}
+
+    def chain(sym, name, chain_id, model, pid):
+        return Asset(rank=1, symbol=sym, name=name, kind="chain", coverage="direct", stage="none", score=50,
+                     headline="", plan="", profiles=[NS(id=pid, chain=chain_id, model=model)])
+
+    btc = " ".join(plain_chain(chain("BTC", "Bitcoin", "bitcoin", "utxo", "bitcoin-core"), ctx))
+    assert "Using each address once" in btc and "6.04M BTC" in btc
+    sol = " ".join(plain_chain(chain("SOL", "Solana", "solana", "account", "agave"), ctx))
+    assert "On Solana, an address is its public key" in sol
+    near = " ".join(plain_chain(chain("NEAR", "NEAR Protocol", "near", "account", "nearcore"), ctx))
+    assert "already works on NEAR Protocol's mainnet" in near
+
+    snap = {"chain": "ethereum", "block": 1, "read_at": "2026-12-04", "tokens": {"USDX": {"error": "", "roles": {
+        "owner": {"address": "0x1", "kind": "eoa", "revealed": True}}}}}
+    tok = Asset(rank=2, symbol="USDX", name="USDX", kind="token", coverage="hosted", stage="none", score=None,
+                headline="", plan="", host_infos=[HostInfo(key="ethereum", name="Ethereum", stage="none", score=50, plan="",
+                                                           page="asset-eth.html")])
+    text = " ".join(plain_token(tok, dict(ctx, key_holders=[snap])))
+    assert "as exposed as that account" in text and "on Ethereum some of the issuer's powers sit with single keys" in text
