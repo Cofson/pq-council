@@ -15,7 +15,7 @@ PQ Council scans the source code of blockchain clients and produces, for each ch
 
 It runs across the **CoinGecko top 100** from a reviewed registry and publishes a leaderboard, plus a **dashboard for business readers**: a plain-language briefing per asset and a portfolio exposure report that exports to PDF.
 
-> **Status: v0.15, early.** 37 top-100 chains are scanned directly (Ethereum with four clients, Solana with two; plus the OP Stack as host for Base, OP Mainnet and World Chain tokens), from 58 repositories, plus host chains for exchange tokens (X Layer, Whitechain, Morph, KCC). 95 of the 99 tracked assets are covered: 37 directly and 58 through their host chains, 18 of which also have an issuer contract review. Every chain report links prior art from the [migration playbook](docs/playbook.md), and Bitcoin, Ethereum and Solana show published estimates of the value behind already-revealed keys. See the [roadmap](#roadmap).
+> **Status: v0.16, early.** 37 top-100 chains are scanned directly (Ethereum with four clients, Solana with two; plus the OP Stack as host for Base, OP Mainnet and World Chain tokens), from 58 repositories, plus host chains for exchange tokens (X Layer, Whitechain, Morph, KCC). 95 of the 99 tracked assets are covered: 37 directly and 58 through their host chains, 18 of which also have an issuer contract review. Every chain report links prior art from the [migration playbook](docs/playbook.md), and Bitcoin, Ethereum and Solana show published estimates of the value behind already-revealed keys. See the [roadmap](#roadmap).
 
 ---
 
@@ -299,7 +299,8 @@ Coverage milestones are listed in [`docs/top100-plan.md`](docs/top100-plan.md):
 | M12 | Role registries (all 18 tokens listed since the key was added): AccessControlEnumerable members read directly; AccessControl members, Maker-style wards and timelock proposers from event logs through Etherscan when `ETHERSCAN_API_KEY` is set (public RPC nodes cap log ranges); RPC fallback across public endpoints | ✅ |
 | M13 | Key holders on Solana (mint, freeze and Token-2022 extension authorities; Ed25519 keys told apart from program-derived addresses) and TRON (TRC-20 role getters, multisig contracts, account permissions); one snapshot per chain | ✅ |
 | M14 | Key holders on BNB Chain (USD1, Binance-Peg USDT and USDC); INJ confirmed closed (its public repository holds only a notice that the source is private from 2026-09-09) | ✅ |
-| M15 | Plain-language layer: a long explainer on post-quantum resistance and simple per-asset answers for holders; GateChain and Gate Layer through the disclosure checklist; exposure for XRP once a primary measurement is published | next |
+| M15 | "In plain words" on every asset page: how a holder's coins are exposed (address reuse, first transaction, address is the key), the published exposure estimate, whether a post-quantum option already works on mainnet, and for tokens who holds the issuer's keys (Binance-Peg tokens attributed to Binance) | ✅ |
+| M16 | Long-form explainer on the site; GateChain and Gate Layer through the disclosure checklist; exposure for XRP once a primary measurement is published | next |
 
 Agents beyond the inventory:
 
