@@ -74,6 +74,7 @@ class Holder:
     owners: list["Holder"] = field(default_factory=list)
     delay_seconds: int | None = None
     controller: "Holder | None" = None  # another contract's owner(), followed once
+    label: str = ""  # "Safe multisig" or "multisig wallet" for kind == "safe"
 
     def summary(self) -> str:
         if self.kind == "eoa":
@@ -82,7 +83,8 @@ class Holder:
             return "single key (EOA with EIP-7702 delegation)"
         if self.kind == "safe":
             eoas = sum(1 for o in self.owners if o.kind in ("eoa", "eip7702"))
-            return f"Safe multisig, {self.threshold} of {len(self.owners)} ({eoas} owners are single keys)"
+            return (f"{self.label or 'Safe multisig'}, {self.threshold} of {len(self.owners)} "
+                    f"({eoas} owners are single keys)")
         if self.kind == "timelock":
             d = self.delay_seconds or 0
             s = f"{d // 86400} d" if d >= 86400 else f"{d // 3600} h" if d >= 3600 else f"{d} s"
@@ -138,16 +140,25 @@ def classify(rpc: Rpc, addr: str, block: str, depth: int = 0) -> Holder:
     if code.lower().startswith("0xef0100"):
         return Holder(addr, "eip7702", revealed=True)
     thr = _call(rpc, addr, selector("getThreshold()"), block)
+    multisig = "Safe multisig"
+    if not _is_word(thr):  # Gnosis MultiSigWallet (pre-Safe), e.g. Tether's owner
+        thr, multisig = _call(rpc, addr, selector("required()"), block), "multisig wallet"
     own = _call(rpc, addr, selector("getOwners()"), block)
     if _is_word(thr) and own and len(own) >= 130 and int(own[2:66], 16) == 32:
         raw = own[2:]
         n = int(raw[64:128], 16)
         owners = ["0x" + raw[128 + 64 * i + 24:128 + 64 * (i + 1)] for i in range(min(n, 50))]
         sub = [classify(rpc, o, block, depth + 1) if depth < 2 else Holder(o, "unknown") for o in owners]
-        return Holder(addr, "safe", threshold=int(thr, 16), owners=sub)
+        h = Holder(addr, "safe", threshold=int(thr, 16), owners=sub)
+        h.label = multisig
+        return h
     delay = _call(rpc, addr, selector("getMinDelay()"), block) or _call(rpc, addr, selector("delay()"), block)
     if _is_word(delay):
-        return Holder(addr, "timelock", delay_seconds=int(delay, 16))
+        h = Holder(addr, "timelock", delay_seconds=int(delay, 16))
+        o = _addr_from_word(_call(rpc, addr, selector("owner()"), block) or "") if depth < 2 else None
+        if o and o.lower() != addr.lower():
+            h.controller = classify(rpc, o, block, depth + 1)
+        return h
     h = Holder(addr, "contract")
     if depth < 2:
         o = _addr_from_word(_call(rpc, addr, selector("owner()"), block) or "")
@@ -198,7 +209,7 @@ def snapshot(rpc_url: str, targets: list[dict] | None = None) -> dict:
 def _holder_from_dict(d: dict) -> Holder:
     return Holder(d["address"], d["kind"], d.get("revealed"), d.get("threshold"),
                   [_holder_from_dict(o) for o in d.get("owners") or []], d.get("delay_seconds"),
-                  _holder_from_dict(d["controller"]) if d.get("controller") else None)
+                  _holder_from_dict(d["controller"]) if d.get("controller") else None, d.get("label", ""))
 
 
 def render_markdown_section(snap: dict | None, symbol: str) -> str:
