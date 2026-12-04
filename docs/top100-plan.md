@@ -43,6 +43,7 @@ Hosts are filled in for 30 of the 42 tokens so far, and all 30 live on just five
 
 ### Status after M14 (v0.15)
 - Done: BNB Chain key holders. USD1 has the same setup as on Ethereum (owner and proxy admin under 3-of-6 and 3-of-5 Safes). Binance-Peg USDT's owner and Binance-Peg USDC's proxy admin are single keys (Binance-Peg tokens are issued by Binance; who holds those keys is not shown on-chain).
+- Playbook: entries built on ML-DSA (NEAR, Cosmos, Canton, Cardano) now note Anthropic's module-lattice algorithm of 2026-11-30 and the review group's assessment (no practical threat to the standard parameters; lower long-term confidence in structured lattices). Pearl's XMSS uses SHAKE256, so the 2026 SHA-256 attack on LMS/XMSS (ePrint 2026/2635) does not apply to it.
 - INJ stays closed: `InjectiveFoundation/injective-core` now holds only a notice that the source is private from 2026-09-09.
 
 ### Status after M13 (v0.14)
