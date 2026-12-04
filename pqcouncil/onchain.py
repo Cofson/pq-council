@@ -36,10 +36,11 @@ ADMIN_SLOTS = {
     "proxy admin (ZeppelinOS)": "0x" + keccak256(b"org.zeppelinos.proxy.admin").hex(),
 }
 ZERO = "0x" + "0" * 40
-NOTE = ("A single key (EOA) or a multisig of single keys is secp256k1: once its public key is on-chain, a quantum "
-        "attacker could act in that role. An EOA may be held in an HSM or by MPC custody, but on-chain it is still "
-        "one secp256k1 key. A timelock gives holders time to react; it does not remove the exposure of whoever "
-        "controls it.")
+NOTE = ("A single key, or a multisig of single keys, is broken by a quantum attacker once its public key is known: "
+        "secp256k1 on Ethereum and TRON after the key signs, Ed25519 on Solana from the start because the address is "
+        "the public key. A key may sit in an HSM or with MPC custody, but on-chain it is still one key. A timelock "
+        "gives holders time to react; it does not remove the exposure of whoever controls it. A program-derived "
+        "address has no key of its own; its exposure is that of whoever controls the program.")
 
 
 class RpcError(RuntimeError):
@@ -91,13 +92,19 @@ class Holder:
 
     def summary(self) -> str:
         if self.kind == "eoa":
+            if self.revealed is None:
+                return "single key (account)"
             return "single key (EOA, " + ("key revealed on-chain" if self.revealed else "no transaction sent yet") + ")"
+        if self.kind == "solana-key":
+            return "single key (Ed25519; on Solana the address is the public key)"
+        if self.kind == "pda":
+            return "program-derived address, no private key; controlled by " + (self.label or "a program")
         if self.kind == "anyone":
             return "anyone (address zero)"
         if self.kind == "eip7702":
             return "single key (EOA with EIP-7702 delegation)"
         if self.kind == "safe":
-            eoas = sum(1 for o in self.owners if o.kind in ("eoa", "eip7702"))
+            eoas = sum(1 for o in self.owners if o.kind in ("eoa", "eip7702", "solana-key"))
             return (f"{self.label or 'Safe multisig'}, {self.threshold} of {len(self.owners)} "
                     f"({eoas} owners are single keys)")
         if self.kind == "timelock":
@@ -360,8 +367,11 @@ def render_markdown_section(snap: dict | None, symbol: str) -> str:
     if not snap or symbol not in snap.get("tokens", {}):
         return ""
     t = snap["tokens"][symbol]
-    lines = ["", "## Who holds the keys (on-chain)", "",
-             f"Read from Ethereum at block {snap['block']:,} ({snap['read_at']}), token `{t['token']}`.", ""]
+    chain = snap.get("chain", "ethereum")
+    where = f"slot {snap['slot']:,}" if "slot" in snap else f"block {snap['block']:,}"
+    name = {"ethereum": "Ethereum", "solana": "Solana", "tron": "TRON"}.get(chain, chain)
+    lines = ["", f"## Who holds the keys on {name}", "",
+             f"Read from {name} at {where} ({snap['read_at']}), {'mint' if chain == 'solana' else 'token'} `{t['token']}`.", ""]
     if t.get("error"):
         return "\n".join(lines + [f"Not read: {t['error']}.", ""]) + "\n"
     if t.get("note"):

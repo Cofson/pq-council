@@ -1,0 +1,5 @@
+# TRC-20 tokens on TRON whose admin roles are read from chain state
+# (`pqcouncil keyholders --chain tron`). symbol() must match, as on Ethereum.
+
+tokens:
+  - {symbol: USDT, address: TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t}

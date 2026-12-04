@@ -22,8 +22,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -e .
-      # Refresh the on-chain key-holder snapshot; keep the committed one if the RPC fails.
-      - run: pqcouncil keyholders || git checkout -- data/key-holders.json
+      # Refresh the on-chain key-holder snapshots; a chain whose RPC fails keeps its committed snapshot.
+      - run: pqcouncil keyholders
         env:
           ETHERSCAN_API_KEY: ${{ secrets.ETHERSCAN_API_KEY }}
       - run: pqcouncil batch registry/coingecko-top100.yaml --workdir /tmp/pqc --out reports --jobs 4
