@@ -22,6 +22,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -e .
+      # Refresh the on-chain key-holder snapshot; keep the committed one if the RPC fails.
+      - run: pqcouncil keyholders || git checkout -- data/key-holders.json
       - run: pqcouncil batch registry/coingecko-top100.yaml --workdir /tmp/pqc --out reports --jobs 4
       - run: pqcouncil site registry/coingecko-top100.yaml --reports reports --out site
       - uses: actions/upload-artifact@v4

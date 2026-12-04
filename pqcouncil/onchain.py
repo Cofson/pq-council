@@ -1,0 +1,215 @@
+"""Who holds an issuer's admin keys, read from chain state over JSON-RPC.
+
+For each token in rules/key_holders.yaml this asks the token contract a fixed set
+of common role getters (owner(), masterMinter(), ...) and reads the proxy-admin
+storage slots. Every address found is classified: an externally owned account
+(one secp256k1 key; "revealed" once it has sent a transaction), an EIP-7702
+delegated account (still one secp256k1 key), a Safe multisig (its threshold and
+owners, each classified the same way), a timelock (its delay), or another
+contract (followed through its own owner() once).
+
+The result is a JSON snapshot with the block number it was read at. It records
+facts about keys; it does not judge the people or companies behind them.
+"""
+
+from __future__ import annotations
+
+import json
+import time
+import urllib.request
+from dataclasses import asdict, dataclass, field
+from importlib import resources
+from pathlib import Path
+
+import yaml
+
+from pqcouncil.keccak import keccak256, selector
+
+# Role getters tried on every token. A getter that reverts or returns zero is skipped.
+ROLE_GETTERS = [
+    "owner()", "admin()", "defaultAdmin()", "masterMinter()", "minter()", "pauser()", "blacklister()",
+    "rescuer()", "supplyController()", "assetProtectionRole()", "governance()", "guardian()",
+]
+# Proxy admin storage slots: EIP-1967 and the older ZeppelinOS AdminUpgradeabilityProxy.
+ADMIN_SLOTS = {
+    "proxy admin (EIP-1967)": hex(int.from_bytes(keccak256(b"eip1967.proxy.admin"), "big") - 1),
+    "proxy admin (ZeppelinOS)": "0x" + keccak256(b"org.zeppelinos.proxy.admin").hex(),
+}
+ZERO = "0x" + "0" * 40
+
+
+class RpcError(RuntimeError):
+    pass
+
+
+class Rpc:
+    def __init__(self, url: str, timeout: float = 20.0):
+        self.url, self.timeout, self._id = url, timeout, 0
+
+    def call(self, method: str, params: list):
+        self._id += 1
+        body = json.dumps({"jsonrpc": "2.0", "id": self._id, "method": method, "params": params}).encode()
+        req = urllib.request.Request(self.url, data=body, headers={"content-type": "application/json",
+                                                                    "user-agent": "pq-council"})
+        for attempt in range(3):
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout) as r:
+                    out = json.loads(r.read())
+                break
+            except OSError:
+                if attempt == 2:
+                    raise
+                time.sleep(1 + attempt)
+        if "error" in out:
+            raise RpcError(str(out["error"]))
+        return out["result"]
+
+
+@dataclass
+class Holder:
+    address: str
+    kind: str  # eoa | eip7702 | safe | timelock | contract
+    revealed: bool | None = None  # EOAs: has the key signed a transaction (nonce > 0)?
+    threshold: int | None = None
+    owners: list["Holder"] = field(default_factory=list)
+    delay_seconds: int | None = None
+    controller: "Holder | None" = None  # another contract's owner(), followed once
+
+    def summary(self) -> str:
+        if self.kind == "eoa":
+            return "single key (EOA, " + ("key revealed on-chain" if self.revealed else "no transaction sent yet") + ")"
+        if self.kind == "eip7702":
+            return "single key (EOA with EIP-7702 delegation)"
+        if self.kind == "safe":
+            eoas = sum(1 for o in self.owners if o.kind in ("eoa", "eip7702"))
+            return f"Safe multisig, {self.threshold} of {len(self.owners)} ({eoas} owners are single keys)"
+        if self.kind == "timelock":
+            d = self.delay_seconds or 0
+            s = f"{d // 86400} d" if d >= 86400 else f"{d // 3600} h" if d >= 3600 else f"{d} s"
+            inner = f"; controlled by {self.controller.summary()}" if self.controller else ""
+            return f"timelock (delay {s}){inner}"
+        inner = f"; its owner is {self.controller.summary()}" if self.controller else ""
+        return f"contract{inner}"
+
+
+@dataclass
+class TokenKeys:
+    symbol: str
+    chain: str
+    token: str
+    roles: dict[str, Holder] = field(default_factory=dict)
+    error: str = ""
+
+
+def _addr_from_word(word: str) -> str | None:
+    if not word or word == "0x" or len(word) < 66:
+        return None
+    w = word[2:]
+    if int(w[:24] or "0", 16) != 0:  # not an address-shaped return value
+        return None
+    a = "0x" + w[24:64]
+    return None if a == ZERO else a
+
+
+def _call(rpc: Rpc, to: str, data: str, block: str) -> str | None:
+    try:
+        return rpc.call("eth_call", [{"to": to, "data": data}, block])
+    except RpcError:
+        return None
+
+
+def _decode_string(word: str) -> str:
+    raw = bytes.fromhex(word[2:])
+    if len(raw) >= 96 and int.from_bytes(raw[:32], "big") == 32:
+        n = int.from_bytes(raw[32:64], "big")
+        return raw[64:64 + n].decode("utf-8", "replace")
+    return raw.rstrip(b"\0").decode("utf-8", "replace")  # bytes32 symbols (e.g. old tokens)
+
+
+def classify(rpc: Rpc, addr: str, block: str, depth: int = 0) -> Holder:
+    code = rpc.call("eth_getCode", [addr, block])
+    if code in ("0x", "0x0", None):
+        nonce = int(rpc.call("eth_getTransactionCount", [addr, block]), 16)
+        return Holder(addr, "eoa", revealed=nonce > 0)
+    if code.lower().startswith("0xef0100"):
+        return Holder(addr, "eip7702", revealed=True)
+    thr = _call(rpc, addr, selector("getThreshold()"), block)
+    own = _call(rpc, addr, selector("getOwners()"), block)
+    if thr and own and len(own) >= 130:
+        raw = own[2:]
+        n = int(raw[64:128], 16)
+        owners = ["0x" + raw[128 + 64 * i + 24:128 + 64 * (i + 1)] for i in range(min(n, 50))]
+        sub = [classify(rpc, o, block, depth + 1) if depth < 2 else Holder(o, "unknown") for o in owners]
+        return Holder(addr, "safe", threshold=int(thr, 16), owners=sub)
+    delay = _call(rpc, addr, selector("getMinDelay()"), block) or _call(rpc, addr, selector("delay()"), block)
+    if delay and len(delay) >= 66:
+        return Holder(addr, "timelock", delay_seconds=int(delay, 16))
+    h = Holder(addr, "contract")
+    if depth < 2:
+        o = _addr_from_word(_call(rpc, addr, selector("owner()"), block) or "")
+        if o and o.lower() != addr.lower():
+            h.controller = classify(rpc, o, block, depth + 1)
+    return h
+
+
+def load_targets(path: Path | None = None) -> list[dict]:
+    text = (path.read_text(encoding="utf-8") if path else
+            resources.files("pqcouncil.rules").joinpath("key_holders.yaml").read_text(encoding="utf-8"))
+    return (yaml.safe_load(text) or {}).get("tokens", [])
+
+
+def read_token(rpc: Rpc, t: dict, block: str) -> TokenKeys:
+    tk = TokenKeys(t["symbol"], t.get("chain", "ethereum"), t["address"])
+    sym = _call(rpc, t["address"], selector("symbol()"), block)
+    got = _decode_string(sym) if sym and sym != "0x" else ""
+    if got != t.get("expect_symbol", t["symbol"]):
+        tk.error = f"symbol() returned {got!r}, expected {t.get('expect_symbol', t['symbol'])!r}; address not trusted"
+        return tk
+    seen: dict[str, Holder] = {}
+    for g in t.get("getters", ROLE_GETTERS):
+        a = _addr_from_word(_call(rpc, t["address"], selector(g), block) or "")
+        if a:
+            tk.roles[g.removesuffix("()")] = seen.setdefault(a.lower(), classify(rpc, a, block))
+    for name, slot in ADMIN_SLOTS.items():
+        a = _addr_from_word(rpc.call("eth_getStorageAt", [t["address"], slot, block]))
+        if a:
+            tk.roles[name] = seen.setdefault(a.lower(), classify(rpc, a, block))
+    return tk
+
+
+def snapshot(rpc_url: str, targets: list[dict] | None = None) -> dict:
+    rpc = Rpc(rpc_url)
+    block = rpc.call("eth_blockNumber", [])
+    out = {"chain": "ethereum", "block": int(block, 16), "read_at": time.strftime("%Y-%m-%d", time.gmtime()),
+           "tokens": {}}
+    for t in targets if targets is not None else load_targets():
+        tk = read_token(rpc, t, block)
+        out["tokens"][tk.symbol] = asdict(tk)
+    return out
+
+
+def _holder_from_dict(d: dict) -> Holder:
+    return Holder(d["address"], d["kind"], d.get("revealed"), d.get("threshold"),
+                  [_holder_from_dict(o) for o in d.get("owners") or []], d.get("delay_seconds"),
+                  _holder_from_dict(d["controller"]) if d.get("controller") else None)
+
+
+def render_markdown_section(snap: dict | None, symbol: str) -> str:
+    """'Who holds the keys' section for a token report; empty when there is no snapshot for it."""
+    if not snap or symbol not in snap.get("tokens", {}):
+        return ""
+    t = snap["tokens"][symbol]
+    lines = ["", "## Who holds the keys (on-chain)", "",
+             f"Read from Ethereum at block {snap['block']:,} ({snap['read_at']}), token `{t['token']}`.", ""]
+    if t.get("error"):
+        return "\n".join(lines + [f"Not read: {t['error']}.", ""]) + "\n"
+    if not t["roles"]:
+        return "\n".join(lines + ["No role getter or proxy-admin slot returned an address "
+                                  "(roles may be held through a role registry this reader does not enumerate).", ""]) + "\n"
+    lines += ["| Role | Holder | What controls it |", "|---|---|---|"]
+    for role, h in t["roles"].items():
+        lines.append(f"| {role} | `{h['address']}` | {_holder_from_dict(h).summary()} |")
+    lines += ["", "A single key or a multisig of single keys is secp256k1: once its public key is on-chain, a "
+              "quantum attacker could act in that role. A timelock gives holders time to react; it does not "
+              "remove the exposure of whoever controls it.", ""]
+    return "\n".join(lines) + "\n"
