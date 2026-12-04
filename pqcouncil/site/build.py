@@ -237,13 +237,17 @@ def page(title: str, current: str, body: str, ctx: dict, *, scripts: str = "") -
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{_e(title)} · PQ Council</title>
 <meta name="description" content="Post-quantum migration readiness of the CoinGecko top 100, in plain language.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#060B16">
 <link rel="stylesheet" href="style.css">
+<script>try{{if(localStorage.getItem("pq-theme")==="light")document.documentElement.dataset.theme="light"}}catch(e){{}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html">{LOGO}<span>PQ Council</span></a>
-<nav aria-label="Main">{links}</nav>
+<div class="right"><nav aria-label="Main">{links}</nav>
+<button type="button" class="theme-toggle no-print" id="theme-toggle" aria-pressed="false">Light mode</button></div>
 </div></header>
 <main id="main" class="wrap">
 {body}
@@ -253,6 +257,10 @@ def page(title: str, current: str, body: str, ctx: dict, *, scripts: str = "") -
 <a href="{_e(ctx["repo_url"])}">{_e(ctx["repo_url"].removeprefix("https://"))}</a> (Apache-2.0).</p>
 <p>{_e(DISCLAIMER)}</p>
 </div></footer>
+<script>(function(){{var b=document.getElementById("theme-toggle"),r=document.documentElement;
+function sync(){{var l=r.dataset.theme==="light";b.textContent=l?"Dark mode":"Light mode";b.setAttribute("aria-pressed",String(l));}}
+b.addEventListener("click",function(){{var l=r.dataset.theme!=="light";if(l)r.dataset.theme="light";else delete r.dataset.theme;
+try{{localStorage.setItem("pq-theme",l?"light":"dark")}}catch(e){{}}sync();}});sync();}})();</script>
 {scripts}
 </body>
 </html>
