@@ -60,14 +60,22 @@
 
 ## Who holds the keys (on-chain)
 
-Read from Ethereum at block 26,558,280 (2026-12-04), token `0xe343167631d89B6Ffc58B88d6b7fB0228795491D`.
-
-Note: role registry not listed: members are listed from event logs, and no log source (ETHERSCAN_API_KEY) was set for this snapshot.
+Read from Ethereum at block 26,558,862 (2026-12-04), token `0xe343167631d89B6Ffc58B88d6b7fB0228795491D`.
 
 | Role | Holder | What controls it |
 |---|---|---|
-| owner | `0x9036566eaa5f83e0b9e1161c6c602b0adf997654` | timelock (delay 1 d) |
-| defaultAdmin | `0x9036566eaa5f83e0b9e1161c6c602b0adf997654` | timelock (delay 1 d) |
+| owner | `0x9036566eaa5f83e0b9e1161c6c602b0adf997654` | timelock (delay 1 d); proposers: single key (EOA, key revealed on-chain) |
+| defaultAdmin | `0x9036566eaa5f83e0b9e1161c6c602b0adf997654` | timelock (delay 1 d); proposers: single key (EOA, key revealed on-chain) |
+| PAUSE_ROLE | `0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b` | single key (EOA, key revealed on-chain) |
+| ASSET_PROTECTION_ROLE | `0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b` | single key (EOA, key revealed on-chain) |
+| DEFAULT_ADMIN_ROLE | `0x9036566eaa5f83e0b9e1161c6c602b0adf997654` | timelock (delay 1 d); proposers: single key (EOA, key revealed on-chain) |
+| role 0xf8708381… | `0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b` | single key (EOA, key revealed on-chain) |
+| role 0x14682d18… (1/2) | `0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b` | single key (EOA, key revealed on-chain) |
+| role 0x14682d18… (2/2) | `0x4e4336d068df68000d6d6ab326feef9ad4faeef8` | single key (EOA, key revealed on-chain) |
+| role 0x2a0ee64a… | `0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b` | single key (EOA, key revealed on-chain) |
+| role 0xf5c39a02… | `0x55f78e37adb9d1f6931c1da7314b374558ae9684` | single key (EOA, key revealed on-chain) |
+| role 0x36dc7495… | `0x5fd949b0fd3a994a6d7e364c82e43be23de22e38` | single key (EOA, key revealed on-chain) |
+| role 0xb552f1be… | `0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b` | single key (EOA, key revealed on-chain) |
 
 A single key (EOA) or a multisig of single keys is secp256k1: once its public key is on-chain, a quantum attacker could act in that role. An EOA may be held in an HSM or by MPC custody, but on-chain it is still one secp256k1 key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it.
 

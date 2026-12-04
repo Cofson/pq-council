@@ -196,7 +196,10 @@ ROLE_NAMES = ["MINTER_ROLE", "BURNER_ROLE", "PAUSER_ROLE", "UPGRADER_ROLE", "FRE
               "MINT_ROLE", "BURN_ROLE", "PAUSE_ROLE", "FREEZE_ROLE", "BLACKLISTER_ROLE", "ALLOWLIST_ROLE",
               "CONFIGURER_ROLE", "FACILITATOR_MANAGER_ROLE", "BUCKET_MANAGER_ROLE", "PROPOSER_ROLE",
               "EXECUTOR_ROLE", "CANCELLER_ROLE", "TIMELOCK_ADMIN_ROLE", "LIST_CONFIGURER_ROLE", "ADMIN_ROLE",
-              "OPERATOR_ROLE", "MANAGER_ROLE", "SANCTIONS_ROLE", "GUARDIAN_ROLE", "RESCUER_ROLE"]
+              "OPERATOR_ROLE", "MANAGER_ROLE", "SANCTIONS_ROLE", "GUARDIAN_ROLE", "RESCUER_ROLE",
+              "ASSET_PROTECTION_ROLE",
+              # Ripple's RLUSD names its roles without the _ROLE suffix.
+              "MINTER", "BURNER", "PAUSER", "UPGRADER", "CLAWBACKER"]
 _ROLE_BY_ID = {"0x" + "00" * 32: "DEFAULT_ADMIN_ROLE"} | {"0x" + keccak256(n.encode()).hex(): n for n in ROLE_NAMES}
 ROLE_GRANTED = "0x" + keccak256(b"RoleGranted(bytes32,address,address)").hex()
 RELY = "0x" + keccak256(b"Rely(address)").hex()
@@ -268,7 +271,7 @@ def role_members(rpc: Rpc, address: str, start: int, block: str) -> dict[str, li
         for a in sorted(accts):
             r = _call(rpc, address, selector("hasRole(bytes32,address)") + role[2:] + "0" * 24 + a[2:], block)
             if _is_word(r) and int(r, 16) == 1:
-                out.setdefault(_ROLE_BY_ID.get(role, role[:10] + "…"), []).append(a)
+                out.setdefault(_ROLE_BY_ID.get(role, "role " + role[:10] + "…"), []).append(a)
     return out
 
 

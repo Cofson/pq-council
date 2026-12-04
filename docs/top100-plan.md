@@ -44,7 +44,7 @@ Hosts are filled in for 30 of the 42 tokens so far, and all 30 live on just five
 ### Status after M12 (v0.13)
 - Done: AccessControlEnumerable members are read directly. USDY now shows its roles: DEFAULT_ADMIN_ROLE and LIST_CONFIGURER_ROLE held by a 4-of-7 Safe, four minters, and two pausers (a 4-of-7 Safe and a 1-of-9 Safe).
 - Done: AccessControl members, Maker-style wards (Rely and DAI's LogNote) and timelock proposers from event logs, confirmed with hasRole()/wards(). Public RPC nodes refuse whole-history eth_getLogs (one allowed 50 blocks), so logs come from Etherscan's API when `ETHERSCAN_API_KEY` is set as a repository secret.
-- Waiting on the key: RLUSD, GHO, DAI, USDS, SKY roles and the proposers of the USDG, PAXG, USDe and ENA timelocks. Reports say so instead of showing nothing.
+- With the key set (snapshot at block 26,558,862): RLUSD's roles are held by contracts (Ripple's own multisig contracts); GHO's by Aave governance contracts; DAI, USDS and SKY wards are contracts, with USDS and SKY behind a 2-day timelock. The USDG and PAXG timelocks have a single-key proposer; the USDe and ENA timelocks a 5-of-10 Safe. Paxos tokens (PYUSD, USDG, PAXG) hold their pause and asset-protection roles in single keys. Some Paxos role ids have no known name and are shown by hash.
 - `--rpc` takes several endpoints and falls back between them.
 
 ### Status after M11 (v0.12)
