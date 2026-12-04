@@ -1,0 +1,42 @@
+# Source code verified on a block explorer, copied into this repository so the
+# issuer review can be reproduced. standard-input.json is the explorer's Solidity
+# standard JSON input byte for byte; the .sol files are unpacked from it.
+# The token address 0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d is a
+# TransparentUpgradeableProxy; this is the implementation it pointed to on the retrieval date.
+chain: ethereum
+address: "0x694Aa534bdef8eD63244eB902E7914e527891F08"
+proxy: "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d"
+contract: StablecoinV2
+compiler: v0.8.24+commit.e11b9ed9
+explorer_url: https://etherscan.io/address/0x694Aa534bdef8eD63244eB902E7914e527891F08#code
+match: exact (Etherscan "Exact Match")
+retrieved: 2026-12-04
+retrieved_by: Filip Dimitrijević, saved from the Etherscan Contract tab via Claude in Chrome
+files:
+  "standard-input.json": 56f70216b9ab936dd327b0f593ba6357bff288c9a67673a18ffdf2861a919b6b
+  "@openzeppelin/contracts-upgradeable/access/Ownable2StepUpgradeable.sol": 5b09a7e7eff282611c720db320b07279eeb8093f3e03df65c011c727d5c3bfaa
+  "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol": 2d9e57d2a4b0775334be2968019c1939377d45b69e8b724fe6bb80af47e28419
+  "@openzeppelin/contracts-upgradeable/interfaces/IERC5267Upgradeable.sol": 6a0d92d0222dd70cdc073029b6fe979e03e65d9c9ea4f2b8ffb774e144d2a51e
+  "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol": a2c4e5c274a586f145d278293ae33198cd8f412ab7e6d26f2394c8949b32b24b
+  "@openzeppelin/contracts-upgradeable/security/PausableUpgradeable.sol": 75f05e967778c82f77388aab6cd9523400e894de0247156935f827b3ad5830a9
+  "@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol": 41b11f70764d014fd808bcaa33aa16dbad5554263c4e7e9ef1f3359ada116a11
+  "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/draft-ERC20PermitUpgradeable.sol": a08be4078da127929eb0d760949376defa730f6af97f022822399b0ad880ad03
+  "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20PermitUpgradeable.sol": 815112c3c739b3e9a5f3735f3b2eadbb9ea173a40b378e7855c8a3465f20692d
+  "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/IERC20MetadataUpgradeable.sol": 68bcca423fc72ec9625e219c9e36306c726a347e43f3711467c579bd3f6500c8
+  "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/IERC20PermitUpgradeable.sol": d04c39cbfbc33e17a6ec68df23f0ad97f8830330bcfd4b0be74b1d1ce6101600
+  "@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol": 78a6bc84bbb417f0d8a6b12e181e0f783151774f4f0c054c5d3f920e70d69f8c
+  "@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol": db92fc1b515decad3a783b1422190877d2d70b907c6e36fb0998d9465aee42db
+  "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol": 2d3d7dc6e116cb8ebb8517208141cb3d0950b337a285f15f8476ec3df29d824e
+  "@openzeppelin/contracts-upgradeable/utils/CountersUpgradeable.sol": 5c1ac829a429b0c2ca9b4c9ed8b78d412320e9175e45f088c4e9056ef95fbf21
+  "@openzeppelin/contracts-upgradeable/utils/cryptography/ECDSAUpgradeable.sol": aefb3039d0aae994ad64c397dfa0bcc1ab6e675e2fd97b2fdfc0e7739def0b5b
+  "@openzeppelin/contracts-upgradeable/utils/cryptography/EIP712Upgradeable.sol": d2cdd468b666546a8f2b3b4db26c3a35275107abb7511cd77aac9f333c72dfd8
+  "@openzeppelin/contracts-upgradeable/utils/math/MathUpgradeable.sol": fbf7ebc0f3c2cf5aef908ecce85e69af53db4e2c6652f61c8ac1e3f416c2fa99
+  "@openzeppelin/contracts-upgradeable/utils/math/SignedMathUpgradeable.sol": 4f06981f993ea4a96e078c2036b5a42e1edade38996e5180171d5fe4be2f18fe
+  "@openzeppelin/contracts-upgradeable/utils/StringsUpgradeable.sol": 357c8d1a0fb673fa10a884d6e27b383171ecc3eaf8dee8211de75f88ff77843d
+  "@openzeppelin/contracts/token/ERC20/extensions/IERC20Permit.sol": bbf4d26d660ce8f9c9887af3a46bf4eab5f4c15eb8413ad89b65ecdd05dee7a9
+  "@openzeppelin/contracts/token/ERC20/IERC20.sol": 7ebde70853ccafcf1876900dad458f46eb9444d591d39bfc58e952e2582f5587
+  "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol": 82dc918d8df553e2461b96595580e565424b407d73dab8a7ce4bde479810fb2a
+  "@openzeppelin/contracts/utils/Address.sol": 8b85a2463eda119c2f42c34fa3d942b61aee65df381f48ed436fe8edb3a7d602
+  "contracts/interfaces/IERC3009.sol": 7722befe6dbcc8e04f6cd2f616566ee55f332a37621f0aacb2f3c1b968ffa525
+  "contracts/Stablecoin.sol": 8866cb7b797ae6e63dc13c99db11a020fd7103b2c3d79016055450ef19984d62
+  "contracts/StablecoinV2.sol": 5663980abc1ab49faac60c6b9fba60d4e65f879198f23f13b6a05b32c3dba1cf

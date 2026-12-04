@@ -7,3 +7,4 @@ dist/
 *.json
 !tests/fixtures/**/*.json
 site/
+!explorer-sources/**/*.json

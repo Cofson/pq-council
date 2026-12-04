@@ -46,7 +46,9 @@
 | lever | Pausable | `contracts/lib/EIP2612.sol`: 46, 65, 114 |
 | lever | Pausable | `contracts/lib/EIP3009.sol`: 61, 93, 128, 176, 228, 265, 294, 309 |
 | lever | Pausable | `contracts/lib/PaxosBaseAbstract.sol`: 26 |
-| lever | Upgradeable implementation (logic can change) | `contracts/SupplyControl.sol`: 5, 20 |
+| lever | Upgradeable implementation (logic can change) | `contracts/PaxosTokenClaimableRewards.sol`: 81, 426, 482 |
+| lever | Upgradeable implementation (logic can change) | `contracts/PaxosTokenV2.sol`: 65, 485 |
+| lever | Upgradeable implementation (logic can change) | `contracts/SupplyControl.sol`: 5, 20, 176 |
 | lever | Upgradeable implementation (logic can change) | `contracts/zeppelin/AdminUpgradeabilityProxy.sol`: 4, 15, 44, 81 |
 | lever | Upgradeable implementation (logic can change) | `contracts/zeppelin/UpgradeabilityProxy.sol`: 14 |
 | lever | Wipe frozen balances / issuer reissue | `contracts/PaxosTokenV2.sol`: 289 |

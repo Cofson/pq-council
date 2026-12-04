@@ -8,7 +8,7 @@ source: https://www.coingecko.com/
 coins:
   - {rank: 1, symbol: BTC, name: Bitcoin, kind: client, profile: bitcoin-core}
   - {rank: 2, symbol: ETH, name: Ethereum, kind: client, profiles: [go-ethereum, reth, lighthouse, prysm]}
-  - {rank: 3, symbol: USDT, name: Tether, kind: token, hosts: [tron, ethereum, solana], note: 'mainnet source is verified only on block explorers, with no issuer repository the scanner can pin, so the contract is not reviewed here'}
+  - {rank: 3, symbol: USDT, name: Tether, kind: token, hosts: [tron, ethereum, solana], note: 'issuer review covers the Ethereum contract (2017 TetherToken, explorer-verified source); the TRON and Solana deployments are not reviewed', contracts: {explorer: explorer-sources/ethereum/0xdac17f958d2ee523a2206206994597c13d831ec7}}
   - {rank: 4, symbol: BNB, name: BNB, kind: fork, profile: bsc, fork_of: go-ethereum}
   - {rank: 5, symbol: USDC, name: USDC, kind: token, hosts: [ethereum, solana], contracts: {repo: 'https://github.com/circlefin/stablecoin-evm', include: [contracts/**]}}
   - {rank: 6, symbol: XRP, name: XRP, kind: client, profile: rippled}
@@ -33,7 +33,7 @@ coins:
   - {rank: 26, symbol: AVAX, name: Avalanche, kind: client, profile: avalanchego}
   - {rank: 27, symbol: UNI, name: Uniswap, kind: token, hosts: [ethereum], contracts: {repo: 'https://github.com/Uniswap/governance', include: [contracts/Uni.sol]}}
   - {rank: 28, symbol: XAUT, name: Tether Gold, kind: rwa, hosts: [ethereum]}
-  - {rank: 29, symbol: USD1, name: USD1, kind: token, hosts: [ethereum, bnb, solana, tron], note: 'World Liberty Financial; also Aptos and Mantle. Not reviewed: the issuer''s public code has been reported not to match the deployed contract'}
+  - {rank: 29, symbol: USD1, name: USD1, kind: token, hosts: [ethereum, bnb, solana, tron], note: 'World Liberty Financial; also Aptos and Mantle. Issuer review uses the Ethereum implementation verified on Etherscan, which has owner-only drain and reallocate of frozen balances', contracts: {explorer: explorer-sources/ethereum/0x694aa534bdef8ed63244eb902e7914e527891f08, include: [contracts/**]}}
   - {rank: 30, symbol: GRAM, name: Gram (prev. Toncoin), kind: client, profile: ton}
   - {rank: 31, symbol: SUI, name: Sui, kind: client, profile: sui, note: zkLogin uses Groth16 over BN254}
   - {rank: 32, symbol: RLUSD, name: Ripple USD, kind: token, hosts: [xrpl, ethereum], contracts: {repo: 'https://github.com/ripple/RLUSD-Implementation@3632128f690aa8aaf1d23628adb54f4be60303f1', include: [contracts/**]}}

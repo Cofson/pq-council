@@ -41,6 +41,12 @@ Hosts are filled in for 30 of the 42 tokens so far, and all 30 live on just five
 - Done in the same milestone: weekly registry refresh from the CoinGecko API, opened as a PR for review.
 - Not done: Bitcoin Cash (Bitcoin Cash Node is hosted on GitLab).
 
+### Status after M10 (v0.11)
+- Done: `explorer-sources/` holds explorer-verified source with per-file SHA-256 and retrieval metadata; registry entries point at it with `contracts: {explorer: ...}`.
+- USDT (Ethereum, TetherToken 2017): one owner key can issue, redeem, pause, blacklist, destroy blacklisted funds and deprecate the contract in favour of a new address. No signature-based transfer path.
+- USD1 (Ethereum, StablecoinV2 implementation behind a TransparentUpgradeableProxy): one owner (two-step transfer) can mint, burn, pause, freeze, `drain` a frozen account to the owner and `reallocate` frozen balances to another account. Holders can move value with EIP-2612 permit and EIP-3009 authorizations, both ECDSA-only (no ERC-1271).
+- Pattern fixes: Tether's `BlackList` spelling, the legacy `deprecate`/`upgradedAddress` upgrade, `ERC20PermitUpgradeable`, `ECDSAUpgradeable.tryRecover`, reinitializers.
+
 ### Status after M9 (v0.10)
 - Done: Canton now includes Splice, the apps that run Canton Coin, without Splice's vendored Canton copy (new profile field `exclude`). Super Validator onboarding tokens are signed with ECDSA on P-256 (JWT ES256); wallets use Canton's party keys.
 - Done: exchange-token host chains. OKB is hosted on X Layer (OP Stack since 2025, scanned as the OP Stack), BGB on Morph (new profile: go-ethereum and Tendermint forks pinned to node/go.mod, SP1 proofs wrapped in PLONK over BN254), KCS on KCC (new profile, go-ethereum fork with PoSA). Whitechain is now an OP Stack L2 in custom gas token mode (its PoA L1 is legacy), so WBT is hosted on the OP Stack. GateChain and Gate Layer publish node binaries only.
@@ -144,7 +150,8 @@ Exchange tokens, RWA funds and closed-source chains get a standard questionnaire
 | M7 | Second clients (Firedancer, reth, Prysm), stricter detection, verified hosts | Depth rather than breadth |
 | M8 | Canton, sourced on-chain exposure, RLUSD issuer review, all verification resolved | 95 of 99 |
 | M9 | Canton Coin (Splice), exchange-token host chains (X Layer, Whitechain, Morph, KCC), more sourced exposure | 95 of 99, deeper hosts |
-| M10 | USDT/USD1 from vendored explorer source, binary-only chains via disclosure, more exposure | Depth |
+| M10 | USDT/USD1 from explorer-verified source in the repository | Issuer reviews 16 → 18 |
+| M11 | Binary-only chains via disclosure, admin-key holders from on-chain state, more exposure | Depth |
 
 ## Principles
 - Every claim links to code (path:line) or to a public source; uncertain items carry `verify: true` until checked.

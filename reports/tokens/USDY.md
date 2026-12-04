@@ -36,9 +36,10 @@
 | lever | Freeze / blacklist accounts | `contracts/usdy/blocklist/Blocklist.sol`: 25, 35 |
 | lever | Freeze / blacklist accounts | `contracts/usdy/blocklist/BlocklistClient.sol`: 26, 28, 46, 48, 49, 50, 59 |
 | lever | Freeze / blacklist accounts | `contracts/usdy/blocklist/BlocklistClientUpgradeable.sol`: 28, 33, 66, 68, 69, 70, 79 |
+| lever | Upgradeable implementation (logic can change) | `contracts/usdy/USDY.sol`: 35 |
 | lever | Upgradeable implementation (logic can change) | `contracts/usdy/allowlist/AllowlistClientUpgradeable.sol`: 20, 29 |
 | lever | Upgradeable implementation (logic can change) | `contracts/usdy/allowlist/AllowlistProxy.sol`: 18, 20, 25 |
-| lever | Upgradeable implementation (logic can change) | `contracts/usdy/allowlist/AllowlistUpgradeable.sol`: 19, 29 |
+| lever | Upgradeable implementation (logic can change) | `contracts/usdy/allowlist/AllowlistUpgradeable.sol`: 19, 29, 46 |
 | lever | Upgradeable implementation (logic can change) | `contracts/usdy/blocklist/BlocklistClientUpgradeable.sol`: 20, 29 |
 
 **Not found:** Ward-based auth (Maker rely/deny); EIP-2612 permit (approval by signature); EIP-3009 transfer/receive with authorization; Governance delegation or votes by signature; Issuer-specific signed transfers; ERC-1271 smart-contract signatures accepted; Pausable; Wipe frozen balances / issuer reissue

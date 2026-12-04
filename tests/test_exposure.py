@@ -74,3 +74,31 @@ def test_profile_exclude_and_selector_database_are_skipped(tmp_path: Path):
     paths = {f.path for f in inv.findings}
     assert paths == {"Own.scala"}
     assert {f.primitive for f in inv.findings} == {"nist-ecc"}
+
+
+def test_explorer_source_is_hash_checked(tmp_path: Path):
+    import shutil
+
+    from pqcouncil.batch import _explorer_scan
+
+    src = Path(__file__).resolve().parent.parent / "explorer-sources/ethereum/0xdac17f958d2ee523a2206206994597c13d831ec7"
+    scan = _explorer_scan(src, None)
+    assert scan is not None and scan.explorer.startswith("ethereum 0xdAC17F")
+    assert {h.feature for h in scan.hits} >= {"owner", "freeze-blacklist", "wipe-reissue", "upgradeable", "pausable"}
+    assert not scan.has("permit") and not scan.has("ecrecover")
+    bad = tmp_path / "copy"
+    shutil.copytree(src, bad)
+    with open(bad / "TetherToken.sol", "a") as f:
+        f.write("// tampered\n")
+    assert _explorer_scan(bad, None) is None
+
+
+def test_usd1_explorer_source_finds_signature_paths_and_frozen_fund_powers():
+    from pqcouncil.batch import _explorer_scan
+
+    src = Path(__file__).resolve().parent.parent / "explorer-sources/ethereum/0x694aa534bdef8ed63244eb902e7914e527891f08"
+    scan = _explorer_scan(src, ["contracts/**"])
+    assert scan is not None
+    found = {h.feature for h in scan.hits}
+    assert {"owner", "permit", "eip3009", "ecrecover", "freeze-blacklist", "wipe-reissue", "upgradeable"} <= found
+    assert "erc1271" not in found

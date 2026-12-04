@@ -19,6 +19,6 @@
 | signature | Raw ecrecover / ECDSA.recover | `src/Usds.sol`: 205 |
 | signature | EIP-2612 permit (approval by signature) | `src/Usds.sol`: 53, 220, 238, 253 |
 | pq-ready | ERC-1271 smart-contract signatures accepted | `src/Usds.sol`: 25, 26, 212, 216 |
-| lever | Upgradeable implementation (logic can change) | `src/Usds.sol`: 23, 32, 76 |
+| lever | Upgradeable implementation (logic can change) | `src/Usds.sol`: 23, 32, 61, 76 |
 
 **Not found:** Single owner / admin role; Role-based access control; Minting authority (master minter, minters, supply controller); Asset-protection roles (pauser, blacklister, rescuer); EIP-3009 transfer/receive with authorization; Governance delegation or votes by signature; Issuer-specific signed transfers; Pausable; Freeze / blacklist accounts; Wipe frozen balances / issuer reissue
