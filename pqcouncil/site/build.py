@@ -551,7 +551,9 @@ def _key_holders_html(symbol: str, ctx: dict) -> str:
         t = (snap.get("tokens") or {}).get(symbol)
         if not t or t.get("error") or not t.get("roles"):
             continue
-        name = {"ethereum": "Ethereum", "solana": "Solana", "tron": "TRON"}.get(snap.get("chain", "ethereum"), "")
+        from pqcouncil.onchain import CHAIN_NAMES
+
+        name = CHAIN_NAMES.get(snap.get("chain", "ethereum"), "")
         where = f"slot {snap['slot']:,}" if "slot" in snap else f"block {snap['block']:,}"
         rows = "".join(f'<tr><td class="name">{_e(r)}</td><td class="small">{_e(_holder_from_dict(h).summary())}</td></tr>'
                        for r, h in t["roles"].items())

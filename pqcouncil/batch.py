@@ -153,7 +153,7 @@ def _playbook_section(profile: Profile, payload: dict) -> str:
 
 
 KEY_HOLDERS = Path(__file__).resolve().parent.parent / "data" / "key-holders.json"
-KEY_HOLDER_FILES = [KEY_HOLDERS.parent / n for n in ("key-holders.json", "key-holders-solana.json", "key-holders-tron.json")]
+KEY_HOLDER_FILES = [KEY_HOLDERS.parent / n for n in ("key-holders.json", "key-holders-bnb.json", "key-holders-solana.json", "key-holders-tron.json")]
 
 
 def load_key_holder_snapshots() -> list[dict]:
