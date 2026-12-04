@@ -452,6 +452,97 @@ def render_exposure(chains: list[str], ctx: dict) -> str:
             'Each source counts something different, which is why the numbers differ.</p></section>')
 
 
+# ---------- "In plain words": a short answer for holders ----------
+
+_UTXO_SHIELDED = {"zcash", "monero"}
+# Chains whose address is the Ed25519 public key itself (plus a checksum).
+_ADDRESS_IS_KEY = {"solana": "SOL", "algorand": "ALGO", "stellar": "XLM"}
+
+
+def plain_chain(a: Asset, ctx: dict) -> list[str]:
+    """Two or three sentences a holder can act on, from facts the tool already has."""
+    if not a.profiles:
+        return []
+    p = a.profiles[0]
+    chain = p.chain
+    exp = ctx.get("exposure", {}).get(chain)
+    out: list[str] = []
+    if chain in _ADDRESS_IS_KEY:
+        out.append(f"On {a.name}, an address is its public key, so every account that holds {a.symbol} is already visible "
+                   "to a future quantum attacker. Safety has to come from the protocol, not from habits.")
+    elif p.model == "utxo" and chain not in _UTXO_SHIELDED:
+        out.append(f"Your {a.symbol} is only exposed once its public key is on-chain: after you spend from an "
+                   "address, when an address is reused, or in output types that show the key. Using each address "
+                   "once and leaving nothing behind on spent addresses keeps it hidden until you spend.")
+    elif p.model == "utxo":
+        out.append(f"{a.name} hides amounts and addresses, but its transparent and signing keys use classical "
+                   "cryptography that a quantum computer breaks; recorded transactions could be analysed later.")
+    else:
+        out.append(f"Once an account on {a.name} has signed a transaction, its public key is on-chain, so any "
+                   "account that has ever been used is exposed to a future quantum attacker.")
+    if exp:
+        out.append("Published estimates: " + exp.estimates[0].figure + ".")
+    live = [e for e in ctx["playbook"].entries if e.status == "mainnet" and set(e.own) & {x.id for x in a.profiles}]
+    if live:
+        out.append(f"A post-quantum option already works on {a.name}'s mainnet ({live[0].title.rstrip('.')}); "
+                   "moving to it is the safest step today.")
+    else:
+        out.append(f"{a.name} has no post-quantum accounts on mainnet yet. {STAGE_HELP.get(a.stage, '')}".strip())
+    return out
+
+
+def plain_token(a: Asset, ctx: dict) -> list[str]:
+    from pqcouncil.onchain import CHAIN_NAMES, _holder_from_dict
+
+    hosts = _join([i.name for i in a.host_infos]) if a.host_infos else ""
+    out = []
+    if hosts:
+        out.append(f"Your {a.symbol} sits in an account on {hosts}, and it is exactly as exposed as that account: "
+                   "the token adds no protection of its own.")
+    kinds = []
+    for snap in ctx.get("key_holders") or []:
+        t = (snap.get("tokens") or {}).get(a.symbol)
+        if not t or t.get("error") or not t.get("roles"):
+            continue
+        summ = [_holder_from_dict(h).summary() for h in t["roles"].values()]
+        name = CHAIN_NAMES.get(snap.get("chain", ""), "")
+        other = _other_issuer(snap.get("chain", ""), a.symbol)
+        if other:
+            kinds.append(f"on {name} this token is issued by {other}, whose keys are listed on this page")
+            continue
+        if any(x.startswith("single key") for x in summ):
+            kinds.append(f"on {name} some of the issuer's powers sit with single keys")
+        elif any("multisig" in x for x in summ):
+            kinds.append(f"on {name} the issuer's powers sit with multisigs of ordinary keys")
+        elif any(x.startswith("timelock") for x in summ):
+            kinds.append(f"on {name} the issuer's changes go through a timelock")
+    if kinds:
+        out.append("Separately, the issuer can mint, freeze or upgrade with keys a quantum computer could also "
+                   "recover: " + "; ".join(kinds) + ".")
+    elif a.kind in ("token", "rwa"):
+        out.append("Separately, the issuer's admin keys (mint, freeze, upgrade) are ordinary keys too; who holds "
+                   "them has not been read for this token yet.")
+    return out
+
+
+def _other_issuer(chain: str, symbol: str) -> str:
+    """Issuer named in rules/key_holders_<chain>.yaml when it is not the token's own (e.g. Binance-Peg)."""
+    from pqcouncil.onchain import load_targets
+
+    try:
+        return next((t.get("issuer", "") for t in load_targets(chain=chain) if t["symbol"] == symbol), "") \
+            if chain not in ("solana", "tron") else ""
+    except FileNotFoundError:
+        return ""
+
+
+def render_plain(lines: list[str]) -> str:
+    if not lines:
+        return ""
+    return ('<div class="card stack plain-words" style="gap:6px"><h2 class="small" style="margin:0">In plain words</h2>'
+            + "".join(f"<p>{_e(x)}</p>" for x in lines) + "</div>")
+
+
 def render_chain(a: Asset, ctx: dict) -> str:
     risk_cards = "".join(
         f'<div class="card risk"><div class="row"><h3>{_e(r.title)}</h3><span class="chip l-{r.level}">{r.level}</span></div>'
@@ -491,7 +582,7 @@ def render_chain(a: Asset, ctx: dict) -> str:
 <section class="row between" style="gap:24px">
 <div class="stack" style="max-width:820px">
 <div class="row"><h1>{_e(a.name)}</h1><span class="muted">{_e(a.symbol)} · rank {a.rank} · {_e(KIND_LABELS.get(a.kind, a.kind))}</span>{chip(a.stage)}</div>
-<p class="lede">{_e(a.headline)}</p>{note}{clients}
+<p class="lede">{_e(a.headline)}</p>{render_plain(plain_chain(a, ctx))}{note}{clients}
 </div>
 <div class="card kpi" style="min-width:220px"><span class="muted small">Migration progress</span>
 <span class="v">{_e(a.score if a.score is not None else "–")} <small>/ 100</small></span>
@@ -602,7 +693,7 @@ def render_hosted(a: Asset, ctx: dict) -> str:
 <section class="row between" style="gap:24px">
 <div class="stack" style="max-width:820px">
 <div class="row"><h1>{_e(a.name)}</h1><span class="muted">{_e(a.symbol)} · rank {a.rank} · {_e(KIND_LABELS.get(a.kind, a.kind))}</span>{chip(a.stage)}</div>
-<p class="lede">{_e(a.headline)}</p>
+<p class="lede">{_e(a.headline)}</p>{render_plain(plain_token(a, ctx))}
 {f'<p class="small muted">{_e(kind_note)}</p>' if kind_note else ""}
 {f'<p class="small muted">Note: {_e(a.note)}.</p>' if a.note else ""}
 </div>

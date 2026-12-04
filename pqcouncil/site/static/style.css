@@ -104,3 +104,6 @@ footer .wrap { padding-top: 20px; padding-bottom: 28px; font-size: 13px; color: 
   a { color: var(--ink); text-decoration: none; }
   .chip { border: 1px solid #94A3B8; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+.plain-words { border-left: 3px solid var(--accent, #2f6feb); }
+.plain-words p { margin: 0; }

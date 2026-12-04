@@ -84,3 +84,20 @@ def test_uncovered_and_hosted_pages_carry_the_disclosure_checklist(tmp_path, mon
     assert "Questions to ask the project" in (out / "asset-shut.html").read_text()
     assert "Questions to ask the issuer" in (out / "asset-tok.html").read_text()
     assert "Hash-based multi-signatures" in (out / "playbook.html").read_text()
+
+
+def test_plain_words_on_asset_pages(tmp_path):
+    import re
+
+    from pqcouncil.site.build import plain_chain, plain_token  # noqa: F401  (imported to catch errors early)
+
+    out = tmp_path / "site"
+    from click.testing import CliRunner
+
+    from pqcouncil.cli import main
+    r = CliRunner().invoke(main, ["site", "registry/coingecko-top100.yaml", "--out", str(out)])
+    assert r.exit_code == 0, r.output
+    btc = (out / "asset-btc.html").read_text()
+    sol = (out / "asset-sol.html").read_text()
+    assert "In plain words" in btc and "Using each address" in btc
+    assert re.search(r"On Solana, an address is its public key", sol)
