@@ -121,6 +121,17 @@ Migration plan reference: https://pq.ethereum.org/
 - `beacon_node/beacon_chain/src/block_production/gloas.rs` · KZG polynomial commitments · consensus · lines 34, 67, 920, 935
 - `consensus/types/src/block/beacon_block.rs` · BLS signatures (BLS12-381 / BN254 pairings) · consensus · lines 3, 405, 428, 515
 
+## Value behind already-revealed keys
+
+An Ethereum account reveals its public key the first time it sends a transaction, and keeps the same key afterwards. Just over half of the ether outside staking sits in such accounts.
+
+Published estimates (PQ Council does not measure this; scopes differ, so the numbers do too):
+
+| Estimate | What is counted | Data | Source |
+|---|---|---|---|
+| 54.6% of execution-layer ETH (about 42M of 76.7M ETH); 61% of staked ETH withdraws to exposed accounts | Externally owned accounts that have sent at least one transaction. Keys revealed only through permits or EIP-7702 authorisations are not counted, so this is a lower bound. Contracts (12.0%) are counted separately. | 3-4 November 2026 (block 26,344,089) | [Jin, Liao, Chen, Li, Liu: Correctable Enrollment and One-Transaction Seed Proofs for Ethereum's Post-Quantum Migration (arXiv 2611.25663)](https://arxiv.org/abs/2611.25663) |
+| over 65% of ether | Ether in addresses whose public key has been published; ERC-20 tokens left out. | not stated (earlier analysis) | [Deloitte: Quantum risk to the Ethereum blockchain](https://www.deloitte.com/nl/en/services/consulting-risk/perspectives/quantum-risk-to-the-ethereum-blockchain.html) |
+
 ## What other chains have done for the same problems
 
 Prior art matched by what this scan found; a pointer, not a recommendation. Trade-offs and primary sources are in the [playbook](../../docs/playbook.md).

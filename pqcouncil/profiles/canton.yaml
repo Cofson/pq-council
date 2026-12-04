@@ -1,0 +1,79 @@
+# Project profile for Canton (Canton Network / Global Synchronizer, token CC).
+# Canton is open source (Scala) at digital-asset/canton. Participant nodes,
+# sequencers and mediators sign protocol messages and topology transactions;
+# transaction views are encrypted to the participants that may see them.
+# Canton Coin itself is a Daml application (Splice) running on top of this
+# protocol; the Splice repository is not scanned yet.
+#
+# Supported schemes: docs.digitalasset.com/operate/3.5/reference/crypto_schemes.html
+# ML-DSA-65: experimental since release 3.6.1, opt-in via
+# `<node>.crypto.enable-experimental = true` (release-notes/3.6.1.md).
+
+project: Canton (participant, sequencer, mediator)
+model: account
+chain: canton
+repos:
+  canton: https://github.com/digital-asset/canton
+detect:
+  - canton/community/base/src/main/scala/com/digitalasset/canton/crypto
+
+components:
+  - id: view-encryption
+    name: Encryption of transaction views to participants
+    layer: p2p-transport
+    globs: ["canton/community/base/src/main/scala/com/digitalasset/canton/crypto/Encryption.scala"]
+    impact: >-
+      Views are encrypted with ECIES on P-256 or RSA-OAEP. Ciphertexts pass
+      through the sequencer, so recorded traffic could be decrypted later by
+      a quantum attacker (harvest now, decrypt later). This affects privacy,
+      not who can move assets.
+    migration: >-
+      A PQ or hybrid KEM (for example ML-KEM) for view encryption; none is
+      in the codebase yet.
+    user_actions:
+      - Treat Canton privacy as time-limited against a future quantum attacker when the transaction data must stay confidential for many years.
+
+  - id: protocol-signing
+    name: Node, topology and transaction-protocol signatures
+    layer: consensus
+    globs: ["canton/community/base/src/main/scala/com/digitalasset/canton/crypto/*",
+            "canton/community/base/src/main/scala/com/digitalasset/canton/topology/*",
+            "canton/community/synchronizer/*", "canton/community/participant/*"]
+    impact: >-
+      Namespace keys, topology transactions, sequencer authentication,
+      mediator verdicts and confirmation responses are signed with Ed25519 or
+      ECDSA (P-256, P-384, secp256k1). A Shor-capable attacker holding a
+      namespace or node public key could forge topology changes (new keys,
+      party-to-participant mappings) or protocol messages for that node.
+    migration: >-
+      ML-DSA-65 signing keys exist in the codebase as an experimental,
+      opt-in scheme. Operators would need it stable, enabled on the
+      synchronizer, and then rotate namespace and node signing keys through
+      topology transactions.
+    user_actions:
+      - Node operators should track the ML-DSA status in Canton release notes and plan namespace-key rotation.
+      - Keep namespace root keys offline or in a KMS so a rotation can be signed without exposing them.
+
+  - id: external-parties
+    name: Externally signed transactions (wallet parties)
+    layer: wallet
+    globs: ["canton/community/ledger/*"]
+    impact: >-
+      External parties sign transaction hashes with their own keys through
+      the interactive submission service, using the same Ed25519/ECDSA set.
+      A recovered key lets an attacker authorise any transaction for that
+      party.
+    migration: >-
+      Accept ML-DSA keys for external parties once the scheme leaves
+      experimental status, then have parties rotate keys.
+    user_actions:
+      - Wallet users should expect a key rotation for their party once PQ keys are supported.
+
+migration_plan:
+  # Code exists but is experimental and off by default; not enabled on the Global Synchronizer.
+  status: proposal
+  url: https://github.com/digital-asset/canton/blob/main/release-notes/3.6.1.md
+
+briefing:
+  headline: Nodes and parties sign with Ed25519 and ECDSA, and private views are encrypted with ECIES or RSA, which quantum computers would break.
+  plan: Canton ships experimental, opt-in ML-DSA-65 signing (release 3.6.1); it is not on by default and there is no PQ encryption yet.

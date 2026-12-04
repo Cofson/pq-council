@@ -22,6 +22,7 @@ approach.
 
 - [Algorand: Falcon accounts, first through logic signatures, then native](#algorand-falcon) (Live on mainnet)
 - [NEAR: ML-DSA-65 access keys added to existing accounts](#near-ml-dsa-access-keys) (Live on mainnet)
+- [Canton: ML-DSA-65 as an opt-in signing scheme next to existing key specs](#canton-ml-dsa) (Released in software)
 - [Cosmos SDK / CometBFT: ML-DSA account keys and in-place validator key rotation](#cosmos-ml-dsa) (Released in software)
 - [Solana: Winternitz one-time-signature vault programs](#solana-winternitz-vault) (Released in software)
 - [Ethereum and the OP Stack: Post-quantum accounts through account abstraction, then an ECDSA sunset](#ethereum-account-abstraction) (Specified)
@@ -40,6 +41,7 @@ approach.
 
 ## Validator block and vote signatures
 
+- [Canton: ML-DSA-65 as an opt-in signing scheme next to existing key specs](#canton-ml-dsa) (Released in software)
 - [Cosmos SDK / CometBFT: ML-DSA account keys and in-place validator key rotation](#cosmos-ml-dsa) (Released in software)
 - [Stellar: PQ verification in contract accounts first, protocol accounts next](#stellar-qpp) (Specified)
 - [Ethereum: Hash-based multi-signatures to replace BLS in consensus](#ethereum-hash-based-multisig) (Research)
@@ -181,6 +183,25 @@ ZIP 2005 changes how notes in the new Ironwood pool are built so their funds can
 **Sources**
 
 - [ZIP 2005: Ironwood Quantum Recoverability](https://zips.z.cash/zip-2005) (spec)
+
+<a id="canton-ml-dsa"></a>
+### Canton: ML-DSA-65 as an opt-in signing scheme next to existing key specs
+
+**Status:** Released in software (since 2026-10) · **Addresses:** validator block and vote signatures, transaction signatures in an account model
+
+Canton 3.6.1 adds ML-DSA-65 as a signing key and algorithm spec (FIPS 204, via Bouncy Castle) in the same scheme registry as Ed25519 and ECDSA. It is marked experimental and must be switched on per node with crypto.enable-experimental; keys are then rotated through topology transactions.
+
+**Trade-offs and limits**
+
+- Experimental and off by default, so no production synchronizer is protected yet.
+- Only one parameter set; no post-quantum KEM yet for encrypted views.
+
+**What others can take from it:** A scheme registry with explicit key and algorithm specs lets a new signature type ship behind a flag and be tested in production builds before anyone depends on it.
+
+**Sources**
+
+- [Canton 3.6.1 release notes: experimental post-quantum cryptography](https://github.com/digital-asset/canton/blob/main/release-notes/3.6.1.md) (spec)
+- [Canton: supported cryptographic schemes](https://docs.digitalasset.com/operate/3.5/reference/crypto_schemes.html) (spec)
 
 <a id="cosmos-ml-dsa"></a>
 ### Cosmos SDK / CometBFT: ML-DSA account keys and in-place validator key rotation

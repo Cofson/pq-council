@@ -1,0 +1,77 @@
+# On-chain exposure: value that already sits behind public keys a quantum
+# computer could attack today (keys revealed on-chain). PQ Council does not
+# measure this itself; every figure below is copied from published research,
+# with its scope, data date and source. Estimates differ because they count
+# different things, so several are kept side by side.
+#
+# Fields:
+#   chain     chain id used by profiles (bitcoin, ethereum, solana, ...)
+#   summary   one plain sentence for business readers
+#   estimates list, newest data first:
+#     figure    headline number as the source states it
+#     scope     what is counted (and what is not)
+#     data      date of the on-chain snapshot, or "not stated"
+#     source    {title, url, kind: paper|report|docs}
+
+chains:
+  - chain: bitcoin
+    summary: >-
+      Roughly a third of all bitcoin sits in outputs whose public key is
+      already on-chain, mostly because addresses were reused; coins in fresh
+      hashed addresses are only exposed while a spend is in flight.
+    estimates:
+      - figure: "about 6.9M BTC (about one third of supply)"
+        scope: >-
+          Project Eleven's Bitcoin Risq List: reused addresses (~4.99M BTC),
+          pay-to-public-key outputs (~1.72M) and Taproot outputs (~0.2M).
+        data: "2026 (live list; snapshot date not stated in the report)"
+        source: {kind: report, title: "Project Eleven: The Quantum Threat to Blockchains, 2026 report", url: "https://blog.projecteleven.com/posts/the-quantum-threat-to-blockchains---2026-report"}
+      - figure: "about 6.0M BTC (about 30% of supply), of which about 2.3M cannot be moved by owners"
+        scope: >-
+          Exposed at rest, split into coins whose owners could migrate and
+          coins presumed lost or dormant (early pay-to-public-key outputs).
+        data: "not stated"
+        source: {kind: paper, title: "Quantum Horizon: an evaluation of quantum computing as a threat to Bitcoin and Ethereum (arXiv 2606.14484)", url: "https://arxiv.org/abs/2606.14484"}
+      - figure: "about 1.6M BTC in pay-to-public-key outputs; about 10,200 BTC in outputs large enough to move the market"
+        scope: >-
+          Only legacy pay-to-public-key outputs; reused hashed addresses are
+          left out on the grounds that owners can move them.
+        data: "February 2026"
+        source: {kind: report, title: "CoinShares research on Bitcoin quantum exposure (reported by The Block)", url: "https://www.theblock.co/post/388969/coinshares-says-only-10200-btc-face-real-quantum-risk"}
+      - figure: "about 6.51M BTC (32.7% of supply)"
+        scope: >-
+          Pay-to-public-key, bare multisig, Taproot and reused addresses.
+        data: "2025"
+        source: {kind: report, title: "Chaincode Labs: Bitcoin and quantum computing (Milton, Schickelmann)", url: "https://chaincode.com/bitcoin-post-quantum.pdf"}
+
+  - chain: ethereum
+    summary: >-
+      An Ethereum account reveals its public key the first time it sends a
+      transaction, and keeps the same key afterwards. Just over half of the
+      ether outside staking sits in such accounts.
+    estimates:
+      - figure: "54.6% of execution-layer ETH (about 42M of 76.7M ETH); 61% of staked ETH withdraws to exposed accounts"
+        scope: >-
+          Externally owned accounts that have sent at least one transaction.
+          Keys revealed only through permits or EIP-7702 authorisations are
+          not counted, so this is a lower bound. Contracts (12.0%) are
+          counted separately.
+        data: "3-4 November 2026 (block 26,344,089)"
+        source: {kind: paper, title: "Jin, Liao, Chen, Li, Liu: Correctable Enrollment and One-Transaction Seed Proofs for Ethereum's Post-Quantum Migration (arXiv 2611.25663)", url: "https://arxiv.org/abs/2611.25663"}
+      - figure: "over 65% of ether"
+        scope: Ether in addresses whose public key has been published; ERC-20 tokens left out.
+        data: "not stated (earlier analysis)"
+        source: {kind: report, title: "Deloitte: Quantum risk to the Ethereum blockchain", url: "https://www.deloitte.com/nl/en/services/consulting-risk/perspectives/quantum-risk-to-the-ethereum-blockchain.html"}
+
+  - chain: solana
+    summary: >-
+      A Solana address is the Ed25519 public key itself, so every account
+      that holds value is exposed from the moment it receives funds.
+    estimates:
+      - figure: "100% of SOL in key-controlled accounts (structural)"
+        scope: >-
+          Follows from the address format rather than from counting; program
+          derived accounts have no private key and are governed by their
+          program.
+        data: "not applicable"
+        source: {kind: report, title: "Project Eleven: The Quantum Threat to Blockchains, 2026 report", url: "https://blog.projecteleven.com/posts/the-quantum-threat-to-blockchains---2026-report"}

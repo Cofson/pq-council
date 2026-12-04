@@ -2,8 +2,8 @@
 
 - **Revision:** `6ef368436d4e95a1ba7fc75d8912e211c5647fd8`
 - **Profile:** sui
-- **Source files scanned:** 3906
-- **Findings:** 444 total, 355 outside tests/benchmarks
+- **Source files scanned:** 8504
+- **Findings:** 505 total, 372 outside tests/benchmarks
 
 ## Summary
 
@@ -11,8 +11,8 @@ Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside
 
 | Status | Primitives | Files | Code hits |
 |---|---|---|---|
-| 🔴 Shor-broken | 12 | 144 | 2445 |
-| 🟢 Quantum-safe | 3 | 77 | 243 |
+| 🔴 Shor-broken | 12 | 153 | 2468 |
+| 🟢 Quantum-safe | 3 | 81 | 250 |
 | 🔵 Post-quantum | 1 | 25 | 171 |
 | ⚪ Non-security | 1 | 1 | 2 |
 
@@ -36,7 +36,7 @@ Migration plan reference: https://www.sui.io/blog/suis-post-quantum-signature-sc
 |---|---|---|---|---|---|
 | **User signatures (Ed25519, secp256k1, secp256r1, multisig, zkLogin, passkeys, ML-DSA)** | consensus | BLS signatures (BLS12-381 / BN254 pairings), BN254 / alt_bn128 pairing (EVM precompiles, Groth16), ECDSA over secp256k1, Ed25519 signatures, NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH, Pairing-based SNARKs (Groth16, PLONK-KZG) | 31 | Addresses are hashes of a flag and public key, so a key is hidden until it first signs. zkLogin verifies Groth16 proofs over BN254 and relies on the OpenID provider's RSA signatures; passkeys use secp256r1. ML-DSA signature support is present in the code but not yet enabled on mainnet. | Mysten's plan: ML-DSA-65 for native accounts (testnet by end of 2026, mainnet targeted for Q1 2027) and SLH-DSA inside Move contracts for high-value vaults, keeping existing addresses and recovery phrases through a zero-knowledge proof of the EdDSA seed. |
 | **Mysticeti consensus and authority certificates (Ed25519, BLS12-381)** | consensus | BLS signatures (BLS12-381 / BN254 pairings), BN254 / alt_bn128 pairing (EVM precompiles, Groth16), Ed25519 signatures, Elliptic-curve multiset hash (ECMH), NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH, Pedersen commitments and Bulletproofs (confidential amounts) | 23 | Validators sign consensus blocks with Ed25519 and transaction certificates and checkpoints with aggregated BLS12-381 signatures; the randomness beacon uses threshold BLS. Forged authority signatures could certify invalid checkpoints, which light clients and bridges trust. | PQ authority signatures with aggregation; part of Mysten's longer-term plan. |
-| **Move crypto natives (BLS12-381, ECDSA k1/r1, Ed25519, Groth16, ECVRF, Ristretto)** | consensus | BLS signatures (BLS12-381 / BN254 pairings), BN254 / alt_bn128 pairing (EVM precompiles, Groth16), Ed25519 signatures, Elliptic-curve VRF (ECVRF), NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH, Pairing-based SNARKs (Groth16, PLONK-KZG), Pedersen commitments and Bulletproofs (confidential amounts), Twisted ElGamal / Ristretto (confidential balances, Sigma proofs), X25519 / Curve25519 (key exchange, curve operations), secp256k1 key generation / tweaking (incl. BIP32 derivation) | 88 | Contracts using classical signature checks, pairing-based proofs or ECVRF inherit their exposure. | PQ natives (SLH-DSA verification inside Move is the plan for vaults), then contract migrations. |
+| **Move crypto natives (BLS12-381, ECDSA k1/r1, Ed25519, Groth16, ECVRF, Ristretto)** | consensus | BLS signatures (BLS12-381 / BN254 pairings), BN254 / alt_bn128 pairing (EVM precompiles, Groth16), Ed25519 signatures, Elliptic-curve VRF (ECVRF), NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH, Pairing-based SNARKs (Groth16, PLONK-KZG), Pedersen commitments and Bulletproofs (confidential amounts), Twisted ElGamal / Ristretto (confidential balances, Sigma proofs), X25519 / Curve25519 (key exchange, curve operations), secp256k1 key generation / tweaking (incl. BIP32 derivation) | 99 | Contracts using classical signature checks, pairing-based proofs or ECVRF inherit their exposure. | PQ natives (SLH-DSA verification inside Move is the plan for vaults), then contract migrations. |
 | **Sui Bridge (committee ECDSA signatures)** | consensus | Ed25519 signatures | 10 | Bridge transfers are authorised by a committee of secp256k1 signatures; forging them would release bridged funds. | PQ committee keys on both sides of the bridge. |
 | **Networking and TLS (Ed25519 peer identities)** | p2p-transport | BLS signatures (BLS12-381 / BN254 pairings), Ed25519 signatures | 13 | Peers authenticate with Ed25519 self-signed TLS certificates; identities could be forged and recorded traffic decrypted later. | Hybrid ML-KEM TLS and PQ peer identities. |
 
@@ -50,19 +50,19 @@ Migration plan reference: https://www.sui.io/blog/suis-post-quantum-signature-sc
 
 | Primitive | Status | Use | Files | Code hits | Post-quantum replacement |
 |---|---|---|---|---|---|
-| BLS signatures (BLS12-381 / BN254 pairings) | 🔴 Shor-broken | signature | 44 | 770 | hash-based aggregate signatures (e.g. XMSS-style), SLH-DSA |
-| Ed25519 signatures | 🔴 Shor-broken | signature | 78 | 480 | ML-DSA, SLH-DSA, FN-DSA |
-| Pairing-based SNARKs (Groth16, PLONK-KZG) | 🔴 Shor-broken | zk-proof | 20 | 344 | STARK/FRI-based proofs |
-| Twisted ElGamal / Ristretto (confidential balances, Sigma proofs) | 🔴 Shor-broken | privacy | 9 | 294 | lattice-based or hash-based confidential-transfer schemes (research) |
-| BN254 / alt_bn128 pairing (EVM precompiles, Groth16) | 🔴 Shor-broken | zk-proof | 43 | 275 | hash-based proof systems (STARK/FRI) |
-| NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH | 🔴 Shor-broken | signature | 24 | 180 | ML-DSA, ML-KEM |
-| Elliptic-curve VRF (ECVRF) | 🔴 Shor-broken | consensus-randomness | 6 | 72 | PQ VRF (research) |
-| Pedersen commitments and Bulletproofs (confidential amounts) | 🔴 Shor-broken | privacy | 6 | 18 | lattice-based commitments, STARK range proofs (research) |
-| secp256k1 key generation / tweaking (incl. BIP32 derivation) | 🔴 Shor-broken | key-management | 6 | 9 | PQ HD derivation (research) |
+| BLS signatures (BLS12-381 / BN254 pairings) | 🔴 Shor-broken | signature | 46 | 774 | hash-based aggregate signatures (e.g. XMSS-style), SLH-DSA |
+| Ed25519 signatures | 🔴 Shor-broken | signature | 79 | 482 | ML-DSA, SLH-DSA, FN-DSA |
+| Pairing-based SNARKs (Groth16, PLONK-KZG) | 🔴 Shor-broken | zk-proof | 21 | 345 | STARK/FRI-based proofs |
+| Twisted ElGamal / Ristretto (confidential balances, Sigma proofs) | 🔴 Shor-broken | privacy | 12 | 303 | lattice-based or hash-based confidential-transfer schemes (research) |
+| BN254 / alt_bn128 pairing (EVM precompiles, Groth16) | 🔴 Shor-broken | zk-proof | 45 | 281 | hash-based proof systems (STARK/FRI) |
+| NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH | 🔴 Shor-broken | signature | 25 | 180 | ML-DSA, ML-KEM |
+| Elliptic-curve VRF (ECVRF) | 🔴 Shor-broken | consensus-randomness | 7 | 72 | PQ VRF (research) |
+| Pedersen commitments and Bulletproofs (confidential amounts) | 🔴 Shor-broken | privacy | 7 | 18 | lattice-based commitments, STARK range proofs (research) |
+| secp256k1 key generation / tweaking (incl. BIP32 derivation) | 🔴 Shor-broken | key-management | 7 | 10 | PQ HD derivation (research) |
 | Elliptic-curve multiset hash (ECMH) | 🔴 Shor-broken | utxo-set-hash | 1 | 1 | MuHash3072 or lattice/hash-based set commitments |
 | ECDSA over secp256k1 | 🔴 Shor-broken | signature | 1 | 1 | ML-DSA, SLH-DSA, FN-DSA |
 | X25519 / Curve25519 (key exchange, curve operations) | 🔴 Shor-broken | key-exchange | 1 | 1 | X25519MLKEM768 hybrid, ML-KEM |
-| SHA-3 / Keccak-256 | 🟢 Quantum-safe | hashing | 34 | 91 | — |
+| SHA-3 / Keccak-256 | 🟢 Quantum-safe | hashing | 38 | 98 | — |
 | Lattice-based homomorphic set hash (LtHash) | 🟢 Quantum-safe | state-commitment | 29 | 79 | — |
 | SHA-256 (incl. double-SHA256, HMAC/HKDF-SHA256) | 🟢 Quantum-safe | hashing | 27 | 73 | — |
 | ML-DSA (Dilithium) | 🔵 Post-quantum | signature | 25 | 171 | — |
@@ -79,15 +79,15 @@ Migration plan reference: https://www.sui.io/blog/suis-post-quantum-signature-sc
 
 | Layer | Code hits |
 |---|---|
-| consensus | 2298 |
-| test | 200 |
+| consensus | 2321 |
+| test | 528 |
+| example | 111 |
 | p2p-transport | 109 |
 | other | 28 |
-| example | 24 |
 | rpc-api | 10 |
 | bench | 2 |
 
-## Call sites to migrate (top 40 of 220, by layer priority)
+## Call sites to migrate (top 40 of 229, by layer priority)
 
 - `sui-execution/historical-versions/v2/sui-move-natives/src/crypto/group_ops.rs` · BLS signatures (BLS12-381 / BN254 pairings) · consensus · lines 7, 42, 43, 44, 45, 47, 48, 49, 50, 52, 53, 54 …
 - `sui-execution/historical-versions/v3/sui-move-natives/src/crypto/group_ops.rs` · Twisted ElGamal / Ristretto (confidential balances, Sigma proofs) · consensus · lines 8, 47, 50, 136, 137, 139, 140, 142, 143, 145, 146, 148 …
@@ -138,8 +138,8 @@ Prior art matched by what this scan found; a pointer, not a recommendation. Trad
   - [Algorand: Falcon accounts, first through logic signatures, then native](../../docs/playbook.md#algorand-falcon) (live on mainnet)
   - [NEAR: ML-DSA-65 access keys added to existing accounts](../../docs/playbook.md#near-ml-dsa-access-keys) (live on mainnet)
 - **Validator block and vote signatures** (found in: Mysticeti consensus and authority certificates (Ed25519, BLS12-381))
+  - [Canton: ML-DSA-65 as an opt-in signing scheme next to existing key specs](../../docs/playbook.md#canton-ml-dsa) (released in software)
   - [Cosmos SDK / CometBFT: ML-DSA account keys and in-place validator key rotation](../../docs/playbook.md#cosmos-ml-dsa) (released in software)
-  - [Stellar: PQ verification in contract accounts first, protocol accounts next](../../docs/playbook.md#stellar-qpp) (specified)
 - **Aggregated consensus signatures (BLS)** (found in: Move crypto natives (BLS12-381, ECDSA k1/r1, Ed25519, Groth16, ECVRF, Ristretto), Mysticeti consensus and authority certificates (Ed25519, BLS12-381), User signatures (Ed25519, secp256k1, secp256r1, multisig, zkLogin, passkeys, ML-DSA))
   - [Ethereum: Hash-based multi-signatures to replace BLS in consensus](../../docs/playbook.md#ethereum-hash-based-multisig) (research)
   - [Research: Designing for algorithm agility](../../docs/playbook.md#crypto-agility) (research)

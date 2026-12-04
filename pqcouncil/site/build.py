@@ -13,6 +13,7 @@ from pathlib import Path
 import yaml
 
 from pqcouncil.catalog import Profile, load_profiles, split_ref
+from pqcouncil.exposure import load_exposure
 from pqcouncil.playbook import STATUS_LABELS, advice, chain_problems, load_playbook
 
 REPO_URL = "https://github.com/Cofson/pq-council"
@@ -425,6 +426,26 @@ def render_disclosure(kind: str, ctx: dict, title: str = "Questions to ask the i
             f'<div class="grid wide">{body}</div></section>')
 
 
+def render_exposure(chains: list[str], ctx: dict) -> str:
+    """Published estimates of value behind already-revealed keys (rules/exposure.yaml)."""
+    exps = [ctx["exposure"][c] for c in dict.fromkeys(chains) if c in ctx["exposure"]]
+    if not exps:
+        return ""
+    parts = []
+    for x in exps:
+        rows = "".join(
+            f'<tr><td class="name">{_e(e.figure)}</td><td class="small">{_e(e.scope)}</td>'
+            f'<td class="small">{_e(e.data)}</td><td class="small"><a href="{_e(e.source_url)}">{_e(e.source_title)}</a></td></tr>'
+            for e in x.estimates)
+        parts.append(f'<p>{_e(x.summary)}</p><div class="table"><table><thead><tr><th scope="col">Estimate</th>'
+                     f'<th scope="col">What is counted</th><th scope="col">Data</th><th scope="col">Source</th></tr></thead>'
+                     f'<tbody>{rows}</tbody></table></div>')
+    return ('<section class="card stack" aria-labelledby="exp-h"><h2 id="exp-h">Value behind keys that are already public</h2>'
+            + "".join(parts) +
+            '<p class="small muted">Figures are copied from published research; PQ Council does not measure them. '
+            'Each source counts something different, which is why the numbers differ.</p></section>')
+
+
 def render_chain(a: Asset, ctx: dict) -> str:
     risk_cards = "".join(
         f'<div class="card risk"><div class="row"><h3>{_e(r.title)}</h3><span class="chip l-{r.level}">{r.level}</span></div>'
@@ -473,6 +494,7 @@ def render_chain(a: Asset, ctx: dict) -> str:
 <section class="stack" aria-labelledby="risk-h"><h2 id="risk-h">What is at risk</h2>
 <p class="muted small">High: an attacker could move funds or rewrite consensus. Medium: node integrity. Low: privacy of network traffic.</p>
 <div class="grid risks">{risk_cards}</div></section>
+{render_exposure([p.chain for p in a.profiles], ctx)}
 <section class="grid wide">
 <div class="card stack"><h2>Where the migration stands</h2>
 <div class="row">{chip(a.stage)}</div>
@@ -499,6 +521,16 @@ def render_chain(a: Asset, ctx: dict) -> str:
 def _host(url: str) -> str:
     m = re.match(r"https?://([^/]+)", url or "")
     return m.group(1).removeprefix("www.") if m else url
+
+
+def _host_exposure_note(a: Asset, ctx: dict) -> str:
+    hosts = [i for i in a.host_infos if i.key in ctx["exposure"]]
+    if not hosts:
+        return ""
+    names = _join([f'<a href="{_e(i.page)}">{_e(i.name)}</a>' if i.page else _e(i.name) for i in hosts])
+    return (f'<p class="small muted">Tokens sit in the same accounts as the host chain\'s native coin, so a holder whose '
+            f'account has already revealed its key on {names} is exposed for this token too. Published estimates of how '
+            'much value sits behind revealed keys are on the host chain\'s page.</p>')
 
 
 def render_hosted(a: Asset, ctx: dict) -> str:
@@ -548,7 +580,7 @@ def render_hosted(a: Asset, ctx: dict) -> str:
 </section>
 <section class="card stack"><h2>Host chains</h2>
 <div class="table"><table><thead><tr><th scope="col">Chain</th><th scope="col">Stage</th><th scope="col">Plan and timing</th><th scope="col" class="num">Progress</th></tr></thead>
-<tbody>{"".join(host_rows)}</tbody></table></div></section>
+<tbody>{"".join(host_rows)}</tbody></table></div>{_host_exposure_note(a, ctx)}</section>
 <section class="grid wide">
 <div class="card stack"><h2>Issuer keys</h2>{issuer_html}</div>
 <div class="card stack actions"><h2>What you can do now</h2>
@@ -772,7 +804,7 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
     registry = yaml.safe_load(registry_path.read_text(encoding="utf-8"))
     assets = load_assets(reports, registry, profiles)
     now = now or datetime.now(timezone.utc)
-    ctx = {"playbook": load_playbook(), "disclosure": _load_rule("disclosure.yaml"),
+    ctx = {"playbook": load_playbook(), "exposure": load_exposure(), "disclosure": _load_rule("disclosure.yaml"),
            "repo_url": repo_url.rstrip("/"), "commit": commit, "snapshot": str(registry.get("snapshot", "")),
            "snapshot_h": _fmt_date(str(registry.get("snapshot", ""))), "built_h": now.strftime("%-d %b %Y %H:%M UTC")}
     out.mkdir(parents=True, exist_ok=True)
@@ -801,7 +833,12 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
     data = {"snapshot": ctx["snapshot"], "built": now.isoformat(timespec="seconds"), "commit": commit,
             "assets": [{"rank": a.rank, "symbol": a.symbol, "name": a.name, "kind": a.kind, "coverage": a.coverage,
                         "stage": a.stage, "score": a.score, "headline": a.headline, "plan": a.plan,
-                        "plan_source": a.plan_url, "hosts": a.hosts, "page": a.slug} for a in assets]}
+                        "plan_source": a.plan_url, "hosts": a.hosts, "page": a.slug} for a in assets],
+            "exposure": {c: {"summary": x.summary,
+                             "estimates": [{"figure": e.figure, "scope": e.scope, "data": e.data,
+                                            "source": {"title": e.source_title, "url": e.source_url, "kind": e.source_kind}}
+                                           for e in x.estimates]}
+                         for c, x in ctx["exposure"].items()}}
     (out / "data.json").write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
     written += [out / "style.css", out / "data.json"]
     return written

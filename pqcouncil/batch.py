@@ -120,6 +120,13 @@ def _insert_before(doc: str, section: str, marker: str) -> str:
     return doc + section if i < 0 else doc[:i] + section + doc[i:]
 
 
+def _exposure_section(profile: Profile) -> str:
+    """Published estimates of value behind already-revealed keys (rules/exposure.yaml)."""
+    from pqcouncil.exposure import load_exposure, render_markdown_section
+
+    return render_markdown_section(load_exposure().get(profile.chain))
+
+
 def _playbook_section(profile: Profile, payload: dict) -> str:
     """Prior art from other chains for the problems this scan found (see docs/playbook.md)."""
     from pqcouncil.playbook import advice, chain_problems, load_playbook
@@ -239,7 +246,8 @@ class Runner:
         merged = None
         for src in sources:
             url = src["repo"]
-            dest = self.workdir / "contracts" / url.rstrip("/").split("github.com/")[-1].replace("/", "_")
+            base, _ = split_ref(url)
+            dest = self.workdir / "contracts" / base.rstrip("/").split("github.com/")[-1].replace("/", "_")
             try:
                 if self.clone:
                     _clone(url, dest)
@@ -249,7 +257,7 @@ class Runner:
             if not dest.exists():
                 self.log(f"skip contracts {url}: no checkout at {dest}")
                 return None
-            scan = contract_agent.scan_contracts(dest, src.get("include"), git_revision(dest), url)
+            scan = contract_agent.scan_contracts(dest, src.get("include"), git_revision(dest), base)
             if merged is None:
                 merged = scan
             else:
@@ -279,7 +287,7 @@ class Runner:
         chains.mkdir(parents=True, exist_ok=True)
         payload = r.inventory.to_dict()
         md = _insert_before(render(r.inventory, self.primitives, r.profile, score=r.score),
-                            _playbook_section(r.profile, payload), "\n## Method and limits")
+                            _exposure_section(r.profile) + _playbook_section(r.profile, payload), "\n## Method and limits")
         (chains / f"{r.profile.id}.md").write_text(md, encoding="utf-8")
         payload["target"] = split_ref(r.profile.repo)[0]  # do not leak local paths
         payload["readiness"] = {"score": r.score.value, "grade": r.score.grade, "breakdown": r.score.breakdown}

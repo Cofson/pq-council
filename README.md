@@ -15,7 +15,7 @@ PQ Council scans the source code of blockchain clients and produces, for each ch
 
 It runs across the **CoinGecko top 100** from a reviewed registry and publishes a leaderboard, plus a **dashboard for business readers**: a plain-language briefing per asset and a portfolio exposure report that exports to PDF.
 
-> **Status: v0.8, early.** 36 top-100 chains are scanned directly (Ethereum with four clients, Solana with two; plus the OP Stack as host for Base, OP Mainnet and World Chain tokens), from 52 repositories. 93 of the 99 tracked assets are covered: 36 directly and 57 through their host chains, 15 of which also have an issuer contract review. Every chain report links prior art from the [migration playbook](docs/playbook.md). See the [roadmap](#roadmap).
+> **Status: v0.9, early.** 37 top-100 chains are scanned directly (Ethereum with four clients, Solana with two; plus the OP Stack as host for Base, OP Mainnet and World Chain tokens), from 53 repositories. 95 of the 99 tracked assets are covered: 37 directly and 58 through their host chains, 16 of which also have an issuer contract review. Every chain report links prior art from the [migration playbook](docs/playbook.md), and Bitcoin, Ethereum and Solana show published estimates of the value behind already-revealed keys. See the [roadmap](#roadmap).
 
 ---
 
@@ -35,8 +35,9 @@ Full table with per-asset coverage: [`reports/index.md`](reports/index.md).
 | PEARL | [pearl](reports/chains/pearl.md) | 85 | 228 | activated |
 | NEAR | [nearcore](reports/chains/nearcore.md) | 80 | 53 | activated |
 | ATOM | [cosmos-hub](reports/chains/cosmos-hub.md) | 70 | 73 | scheduled |
-| SUI | [sui](reports/chains/sui.md) | 63 | 133 | proposal |
+| SUI | [sui](reports/chains/sui.md) | 63 | 140 | proposal |
 | XLM | [stellar-core](reports/chains/stellar-core.md) | 63 | 25 | proposal |
+| CC | [canton](reports/chains/canton.md) | 58 | 27 | proposal |
 | TRX | [java-tron](reports/chains/java-tron.md) | 58 | 70 | proposal |
 | XRP | [rippled](reports/chains/rippled.md) | 58 | 25 | proposal |
 | BCH | [bitcoin-cash-node](reports/chains/bitcoin-cash-node.md) | 53 | 35 | proposal |
@@ -168,7 +169,7 @@ Each profile carries a two-sentence `briefing:` (headline and plan) that the das
 
 ## Migration playbook
 
-[`docs/playbook.md`](docs/playbook.md) collects what other projects have already shipped or specified for each post-quantum problem: NEAR's ML-DSA access keys, Algorand's Falcon accounts, the Cosmos stack's ML-DSA keys and in-place validator rotation, Bitcoin Cash's Quantumroot vaults, Pearl's XMSS opcode, Zcash's quantum recoverability, Ethereum's hash-based multi-signatures and account-abstraction path, Bitcoin's P2MR, Cardano's proposed PQ Plutus builtins, Stellar's and XRPL's plans, and research on lattice threshold signing and algorithm agility.
+[`docs/playbook.md`](docs/playbook.md) collects what other projects have already shipped or specified for each post-quantum problem: NEAR's ML-DSA access keys, Algorand's Falcon accounts, the Cosmos stack's ML-DSA keys and in-place validator rotation, Bitcoin Cash's Quantumroot vaults, Pearl's XMSS opcode, Zcash's quantum recoverability, Ethereum's hash-based multi-signatures and account-abstraction path, Bitcoin's P2MR, Canton's opt-in ML-DSA-65 signing, Cardano's proposed PQ Plutus builtins, Stellar's and XRPL's plans, and research on lattice threshold signing and algorithm agility.
 
 - **Sources.** Every entry cites specifications, papers, merged code or the project's own announcement (BIPs, EIPs, NEPs, CIPs, ZIPs, CHIPs, IACR ePrint). Press coverage is not used as a source, and an entry's status reflects what the source shows.
 - **Matching.** Each chain's problems are derived from its scan (for example, Ed25519 in a validator component is a validator-signature problem, BLS in consensus is an aggregation problem), and the chain's page and report list prior art from *other* projects for each problem, with the components that triggered it. It is a pointer to study, not a recommendation.
@@ -177,6 +178,10 @@ Each profile carries a two-sentence `briefing:` (headline and plan) that the das
 ## Disclosure checklist
 
 Six top-100 assets cannot be assessed from public code (closed node software, an off-chain exchange balance), and tokenized funds and exchange tokens depend on keys nobody can see. [`docs/disclosure-checklist.md`](docs/disclosure-checklist.md) lists the questions to ask their issuers (who holds mint, freeze and upgrade keys and under which schemes, whether a dated plan names NIST standards and a hybrid phase, what happens on an early Q-Day, which ledger is legally authoritative), each with the reason it matters. The dashboard shows the relevant questions on those assets' pages.
+
+## On-chain exposure
+
+How much value already sits behind public keys that a quantum computer could attack is a measurement of chain data, which PQ Council does not do. [`pqcouncil/rules/exposure.yaml`](pqcouncil/rules/exposure.yaml) copies published estimates instead, each with what it counts, the date of its data and its source: Chaincode Labs, Project Eleven, CoinShares and the Quantum Horizon paper for Bitcoin; the Pittsburgh/SeQure measurement (arXiv 2611.25663) and Deloitte for Ethereum; Project Eleven's structural finding for Solana. The estimates sit side by side because they count different things (all exposed outputs, only pay-to-public-key outputs, or only coins large enough to move the market). They appear on the chain's page and in its report; token pages point to them for tokens held on those chains. Exposure does not change the score.
 
 ## Quick start
 
@@ -279,7 +284,8 @@ Coverage milestones are listed in [`docs/top100-plan.md`](docs/top100-plan.md):
 | M5 | Bitcoin Cash, Cronos, Mantle, Beldex, Midnight, Pearl, OP Stack as host (Base, OP Mainnet); host chains for 22 more tokens, RWAs and exchange tokens; parallel batch; pinned dependency commits | ✅ |
 | M6 | Migration playbook with primary sources, matched to each chain's problems; disclosure checklist for closed, custodial and RWA assets; MemeCore; issuer reviews for USDe, ENA, USDS, SKY, GHO, AAVE and USDY | ✅ |
 | M7 | Client diversity: Firedancer for Solana, reth and Prysm for Ethereum (each chain scores as its weakest client); stricter FN-DSA/Falcon detection; host chains verified for BUIDL, USDY, WLD, VVV and USD1; World Chain as a host | ✅ |
-| M8 | On-chain exposure (value behind already-revealed keys), issuer reviews from explorer-verified sources (USDT, RLUSD, USD1), remaining `verify: true` entries | next |
+| M8 | Canton (Scala support, opt-in ML-DSA-65 found), sourced on-chain exposure for Bitcoin, Ethereum and Solana, RLUSD issuer review, every `verify: true` entry resolved (HYPE, PI closed; LIT, OKB, BGB, WBT, WLFI, HTX, KCS, GT hosts confirmed) | ✅ |
+| M9 | USDT and USD1 issuer reviews (deployed source is only on explorers; USD1's published repository reportedly differs from the deployed contract), Canton Coin (Splice), exchange-token chains (X Layer, Morph, Whitechain, KCC, GateChain), exposure estimates for more chains | next |
 
 Agents beyond the inventory:
 
