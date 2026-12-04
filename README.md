@@ -15,7 +15,7 @@ PQ Council scans the source code of blockchain clients and produces, for each ch
 
 It runs across the **CoinGecko top 100** from a reviewed registry and publishes a leaderboard, plus a **dashboard for business readers**: a plain-language briefing per asset and a portfolio exposure report that exports to PDF.
 
-> **Status: v0.7, early.** 36 top-100 chains are scanned directly (plus the OP Stack as host for Base and OP Mainnet tokens), from 49 repositories. 93 of the 99 tracked assets are covered: 36 directly and 57 through their host chains, 15 of which also have an issuer contract review. Every chain report links prior art from the [migration playbook](docs/playbook.md). See the [roadmap](#roadmap).
+> **Status: v0.8, early.** 36 top-100 chains are scanned directly (Ethereum with four clients, Solana with two; plus the OP Stack as host for Base, OP Mainnet and World Chain tokens), from 52 repositories. 93 of the 99 tracked assets are covered: 36 directly and 57 through their host chains, 15 of which also have an issuer contract review. Every chain report links prior art from the [migration playbook](docs/playbook.md). See the [roadmap](#roadmap).
 
 ---
 
@@ -44,13 +44,13 @@ Full table with per-asset coverage: [`reports/index.md`](reports/index.md).
 | HBAR | [hedera](reports/chains/hedera.md) | 53 | 63 | proposal |
 | XDC | [xdposchain](reports/chains/xdposchain.md) | 53 | 149 | proposal |
 | ADA | [cardano](reports/chains/cardano.md) | 51 | 228 | discussion |
-| SOL | [agave](reports/chains/agave.md) | 51 | 231 | proposal |
+| SOL | [agave](reports/chains/agave.md) + [firedancer](reports/chains/firedancer.md) | 51 | 453 | proposal |
 | BNB | [bsc](reports/chains/bsc.md) | 50 | 170 | none found |
 | M | [memecore](reports/chains/memecore.md) | 50 | 158 | none found |
 | POL | [polygon-pos](reports/chains/polygon-pos.md) | 50 | 186 | none found |
 | TAO | [subtensor](reports/chains/subtensor.md) | 50 | 181 | none found |
 | DOT | [polkadot-sdk](reports/chains/polkadot-sdk.md) | 48 | 316 | proposal |
-| ETH | [go-ethereum](reports/chains/go-ethereum.md) + [lighthouse](reports/chains/lighthouse.md) | 48 | 380 | proposal |
+| ETH | [go-ethereum](reports/chains/go-ethereum.md) + [reth](reports/chains/reth.md) + [lighthouse](reports/chains/lighthouse.md) + [prysm](reports/chains/prysm.md) | 48 | 692 | proposal |
 | ZEC | [zebra](reports/chains/zebra.md) | 48 | 100 | proposal |
 | ARB | [nitro](reports/chains/nitro.md) | 45 | 54 | none found |
 | CRO | [cronos](reports/chains/cronos.md) | 45 | 83 | none found |
@@ -70,7 +70,7 @@ Full table with per-asset coverage: [`reports/index.md`](reports/index.md).
 
 Plan statuses are sourced from public announcements or from the code; each chain report links its source.
 
-**How to read it.** Every chain loses the same 60 points, because some Shor-broken primitive authorises spends or consensus on all of them. The spread comes from post-quantum code that is already live, from mitigations (key rotation, hash-hidden keys, account abstraction) and from how far each migration plan has got. **Algorand** (native Falcon-1024 transactions since consensus v42), **NEAR** (ML-DSA access keys since protocol 2.13) and **Pearl** (an XMSS signature opcode in P2MR scripts since its April 2026 launch) are the scanned chains with PQ signatures activated on mainnet. Bitcoin Cash users can already opt into hash-based Quantumroot vaults in script. The **Cosmos stack** has shipped ML-DSA for accounts and consensus keys; whether the Hub has enabled them was not verified. A chain with several clients takes its weakest client's score; for Ethereum that is Lighthouse, where validator BLS keys live. Tokens score as their weakest host chain.
+**How to read it.** Every chain loses the same 60 points, because some Shor-broken primitive authorises spends or consensus on all of them. The spread comes from post-quantum code that is already live, from mitigations (key rotation, hash-hidden keys, account abstraction) and from how far each migration plan has got. **Algorand** (native Falcon-1024 transactions since consensus v42), **NEAR** (ML-DSA access keys since protocol 2.13) and **Pearl** (an XMSS signature opcode in P2MR scripts since its April 2026 launch) are the scanned chains with PQ signatures activated on mainnet. Bitcoin Cash users can already opt into hash-based Quantumroot vaults in script. The **Cosmos stack** has shipped ML-DSA for accounts and consensus keys; whether the Hub has enabled them was not verified. A chain with several clients takes its weakest client's score; Ethereum is scanned as go-ethereum, reth, Lighthouse and Prysm, and Solana as Agave and Firedancer. Tokens score as their weakest host chain.
 
 ### Selected findings
 
@@ -278,7 +278,8 @@ Coverage milestones are listed in [`docs/top100-plan.md`](docs/top100-plan.md):
 | M4 | Dashboard for business readers: overview by migration stage, plain-language page per asset, portfolio report with PDF export, weekly deploy to GitHub Pages | ✅ |
 | M5 | Bitcoin Cash, Cronos, Mantle, Beldex, Midnight, Pearl, OP Stack as host (Base, OP Mainnet); host chains for 22 more tokens, RWAs and exchange tokens; parallel batch; pinned dependency commits | ✅ |
 | M6 | Migration playbook with primary sources, matched to each chain's problems; disclosure checklist for closed, custodial and RWA assets; MemeCore; issuer reviews for USDe, ENA, USDS, SKY, GHO, AAVE and USDY | ✅ |
-| M7 | Consensus-client diversity (second clients per chain), on-chain exposure (value behind revealed keys), issuer reviews from verified explorer sources (USDT, RLUSD, USD1) | next |
+| M7 | Client diversity: Firedancer for Solana, reth and Prysm for Ethereum (each chain scores as its weakest client); stricter FN-DSA/Falcon detection; host chains verified for BUIDL, USDY, WLD, VVV and USD1; World Chain as a host | ✅ |
+| M8 | On-chain exposure (value behind already-revealed keys), issuer reviews from explorer-verified sources (USDT, RLUSD, USD1), remaining `verify: true` entries | next |
 
 Agents beyond the inventory:
 

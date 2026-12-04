@@ -372,3 +372,14 @@ def test_parallel_batch_matches_sequential(tmp_path, monkeypatch):
             runner.profiles[pid] = replace(PROFILE, id=pid)
         results.append([(r.symbol, r.score, r.shor_files) for r in runner.run(registry)])
     assert results[0] == results[1] and results[0][0][1] is not None
+
+
+def test_falcon_pattern_needs_a_code_like_form(tmp_path):
+    from pqcouncil.catalog import load_primitives
+
+    fn = next(p for p in load_primitives() if p.id == "fn-dsa")
+    hit = lambda s: any(rx.search(s) for rx in fn.patterns)  # noqa: E731
+    assert not hit('names = []string{"ox", "falcon", "hawk"}')
+    for code in ["falcon_verify(a, b, c)", "Falcon512", "FALCON_SIG_LEN", "fn-dsa-512",
+                 'import "github.com/algorand/falcon"', "falcon::verify"]:
+        assert hit(code), code

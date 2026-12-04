@@ -13,10 +13,10 @@ Scores are a transparent heuristic (see `pqcouncil/scoring.py` and each chain re
 | Rank | Asset | Client | Score | Grade | Prod. files with Shor-broken crypto | Migration plan | Commit |
 |---|---|---|---|---|---|---|---|
 | 1 | BTC (Bitcoin) | [bitcoin-core](chains/bitcoin-core.md) | 53 | C | 68 | proposal | `2c0b8c4efc` |
-| 2 | ETH (Ethereum) | [go-ethereum](chains/go-ethereum.md) + [lighthouse](chains/lighthouse.md) | 48 | C | 380 | proposal | `2348149a68+57c2abc130` |
+| 2 | ETH (Ethereum) | [go-ethereum](chains/go-ethereum.md) + [reth](chains/reth.md) + [lighthouse](chains/lighthouse.md) + [prysm](chains/prysm.md) | 48 | C | 692 | proposal | `2348149a68+0f88b6850a+57c2abc130+739b94b5b4` |
 | 4 | BNB (BNB) | [bsc](chains/bsc.md) | 50 | C | 170 | none | `26d60afe34` |
 | 6 | XRP (XRP) | [rippled](chains/rippled.md) | 58 | C | 25 | proposal | `7057cff334` |
-| 7 | SOL (Solana) | [agave](chains/agave.md) | 51 | C | 231 | proposal | `1e809a7ada` |
+| 7 | SOL (Solana) | [agave](chains/agave.md) + [firedancer](chains/firedancer.md) | 51 | C | 453 | proposal | `1e809a7ada+69a8f79c3e` |
 | 8 | TRX (TRON) | [java-tron](chains/java-tron.md) | 58 | C | 70 | proposal | `71654e1700` |
 | 11 | ZEC (Zcash) | [zebra](chains/zebra.md) | 48 | C | 100 | proposal | `2549a58886` |
 | 12 | DOGE (Dogecoin) | [dogecoin](chains/dogecoin.md) | 45 | C | 27 | none | `138f7a8517` |
@@ -63,12 +63,12 @@ Scores are a transparent heuristic (see `pqcouncil/scoring.py` and each chain re
 | 21 | DAI (Dai) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
 | 27 | UNI (Uniswap) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
 | 28 | XAUT (Tether Gold) | rwa | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
-| 29 | USD1 (USD1) | token | ethereum, bnb | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 29 | USD1 (USD1) | token | ethereum, bnb, solana, tron | [lighthouse](chains/lighthouse.md) | 48 | C |
 | 32 | RLUSD (Ripple USD) | token | xrpl, ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
 | 33 | USDG (Global Dollar) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
 | 34 | PYUSD (PayPal USD) | token | ethereum, solana | [lighthouse](chains/lighthouse.md) | 48 | C |
 | 36 | RAIN (Rain) | token | arbitrum | [nitro](chains/nitro.md) | 45 | C |
-| 37 | USDY (Ondo US Dollar Yield) | rwa | ethereum, solana, sui, mantle | [mantle](chains/mantle.md) | 40 | C |
+| 37 | USDY (Ondo US Dollar Yield) | rwa | ethereum, stellar, bnb, solana, sui, arbitrum, mantle | [mantle](chains/mantle.md) | 40 | C |
 | 38 | SHIB (Shiba Inu) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
 | 40 | QNT (Quant) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
 | 42 | USYC (Circle USYC) | rwa | ethereum, bnb, solana, near | [lighthouse](chains/lighthouse.md) | 48 | C |
@@ -92,7 +92,7 @@ Scores are a transparent heuristic (see `pqcouncil/scoring.py` and each chain re
 | 65 | JST (JUST) | token | tron | [java-tron](chains/java-tron.md) | 58 | C |
 | 66 | BGB (Bitget Token) | custodial | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
 | 67 | USDGO (USDGO) | token | solana | [agave](chains/agave.md) | 51 | C |
-| 68 | WLD (Worldcoin) | token | ethereum, optimism | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 68 | WLD (Worldcoin) | token | ethereum, optimism, worldchain | [lighthouse](chains/lighthouse.md) | 48 | C |
 | 69 | VVV (Venice Token) | token | base | [op-stack](chains/op-stack.md) | 53 | C |
 | 70 | OUSD (Open USD) | token | solana | [agave](chains/agave.md) | 51 | C |
 | 73 | JUP (Jupiter) | token | solana | [agave](chains/agave.md) | 51 | C |

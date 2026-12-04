@@ -3,7 +3,7 @@
 - **Revision:** `c98aa3bd856aa45e2c59a15e664c7403f402ee3c`
 - **Profile:** hedera
 - **Source files scanned:** 8119
-- **Findings:** 522 total, 150 outside tests/benchmarks
+- **Findings:** 518 total, 150 outside tests/benchmarks
 
 ## Summary
 

@@ -3,7 +3,7 @@
 - **Revision:** `24df82f16984c684f0380344c27c3715995cb1dd`
 - **Profile:** subtensor
 - **Source files scanned:** 1866
-- **Findings:** 595 total, 379 outside tests/benchmarks
+- **Findings:** 603 total, 382 outside tests/benchmarks
 
 ## Summary
 
@@ -13,7 +13,7 @@ Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside
 |---|---|---|---|
 | 🔴 Shor-broken | 10 | 189 | 971 |
 | 🟢 Quantum-safe | 4 | 34 | 97 |
-| 🔵 Post-quantum | 4 | 68 | 753 |
+| 🔵 Post-quantum | 4 | 68 | 778 |
 | ⚪ Non-security | 1 | 1 | 0 |
 
 ## PQ readiness: 50/100 (grade C)
@@ -57,7 +57,7 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 | ChaCha20 / Poly1305 AEAD | 🟢 Quantum-safe | encryption | 6 | 8 | — |
 | Lattice-based homomorphic set hash (LtHash) | 🟢 Quantum-safe | state-commitment | 2 | 5 | — |
 | ML-DSA (Dilithium) | 🔵 Post-quantum | signature | 54 | 562 | — |
-| FN-DSA (Falcon) | 🔵 Post-quantum | signature | 20 | 129 | — |
+| FN-DSA (Falcon) | 🔵 Post-quantum | signature | 23 | 154 | — |
 | ML-KEM (Kyber) | 🔵 Post-quantum | key-exchange | 17 | 60 | — |
 | Hash-based signatures (SLH-DSA/SPHINCS+, XMSS, LMS, Winternitz) | 🔵 Post-quantum | signature | 2 | 2 | — |
 | SipHash | ⚪ Non-security | dos-protection | 1 | 0 | — |

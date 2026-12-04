@@ -483,7 +483,8 @@ primitives:
     use: signature
     status: pq
     patterns:
-      - '\b(FN[-_]?DSA|[Ff]alcon(512|1024)?)\b'
+      # Lower-case 'falcon' alone is too common (word lists, names); require a code-like form.
+      - '\b([Ff][Nn][-_]?[Dd][Ss][Aa]\w*|FALCON\w*|Falcon\w*|falcon(512|1024|_\w+|::\w+|\.\w+))|/falcon\b'
 
   - id: hash-based-sig
     name: Hash-based signatures (SLH-DSA/SPHINCS+, XMSS, LMS, Winternitz)

@@ -1,0 +1,116 @@
+# Project profile for Firedancer (github.com/firedancer-io/firedancer), Jump
+# Crypto's independent Solana validator client written in C. It implements the
+# same protocol as Agave, so component ids mirror the agave profile; Solana's
+# readiness is the weaker of the two clients.
+
+project: Firedancer (Solana validator)
+repo: https://github.com/firedancer-io/firedancer
+chain: solana
+detect:
+  - src/ballet/ed25519
+  - src/flamenco/runtime
+
+components:
+  - id: tx-sigverify
+    name: Transaction signature verification (Ed25519)
+    layer: consensus
+    globs: ["src/disco/verify/*", "src/ballet/txn/*", "src/flamenco/runtime/*", "src/discof/execle/*",
+            "src/discof/execrp/*", "src/discof/replay/*"]
+    impact: >-
+      Same protocol as Agave: a Solana account address is its Ed25519 public
+      key, so every account is exposed from the day it exists. Firedancer's
+      verify tiles check every transaction's Ed25519 signatures.
+    migration: >-
+      Firedancer chose Falcon independently of Anza and published an initial
+      implementation outside this repository (none in the main tree scanned
+      here). Activation needs a Solana feature gate supported by both clients.
+    user_actions:
+      - Keep large holdings under programs that support hash-based signatures, once audited ones exist.
+
+  - id: consensus-votes
+    name: Consensus votes and certificates (vote program, Alpenglow Votor)
+    layer: consensus
+    globs: ["src/choreo/*", "src/discof/votor/*", "src/flamenco/alpenglow/*",
+            "src/flamenco/runtime/program/fd_vote_program*", "src/flamenco/runtime/program/vote/*",
+            "src/ballet/bls/*", "src/flamenco/stakes/*", "src/flamenco/leaders/*"]
+    impact: >-
+      Validators vote with Ed25519 signatures and Alpenglow certificates
+      aggregate BLS signatures. Forged votes could finalise conflicting forks.
+    migration: PQ vote keys and a hash-based or lattice aggregate for certificates.
+    user_actions: []
+
+  - id: turbine-shreds
+    name: Block propagation (shreds signed by the leader)
+    layer: consensus
+    globs: ["src/disco/shred/*", "src/ballet/shred/*", "src/ballet/bmtree/*", "src/discof/repair/*"]
+    impact: >-
+      Leaders sign the Merkle root of each block's shreds with Ed25519. A
+      forged leader signature lets an attacker inject shreds in the leader's slot.
+    migration: PQ leader signatures over shred Merkle roots.
+    user_actions: []
+
+  - id: precompiles-syscalls
+    name: Signature precompiles and curve syscalls (Ed25519, secp256k1, secp256r1, BN254, BLS12-381)
+    layer: consensus
+    globs: ["src/flamenco/runtime/program/fd_precompiles*", "src/flamenco/vm/syscall/*",
+            "src/ballet/secp256k1/*", "src/ballet/secp256r1/*", "src/ballet/bn254/*"]
+    impact: >-
+      Programs verify Ed25519, secp256k1 and secp256r1 signatures and
+      pairing-based proofs through precompiles and syscalls; bridges and
+      smart wallets built on them inherit the exposure.
+    migration: PQ verification syscalls (Falcon, hash-based) once standardised for Solana.
+    user_actions: []
+
+  - id: confidential-balances
+    name: Confidential balances (ZK ElGamal proof program)
+    layer: wallet
+    globs: ["src/flamenco/runtime/program/fd_zk_elgamal_proof_program*", "src/ballet/zksdk/*"]
+    impact: Hidden amounts use twisted ElGamal and Ristretto proofs; recorded data could be decrypted later.
+    migration: Lattice-based confidential transfers (research).
+    user_actions: []
+
+  - id: gossip
+    name: Gossip (CRDS values signed by node identity)
+    layer: p2p-transport
+    globs: ["src/discof/gossip/*", "src/flamenco/gossip/*"]
+    impact: Gossip messages are signed with node identity keys (Ed25519).
+    migration: PQ node identity keys.
+    user_actions: []
+
+  - id: quic-transport
+    name: QUIC/TLS transport (TPU, repair)
+    layer: p2p-transport
+    globs: ["src/waltz/quic/*", "src/waltz/tls/*", "src/disco/quic/*", "src/ballet/x509/*"]
+    impact: QUIC sessions use X25519 key exchange and Ed25519 certificates; recorded traffic could be decrypted later.
+    migration: Hybrid ML-KEM key exchange in the TLS stack.
+    user_actions: []
+
+  - id: keyguard
+    name: Key guard (validator identity and vote key signing tile)
+    layer: wallet
+    globs: ["src/disco/keyguard/*"]
+    impact: The keyguard tile isolates the validator's Ed25519 identity and vote keys; the keys themselves are classical.
+    migration: Support for PQ key types in the signing tile.
+    user_actions: []
+
+  - id: state-hashing
+    name: Accounts lattice hash and Proof of History
+    layer: node-integrity
+    globs: ["src/ballet/lthash/*", "src/discof/poh/*", "src/flamenco/runtime/fd_hashes*"]
+    impact: Accounts state is committed with a lattice-based homomorphic hash and PoH is a SHA-256 chain; neither is broken by Shor.
+    migration: No change required.
+    user_actions: []
+
+mitigations:
+  - id: winternitz-vault
+    description: An optional hash-based (Winternitz) vault program lets users hold funds behind one-time PQ signatures today
+    points: 3
+
+migration_plan:
+  # Same Solana-wide plan as Agave (Solana Foundation, Apr 2026).
+  status: proposal
+  url: https://solana.com/news/quantum-readiness
+
+briefing:
+  headline: A Solana address is its public key, so every account is exposed from the day it is created, not only after it signs.
+  plan: Falcon chosen by Anza and Firedancer, with implementations outside the main clients; switch-on is planned for when the threat is credible, with no date.

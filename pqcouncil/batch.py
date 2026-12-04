@@ -29,8 +29,8 @@ from pqcouncil.scoring import Score, readiness
 # chain with several clients (execution + consensus) is as ready as its weakest.
 HOST_PROFILES = {
     "bitcoin": ("bitcoin-core",),
-    "ethereum": ("go-ethereum", "lighthouse"),
-    "solana": ("agave",),
+    "ethereum": ("go-ethereum", "reth", "lighthouse", "prysm"),
+    "solana": ("agave", "firedancer"),
     "tron": ("java-tron",),
     "bnb": ("bsc",),
     "xrpl": ("rippled",),
@@ -45,13 +45,14 @@ HOST_PROFILES = {
     # OP Stack chains run the same software; each has its own keys and admins.
     "optimism": ("op-stack",),
     "base": ("op-stack",),
+    "worldchain": ("op-stack",),
 }
 # Display names, and the top-100 coin whose page describes the host (if any).
 HOST_NAMES = {
     "bitcoin": "Bitcoin", "ethereum": "Ethereum", "solana": "Solana", "tron": "TRON", "bnb": "BNB Chain",
     "xrpl": "XRP Ledger", "arbitrum": "Arbitrum", "polygon": "Polygon PoS", "avalanche": "Avalanche",
     "stellar": "Stellar", "near": "NEAR", "sui": "Sui", "xdc": "XDC Network", "mantle": "Mantle",
-    "optimism": "OP Mainnet", "base": "Base",
+    "optimism": "OP Mainnet", "base": "Base", "worldchain": "World Chain",
 }
 HOST_COINS = {
     "bitcoin": "BTC", "ethereum": "ETH", "solana": "SOL", "tron": "TRX", "bnb": "BNB", "xrpl": "XRP",
