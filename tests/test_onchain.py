@@ -92,3 +92,44 @@ def test_site_shows_key_holders():
     html = _key_holders_html("USDT", ctx)
     assert "Who holds the keys on Ethereum" in html and "timelock (delay 2 d)" in html
     assert _key_holders_html("USDC", ctx) == ""
+
+
+class LogRpc(FakeRpc):
+    """Adds RoleGranted / Rely logs and hasRole / wards answers; refuses ranges over 1M blocks."""
+
+    def call(self, method, params):
+        from pqcouncil.onchain import RELY, RELY_NOTE, ROLE_GRANTED, RpcError
+
+        if method == "eth_getLogs":
+            f = params[0]
+            if int(f["toBlock"], 16) - int(f["fromBlock"], 16) > 1_000_000:
+                raise RpcError("range too large")
+            if int(f["fromBlock"], 16) > 100:
+                return []
+            t0 = f["topics"][0]
+            minter = "0x" + keccak256(b"MINTER_ROLE").hex()
+            if t0 == ROLE_GRANTED:
+                return [{"topics": [t0, minter, "0x" + "0" * 24 + EOA1[2:], "0x"]},
+                        {"topics": [t0, minter, "0x" + "0" * 24 + EOA2[2:], "0x"]}]
+            if t0 == RELY:
+                return [{"topics": [t0, "0x" + "0" * 24 + EOA1[2:]]}]
+            if t0 == RELY_NOTE:
+                return [{"topics": [t0, "0x" + "0" * 64, "0x" + "0" * 24 + EOA2[2:]]}]
+            return []
+        if method == "eth_call":
+            data = params[0]["data"]
+            if data.startswith(selector("hasRole(bytes32,address)")):
+                return "0x" + (1 if data.endswith(EOA1[2:]) else 0).to_bytes(32, "big").hex()
+            if data.startswith(selector("wards(address)")):
+                return "0x" + (1).to_bytes(32, "big").hex()
+        return super().call(method, params)
+
+
+def test_role_and_ward_members_from_logs():
+    from pqcouncil.onchain import role_members, ward_members
+
+    rpc = LogRpc()
+    assert role_members(rpc, TOKEN, 0, hex(3_000_000)) == {"MINTER_ROLE": [EOA1]}  # EOA2 was revoked
+    assert ward_members(rpc, TOKEN, 0, hex(3_000_000)) == sorted([EOA1, EOA2])
+    tk = read_token(rpc, {"symbol": "USDT", "address": TOKEN, "registry": "accesscontrol", "from_block": 1}, hex(3_000_000))
+    assert tk.roles["MINTER_ROLE"].kind == "eoa"

@@ -79,10 +79,13 @@ class Holder:
     delay_seconds: int | None = None
     controller: "Holder | None" = None  # another contract's owner(), followed once
     label: str = ""  # "Safe multisig" or "multisig wallet" for kind == "safe"
+    proposers: list["Holder"] = field(default_factory=list)  # timelocks: who can schedule a change
 
     def summary(self) -> str:
         if self.kind == "eoa":
             return "single key (EOA, " + ("key revealed on-chain" if self.revealed else "no transaction sent yet") + ")"
+        if self.kind == "anyone":
+            return "anyone (address zero)"
         if self.kind == "eip7702":
             return "single key (EOA with EIP-7702 delegation)"
         if self.kind == "safe":
@@ -93,6 +96,8 @@ class Holder:
             d = self.delay_seconds or 0
             s = f"{d // 86400} d" if d >= 86400 else f"{d // 3600} h" if d >= 3600 else f"{d} s"
             inner = f"; controlled by {self.controller.summary()}" if self.controller else ""
+            if self.proposers:
+                inner += "; proposers: " + ", ".join(p.summary() for p in self.proposers)
             return f"timelock (delay {s}){inner}"
         inner = f"; its owner is {self.controller.summary()}" if self.controller else ""
         return f"contract{inner}"
@@ -177,6 +182,72 @@ def load_targets(path: Path | None = None) -> list[dict]:
     return (yaml.safe_load(text) or {}).get("tokens", [])
 
 
+# Role names whose keccak256 is the AccessControl role id; anything else is shown by its hash.
+ROLE_NAMES = ["MINTER_ROLE", "BURNER_ROLE", "PAUSER_ROLE", "UPGRADER_ROLE", "FREEZER_ROLE", "CLAWBACKER_ROLE",
+              "MINT_ROLE", "BURN_ROLE", "PAUSE_ROLE", "FREEZE_ROLE", "BLACKLISTER_ROLE", "ALLOWLIST_ROLE",
+              "CONFIGURER_ROLE", "FACILITATOR_MANAGER_ROLE", "BUCKET_MANAGER_ROLE", "PROPOSER_ROLE",
+              "EXECUTOR_ROLE", "CANCELLER_ROLE", "TIMELOCK_ADMIN_ROLE", "LIST_CONFIGURER_ROLE", "ADMIN_ROLE",
+              "OPERATOR_ROLE", "MANAGER_ROLE", "SANCTIONS_ROLE", "GUARDIAN_ROLE", "RESCUER_ROLE"]
+_ROLE_BY_ID = {"0x" + "00" * 32: "DEFAULT_ADMIN_ROLE"} | {"0x" + keccak256(n.encode()).hex(): n for n in ROLE_NAMES}
+ROLE_GRANTED = "0x" + keccak256(b"RoleGranted(bytes32,address,address)").hex()
+RELY = "0x" + keccak256(b"Rely(address)").hex()
+# Older Maker contracts (DAI) log rely() through an anonymous LogNote whose first topic is the selector.
+RELY_NOTE = selector("rely(address)") + "0" * 56
+
+
+def _logs(rpc: Rpc, address: str, topics: list, start: int, end: int, chunk: int = 500_000) -> list[dict]:
+    """eth_getLogs over [start, end], halving the range when the node refuses it."""
+    out, lo = [], start
+    while lo <= end:
+        hi = min(end, lo + chunk - 1)
+        try:
+            out += rpc.call("eth_getLogs", [{"address": address, "topics": topics,
+                                             "fromBlock": hex(lo), "toBlock": hex(hi)}])
+            lo = hi + 1
+        except RpcError:
+            if chunk <= 2_000:
+                raise
+            chunk //= 2
+    return out
+
+
+def role_members(rpc: Rpc, address: str, start: int, block: str) -> dict[str, list[str]]:
+    """Current AccessControl members, from RoleGranted logs confirmed with hasRole()."""
+    cands: dict[str, set[str]] = {}
+    for log in _logs(rpc, address, [ROLE_GRANTED], start, int(block, 16)):
+        cands.setdefault(log["topics"][1], set()).add("0x" + log["topics"][2][-40:])
+    out: dict[str, list[str]] = {}
+    for role, accts in cands.items():
+        for a in sorted(accts):
+            r = _call(rpc, address, selector("hasRole(bytes32,address)") + role[2:] + "0" * 24 + a[2:], block)
+            if _is_word(r) and int(r, 16) == 1:
+                out.setdefault(_ROLE_BY_ID.get(role, role[:10] + "…"), []).append(a)
+    return out
+
+
+def ward_members(rpc: Rpc, address: str, start: int, block: str) -> list[str]:
+    """Current Maker-style wards, from Rely / LogNote(rely) logs confirmed with wards(addr) == 1."""
+    end = int(block, 16)
+    cands = {"0x" + log["topics"][1][-40:] for log in _logs(rpc, address, [RELY], start, end)}
+    cands |= {"0x" + log["topics"][2][-40:] for log in _logs(rpc, address, [RELY_NOTE], start, end)
+              if len(log["topics"]) > 2}
+    out = []
+    for a in sorted(cands):
+        r = _call(rpc, address, selector("wards(address)") + "0" * 24 + a[2:], block)
+        if _is_word(r) and int(r, 16) == 1:
+            out.append(a)
+    return out
+
+
+def _add_members(tk: "TokenKeys", role: str, members: list[str], rpc: Rpc, block: str, seen: dict) -> None:
+    for i, a in enumerate(members, 1):
+        key = role if len(members) == 1 else f"{role} ({i}/{len(members)})"
+        if a == ZERO:
+            tk.roles[key] = Holder(a, "anyone")
+            continue
+        tk.roles[key] = seen.setdefault(a.lower(), classify(rpc, a, block))
+
+
 def read_token(rpc: Rpc, t: dict, block: str) -> TokenKeys:
     tk = TokenKeys(t["symbol"], t.get("chain", "ethereum"), t["address"])
     sym = _call(rpc, t["address"], selector("symbol()"), block)
@@ -193,6 +264,17 @@ def read_token(rpc: Rpc, t: dict, block: str) -> TokenKeys:
         a = _addr_from_word(rpc.call("eth_getStorageAt", [t["address"], slot, block]))
         if a:
             tk.roles[name] = seen.setdefault(a.lower(), classify(rpc, a, block))
+    reg, start = t.get("registry"), int(t.get("from_block", 0))
+    if reg == "accesscontrol":
+        for role, members in role_members(rpc, t["address"], start, block).items():
+            _add_members(tk, role, members, rpc, block, seen)
+    elif reg == "wards":
+        _add_members(tk, "ward", ward_members(rpc, t["address"], start, block), rpc, block, seen)
+    # Who can schedule changes on a timelock: its PROPOSER_ROLE members.
+    for h in list(seen.values()):
+        if h.kind == "timelock" and not h.controller and start:
+            props = role_members(rpc, h.address, start, block).get("PROPOSER_ROLE", [])
+            h.proposers = [classify(rpc, a, block) if a != ZERO else Holder(a, "anyone") for a in props]
     return tk
 
 
@@ -214,7 +296,8 @@ def snapshot(rpc_url: str, targets: list[dict] | None = None) -> dict:
 def _holder_from_dict(d: dict) -> Holder:
     return Holder(d["address"], d["kind"], d.get("revealed"), d.get("threshold"),
                   [_holder_from_dict(o) for o in d.get("owners") or []], d.get("delay_seconds"),
-                  _holder_from_dict(d["controller"]) if d.get("controller") else None, d.get("label", ""))
+                  _holder_from_dict(d["controller"]) if d.get("controller") else None, d.get("label", ""),
+                  [_holder_from_dict(o) for o in d.get("proposers") or []])
 
 
 def render_markdown_section(snap: dict | None, symbol: str) -> str:
