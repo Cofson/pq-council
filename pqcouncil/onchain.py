@@ -195,9 +195,10 @@ def classify(rpc: Rpc, addr: str, block: str, depth: int = 0) -> Holder:
     return h
 
 
-def load_targets(path: Path | None = None) -> list[dict]:
+def load_targets(path: Path | None = None, chain: str = "ethereum") -> list[dict]:
+    name = "key_holders.yaml" if chain == "ethereum" else f"key_holders_{chain}.yaml"
     text = (path.read_text(encoding="utf-8") if path else
-            resources.files("pqcouncil.rules").joinpath("key_holders.yaml").read_text(encoding="utf-8"))
+            resources.files("pqcouncil.rules").joinpath(name).read_text(encoding="utf-8"))
     return (yaml.safe_load(text) or {}).get("tokens", [])
 
 
@@ -217,7 +218,7 @@ RELY = "0x" + keccak256(b"Rely(address)").hex()
 RELY_NOTE = selector("rely(address)") + "0" * 56
 
 
-def _etherscan_logs(address: str, topic0: str, start: int, end: int) -> list[dict]:
+def _etherscan_logs(address: str, topic0: str, start: int, end: int, chainid: int = 1) -> list[dict]:
     """Logs from Etherscan's API (chain 1), which serves whole-history ranges that public RPCs refuse."""
     import os
     import urllib.parse
@@ -226,7 +227,7 @@ def _etherscan_logs(address: str, topic0: str, start: int, end: int) -> list[dic
     out: list[dict] = []
     lo = start
     while True:
-        q = urllib.parse.urlencode({"chainid": 1, "module": "logs", "action": "getLogs", "address": address,
+        q = urllib.parse.urlencode({"chainid": chainid, "module": "logs", "action": "getLogs", "address": address,
                                     "fromBlock": lo, "toBlock": end, "topic0": topic0, "page": 1,
                                     "offset": 1000, "apikey": key})
         req = urllib.request.Request(f"https://api.etherscan.io/v2/api?{q}", headers={"user-agent": "pq-council"})
@@ -250,7 +251,7 @@ def _logs(rpc: Rpc, address: str, topics: list, start: int, end: int) -> list[di
 
     if not os.environ.get("ETHERSCAN_API_KEY"):
         raise LogsUnavailable("members are listed from event logs, and no log source (ETHERSCAN_API_KEY) was set for this snapshot")
-    return _etherscan_logs(address, topics[0], start, end)
+    return _etherscan_logs(address, topics[0], start, end, getattr(rpc, "chainid", 1))
 
 
 class LogsUnavailable(RuntimeError):
@@ -343,17 +344,22 @@ def read_token(rpc: Rpc, t: dict, block: str) -> TokenKeys:
     return tk
 
 
-def snapshot(rpc_url: str, targets: list[dict] | None = None) -> dict:
+CHAIN_IDS = {"ethereum": 1, "bnb": 56}
+CHAIN_NAMES = {"ethereum": "Ethereum", "solana": "Solana", "tron": "TRON", "bnb": "BNB Chain"}
+
+
+def snapshot(rpc_url: str, targets: list[dict] | None = None, chain: str = "ethereum") -> dict:
     rpc = Rpc(rpc_url)
+    rpc.chainid = CHAIN_IDS[chain]
     # A few blocks behind the head, so every node behind a load-balanced public RPC has it.
     block = hex(int(rpc.call("eth_blockNumber", []), 16) - 8)
-    out = {"chain": "ethereum", "block": int(block, 16), "read_at": time.strftime("%Y-%m-%d", time.gmtime()),
+    out = {"chain": chain, "block": int(block, 16), "read_at": time.strftime("%Y-%m-%d", time.gmtime()),
            "tokens": {}}
-    for t in targets if targets is not None else load_targets():
+    for t in targets if targets is not None else load_targets(chain=chain):
         try:
             tk = read_token(rpc, t, block)
         except (RpcError, OSError, ValueError) as e:  # one bad token must not lose the rest
-            tk = TokenKeys(t["symbol"], t.get("chain", "ethereum"), t["address"], error=f"read failed: {e}")
+            tk = TokenKeys(t["symbol"], chain, t["address"], error=f"read failed: {e}")
         out["tokens"][tk.symbol] = asdict(tk)
     return out
 
@@ -372,7 +378,7 @@ def render_markdown_section(snap: dict | None, symbol: str) -> str:
     t = snap["tokens"][symbol]
     chain = snap.get("chain", "ethereum")
     where = f"slot {snap['slot']:,}" if "slot" in snap else f"block {snap['block']:,}"
-    name = {"ethereum": "Ethereum", "solana": "Solana", "tron": "TRON"}.get(chain, chain)
+    name = CHAIN_NAMES.get(chain, chain)
     lines = ["", f"## Who holds the keys on {name}", "",
              f"Read from {name} at {where} ({snap['read_at']}), {'mint' if chain == 'solana' else 'token'} `{t['token']}`.", ""]
     if t.get("error"):

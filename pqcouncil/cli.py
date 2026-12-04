@@ -120,16 +120,18 @@ def site(registry, reports, out, repo_url, commit):
 
 
 @main.command()
-@click.option("--chain", type=click.Choice(["ethereum", "solana", "tron", "all"]), default="all", show_default=True)
+@click.option("--chain", type=click.Choice(["ethereum", "bnb", "solana", "tron", "all"]), default="all", show_default=True)
 @click.option("--rpc", envvar="PQC_ETH_RPC",
               default="https://ethereum-rpc.publicnode.com,https://eth.drpc.org,https://1rpc.io/eth",
               show_default=True, help="Ethereum JSON-RPC endpoints, comma-separated (read-only calls only).")
+@click.option("--bnb-rpc", envvar="PQC_BNB_RPC",
+              default="https://bsc-rpc.publicnode.com,https://bsc-dataseed.bnbchain.org", show_default=True)
 @click.option("--solana-rpc", envvar="PQC_SOLANA_RPC",
               default="https://api.mainnet-beta.solana.com,https://solana-rpc.publicnode.com", show_default=True)
 @click.option("--tron-rpc", envvar="PQC_TRON_RPC", default="https://api.trongrid.io,https://tron-rpc.publicnode.com",
               show_default=True, help="TRON full nodes, comma-separated; /jsonrpc for calls, /wallet for account permissions.")
 @click.option("--out-dir", type=click.Path(file_okay=False, path_type=Path), default=Path("data"), show_default=True)
-def keyholders(chain, rpc, solana_rpc, tron_rpc, out_dir):
+def keyholders(chain, rpc, bnb_rpc, solana_rpc, tron_rpc, out_dir):
     """Read who holds issuer admin keys (rules/key_holders*.yaml) into dated JSON snapshots."""
     import json
 
@@ -139,6 +141,9 @@ def keyholders(chain, rpc, solana_rpc, tron_rpc, out_dir):
     if chain in ("ethereum", "all"):
         from pqcouncil.onchain import snapshot as eth
         jobs.append(("key-holders.json", lambda: eth(rpc)))
+    if chain in ("bnb", "all"):
+        from pqcouncil.onchain import snapshot as evm
+        jobs.append(("key-holders-bnb.json", lambda: evm(bnb_rpc, chain="bnb")))
     if chain in ("solana", "all"):
         from pqcouncil.onchain_solana import snapshot as sol
         jobs.append(("key-holders-solana.json", lambda: sol(solana_rpc)))

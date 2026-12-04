@@ -1,0 +1,9 @@
+# BEP-20 tokens on BNB Chain whose admin-key holders are read from chain state
+# (`pqcouncil keyholders --chain bnb`). symbol() must match; addresses come from
+# the issuers' published lists. "Binance-Peg" tokens are issued by Binance
+# against assets it holds on the original chain, so their keys are Binance's.
+
+tokens:
+  - {symbol: USD1, address: "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d"}
+  - {symbol: USDT, address: "0x55d398326f99059fF775485246999027B3197955"}
+  - {symbol: USDC, address: "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d"}
