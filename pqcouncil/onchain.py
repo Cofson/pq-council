@@ -118,6 +118,7 @@ class TokenKeys:
     token: str
     roles: dict[str, Holder] = field(default_factory=dict)
     error: str = ""
+    note: str = ""
 
 
 def _addr_from_word(word: str) -> str | None:
@@ -203,20 +204,57 @@ RELY = "0x" + keccak256(b"Rely(address)").hex()
 RELY_NOTE = selector("rely(address)") + "0" * 56
 
 
-def _logs(rpc: Rpc, address: str, topics: list, start: int, end: int, chunk: int = 100_000) -> list[dict]:
-    """eth_getLogs over [start, end], halving the range when the node refuses it."""
-    out, lo = [], start
-    while lo <= end:
-        hi = min(end, lo + chunk - 1)
-        try:
-            out += rpc.call("eth_getLogs", [{"address": address, "topics": topics,
-                                             "fromBlock": hex(lo), "toBlock": hex(hi)}])
-            lo = hi + 1
-        except RpcError:
-            if chunk <= 2_000:
-                raise
-            chunk //= 2
-        time.sleep(0.05)
+def _etherscan_logs(address: str, topic0: str, start: int, end: int) -> list[dict]:
+    """Logs from Etherscan's API (chain 1), which serves whole-history ranges that public RPCs refuse."""
+    import os
+    import urllib.parse
+
+    key = os.environ.get("ETHERSCAN_API_KEY", "")
+    out: list[dict] = []
+    lo = start
+    while True:
+        q = urllib.parse.urlencode({"chainid": 1, "module": "logs", "action": "getLogs", "address": address,
+                                    "fromBlock": lo, "toBlock": end, "topic0": topic0, "page": 1,
+                                    "offset": 1000, "apikey": key})
+        req = urllib.request.Request(f"https://api.etherscan.io/v2/api?{q}", headers={"user-agent": "pq-council"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            data = json.loads(r.read())
+        res = data.get("result")
+        if data.get("status") != "1":
+            if isinstance(res, list) or "No records" in str(data.get("message", "")):
+                return out
+            raise RpcError(f"etherscan: {data.get('message')} {res}")
+        out += res
+        if len(res) < 1000:
+            return out
+        lo = int(res[-1]["blockNumber"], 16)  # next page starts at the last block (duplicates are harmless)
+        time.sleep(0.25)
+
+
+def _logs(rpc: Rpc, address: str, topics: list, start: int, end: int) -> list[dict]:
+    """Whole-history logs for one topic0. Needs ETHERSCAN_API_KEY: public RPC nodes cap eth_getLogs ranges."""
+    import os
+
+    if not os.environ.get("ETHERSCAN_API_KEY"):
+        raise LogsUnavailable("set ETHERSCAN_API_KEY to list role members from event logs")
+    return _etherscan_logs(address, topics[0], start, end)
+
+
+class LogsUnavailable(RuntimeError):
+    pass
+
+
+def enumerable_members(rpc: Rpc, address: str, block: str) -> dict[str, list[str]]:
+    """AccessControlEnumerable: getRoleMemberCount / getRoleMember for known role ids (no logs needed)."""
+    out: dict[str, list[str]] = {}
+    for role_id, name in _ROLE_BY_ID.items():
+        n = _call(rpc, address, selector("getRoleMemberCount(bytes32)") + role_id[2:], block)
+        if not _is_word(n) or int(n, 16) == 0 or int(n, 16) > 50:
+            continue
+        for i in range(int(n, 16)):
+            a = _call(rpc, address, selector("getRoleMember(bytes32,uint256)") + role_id[2:] + f"{i:064x}", block)
+            if _is_word(a):
+                out.setdefault(name, []).append("0x" + a[-40:])
     return out
 
 
@@ -274,16 +312,21 @@ def read_token(rpc: Rpc, t: dict, block: str) -> TokenKeys:
         if a:
             tk.roles[name] = seen.setdefault(a.lower(), classify(rpc, a, block))
     reg, start = t.get("registry"), int(t.get("from_block", 0))
-    if reg == "accesscontrol":
-        for role, members in role_members(rpc, t["address"], start, block).items():
-            _add_members(tk, role, members, rpc, block, seen)
-    elif reg == "wards":
-        _add_members(tk, "ward", ward_members(rpc, t["address"], start, block), rpc, block, seen)
-    # Who can schedule changes on a timelock: its PROPOSER_ROLE members.
-    for h in list(seen.values()):
-        if h.kind == "timelock" and not h.controller and start:
-            props = role_members(rpc, h.address, start, block).get("PROPOSER_ROLE", [])
-            h.proposers = [classify(rpc, a, block) if a != ZERO else Holder(a, "anyone") for a in props]
+    try:
+        if reg == "accesscontrol":
+            members = enumerable_members(rpc, t["address"], block) or role_members(rpc, t["address"], start, block)
+            for role, ms in members.items():
+                _add_members(tk, role, ms, rpc, block, seen)
+        elif reg == "wards":
+            _add_members(tk, "ward", ward_members(rpc, t["address"], start, block), rpc, block, seen)
+        # Who can schedule changes on a timelock: its PROPOSER_ROLE members.
+        for h in list(seen.values()):
+            if h.kind == "timelock" and not h.controller and start:
+                props = (enumerable_members(rpc, h.address, block)
+                         or role_members(rpc, h.address, start, block)).get("PROPOSER_ROLE", [])
+                h.proposers = [classify(rpc, a, block) if a != ZERO else Holder(a, "anyone") for a in props]
+    except LogsUnavailable as e:
+        tk.note = f"role registry not listed: {e}"
     return tk
 
 
@@ -318,6 +361,8 @@ def render_markdown_section(snap: dict | None, symbol: str) -> str:
              f"Read from Ethereum at block {snap['block']:,} ({snap['read_at']}), token `{t['token']}`.", ""]
     if t.get("error"):
         return "\n".join(lines + [f"Not read: {t['error']}.", ""]) + "\n"
+    if t.get("note"):
+        lines += [f"Note: {t['note']}.", ""]
     if not t["roles"]:
         return "\n".join(lines + ["No role getter or proxy-admin slot returned an address "
                                   "(roles may be held through a role registry this reader does not enumerate).", ""]) + "\n"
