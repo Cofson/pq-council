@@ -46,11 +46,19 @@
 
 ## Who holds the keys (on-chain)
 
-Read from Ethereum at block 26,557,996 (2026-12-04), token `0x96F6eF951840721AdBF46Ac996b59E0235CB985C`.
+Read from Ethereum at block 26,558,280 (2026-12-04), token `0x96F6eF951840721AdBF46Ac996b59E0235CB985C`.
 
 | Role | Holder | What controls it |
 |---|---|---|
 | proxy admin (EIP-1967) | `0x3ed61633057da0bc58f84b2b9002845e56f94c19` | contract; its owner is Safe multisig, 4 of 7 (7 owners are single keys) |
+| DEFAULT_ADMIN_ROLE | `0x1a694a09494e214a3be3652e4b343b7b81a73ad7` | Safe multisig, 4 of 7 (7 owners are single keys) |
+| MINTER_ROLE (1/4) | `0x25a103a1d6aec5967c1a4fe2039cdc514886b97e` | contract |
+| MINTER_ROLE (2/4) | `0xa6275720b3fb1efe3e6ef2b5bf2293148852307d` | contract; its owner is Safe multisig, 4 of 7 (7 owners are single keys) |
+| MINTER_ROLE (3/4) | `0x1a694a09494e214a3be3652e4b343b7b81a73ad7` | Safe multisig, 4 of 7 (7 owners are single keys) |
+| MINTER_ROLE (4/4) | `0xa42613c243b67bf6194ac327795b926b4b491f15` | contract |
+| PAUSER_ROLE (1/2) | `0x1a694a09494e214a3be3652e4b343b7b81a73ad7` | Safe multisig, 4 of 7 (7 owners are single keys) |
+| PAUSER_ROLE (2/2) | `0x2e55b738f5969eea10fb67e326bee5e2fa15a2cc` | Safe multisig, 1 of 9 (9 owners are single keys) |
+| LIST_CONFIGURER_ROLE | `0x1a694a09494e214a3be3652e4b343b7b81a73ad7` | Safe multisig, 4 of 7 (7 owners are single keys) |
 
 A single key (EOA) or a multisig of single keys is secp256k1: once its public key is on-chain, a quantum attacker could act in that role. An EOA may be held in an HSM or by MPC custody, but on-chain it is still one secp256k1 key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it.
 
