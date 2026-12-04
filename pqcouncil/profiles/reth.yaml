@@ -1,0 +1,27 @@
+# Project profile for reth (github.com/paradigmxyz/reth), Paradigm's Ethereum
+# execution client in Rust. Inherits the go-ethereum profile; globs follow
+# reth's crate layout. Signature recovery, the EVM and its precompiles come
+# from the alloy and revm crates, which are dependencies outside this
+# repository, so the scan sees reth's own call sites rather than the curve code.
+
+extends: go-ethereum
+project: reth (Ethereum execution client)
+repo: https://github.com/paradigmxyz/reth
+chain: ethereum
+detect:
+  - crates/ethereum
+  - crates/net/ecies
+
+remove_components: [beacon-light-client, accounts-keystore, release-signing, vendored-curve-libs]
+
+components:
+  - id: tx-signatures
+    globs: ["crates/transaction-pool/*", "crates/ethereum/*", "crates/evm/*", "crates/stages/*", "crates/rpc/*",
+            "crates/consensus/*", "crates/primitives*", "crates/storage/*", "crates/engine/*", "crates/payload/*"]
+  - id: evm-precompiles
+    name: EVM precompiles (provided by revm, a dependency)
+    globs: ["crates/evm/*", "crates/ethereum/evm/*"]
+  - id: blob-kzg
+    globs: ["crates/transaction-pool/src/blobstore/*", "crates/ethereum/*", "crates/primitives*"]
+  - id: p2p-devp2p
+    globs: ["crates/net/*"]

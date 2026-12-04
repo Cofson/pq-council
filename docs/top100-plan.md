@@ -41,6 +41,11 @@ Hosts are filled in for 30 of the 42 tokens so far, and all 30 live on just five
 - Done in the same milestone: weekly registry refresh from the CoinGecko API, opened as a PR for review.
 - Not done: Bitcoin Cash (Bitcoin Cash Node is hosted on GitLab).
 
+### Status after M7 (v0.8)
+- Done: second clients. Solana is scanned as Agave + Firedancer (C), Ethereum as go-ethereum + reth (execution) and Lighthouse + Prysm (consensus). A chain scores as its weakest client; reth's signature and EVM code largely lives in the alloy/revm dependencies, which the scan does not include.
+- Fix: the FN-DSA/Falcon pattern no longer matches a bare lower-case "falcon" (a word list in Prysm scored as post-quantum code); a regression test covers code-like forms.
+- Registry: host chains verified for BUIDL, USDY, WLD, VVV and USD1; World Chain added as an OP Stack host.
+
 ### Status after M6 (v0.7)
 - Done: migration playbook (`rules/playbook.yaml`, `docs/playbook.md`) with 17 entries, each sourced from specifications, papers, code or the project's own announcement. Problems are derived from each scan and matched to other chains' prior art on the dashboard and in every chain report.
 - Done: disclosure checklist (`rules/disclosure.yaml`, `docs/disclosure-checklist.md`) for closed, custodial and RWA assets, shown on their dashboard pages.
@@ -122,7 +127,8 @@ Exchange tokens, RWA funds and closed-source chains get a standard questionnaire
 | M4 | Weekly refresh, dashboard site | Same coverage, readable by non-engineers |
 | M5 | Remaining app chains and L2s, host chains for tokens and RWAs, parallel batch | 92 of 99 |
 | M6 | Migration playbook, disclosure checklist, more issuer reviews, MemeCore | 93 of 99, with sourced prior art |
-| M7 | Second clients, on-chain exposure, explorer-verified issuer sources | Depth rather than breadth |
+| M7 | Second clients (Firedancer, reth, Prysm), stricter detection, verified hosts | Depth rather than breadth |
+| M8 | On-chain exposure, explorer-verified issuer sources, remaining verification | Depth |
 
 ## Principles
 - Every claim links to code (path:line) or to a public source; uncertain items carry `verify: true` until checked.

@@ -3,7 +3,7 @@
 - **Revision:** `03f1f6dee0de02bf3f09385086fc1159b7860a71`
 - **Profile:** go-algorand
 - **Source files scanned:** 1876
-- **Findings:** 354 total, 215 outside tests/benchmarks
+- **Findings:** 368 total, 220 outside tests/benchmarks
 
 ## Summary
 
@@ -13,7 +13,7 @@ Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside
 |---|---|---|---|
 | 🔴 Shor-broken | 10 | 139 | 1014 |
 | 🟢 Quantum-safe | 4 | 17 | 26 |
-| 🔵 Post-quantum | 2 | 19 | 91 |
+| 🔵 Post-quantum | 2 | 21 | 214 |
 
 ## PQ readiness: 85/100 (grade A)
 
@@ -36,7 +36,7 @@ Migration plan reference: https://tools.prnewswire.com/en-us/live/20813/release/
 |---|---|---|---|---|---|
 | **Transaction signatures (Ed25519, multisig, logic sigs, native Falcon)** | consensus | Ed25519 signatures, Elliptic-curve VRF (ECVRF) | 12 | Addresses are Ed25519 public keys, so classical keys are exposed from creation. The code defines native Falcon-1024 transaction signatures, enabled from consensus version v42 (Falcon-512 is in vFuture), and accounts can rekey to a new authorising key without changing address. | Algorand Foundation roadmap: native PQ accounts (Falcon) in 2026, PQ multisig and staking from PQ accounts, broad quantum resilience by the end of 2027. |
 | **Agreement protocol (VRF sortition, participation keys)** | consensus | Ed25519 signatures, Elliptic-curve VRF (ECVRF) | 16 | Committee selection uses an elliptic-curve VRF and votes are signed with Ed25519-based one-time participation keys. Forged VRF proofs or votes could bias or take over agreement. | PQ VRF and participation keys (part of the 2027 roadmap). |
-| **State proofs (Falcon-based compact certificates)** | consensus | — | 8 | State proofs already use Falcon signatures and hash-based Merkle commitments, which makes them a post-quantum path for light clients and bridges. Note the November 2026 structured-lattice research when relying on Falcon alone. | Already post-quantum. |
+| **State proofs (Falcon-based compact certificates)** | consensus | — | 10 | State proofs already use Falcon signatures and hash-based Merkle commitments, which makes them a post-quantum path for light clients and bridges. Note the November 2026 structured-lattice research when relying on Falcon alone. | Already post-quantum. |
 | **AVM crypto opcodes (ed25519verify, ecdsa_verify, BN254/BLS12-381, falcon_verify)** | consensus | BLS signatures (BLS12-381 / BN254 pairings), BN254 / alt_bn128 pairing (EVM precompiles, Groth16), Ed25519 signatures, Elliptic-curve VRF (ECVRF), NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH | 8 | Contracts using classical opcodes inherit their exposure; Falcon verification is available to contracts. | Contracts switch to the PQ opcodes. |
 | **Crypto library (libsodium fork, secp256k1)** | vendored-crypto-library | ECDH over secp256k1 (incl. ElligatorSwift / BIP324), ECDSA over secp256k1, Ed25519 signatures, Elliptic-curve VRF (ECVRF), X25519 / Curve25519 (key exchange, curve operations), secp256k1 key generation / tweaking (incl. BIP32 derivation) | 77 | Implementations behind the components above. | PQ schemes are added alongside. |
 | **Networking (WebSocket and libp2p)** | p2p-transport | Ed25519 signatures | 1 | Peer identities on the libp2p path are Ed25519; traffic relies on TLS where configured. | PQ peer identities and hybrid TLS. |
@@ -63,8 +63,8 @@ Migration plan reference: https://tools.prnewswire.com/en-us/live/20813/release/
 | SHA-3 / Keccak-256 | 🟢 Quantum-safe | hashing | 4 | 9 | — |
 | scrypt / PBKDF2 (password KDF, scrypt proof-of-work) | 🟢 Quantum-safe | key-derivation | 1 | 2 | — |
 | ChaCha20 / Poly1305 AEAD | 🟢 Quantum-safe | encryption | 4 | 0 | — |
+| FN-DSA (Falcon) | 🔵 Post-quantum | signature | 21 | 142 | — |
 | ML-DSA (Dilithium) | 🔵 Post-quantum | signature | 6 | 72 | — |
-| FN-DSA (Falcon) | 🔵 Post-quantum | signature | 16 | 19 | — |
 
 **Notes**
 

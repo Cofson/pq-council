@@ -1,0 +1,31 @@
+# Project profile for Prysm (github.com/OffchainLabs/prysm), an Ethereum
+# consensus client in Go. Inherits the lighthouse profile; globs follow
+# Prysm's layout.
+
+extends: lighthouse
+project: Prysm (Ethereum consensus client)
+repo: https://github.com/OffchainLabs/prysm
+chain: ethereum
+detect:
+  - beacon-chain/blockchain
+  - crypto/bls
+
+components:
+  - id: block-attestation-verification
+    globs: ["beacon-chain/core/*", "beacon-chain/blockchain/*", "beacon-chain/verification/*",
+            "beacon-chain/operations/*", "beacon-chain/state/*", "beacon-chain/sync/*", "consensus-types/*",
+            "beacon-chain/forkchoice/*", "beacon-chain/slasher/*"]
+  - id: validator-signing
+    globs: ["validator/*"]
+  - id: deposits-withdrawals
+    globs: ["crypto/keystore/*", "validator/accounts/*", "validator/keymanager/*", "beacon-chain/execution/*"]
+  - id: sync-committee-light-client
+    globs: ["beacon-chain/light-client/*", "beacon-chain/core/altair/*"]
+  - id: data-availability-kzg
+    globs: ["beacon-chain/das/*", "beacon-chain/blockchain/kzg/*"]
+  - id: builder-mev
+    globs: ["beacon-chain/builder/*", "api/client/builder/*"]
+  - id: p2p-libp2p
+    globs: ["beacon-chain/p2p/*"]
+  - id: bls-library
+    globs: ["crypto/bls/*"]

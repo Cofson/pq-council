@@ -454,12 +454,17 @@ def render_chain(a: Asset, ctx: dict) -> str:
         for tag, comps in chain_problems(p, rep).items():
             problems.setdefault(tag, set()).update(comps)
     advice_html = render_advice(advice(ctx["playbook"], set(problems), {p.id for p in a.profiles}), problems, ctx)
+    clients = ""
+    if len(a.profiles) > 1:
+        names = _join([p.project for p in a.profiles])
+        clients = (f'<p class="small muted">Clients scanned: {_e(names)}. The chain is only as ready as its least '
+                   'prepared major client, so progress shows the lowest client score.</p>')
     body = f"""
 <a href="index.html" class="no-print small">← All chains</a>
 <section class="row between" style="gap:24px">
 <div class="stack" style="max-width:820px">
 <div class="row"><h1>{_e(a.name)}</h1><span class="muted">{_e(a.symbol)} · rank {a.rank} · {_e(KIND_LABELS.get(a.kind, a.kind))}</span>{chip(a.stage)}</div>
-<p class="lede">{_e(a.headline)}</p>{note}
+<p class="lede">{_e(a.headline)}</p>{note}{clients}
 </div>
 <div class="card kpi" style="min-width:220px"><span class="muted small">Migration progress</span>
 <span class="v">{_e(a.score if a.score is not None else "–")} <small>/ 100</small></span>
