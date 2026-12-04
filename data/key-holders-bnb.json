@@ -1,0 +1,221 @@
+{
+  "chain": "bnb",
+  "block": 137449511,
+  "read_at": "2026-12-04",
+  "tokens": {
+    "USD1": {
+      "symbol": "USD1",
+      "chain": "ethereum",
+      "token": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+      "roles": {
+        "owner": {
+          "address": "0xee9b1a09aedaced9dcda74964ea447feb93861c2",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": {
+            "address": "0x0d190b74308669e8f4fe7dbce3466169b285289d",
+            "kind": "safe",
+            "revealed": null,
+            "threshold": 3,
+            "owners": [
+              {
+                "address": "0xca09699ca19324c42884a5c88805e715f48a24b1",
+                "kind": "eoa",
+                "revealed": true,
+                "threshold": null,
+                "owners": [],
+                "delay_seconds": null,
+                "controller": null,
+                "label": "",
+                "proposers": []
+              },
+              {
+                "address": "0x12f9facfa1a3f1658c060795083af4b07a9a2ff7",
+                "kind": "eoa",
+                "revealed": true,
+                "threshold": null,
+                "owners": [],
+                "delay_seconds": null,
+                "controller": null,
+                "label": "",
+                "proposers": []
+              },
+              {
+                "address": "0x74c6551defb2e44fe888ed23818986d4fce23dea",
+                "kind": "eoa",
+                "revealed": true,
+                "threshold": null,
+                "owners": [],
+                "delay_seconds": null,
+                "controller": null,
+                "label": "",
+                "proposers": []
+              },
+              {
+                "address": "0x99c9f601100ddc6debf6d24fc1a8cd673cd53a3c",
+                "kind": "eoa",
+                "revealed": true,
+                "threshold": null,
+                "owners": [],
+                "delay_seconds": null,
+                "controller": null,
+                "label": "",
+                "proposers": []
+              },
+              {
+                "address": "0xb9019fd4503c90f524eec0807a80e4c8f3eb38cd",
+                "kind": "eoa",
+                "revealed": false,
+                "threshold": null,
+                "owners": [],
+                "delay_seconds": null,
+                "controller": null,
+                "label": "",
+                "proposers": []
+              },
+              {
+                "address": "0x03e798b42d81d8328041de1e3294545b701550f0",
+                "kind": "eoa",
+                "revealed": true,
+                "threshold": null,
+                "owners": [],
+                "delay_seconds": null,
+                "controller": null,
+                "label": "",
+                "proposers": []
+              }
+            ],
+            "delay_seconds": null,
+            "controller": null,
+            "label": "Safe multisig",
+            "proposers": []
+          },
+          "label": "",
+          "proposers": []
+        },
+        "proxy admin (EIP-1967)": {
+          "address": "0xa032fe6c496732bdfc0d235066f55f171fa4aece",
+          "kind": "contract",
+          "revealed": null,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": {
+            "address": "0x6a8dc6dbf909f542f2536edf8676d52630cf59e1",
+            "kind": "safe",
+            "revealed": null,
+            "threshold": 3,
+            "owners": [
+              {
+                "address": "0xd057fb45c2653c9f55184802a22e1e43f6506be6",
+                "kind": "eoa",
+                "revealed": false,
+                "threshold": null,
+                "owners": [],
+                "delay_seconds": null,
+                "controller": null,
+                "label": "",
+                "proposers": []
+              },
+              {
+                "address": "0x4c89b2fbadb98c48e4584015977887bd0ff2e487",
+                "kind": "eoa",
+                "revealed": false,
+                "threshold": null,
+                "owners": [],
+                "delay_seconds": null,
+                "controller": null,
+                "label": "",
+                "proposers": []
+              },
+              {
+                "address": "0x1c62da7dea0dc205f3217c430ac0580fdfbd7910",
+                "kind": "eoa",
+                "revealed": false,
+                "threshold": null,
+                "owners": [],
+                "delay_seconds": null,
+                "controller": null,
+                "label": "",
+                "proposers": []
+              },
+              {
+                "address": "0x216db5a623a79229480aab22488563ed1982bb15",
+                "kind": "eoa",
+                "revealed": false,
+                "threshold": null,
+                "owners": [],
+                "delay_seconds": null,
+                "controller": null,
+                "label": "",
+                "proposers": []
+              },
+              {
+                "address": "0xc5c20349006c8ecce65049d5a4e03b94d5baf0f7",
+                "kind": "eoa",
+                "revealed": true,
+                "threshold": null,
+                "owners": [],
+                "delay_seconds": null,
+                "controller": null,
+                "label": "",
+                "proposers": []
+              }
+            ],
+            "delay_seconds": null,
+            "controller": null,
+            "label": "Safe multisig",
+            "proposers": []
+          },
+          "label": "",
+          "proposers": []
+        }
+      },
+      "error": "",
+      "note": ""
+    },
+    "USDT": {
+      "symbol": "USDT",
+      "chain": "ethereum",
+      "token": "0x55d398326f99059fF775485246999027B3197955",
+      "roles": {
+        "owner": {
+          "address": "0xf68a4b64162906eff0ff6ae34e2bb1cd42fef62d",
+          "kind": "eoa",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        }
+      },
+      "error": "",
+      "note": ""
+    },
+    "USDC": {
+      "symbol": "USDC",
+      "chain": "ethereum",
+      "token": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+      "roles": {
+        "proxy admin (EIP-1967)": {
+          "address": "0xd2f93484f2d319194cba95c5171b18c1d8cfd6c4",
+          "kind": "eoa",
+          "revealed": true,
+          "threshold": null,
+          "owners": [],
+          "delay_seconds": null,
+          "controller": null,
+          "label": "",
+          "proposers": []
+        }
+      },
+      "error": "",
+      "note": ""
+    }
+  }
+}

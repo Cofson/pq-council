@@ -24,7 +24,7 @@
 
 ## Who holds the keys on Ethereum
 
-Read from Ethereum at block 26,559,091 (2026-12-04), token `0xdAC17F958D2ee523a2206206994597C13D831ec7`.
+Read from Ethereum at block 26,559,403 (2026-12-04), token `0xdAC17F958D2ee523a2206206994597C13D831ec7`.
 
 | Role | Holder | What controls it |
 |---|---|---|
@@ -33,9 +33,20 @@ Read from Ethereum at block 26,559,091 (2026-12-04), token `0xdAC17F958D2ee523a2
 A single key, or a multisig of single keys, is broken by a quantum attacker once its public key is known: secp256k1 on Ethereum and TRON after the key signs, Ed25519 on Solana from the start because the address is the public key. A key may sit in an HSM or with MPC custody, but on-chain it is still one key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it. A program-derived address has no key of its own; its exposure is that of whoever controls the program.
 
 
+## Who holds the keys on BNB Chain
+
+Read from BNB Chain at block 137,449,511 (2026-12-04), token `0x55d398326f99059fF775485246999027B3197955`.
+
+| Role | Holder | What controls it |
+|---|---|---|
+| owner | `0xf68a4b64162906eff0ff6ae34e2bb1cd42fef62d` | single key (EOA, key revealed on-chain) |
+
+A single key, or a multisig of single keys, is broken by a quantum attacker once its public key is known: secp256k1 on Ethereum and TRON after the key signs, Ed25519 on Solana from the start because the address is the public key. A key may sit in an HSM or with MPC custody, but on-chain it is still one key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it. A program-derived address has no key of its own; its exposure is that of whoever controls the program.
+
+
 ## Who holds the keys on Solana
 
-Read from Solana at slot 477,503,697 (2026-12-04), mint `Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB`.
+Read from Solana at slot 477,521,590 (2026-12-04), mint `Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB`.
 
 | Role | Holder | What controls it |
 |---|---|---|
@@ -47,7 +58,7 @@ A single key, or a multisig of single keys, is broken by a quantum attacker once
 
 ## Who holds the keys on TRON
 
-Read from TRON at block 88,580,236 (2026-12-04), token `TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t`.
+Read from TRON at block 88,581,519 (2026-12-04), token `TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t`.
 
 | Role | Holder | What controls it |
 |---|---|---|
