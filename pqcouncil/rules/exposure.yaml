@@ -20,6 +20,14 @@ chains:
       already on-chain, mostly because addresses were reused; coins in fresh
       hashed addresses are only exposed while a spend is in flight.
     estimates:
+      - figure: "6.04M BTC (30.2% of issued supply): 1.92M structural, 4.12M operational"
+        scope: >-
+          Coins whose spending key is already visible at rest. Structural:
+          output types that reveal the key by design (early pay-to-public-key,
+          bare multisig, Taproot). Operational: keys revealed by address reuse,
+          partial spends or custody practice.
+        data: "not stated (published May 2026)"
+        source: {kind: report, title: "Glassnode: Measuring Bitcoin's quantum-exposed supply", url: "https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/"}
       - figure: "about 6.9M BTC (about one third of supply)"
         scope: >-
           Project Eleven's Bitcoin Risq List: reused addresses (~4.99M BTC),

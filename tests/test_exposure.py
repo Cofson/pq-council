@@ -56,3 +56,21 @@ def test_scala_files_are_scanned(tmp_path: Path):
     inv = run_inventory(tmp_path)
     prims = {f.primitive for f in inv.findings}
     assert {"ml-dsa", "ed25519"} <= prims
+
+
+def test_profile_exclude_and_selector_database_are_skipped(tmp_path: Path):
+    from dataclasses import replace
+
+    from pqcouncil.agents.inventory import run_inventory
+    from pqcouncil.catalog import load_profiles
+
+    (tmp_path / "signer" / "fourbyte").mkdir(parents=True)
+    (tmp_path / "signer" / "fourbyte" / "4byte.go").write_text('var x = map[string]string{"8991dede": "Falcon()"}\n')
+    (tmp_path / "vendored").mkdir()
+    (tmp_path / "vendored" / "Sig.scala").write_text("val k = Ed25519Signer()\n")
+    (tmp_path / "Own.scala").write_text('val s = Signature.getInstance("SHA256withECDSA")\n')
+    canton = {p.id: p for p in load_profiles()}["canton"]
+    inv = run_inventory(tmp_path, profile=replace(canton, exclude=("vendored/*",)))
+    paths = {f.path for f in inv.findings}
+    assert paths == {"Own.scala"}
+    assert {f.primitive for f in inv.findings} == {"nist-ecc"}

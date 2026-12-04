@@ -46,13 +46,19 @@ HOST_PROFILES = {
     "optimism": ("op-stack",),
     "base": ("op-stack",),
     "worldchain": ("op-stack",),
+    "xlayer": ("op-stack",),  # OP Stack since the 2025 migration; execution client is okx/xlayer-reth
+    "whitechain": ("op-stack",),  # OP Stack L2 in custom gas token mode; the PoA L1 is legacy
+    # Exchange-token chains.
+    "morph": ("morph",),
+    "kcc": ("kcc",),
 }
 # Display names, and the top-100 coin whose page describes the host (if any).
 HOST_NAMES = {
     "bitcoin": "Bitcoin", "ethereum": "Ethereum", "solana": "Solana", "tron": "TRON", "bnb": "BNB Chain",
     "xrpl": "XRP Ledger", "arbitrum": "Arbitrum", "polygon": "Polygon PoS", "avalanche": "Avalanche",
     "stellar": "Stellar", "near": "NEAR", "sui": "Sui", "xdc": "XDC Network", "mantle": "Mantle",
-    "optimism": "OP Mainnet", "base": "Base", "worldchain": "World Chain",
+    "optimism": "OP Mainnet", "base": "Base", "worldchain": "World Chain", "xlayer": "X Layer", "whitechain": "Whitechain",
+    "morph": "Morph", "kcc": "KCC",
 }
 HOST_COINS = {
     "bitcoin": "BTC", "ethereum": "ETH", "solana": "SOL", "tron": "TRX", "bnb": "BNB", "xrpl": "XRP",

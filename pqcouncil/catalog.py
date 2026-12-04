@@ -72,6 +72,8 @@ class Profile:
     plan_note: str = ""
     # Ledger model, used to match playbook entries: "account" or "utxo".
     model: str = "account"
+    # Extra repo-relative globs to skip, e.g. a vendored copy of another scanned project.
+    exclude: tuple[str, ...] = ()
 
     def applies_to(self, root: Path) -> bool:
         return bool(self.detect) and all((root / p).exists() for p in self.detect)
@@ -204,6 +206,7 @@ def _profile_from_dict(pid: str, data: dict, depth: int = 0) -> Profile:
         headline=" ".join(((data.get("briefing") or {}).get("headline") or "").split()),
         plan_note=" ".join(((data.get("briefing") or {}).get("plan") or "").split()),
         model=data.get("model", "account"),
+        exclude=tuple(data.get("exclude", []) or []),
     )
 
 

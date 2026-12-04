@@ -2,18 +2,21 @@
 # Canton is open source (Scala) at digital-asset/canton. Participant nodes,
 # sequencers and mediators sign protocol messages and topology transactions;
 # transaction views are encrypted to the participants that may see them.
-# Canton Coin itself is a Daml application (Splice) running on top of this
-# protocol; the Splice repository is not scanned yet.
+# Canton Coin is a Daml application (Splice, hyperledger-labs/splice) on top
+# of this protocol; Splice's Super Validator and validator apps are scanned
+# too, without the copy of Canton that Splice vendors.
 #
 # Supported schemes: docs.digitalasset.com/operate/3.5/reference/crypto_schemes.html
 # ML-DSA-65: experimental since release 3.6.1, opt-in via
 # `<node>.crypto.enable-experimental = true` (release-notes/3.6.1.md).
 
-project: Canton (participant, sequencer, mediator)
+project: Canton and Splice (participant, sequencer, mediator; Canton Coin apps)
 model: account
 chain: canton
 repos:
   canton: https://github.com/digital-asset/canton
+  splice: https://github.com/hyperledger-labs/splice@e5cbf85bad3898e5a3cc6bd4d1f12e80adc7eecd
+exclude: ["splice/canton/*", "splice/canton-fork/*", "splice/cluster/*", "splice/docs/*"]
 detect:
   - canton/community/base/src/main/scala/com/digitalasset/canton/crypto
 
@@ -68,6 +71,33 @@ components:
       experimental status, then have parties rotate keys.
     user_actions:
       - Wallet users should expect a key rotation for their party once PQ keys are supported.
+
+  - id: sv-governance
+    name: Canton Coin Super Validator onboarding and governance (Splice)
+    layer: consensus
+    globs: ["splice/apps/sv/*", "splice/daml/splice-dso-governance/*"]
+    impact: >-
+      Super Validators run the Global Synchronizer and govern Canton Coin. A
+      new SV proves control of an approved key by signing an onboarding token
+      with ECDSA on P-256 (JWT ES256). Someone who could recover an approved
+      SV candidate's private key from its public key could onboard in its
+      place; SV node keys are Canton keys and share the exposure above.
+    migration: >-
+      Accept a PQ signature for SV onboarding tokens and move SV namespace
+      and node keys to ML-DSA once Canton enables it.
+    user_actions: []
+
+  - id: cc-wallets
+    name: Canton Coin validators and wallets (Splice)
+    layer: wallet
+    globs: ["splice/apps/validator/*", "splice/apps/wallet/*", "splice/token-standard/*"]
+    impact: >-
+      Validators host Canton Coin parties. Externally signed parties use
+      Ed25519 or ECDSA keys through Canton's interactive submission, so a recovered key
+      lets an attacker transfer that party's coins.
+    migration: Rotate party keys to ML-DSA once Canton supports it outside experimental mode.
+    user_actions:
+      - Canton Coin holders with externally signed parties should plan a party key rotation when PQ keys are available.
 
 migration_plan:
   # Code exists but is experimental and off by default; not enabled on the Global Synchronizer.

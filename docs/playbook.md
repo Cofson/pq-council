@@ -28,6 +28,7 @@ approach.
 - [Ethereum and the OP Stack: Post-quantum accounts through account abstraction, then an ECDSA sunset](#ethereum-account-abstraction) (Specified)
 - [Stellar: PQ verification in contract accounts first, protocol accounts next](#stellar-qpp) (Specified)
 - [XRP Ledger: Phased PQ roadmap with a Q-Day contingency](#xrpl-q-day-contingency) (Specified)
+- [Mysten Labs research (Sui, applicable to other EdDSA chains): Prove knowledge of the EdDSA seed in zero knowledge to bind a PQ key to an existing address](#eddsa-seed-proofs) (Research)
 - [Research: Designing for algorithm agility](#crypto-agility) (Research)
 
 ## Spend authorisation in a UTXO / script model
@@ -346,6 +347,24 @@ Ethereum Foundation researchers propose XMSS-style hash-based signatures for val
 
 - [Drake, Khovratovich, Kudinov, Wagner: Hash-Based Multi-Signatures for Post-Quantum Ethereum (IACR CiC, ePrint 2025/055)](https://eprint.iacr.org/2025/055) (paper)
 - [EIP-8450: Post-Quantum Validator Key Registry (draft)](https://eips.ethereum.org/EIPS/eip-8450) (spec)
+
+<a id="eddsa-seed-proofs"></a>
+### Mysten Labs research (Sui, applicable to other EdDSA chains): Prove knowledge of the EdDSA seed in zero knowledge to bind a PQ key to an existing address
+
+**Status:** Research (since 2025-07) · **Addresses:** transaction signatures in an account model
+
+RFC 8032 derives an Ed25519 signing scalar from a seed by hashing. An owner proves, with a hash-based (post-quantum) zero-knowledge proof, knowledge of the seed behind an address and binds a new post-quantum public key to it. Addresses do not change, and accounts that were inactive when quantum attacks became practical can still be recovered, because the seed is never exposed by signing.
+
+**Trade-offs and limits**
+
+- Only works where keys were derived from a seed per RFC 8032; keys imported as raw scalars, many HSM and custody setups, and ECDSA chains do not get it for free.
+- Proving a SHA-512 derivation in zero knowledge is expensive, and the chain must add a verifier for the proof.
+
+**What others can take from it:** How keys were derived, not only which curve they use, decides whether dormant accounts can be rescued after the fact.
+
+**Sources**
+
+- [Baldimtsi, Chalkias, Roy, Sedaghat: Post-Quantum Readiness in EdDSA Chains (IACR ePrint 2025/1368)](https://eprint.iacr.org/2025/1368) (paper)
 
 <a id="lattice-threshold-signing"></a>
 ### Research: Lattice-based threshold signatures for custody

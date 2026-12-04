@@ -252,6 +252,8 @@ primitives:
       - '\bP256VERIFY\b|\b[pP]256[_-]?[Vv]erify\b'
       # JCA/Canton-style identifiers: EcP256, EcDsaP384, EcDsaSha256, ECIES on P-256.
       - '\bEc(P256|P384|DsaP256|DsaP384|DsaSha256|DsaSha384)\b|\bEcies(P256|HkdfHmacSha256Aes128)\w*'
+      # JCA algorithm names and JWT ES256/384 (java-jwt Algorithm.ECDSA256).
+      - '\bSHA(256|384|512)withECDSA\b|\bAlgorithm\.ECDSA(256|384|512)\b'
       - '\bsecp256r1\.\w+\b'
       - '\bSHA\d+withECDSA\b'
 

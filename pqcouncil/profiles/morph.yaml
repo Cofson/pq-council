@@ -1,0 +1,59 @@
+# Project profile for Morph (github.com/morph-l2/morph), an Ethereum L2 whose
+# gas and governance token is BGB. Sequencers run a Tendermint fork; the
+# execution client is a go-ethereum fork; batches are posted to Ethereum and
+# checked with an SP1 zk proof on challenge. Dependency forks are pinned to
+# the versions in node/go.mod.
+
+project: Morph (node, contracts, go-ethereum and Tendermint forks)
+chain: morph
+repos:
+  morph: https://github.com/morph-l2/morph
+  go-ethereum: https://github.com/morph-l2/go-ethereum@830ffb64cb6e219952ba620a792a8ae5f094ee5e
+  tendermint: https://github.com/morph-l2/tendermint@c6602384ae42e46edd992f92f53026d5961bba99
+detect:
+  - morph/node/sequencer
+  - tendermint/crypto/ed25519
+
+components:
+  - id: l2-accounts
+    name: L2 accounts and transaction signatures (secp256k1, EVM precompiles)
+    layer: consensus
+    globs: ["go-ethereum/core/types/*", "go-ethereum/core/vm/*", "go-ethereum/crypto/*", "go-ethereum/accounts/*"]
+    impact: >-
+      Same exposure as Ethereum: secp256k1 accounts are exposed after their
+      first transaction, and the EVM precompiles include ecrecover and the
+      BN254 pairing.
+    migration: Follows Ethereum's account migration (smart accounts with PQ signatures, then deprecating ECDSA-signed transactions).
+    user_actions:
+      - Hold BGB and other Morph assets in accounts that have not sent transactions, or in smart accounts that can change signature scheme.
+
+  - id: sequencer-consensus
+    name: Sequencer network (Tendermint fork, Ed25519 and BLS signatures)
+    layer: consensus
+    globs: ["tendermint/*", "morph/node/sequencer/*", "morph/node/core/*", "morph/node/l1sequencer/*"]
+    impact: >-
+      Sequencers agree on L2 blocks with Tendermint, signing votes with
+      Ed25519, and sign batches with BLS keys registered in the staking
+      contracts. Forged sequencer signatures could finalise blocks or batches
+      in their names until the batch is challenged on L1.
+    migration: PQ sequencer keys registered through L1/L2 staking, and a PQ replacement for BLS batch signatures.
+    user_actions: []
+
+  - id: rollup-proofs
+    name: Rollup batches, challenges and zk verifiers on Ethereum
+    layer: consensus
+    globs: ["morph/contracts/contracts/l1/*", "morph/contracts/contracts/libraries/verifier/*", "morph/prover/*"]
+    impact: >-
+      Disputed batches are settled with an SP1 proof wrapped in PLONK over
+      BN254 and checked on Ethereum. Pairing-based verification falls to a
+      quantum attacker, who could prove an invalid state root and drain the
+      bridge.
+    migration: Verify proofs without a pairing-based wrapper (for example a STARK verifier on L1), and move L1 admin multisigs to PQ-capable accounts.
+    user_actions: []
+
+migration_plan:
+  status: none
+
+briefing:
+  headline: Morph accounts use Ethereum-style keys, sequencers sign with Ed25519 and BLS, and disputed batches are proved with pairing-based zk proofs.
+  plan: No post-quantum plan found for Morph.

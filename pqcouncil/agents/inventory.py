@@ -52,6 +52,9 @@ LANGUAGES: dict[str, tuple[str, ...]] = {
 DEFAULT_EXCLUDES = (
     ".git/*", "*/.git/*", ".github/*", "node_modules/*", "*/node_modules/*", "build/*", "target/*",
     "dist/*", "*/build/*", "*/target/*", "*.min.js",
+    # Generated database of 4-byte function selectors (old go-ethereum forks); names such as
+    # "Falcon()" are contract method names, not cryptography.
+    "signer/fourbyte/4byte.go", "*/signer/fourbyte/4byte.go",
 )
 
 MAX_HITS_PER_FINDING = 50
@@ -135,6 +138,8 @@ def run_inventory(
     if profile is None and auto_profile:
         profile = detect_profile(root, load_profiles())
 
+    if profile is not None:
+        excludes = tuple(excludes) + profile.exclude
     findings: list[Finding] = []
     files = 0
     for full, rel in iter_source_files(root, excludes):

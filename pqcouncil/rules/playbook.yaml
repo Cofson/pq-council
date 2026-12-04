@@ -132,6 +132,29 @@ entries:
       - {kind: spec, title: "Canton 3.6.1 release notes: experimental post-quantum cryptography", url: "https://github.com/digital-asset/canton/blob/main/release-notes/3.6.1.md"}
       - {kind: spec, title: "Canton: supported cryptographic schemes", url: "https://docs.digitalasset.com/operate/3.5/reference/crypto_schemes.html"}
 
+  - id: eddsa-seed-proofs
+    own: [sui]
+    project: Mysten Labs research (Sui, applicable to other EdDSA chains)
+    title: Prove knowledge of the EdDSA seed in zero knowledge to bind a PQ key to an existing address
+    status: research
+    since: 2025-07
+    applies_to: [account-signatures]
+    approach: >-
+      RFC 8032 derives an Ed25519 signing scalar from a seed by hashing. An
+      owner proves, with a hash-based (post-quantum) zero-knowledge proof,
+      knowledge of the seed behind an address and binds a new post-quantum
+      public key to it. Addresses do not change, and accounts that were
+      inactive when quantum attacks became practical can still be recovered,
+      because the seed is never exposed by signing.
+    tradeoffs:
+      - Only works where keys were derived from a seed per RFC 8032; keys imported as raw scalars, many HSM and custody setups, and ECDSA chains do not get it for free.
+      - Proving a SHA-512 derivation in zero knowledge is expensive, and the chain must add a verifier for the proof.
+    lesson: >-
+      How keys were derived, not only which curve they use, decides whether
+      dormant accounts can be rescued after the fact.
+    sources:
+      - {kind: paper, title: "Baldimtsi, Chalkias, Roy, Sedaghat: Post-Quantum Readiness in EdDSA Chains (IACR ePrint 2025/1368)", url: "https://eprint.iacr.org/2025/1368"}
+
   - id: ethereum-hash-based-multisig
     own: [lighthouse, go-ethereum]
     project: Ethereum
