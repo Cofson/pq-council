@@ -51,9 +51,26 @@ def _post(base: str, path: str, body: dict) -> dict:
     raise RpcError(f"TRON HTTP API failed: {last}")
 
 
-def classify(http: str, hex20: str) -> Holder:
+def classify(http: str, hex20: str, rpc: Rpc | None = None, depth: int = 0) -> Holder:
     b58 = to_base58(hex20)
     if _post(http, "/wallet/getcontract", {"value": b58, "visible": True}).get("bytecode"):
+        if rpc is not None and depth < 2:
+            # Multisig contracts on TRON follow the Ethereum ones (Gnosis MultiSigWallet, Safe).
+            thr = _call(rpc, hex20, selector("required()"), "latest") or _call(rpc, hex20, selector("getThreshold()"), "latest")
+            own = _call(rpc, hex20, selector("getOwners()"), "latest")
+            if thr and len(thr) == 66 and own and len(own) >= 130 and int(own[2:66], 16) == 32:
+                raw = own[2:]
+                n = min(int(raw[64:128], 16), 50)
+                owners = ["0x" + raw[128 + 64 * i + 24:128 + 64 * (i + 1)] for i in range(n)]
+                h = Holder(b58, "safe", threshold=int(thr, 16),
+                           owners=[classify(http, o, rpc, depth + 1) for o in owners])
+                h.label = "multisig wallet"
+                return h
+            o = _addr_from_word(_call(rpc, hex20, selector("owner()"), "latest") or "")
+            if o and o.lower() != hex20.lower():
+                h = Holder(b58, "contract")
+                h.controller = classify(http, o, rpc, depth + 1)
+                return h
         return Holder(b58, "contract")
     acct = _post(http, "/wallet/getaccount", {"address": b58, "visible": True})
     if not acct:
@@ -88,7 +105,7 @@ def read_token(rpc: Rpc, http: str, t: dict) -> TokenKeys:
     for g in t.get("getters", ROLE_GETTERS):
         a = _addr_from_word(_call(rpc, to, selector(g), "latest") or "")
         if a:
-            tk.roles[g.removesuffix("()")] = seen.setdefault(a, classify(http, a))
+            tk.roles[g.removesuffix("()")] = seen.setdefault(a, classify(http, a, rpc))
     return tk
 
 
