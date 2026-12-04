@@ -126,8 +126,8 @@ def site(registry, reports, out, repo_url, commit):
               show_default=True, help="Ethereum JSON-RPC endpoints, comma-separated (read-only calls only).")
 @click.option("--solana-rpc", envvar="PQC_SOLANA_RPC",
               default="https://api.mainnet-beta.solana.com,https://solana-rpc.publicnode.com", show_default=True)
-@click.option("--tron-rpc", envvar="PQC_TRON_RPC", default="https://api.trongrid.io", show_default=True,
-              help="TRON full node; /jsonrpc is used for calls and /wallet for account permissions.")
+@click.option("--tron-rpc", envvar="PQC_TRON_RPC", default="https://api.trongrid.io,https://tron-rpc.publicnode.com",
+              show_default=True, help="TRON full nodes, comma-separated; /jsonrpc for calls, /wallet for account permissions.")
 @click.option("--out-dir", type=click.Path(file_okay=False, path_type=Path), default=Path("data"), show_default=True)
 def keyholders(chain, rpc, solana_rpc, tron_rpc, out_dir):
     """Read who holds issuer admin keys (rules/key_holders*.yaml) into dated JSON snapshots."""
@@ -144,7 +144,7 @@ def keyholders(chain, rpc, solana_rpc, tron_rpc, out_dir):
         jobs.append(("key-holders-solana.json", lambda: sol(solana_rpc)))
     if chain in ("tron", "all"):
         from pqcouncil.onchain_tron import snapshot as trx
-        jobs.append(("key-holders-tron.json", lambda: trx(tron_rpc.rstrip("/") + "/jsonrpc", tron_rpc)))
+        jobs.append(("key-holders-tron.json", lambda: trx(",".join(u.strip().rstrip("/") + "/jsonrpc" for u in tron_rpc.split(",")), tron_rpc)))
     out_dir.mkdir(parents=True, exist_ok=True)
     for name, fn in jobs:
         try:

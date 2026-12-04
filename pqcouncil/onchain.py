@@ -54,12 +54,15 @@ class Rpc:
     def __init__(self, url: str, timeout: float = 30.0):
         self.urls = [u.strip() for u in url.split(",") if u.strip()]
         self.timeout, self._id, self._i = timeout, 0, 0
+        self.pause = 0.0  # seconds to wait before each call (for rate-limited public nodes)
 
     def call(self, method: str, params: list):
         self._id += 1
         body = json.dumps({"jsonrpc": "2.0", "id": self._id, "method": method, "params": params}).encode()
         last: Exception | None = None
-        for attempt in range(2 * len(self.urls) + 1):
+        if self.pause:
+            time.sleep(self.pause)
+        for attempt in range(3 * len(self.urls) + 2):
             url = self.urls[self._i % len(self.urls)]
             req = urllib.request.Request(url, data=body, headers={"content-type": "application/json",
                                                                    "user-agent": "pq-council"})
@@ -70,7 +73,7 @@ class Rpc:
             except (OSError, ValueError) as e:
                 last = e
                 self._i += 1
-                time.sleep(min(4, 0.5 * (attempt + 1)))
+                time.sleep(min(8, 1.0 * (attempt + 1)))
         else:
             raise RpcError(f"all endpoints failed: {last}")
         if "error" in out:

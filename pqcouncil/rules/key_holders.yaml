@@ -1,6 +1,8 @@
 # Ethereum token contracts whose admin-key holders are read from chain state
 # (`pqcouncil keyholders`). `expect_symbol` must equal what symbol() returns
 # on-chain, or the address is not trusted and nothing is recorded for it.
+# That check catches typos only; the addresses themselves are the issuers'
+# published contract addresses.
 # `registry: accesscontrol` lists current role members from RoleGranted logs
 # (confirmed with hasRole); `registry: wards` lists Maker-style wards from
 # Rely / LogNote(rely) logs (confirmed with wards). `from_block` is at or

@@ -36,17 +36,19 @@ def to_hex(addr: str) -> str:
 
 
 def _post(base: str, path: str, body: dict) -> dict:
-    req = urllib.request.Request(base.rstrip("/") + path, data=json.dumps(body).encode(),
-                                 headers={"content-type": "application/json", "user-agent": "pq-council"})
-    for attempt in range(3):
-        try:
-            with urllib.request.urlopen(req, timeout=30) as r:
-                return json.loads(r.read())
-        except OSError:
-            if attempt == 2:
-                raise
-            time.sleep(1 + attempt)
-    return {}
+    """POST to the first of the comma-separated TRON node bases that answers; backs off on 429."""
+    last: Exception | None = None
+    for attempt in range(6):
+        for b in [u.strip() for u in base.split(",") if u.strip()]:
+            req = urllib.request.Request(b.rstrip("/") + path, data=json.dumps(body).encode(),
+                                         headers={"content-type": "application/json", "user-agent": "pq-council"})
+            try:
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    return json.loads(r.read())
+            except OSError as e:
+                last = e
+        time.sleep(2 * (attempt + 1))
+    raise RpcError(f"TRON HTTP API failed: {last}")
 
 
 def classify(http: str, hex20: str) -> Holder:
@@ -92,6 +94,7 @@ def read_token(rpc: Rpc, http: str, t: dict) -> TokenKeys:
 
 def snapshot(jsonrpc_url: str, http_url: str, targets: list[dict] | None = None) -> dict:
     rpc = Rpc(jsonrpc_url)
+    rpc.pause = 0.5  # TronGrid rate-limits keyless clients
     block = int(rpc.call("eth_blockNumber", []), 16)
     out = {"chain": "tron", "block": block, "read_at": time.strftime("%Y-%m-%d", time.gmtime()), "tokens": {}}
     for t in targets if targets is not None else load_targets():
