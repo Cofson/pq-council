@@ -22,3 +22,10 @@
 | lever | Upgradeable implementation (logic can change) | `src/Usds.sol`: 23, 32, 61, 76 |
 
 **Not found:** Single owner / admin role; Role-based access control; Minting authority (master minter, minters, supply controller); Asset-protection roles (pauser, blacklister, rescuer); EIP-3009 transfer/receive with authorization; Governance delegation or votes by signature; Issuer-specific signed transfers; Pausable; Freeze / blacklist accounts; Wipe frozen balances / issuer reissue
+
+## Who holds the keys (on-chain)
+
+Read from Ethereum at block 26,557,996 (2026-12-04), token `0xdC035D45d973E3EC169d2276DDab16f1e407384F`.
+
+No role getter or proxy-admin slot returned an address (roles may be held through a role registry this reader does not enumerate).
+

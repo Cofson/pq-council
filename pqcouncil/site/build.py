@@ -426,6 +426,14 @@ def render_disclosure(kind: str, ctx: dict, title: str = "Questions to ask the i
             f'<div class="grid wide">{body}</div></section>')
 
 
+def _load_key_holders() -> dict:
+    import json
+
+    from pqcouncil.batch import KEY_HOLDERS
+
+    return json.loads(KEY_HOLDERS.read_text(encoding="utf-8")) if KEY_HOLDERS.exists() else {}
+
+
 def render_exposure(chains: list[str], ctx: dict) -> str:
     """Published estimates of value behind already-revealed keys (rules/exposure.yaml)."""
     exps = [ctx["exposure"][c] for c in dict.fromkeys(chains) if c in ctx["exposure"]]
@@ -533,6 +541,21 @@ def _host_exposure_note(a: Asset, ctx: dict) -> str:
             'much value sits behind revealed keys are on the host chain\'s page.</p>')
 
 
+def _key_holders_html(symbol: str, ctx: dict) -> str:
+    """Who holds the issuer's keys on Ethereum, from data/key-holders.json (if present)."""
+    from pqcouncil.onchain import NOTE, _holder_from_dict
+
+    snap = ctx.get("key_holders") or {}
+    t = (snap.get("tokens") or {}).get(symbol)
+    if not t or t.get("error") or not t.get("roles"):
+        return ""
+    rows = "".join(f'<tr><td class="name">{_e(r)}</td><td class="small">{_e(_holder_from_dict(h).summary())}</td></tr>'
+                   for r, h in t["roles"].items())
+    return (f'<h3>Who holds the keys on Ethereum</h3><div class="table"><table><thead><tr><th scope="col">Role</th>'
+            f'<th scope="col">Held by</th></tr></thead><tbody>{rows}</tbody></table></div>'
+            f'<p class="small muted">Read from chain state at block {snap["block"]:,} ({_e(snap["read_at"])}). {_e(NOTE)}</p>')
+
+
 def render_hosted(a: Asset, ctx: dict) -> str:
     host_rows = []
     for i in a.host_infos:
@@ -558,6 +581,7 @@ def render_hosted(a: Asset, ctx: dict) -> str:
         if iss.get("freeze"):
             lines.append("The issuer can freeze balances, which could stop stolen funds after an attack, and also means users depend on the issuer's own keys.")
         issuer_html = ('<ul class="plain small">' + "".join(f"<li>{_e(x)}</li>" for x in lines) + "</ul>" +
+                       _key_holders_html(a.symbol, ctx) +
                        f'<p class="small"><a href="{_e(ctx["repo_url"])}/blob/main/reports/tokens/{_e(a.symbol)}.md">Contract review with code locations</a></p>')
     else:
         issuer_html = ('<p class="small muted">The issuer\'s contracts have not been reviewed yet. Mint, freeze and upgrade keys '
@@ -804,7 +828,7 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
     registry = yaml.safe_load(registry_path.read_text(encoding="utf-8"))
     assets = load_assets(reports, registry, profiles)
     now = now or datetime.now(timezone.utc)
-    ctx = {"playbook": load_playbook(), "exposure": load_exposure(), "disclosure": _load_rule("disclosure.yaml"),
+    ctx = {"playbook": load_playbook(), "exposure": load_exposure(), "key_holders": _load_key_holders(), "disclosure": _load_rule("disclosure.yaml"),
            "repo_url": repo_url.rstrip("/"), "commit": commit, "snapshot": str(registry.get("snapshot", "")),
            "snapshot_h": _fmt_date(str(registry.get("snapshot", ""))), "built_h": now.strftime("%-d %b %Y %H:%M UTC")}
     out.mkdir(parents=True, exist_ok=True)

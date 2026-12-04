@@ -36,6 +36,10 @@ ADMIN_SLOTS = {
     "proxy admin (ZeppelinOS)": "0x" + keccak256(b"org.zeppelinos.proxy.admin").hex(),
 }
 ZERO = "0x" + "0" * 40
+NOTE = ("A single key (EOA) or a multisig of single keys is secp256k1: once its public key is on-chain, a quantum "
+        "attacker could act in that role. An EOA may be held in an HSM or by MPC custody, but on-chain it is still "
+        "one secp256k1 key. A timelock gives holders time to react; it does not remove the exposure of whoever "
+        "controls it.")
 
 
 class RpcError(RuntimeError):
@@ -228,7 +232,5 @@ def render_markdown_section(snap: dict | None, symbol: str) -> str:
     lines += ["| Role | Holder | What controls it |", "|---|---|---|"]
     for role, h in t["roles"].items():
         lines.append(f"| {role} | `{h['address']}` | {_holder_from_dict(h).summary()} |")
-    lines += ["", "A single key or a multisig of single keys is secp256k1: once its public key is on-chain, a "
-              "quantum attacker could act in that role. A timelock gives holders time to react; it does not "
-              "remove the exposure of whoever controls it.", ""]
+    lines += ["", NOTE, ""]
     return "\n".join(lines) + "\n"

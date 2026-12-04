@@ -37,3 +37,10 @@
 | lever | Wipe frozen balances / issuer reissue | `contracts/StablecoinUpgradeableV2.sol`: 56, 59, 64, 73 |
 
 **Not found:** Single owner / admin role; Ward-based auth (Maker rely/deny); EIP-3009 transfer/receive with authorization; Governance delegation or votes by signature; Issuer-specific signed transfers; ERC-1271 smart-contract signatures accepted
+
+## Who holds the keys (on-chain)
+
+Read from Ethereum at block 26,557,996 (2026-12-04), token `0x8292Bb45bf1Ee4d140127049757C2E0fF06317eD`.
+
+No role getter or proxy-admin slot returned an address (roles may be held through a role registry this reader does not enumerate).
+

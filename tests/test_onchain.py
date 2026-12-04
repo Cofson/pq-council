@@ -80,3 +80,15 @@ def test_markdown_section():
     assert "## Who holds the keys (on-chain)" in md and "Safe multisig, 2 of 2" in md
     assert render_markdown_section(snap, "USDC") == "" and render_markdown_section(None, "USDT") == ""
     assert Holder(EOA1, "eoa", revealed=True).summary().startswith("single key")
+
+
+def test_site_shows_key_holders():
+    from dataclasses import asdict
+
+    from pqcouncil.site.build import _key_holders_html
+
+    tk = read_token(FakeRpc(), {"symbol": "USDT", "address": TOKEN}, "0x10")
+    ctx = {"key_holders": {"block": 16, "read_at": "2026-12-04", "tokens": {"USDT": asdict(tk)}}}
+    html = _key_holders_html("USDT", ctx)
+    assert "Who holds the keys on Ethereum" in html and "timelock (delay 2 d)" in html
+    assert _key_holders_html("USDC", ctx) == ""

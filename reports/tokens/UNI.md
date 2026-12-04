@@ -19,3 +19,14 @@
 | signature | EIP-2612 permit (approval by signature) | `contracts/Uni.sol`: 59, 173, 182 |
 
 **Not found:** Single owner / admin role; Role-based access control; Ward-based auth (Maker rely/deny); Asset-protection roles (pauser, blacklister, rescuer); Proxy upgrade authority; EIP-3009 transfer/receive with authorization; Issuer-specific signed transfers; ERC-1271 smart-contract signatures accepted; Upgradeable implementation (logic can change); Pausable; Freeze / blacklist accounts; Wipe frozen balances / issuer reissue
+
+## Who holds the keys (on-chain)
+
+Read from Ethereum at block 26,557,996 (2026-12-04), token `0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984`.
+
+| Role | Holder | What controls it |
+|---|---|---|
+| minter | `0x1a9c8182c09f50c8318d769245bea52c32be35bc` | contract |
+
+A single key (EOA) or a multisig of single keys is secp256k1: once its public key is on-chain, a quantum attacker could act in that role. An EOA may be held in an HSM or by MPC custody, but on-chain it is still one secp256k1 key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it.
+

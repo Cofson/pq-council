@@ -41,6 +41,12 @@ Hosts are filled in for 30 of the 42 tokens so far, and all 30 live on just five
 - Done in the same milestone: weekly registry refresh from the CoinGecko API, opened as a PR for review.
 - Not done: Bitcoin Cash (Bitcoin Cash Node is hosted on GitLab).
 
+### Status after M11 (v0.12)
+- Done: `pqcouncil keyholders` and `data/key-holders.json` (Ethereum, block 26,557,996, 2026-12-04). Token reports and token pages show who holds each role.
+- Holders found for 12 of 18 tokens. Examples: USDT's owner is a 3-of-6 multisig wallet; USDC and EURC roles are single keys, some never used; PYUSD's roles are single keys; USDG, PAXG, USDe and ENA sit behind 1-day timelocks; USD1 and USDY are controlled through Safes (3 of 6 and 3 of 5; 4 of 7).
+- Not found by getters: RLUSD, USDS, DAI, SKY, GHO, LINK (role registries, wards, or no admin). Next: event logs.
+- No Keccak dependency: `pqcouncil/keccak.py` is checked against standard test vectors.
+
 ### Status after M10 (v0.11)
 - Done: `explorer-sources/` holds explorer-verified source with per-file SHA-256 and retrieval metadata; registry entries point at it with `contracts: {explorer: ...}`.
 - USDT (Ethereum, TetherToken 2017): one owner key can issue, redeem, pause, blacklist, destroy blacklisted funds and deprecate the contract in favour of a new address. No signature-based transfer path.
@@ -151,7 +157,8 @@ Exchange tokens, RWA funds and closed-source chains get a standard questionnaire
 | M8 | Canton, sourced on-chain exposure, RLUSD issuer review, all verification resolved | 95 of 99 |
 | M9 | Canton Coin (Splice), exchange-token host chains (X Layer, Whitechain, Morph, KCC), more sourced exposure | 95 of 99, deeper hosts |
 | M10 | USDT/USD1 from explorer-verified source in the repository | Issuer reviews 16 → 18 |
-| M11 | Binary-only chains via disclosure, admin-key holders from on-chain state, more exposure | Depth |
+| M11 | Admin-key holders from on-chain state (Ethereum) | 12 of 18 tokens with holders |
+| M12 | Role registries via event logs, TRON/Solana holders, binary-only chains via disclosure, more exposure | Depth |
 
 ## Principles
 - Every claim links to code (path:line) or to a public source; uncertain items carry `verify: true` until checked.

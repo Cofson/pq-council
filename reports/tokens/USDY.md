@@ -43,3 +43,14 @@
 | lever | Upgradeable implementation (logic can change) | `contracts/usdy/blocklist/BlocklistClientUpgradeable.sol`: 20, 29 |
 
 **Not found:** Ward-based auth (Maker rely/deny); EIP-2612 permit (approval by signature); EIP-3009 transfer/receive with authorization; Governance delegation or votes by signature; Issuer-specific signed transfers; ERC-1271 smart-contract signatures accepted; Pausable; Wipe frozen balances / issuer reissue
+
+## Who holds the keys (on-chain)
+
+Read from Ethereum at block 26,557,996 (2026-12-04), token `0x96F6eF951840721AdBF46Ac996b59E0235CB985C`.
+
+| Role | Holder | What controls it |
+|---|---|---|
+| proxy admin (EIP-1967) | `0x3ed61633057da0bc58f84b2b9002845e56f94c19` | contract; its owner is Safe multisig, 4 of 7 (7 owners are single keys) |
+
+A single key (EOA) or a multisig of single keys is secp256k1: once its public key is on-chain, a quantum attacker could act in that role. An EOA may be held in an HSM or by MPC custody, but on-chain it is still one secp256k1 key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it.
+
