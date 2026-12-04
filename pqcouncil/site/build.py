@@ -426,12 +426,10 @@ def render_disclosure(kind: str, ctx: dict, title: str = "Questions to ask the i
             f'<div class="grid wide">{body}</div></section>')
 
 
-def _load_key_holders() -> dict:
-    import json
+def _load_key_holders() -> list[dict]:
+    from pqcouncil.batch import load_key_holder_snapshots
 
-    from pqcouncil.batch import KEY_HOLDERS
-
-    return json.loads(KEY_HOLDERS.read_text(encoding="utf-8")) if KEY_HOLDERS.exists() else {}
+    return load_key_holder_snapshots()
 
 
 def render_exposure(chains: list[str], ctx: dict) -> str:
@@ -542,18 +540,25 @@ def _host_exposure_note(a: Asset, ctx: dict) -> str:
 
 
 def _key_holders_html(symbol: str, ctx: dict) -> str:
-    """Who holds the issuer's keys on Ethereum, from data/key-holders.json (if present)."""
+    """Who holds the issuer's keys, per chain, from data/key-holders*.json (if present)."""
     from pqcouncil.onchain import NOTE, _holder_from_dict
 
-    snap = ctx.get("key_holders") or {}
-    t = (snap.get("tokens") or {}).get(symbol)
-    if not t or t.get("error") or not t.get("roles"):
-        return ""
-    rows = "".join(f'<tr><td class="name">{_e(r)}</td><td class="small">{_e(_holder_from_dict(h).summary())}</td></tr>'
-                   for r, h in t["roles"].items())
-    return (f'<h3>Who holds the keys on Ethereum</h3><div class="table"><table><thead><tr><th scope="col">Role</th>'
-            f'<th scope="col">Held by</th></tr></thead><tbody>{rows}</tbody></table></div>'
-            f'<p class="small muted">Read from chain state at block {snap["block"]:,} ({_e(snap["read_at"])}). {_e(NOTE)}</p>')
+    snaps = ctx.get("key_holders") or []
+    if isinstance(snaps, dict):
+        snaps = [snaps]
+    parts = []
+    for snap in snaps:
+        t = (snap.get("tokens") or {}).get(symbol)
+        if not t or t.get("error") or not t.get("roles"):
+            continue
+        name = {"ethereum": "Ethereum", "solana": "Solana", "tron": "TRON"}.get(snap.get("chain", "ethereum"), "")
+        where = f"slot {snap['slot']:,}" if "slot" in snap else f"block {snap['block']:,}"
+        rows = "".join(f'<tr><td class="name">{_e(r)}</td><td class="small">{_e(_holder_from_dict(h).summary())}</td></tr>'
+                       for r, h in t["roles"].items())
+        parts.append(f'<h3>Who holds the keys on {name}</h3><div class="table"><table><thead><tr><th scope="col">Role</th>'
+                     f'<th scope="col">Held by</th></tr></thead><tbody>{rows}</tbody></table></div>'
+                     f'<p class="small muted">Read from chain state at {where} ({_e(snap["read_at"])}).</p>')
+    return "".join(parts) + (f'<p class="small muted">{_e(NOTE)}</p>' if parts else "")
 
 
 def render_hosted(a: Asset, ctx: dict) -> str:

@@ -24,9 +24,9 @@
 
 **Not found:** Single owner / admin role; Ward-based auth (Maker rely/deny); Minting authority (master minter, minters, supply controller); Asset-protection roles (pauser, blacklister, rescuer); Proxy upgrade authority; EIP-3009 transfer/receive with authorization; Governance delegation or votes by signature; Issuer-specific signed transfers; ERC-1271 smart-contract signatures accepted; Pausable; Freeze / blacklist accounts; Wipe frozen balances / issuer reissue
 
-## Who holds the keys (on-chain)
+## Who holds the keys on Ethereum
 
-Read from Ethereum at block 26,558,862 (2026-12-04), token `0x40D16FC0246aD3160Ccc09B8D0D3A2cD28aE6C2f`.
+Read from Ethereum at block 26,559,091 (2026-12-04), token `0x40D16FC0246aD3160Ccc09B8D0D3A2cD28aE6C2f`.
 
 | Role | Holder | What controls it |
 |---|---|---|
@@ -35,5 +35,5 @@ Read from Ethereum at block 26,558,862 (2026-12-04), token `0x40D16FC0246aD3160C
 | BUCKET_MANAGER_ROLE (1/2) | `0x46aa1063e5265b43663e81329333b47c517a5409` | contract; its owner is contract; its owner is contract |
 | BUCKET_MANAGER_ROLE (2/2) | `0x5300a1a15135ea4dc7ad5a167152c01efc9b192a` | contract; its owner is contract; its owner is contract |
 
-A single key (EOA) or a multisig of single keys is secp256k1: once its public key is on-chain, a quantum attacker could act in that role. An EOA may be held in an HSM or by MPC custody, but on-chain it is still one secp256k1 key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it.
+A single key, or a multisig of single keys, is broken by a quantum attacker once its public key is known: secp256k1 on Ethereum and TRON after the key signs, Ed25519 on Solana from the start because the address is the public key. A key may sit in an HSM or with MPC custody, but on-chain it is still one key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it. A program-derived address has no key of its own; its exposure is that of whoever controls the program.
 

@@ -153,17 +153,20 @@ def _playbook_section(profile: Profile, payload: dict) -> str:
 
 
 KEY_HOLDERS = Path(__file__).resolve().parent.parent / "data" / "key-holders.json"
+KEY_HOLDER_FILES = [KEY_HOLDERS.parent / n for n in ("key-holders.json", "key-holders-solana.json", "key-holders-tron.json")]
+
+
+def load_key_holder_snapshots() -> list[dict]:
+    import json
+
+    return [json.loads(f.read_text(encoding="utf-8")) for f in KEY_HOLDER_FILES if f.exists()]
 
 
 def _key_holders_section(symbol: str) -> str:
-    """On-chain key-holder snapshot (data/key-holders.json, written by `pqcouncil keyholders`)."""
-    import json
-
+    """On-chain key-holder snapshots (data/key-holders*.json, written by `pqcouncil keyholders`)."""
     from pqcouncil.onchain import render_markdown_section
 
-    if not KEY_HOLDERS.exists():
-        return ""
-    return render_markdown_section(json.loads(KEY_HOLDERS.read_text(encoding="utf-8")), symbol)
+    return "".join(render_markdown_section(snap, symbol) for snap in load_key_holder_snapshots())
 
 
 def _explorer_scan(rel: Path, include):

@@ -93,9 +93,9 @@
 
 **Not found:** Role-based access control; Ward-based auth (Maker rely/deny); Governance delegation or votes by signature; Issuer-specific signed transfers; Wipe frozen balances / issuer reissue
 
-## Who holds the keys (on-chain)
+## Who holds the keys on Ethereum
 
-Read from Ethereum at block 26,558,862 (2026-12-04), token `0x1aBaEA1f7C830bD89Acc67eC4af516284b1bC33c`.
+Read from Ethereum at block 26,559,091 (2026-12-04), token `0x1aBaEA1f7C830bD89Acc67eC4af516284b1bC33c`.
 
 | Role | Holder | What controls it |
 |---|---|---|
@@ -106,5 +106,17 @@ Read from Ethereum at block 26,558,862 (2026-12-04), token `0x1aBaEA1f7C830bD89A
 | blacklister | `0x601c97ed567253bf09a51998d53c5aa73290bd73` | single key (EOA, key revealed on-chain) |
 | proxy admin (ZeppelinOS) | `0x9ed85723c5c55b746eb2c4b7e2a359b2091b8fe7` | single key (EOA, no transaction sent yet) |
 
-A single key (EOA) or a multisig of single keys is secp256k1: once its public key is on-chain, a quantum attacker could act in that role. An EOA may be held in an HSM or by MPC custody, but on-chain it is still one secp256k1 key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it.
+A single key, or a multisig of single keys, is broken by a quantum attacker once its public key is known: secp256k1 on Ethereum and TRON after the key signs, Ed25519 on Solana from the start because the address is the public key. A key may sit in an HSM or with MPC custody, but on-chain it is still one key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it. A program-derived address has no key of its own; its exposure is that of whoever controls the program.
+
+
+## Who holds the keys on Solana
+
+Read from Solana at slot 477,503,697 (2026-12-04), mint `HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr`.
+
+| Role | Holder | What controls it |
+|---|---|---|
+| mint authority | `Hy9168u7b2Toujh8SJKtKK8DWbyaBbXPzxm337R4o4XY` | single key (Ed25519; on Solana the address is the public key) |
+| freeze authority | `6FF2CPcL6fat16QVJH6W27DeBcX7TSqbwY3a5wtyVJLC` | single key (Ed25519; on Solana the address is the public key) |
+
+A single key, or a multisig of single keys, is broken by a quantum attacker once its public key is known: secp256k1 on Ethereum and TRON after the key signs, Ed25519 on Solana from the start because the address is the public key. A key may sit in an HSM or with MPC custody, but on-chain it is still one key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it. A program-derived address has no key of its own; its exposure is that of whoever controls the program.
 

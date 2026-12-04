@@ -41,6 +41,12 @@ Hosts are filled in for 30 of the 42 tokens so far, and all 30 live on just five
 - Done in the same milestone: weekly registry refresh from the CoinGecko API, opened as a PR for review.
 - Not done: Bitcoin Cash (Bitcoin Cash Node is hosted on GitLab).
 
+### Status after M13 (v0.14)
+- Done: Solana. Mint and freeze authorities of USDC, USDT, PYUSD, USD1 and EURC are single Ed25519 keys (snapshot at slot 477,503,697). PYUSD is a Token-2022 mint whose extension authorities (permanent delegate, transfer hook, confidential transfers, metadata, transfer fees) are single keys too.
+- Done: TRON. USDT's owner is a 2-of-3 multisig wallet of single keys (block 88,580,236), against 3 of 6 on Ethereum.
+- The symbol check only catches typos: one Solana address written from memory failed it and nothing was recorded; the mint was corrected from Tether's own listing.
+- Public TronGrid rate-limits keyless clients; the reader falls back to a second node and backs off.
+
 ### Status after M12 (v0.13)
 - Done: AccessControlEnumerable members are read directly. USDY now shows its roles: DEFAULT_ADMIN_ROLE and LIST_CONFIGURER_ROLE held by a 4-of-7 Safe, four minters, and two pausers (a 4-of-7 Safe and a 1-of-9 Safe).
 - Done: AccessControl members, Maker-style wards (Rely and DAI's LogNote) and timelock proposers from event logs, confirmed with hasRole()/wards(). Public RPC nodes refuse whole-history eth_getLogs (one allowed 50 blocks), so logs come from Etherscan's API when `ETHERSCAN_API_KEY` is set as a repository secret.
@@ -165,7 +171,8 @@ Exchange tokens, RWA funds and closed-source chains get a standard questionnaire
 | M10 | USDT/USD1 from explorer-verified source in the repository | Issuer reviews 16 → 18 |
 | M11 | Admin-key holders from on-chain state (Ethereum) | 12 of 18 tokens with holders |
 | M12 | Role registries (enumerable getters; event logs via Etherscan) | USDY roles listed; rest waits on the API key |
-| M13 | TRON/Solana holders, binary-only chains via disclosure, more exposure | Depth |
+| M13 | Key holders on Solana and TRON | 5 Solana mints, USDT on TRON |
+| M14 | Binary-only chains via disclosure, BNB Chain holders, more exposure | Depth |
 
 ## Principles
 - Every claim links to code (path:line) or to a public source; uncertain items carry `verify: true` until checked.

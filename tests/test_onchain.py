@@ -77,7 +77,7 @@ def test_markdown_section():
     tk = read_token(FakeRpc(), {"symbol": "USDT", "address": TOKEN}, "0x10")
     snap = {"block": 16, "read_at": "2026-12-04", "tokens": {"USDT": asdict(tk)}}
     md = render_markdown_section(snap, "USDT")
-    assert "## Who holds the keys (on-chain)" in md and "Safe multisig, 2 of 2" in md
+    assert "## Who holds the keys on Ethereum" in md and "Safe multisig, 2 of 2" in md
     assert render_markdown_section(snap, "USDC") == "" and render_markdown_section(None, "USDT") == ""
     assert Holder(EOA1, "eoa", revealed=True).summary().startswith("single key")
 
@@ -137,3 +137,38 @@ def test_without_log_source_getters_still_count(monkeypatch):
     monkeypatch.delenv("ETHERSCAN_API_KEY", raising=False)
     tk = read_token(FakeRpc(), {"symbol": "USDT", "address": TOKEN, "registry": "wards", "from_block": 1}, "0x10")
     assert "owner" in tk.roles and "ETHERSCAN_API_KEY" in tk.note
+
+
+def test_solana_mint_authorities():
+    from pqcouncil.onchain_solana import b58encode, classify, read_mint
+
+    key = b58encode(bytes.fromhex("d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"))
+    pda = "5x38Kp4hvdomTCnCrAny4UtMUt5rQBdB6px2K1Ui45Wq"  # USDC's Metaplex metadata PDA (off-curve)
+
+    class SolRpc:
+        def call(self, method, params):
+            assert method == "getAccountInfo"
+            if params[0] == "MINT":
+                return {"value": {"owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb", "data": {"parsed": {
+                    "type": "mint", "info": {"mintAuthority": key, "freezeAuthority": pda, "extensions": [
+                        {"extension": "tokenMetadata", "state": {"symbol": "PYUSD", "updateAuthority": key}},
+                        {"extension": "permanentDelegate", "state": {"delegate": pda}}]}}}}}
+            return {"value": {"owner": "SQDS4ep65T869zMMBKyuUq6SqBnvbBXCLVHNLpopbiTnN", "data": ["", "base64"]}}
+
+    tk = read_mint(SolRpc(), {"symbol": "PYUSD", "mint": "MINT"})
+    assert tk.error == ""
+    assert tk.roles["mint authority"].kind == "solana-key"
+    assert tk.roles["freeze authority"].kind == "pda" and "Squads v4" in tk.roles["freeze authority"].summary()
+    assert "permanentDelegate delegate" in tk.roles and "tokenMetadata updateAuthority" in tk.roles
+    assert read_mint(SolRpc(), {"symbol": "USDC", "mint": "MINT"}).error
+    assert classify(SolRpc(), key).summary().startswith("single key (Ed25519")
+
+
+def test_tron_addresses():
+    from pqcouncil.onchain_tron import to_base58, to_hex
+
+    assert to_hex("TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t") == "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c"
+    assert to_base58("0xa614f803b6fd780986a42c78ec9c7f77e6ded13c") == "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"
+    import pytest
+    with pytest.raises(ValueError):
+        to_hex("TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6u")

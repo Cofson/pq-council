@@ -1,0 +1,13 @@
+# Solana SPL mints whose authorities are read from chain state
+# (`pqcouncil keyholders --chain solana`). The symbol comes from the Token-2022
+# metadata extension or the Metaplex metadata account and must equal
+# `expect_symbol` (default: symbol), or nothing is recorded for the mint.
+# The symbol check catches typos only: anyone can create a mint called "USDT",
+# so every address here must come from the issuer or a trusted explorer.
+
+tokens:
+  - {symbol: USDC,  mint: EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v}
+  - {symbol: USDT,  mint: Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB}  # linked from Tether's supported-protocols page
+  - {symbol: PYUSD, mint: 2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo}
+  - {symbol: USD1,  mint: USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB}
+  - {symbol: EURC,  mint: HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr}
