@@ -1,9 +1,9 @@
-# Post-quantum crypto inventory: Canton (participant, sequencer, mediator)
+# Post-quantum crypto inventory: Canton and Splice (participant, sequencer, mediator; Canton Coin apps)
 
-- **Revisions:** canton `3694e3fb1cbb003008975ad4084381003e6e1af9`
+- **Revisions:** canton `3694e3fb1cbb003008975ad4084381003e6e1af9`, splice `e5cbf85bad3898e5a3cc6bd4d1f12e80adc7eecd`
 - **Profile:** canton
-- **Source files scanned:** 5988
-- **Findings:** 297 total, 133 outside tests/benchmarks
+- **Source files scanned:** 7351
+- **Findings:** 314 total, 145 outside tests/benchmarks
 
 ## Summary
 
@@ -11,7 +11,7 @@ Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside
 
 | Status | Primitives | Files | Code hits |
 |---|---|---|---|
-| 🔴 Shor-broken | 3 | 30 | 225 |
+| 🔴 Shor-broken | 4 | 40 | 247 |
 | 🟢 Quantum-safe | 3 | 65 | 177 |
 | 🔵 Post-quantum | 2 | 14 | 103 |
 
@@ -35,6 +35,8 @@ Migration plan reference: https://github.com/digital-asset/canton/blob/main/rele
 | **Encryption of transaction views to participants** | p2p-transport | NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH | 1 | Views are encrypted with ECIES on P-256 or RSA-OAEP. Ciphertexts pass through the sequencer, so recorded traffic could be decrypted later by a quantum attacker (harvest now, decrypt later). This affects privacy, not who can move assets. | A PQ or hybrid KEM (for example ML-KEM) for view encryption; none is in the codebase yet. |
 | **Node, topology and transaction-protocol signatures** | consensus | Ed25519 signatures, NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH, RSA | 46 | Namespace keys, topology transactions, sequencer authentication, mediator verdicts and confirmation responses are signed with Ed25519 or ECDSA (P-256, P-384, secp256k1). A Shor-capable attacker holding a namespace or node public key could forge topology changes (new keys, party-to-participant mappings) or protocol messages for that node. | ML-DSA-65 signing keys exist in the codebase as an experimental, opt-in scheme. Operators would need it stable, enabled on the synchronizer, and then rotate namespace and node signing keys through topology transactions. |
 | **Externally signed transactions (wallet parties)** | wallet | Ed25519 signatures, NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH, RSA | 11 | External parties sign transaction hashes with their own keys through the interactive submission service, using the same Ed25519/ECDSA set. A recovered key lets an attacker authorise any transaction for that party. | Accept ML-DSA keys for external parties once the scheme leaves experimental status, then have parties rotate keys. |
+| **Canton Coin Super Validator onboarding and governance (Splice)** | consensus | NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH | 2 | Super Validators run the Global Synchronizer and govern Canton Coin. A new SV proves control of an approved key by signing an onboarding token with ECDSA on P-256 (JWT ES256). Someone who could recover an approved SV candidate's private key from its public key could onboard in its place; SV node keys are Canton keys and share the exposure above. | Accept a PQ signature for SV onboarding tokens and move SV namespace and node keys to ML-DSA once Canton enables it. |
+| **Canton Coin validators and wallets (Splice)** | wallet | Ed25519 signatures | 1 | Validators host Canton Coin parties. Externally signed parties use Ed25519 or ECDSA keys through Canton's interactive submission, so a recovered key lets an attacker transfer that party's coins. | Rotate party keys to ML-DSA once Canton supports it outside experimental mode. |
 
 ## What users can do now
 
@@ -42,14 +44,16 @@ Migration plan reference: https://github.com/digital-asset/canton/blob/main/rele
 - Node operators should track the ML-DSA status in Canton release notes and plan namespace-key rotation.
 - Keep namespace root keys offline or in a KMS so a rotation can be signed without exposing them.
 - Wallet users should expect a key rotation for their party once PQ keys are supported.
+- Canton Coin holders with externally signed parties should plan a party key rotation when PQ keys are available.
 
 ## Primitives found
 
 | Primitive | Status | Use | Files | Code hits | Post-quantum replacement |
 |---|---|---|---|---|---|
-| NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH | 🔴 Shor-broken | signature | 22 | 155 | ML-DSA, ML-KEM |
-| Ed25519 signatures | 🔴 Shor-broken | signature | 21 | 43 | ML-DSA, SLH-DSA, FN-DSA |
-| RSA | 🔴 Shor-broken | signature | 7 | 27 | ML-DSA, ML-KEM |
+| NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH | 🔴 Shor-broken | signature | 27 | 167 | ML-DSA, ML-KEM |
+| Ed25519 signatures | 🔴 Shor-broken | signature | 25 | 46 | ML-DSA, SLH-DSA, FN-DSA |
+| RSA | 🔴 Shor-broken | signature | 8 | 30 | ML-DSA, ML-KEM |
+| Elliptic-curve VRF (ECVRF) | 🔴 Shor-broken | consensus-randomness | 2 | 4 | PQ VRF (research) |
 | Lattice-based homomorphic set hash (LtHash) | 🟢 Quantum-safe | state-commitment | 22 | 116 | — |
 | SHA-256 (incl. double-SHA256, HMAC/HKDF-SHA256) | 🟢 Quantum-safe | hashing | 45 | 60 | — |
 | SHA-3 / Keccak-256 | 🟢 Quantum-safe | hashing | 1 | 1 | — |
@@ -65,16 +69,16 @@ Migration plan reference: https://github.com/digital-asset/canton/blob/main/rele
 
 | Layer | Code hits |
 |---|---|
-| test | 241 |
-| consensus | 133 |
-| other | 43 |
+| test | 255 |
+| consensus | 137 |
+| other | 61 |
 | rpc-api | 28 |
 | p2p-transport | 12 |
 | wallet | 8 |
 | example | 2 |
 | core-crypto | 1 |
 
-## Call sites to migrate (top 40 of 45, by layer priority)
+## Call sites to migrate (top 40 of 56, by layer priority)
 
 - `canton/community/base/src/main/scala/com/digitalasset/canton/crypto/Signing.scala` · NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH · consensus · lines 254, 718, 988, 992, 999, 1003, 1043, 1045, 1084, 1086, 1136, 1139 …
 - `canton/community/base/src/main/scala/com/digitalasset/canton/crypto/kms/driver/v1/KmsDriverSpecsConverter.scala` · NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH · consensus · lines 20, 21, 28, 29, 37, 38, 46, 55, 56, 66, 67, 76 …
@@ -97,6 +101,8 @@ Migration plan reference: https://github.com/digital-asset/canton/blob/main/rele
 - `canton/community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala` · Ed25519 signatures · consensus · lines 269, 350
 - `canton/community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JcePureCrypto.scala` · RSA · consensus · lines 501, 679
 - `canton/community/base/src/main/scala/com/digitalasset/canton/crypto/verifier/SyncCryptoVerifier.scala` · Ed25519 signatures · consensus · lines 20, 90
+- `splice/apps/sv/src/main/scala/org/lfdecentralizedtrust/splice/sv/util/SvOnboardingToken.scala` · NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH · consensus · lines 56, 76
+- `splice/apps/sv/src/main/scala/org/lfdecentralizedtrust/splice/sv/util/SvUtil.scala` · NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH · consensus · lines 278, 284
 - `canton/community/base/src/main/scala/com/digitalasset/canton/crypto/provider/jce/JceSecurityProvider.scala` · NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH · consensus · lines 12
 - `canton/community/ledger/ledger-api-core/src/main/scala/com/digitalasset/canton/ledger/api/auth/PartyJWTAuthService.scala` · NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH · wallet · lines 235, 248
 - `canton/community/ledger/ledger-api-core/src/main/scala/com/digitalasset/canton/ledger/api/validation/CryptoValidator.scala` · NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH · wallet · lines 72, 74
@@ -114,14 +120,12 @@ Migration plan reference: https://github.com/digital-asset/canton/blob/main/rele
 - `canton/community/kms-driver-api/src/main/scala/com/digitalasset/canton/crypto/kms/driver/api/v1/KmsDriverSpecs.scala` · Ed25519 signatures · rpc-api · lines 36
 - `canton/community/aws-kms-driver/src/main/scala/com/digitalasset/canton/crypto/kms/driver/v1/aws/AwsKmsDriver.scala` · NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH · core-crypto · lines 212
 - `canton/community/base/src/main/scala/com/digitalasset/canton/config/CryptoProvider.scala` · NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH · other · lines 60, 61, 72, 73, 81, 84, 91, 94, 165, 169, 170, 177 …
-- `canton/base/daml-jwt/src/main/scala/com/daml/jwt/KeyUtils.scala` · RSA · other · lines 10, 34, 40, 56, 78, 80, 88, 94, 96, 105, 106
-- `canton/community/microbench/src/main/scala/com/digitalasset/canton/AsymmetricEncryptionBenchmark.scala` · NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH · other · lines 13, 16, 74, 79, 94, 96
 
 ## What other chains have done for the same problems
 
 Prior art matched by what this scan found; a pointer, not a recommendation. Trade-offs and primary sources are in the [playbook](../../docs/playbook.md).
 
-- **Transaction signatures in an account model** (found in: Externally signed transactions (wallet parties), Node, topology and transaction-protocol signatures)
+- **Transaction signatures in an account model** (found in: Canton Coin Super Validator onboarding and governance (Splice), Externally signed transactions (wallet parties), Node, topology and transaction-protocol signatures)
   - [Algorand: Falcon accounts, first through logic signatures, then native](../../docs/playbook.md#algorand-falcon) (live on mainnet)
   - [NEAR: ML-DSA-65 access keys added to existing accounts](../../docs/playbook.md#near-ml-dsa-access-keys) (live on mainnet)
 

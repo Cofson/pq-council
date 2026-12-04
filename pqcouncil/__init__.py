@@ -1,3 +1,3 @@
 """PQ Council: post-quantum migration analysis for blockchain protocols."""
 
-__version__ = "0.9.0"
+__version__ = "0.10.0"

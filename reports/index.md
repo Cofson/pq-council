@@ -26,7 +26,7 @@ Scores are a transparent heuristic (see `pqcouncil/scoring.py` and each chain re
 | 22 | BCH (Bitcoin Cash) | [bitcoin-cash-node](chains/bitcoin-cash-node.md) | 53 | C | 35 | proposal | `07576013c9` |
 | 23 | NEAR (NEAR Protocol) | [nearcore](chains/nearcore.md) | 80 | A | 53 | activated | `cdacdd1ce4` |
 | 24 | LTC (Litecoin) | [litecoin](chains/litecoin.md) | 45 | C | 76 | none | `9fe73a4bd1` |
-| 25 | CC (Canton) | [canton](chains/canton.md) | 58 | C | 27 | proposal | `3694e3f` |
+| 25 | CC (Canton) | [canton](chains/canton.md) | 58 | C | 36 | proposal | `3694e3f+e5cbf85` |
 | 26 | AVAX (Avalanche) | [avalanchego](chains/avalanchego.md) | 43 | C | 155 | discussion | `6a38cfc220` |
 | 30 | GRAM (Gram (prev. Toncoin)) | [ton](chains/ton.md) | 40 | C | 107 | none | `99143587e6` |
 | 31 | SUI (Sui) | [sui](chains/sui.md) | 63 | B | 140 | proposal | `6ef368436d` |
@@ -58,7 +58,7 @@ Scores are a transparent heuristic (see `pqcouncil/scoring.py` and each chain re
 | 5 | USDC (USDC) | token | ethereum, solana | [lighthouse](chains/lighthouse.md) | 48 | C |
 | 14 | USDS (USDS) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
 | 15 | LEO (LEO Token) | custodial | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
-| 16 | WBT (WhiteBIT Coin) | custodial | ethereum, tron | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 16 | WBT (WhiteBIT Coin) | custodial | whitechain, ethereum, tron | [lighthouse](chains/lighthouse.md) | 48 | C |
 | 17 | LINK (Chainlink) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
 | 20 | USDE (Ethena USDe) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
 | 21 | DAI (Dai) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
@@ -74,7 +74,7 @@ Scores are a transparent heuristic (see `pqcouncil/scoring.py` and each chain re
 | 40 | QNT (Quant) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
 | 42 | USYC (Circle USYC) | rwa | ethereum, bnb, solana, near | [lighthouse](chains/lighthouse.md) | 48 | C |
 | 43 | EURSAFO (Spiko Amundi Overnight Swap Fund (EUR)) | rwa | stellar, arbitrum, polygon, ethereum, base | [nitro](chains/nitro.md) | 45 | C |
-| 45 | OKB (OKB) | custodial | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 45 | OKB (OKB) | custodial | xlayer, ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
 | 46 | PAXG (PAX Gold) | rwa | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
 | 47 | AAVE (Aave) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
 | 48 | USDF (Falcon USD) | token | ethereum, bnb, xdc | [lighthouse](chains/lighthouse.md) | 48 | C |
@@ -91,13 +91,13 @@ Scores are a transparent heuristic (see `pqcouncil/scoring.py` and each chain re
 | 60 | SKY (Sky) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
 | 63 | MORPHO (Morpho) | token | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
 | 65 | JST (JUST) | token | tron | [java-tron](chains/java-tron.md) | 58 | C |
-| 66 | BGB (Bitget Token) | custodial | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 66 | BGB (Bitget Token) | custodial | morph, ethereum | [morph](chains/morph.md) | 40 | C |
 | 67 | USDGO (USDGO) | token | solana | [agave](chains/agave.md) | 51 | C |
 | 68 | WLD (Worldcoin) | token | ethereum, optimism, worldchain | [lighthouse](chains/lighthouse.md) | 48 | C |
 | 69 | VVV (Venice Token) | token | base | [op-stack](chains/op-stack.md) | 53 | C |
 | 70 | OUSD (Open USD) | token | solana | [agave](chains/agave.md) | 51 | C |
 | 73 | JUP (Jupiter) | token | solana | [agave](chains/agave.md) | 51 | C |
-| 74 | KCS (KuCoin) | custodial | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
+| 74 | KCS (KuCoin) | custodial | kcc, ethereum | [kcc](chains/kcc.md) | 45 | C |
 | 77 | GT (Gate) | custodial | ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
 | 78 | BTW (Bitway) | token | bnb, ethereum | [lighthouse](chains/lighthouse.md) | 48 | C |
 | 79 | RENDER (Render) | token | solana | [agave](chains/agave.md) | 51 | C |

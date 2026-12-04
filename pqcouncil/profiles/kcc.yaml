@@ -1,0 +1,31 @@
+# Project profile for KCC (KuCoin Community Chain, github.com/kcc-community/kcc),
+# a go-ethereum fork with proof-of-staked-authority (PoSA) consensus and KCS
+# as the native token. Inherits the go-ethereum profile.
+
+extends: go-ethereum
+project: KCC (kcc-community/kcc)
+repo: https://github.com/kcc-community/kcc
+chain: kcc
+detect:
+  - consensus/posa/posa.go
+
+remove_components: [beacon-light-client, blob-kzg]
+remove_mitigations: [account-abstraction]
+
+components:
+  - id: posa
+    name: PoSA block sealing (validator secp256k1 signatures)
+    layer: consensus
+    globs: ["consensus/posa/*"]
+    impact: >-
+      Up to 29 validators seal blocks with secp256k1 signatures. Forging a
+      validator's signature lets an attacker produce blocks in its slots.
+    migration: PQ sealing keys for validators, coordinated through the validator system contracts.
+    user_actions: []
+
+migration_plan:
+  status: none
+
+briefing:
+  headline: KCC is a go-ethereum fork; accounts and the small validator set sign with secp256k1.
+  plan: No post-quantum plan found for KCC.

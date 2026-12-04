@@ -41,6 +41,13 @@ Hosts are filled in for 30 of the 42 tokens so far, and all 30 live on just five
 - Done in the same milestone: weekly registry refresh from the CoinGecko API, opened as a PR for review.
 - Not done: Bitcoin Cash (Bitcoin Cash Node is hosted on GitLab).
 
+### Status after M9 (v0.10)
+- Done: Canton now includes Splice, the apps that run Canton Coin, without Splice's vendored Canton copy (new profile field `exclude`). Super Validator onboarding tokens are signed with ECDSA on P-256 (JWT ES256); wallets use Canton's party keys.
+- Done: exchange-token host chains. OKB is hosted on X Layer (OP Stack since 2025, scanned as the OP Stack), BGB on Morph (new profile: go-ethereum and Tendermint forks pinned to node/go.mod, SP1 proofs wrapped in PLONK over BN254), KCS on KCC (new profile, go-ethereum fork with PoSA). Whitechain is now an OP Stack L2 in custom gas token mode (its PoA L1 is legacy), so WBT is hosted on the OP Stack. GateChain and Gate Layer publish node binaries only.
+- Fix: go-ethereum's generated 4-byte selector database is skipped; method names like `Falcon()` had counted as post-quantum code in Morph's fork.
+- Exposure: Glassnode's Bitcoin measurement added. Playbook: EdDSA seed proofs (ePrint 2025/1368).
+- Not done: USDT and USD1. The sandbox cannot reach Etherscan or Sourcify, and the verified-source mirror on GitHub stops in 2023 and has no USDT. Next step is to check the explorer source into the repository.
+
 ### Status after M8 (v0.9)
 - Done: Canton (CC) is scanned. The scanner now reads Scala, C# and Move; Canton's code has Ed25519/ECDSA signing, ECIES/RSA view encryption and an experimental, opt-in ML-DSA-65 key spec (release 3.6.1). Canton Coin's own Daml code (Splice) is not scanned yet.
 - Done: on-chain exposure as published estimates (`rules/exposure.yaml`), each with scope, data date and source; shown on chain pages and in reports, without changing the score.
@@ -136,7 +143,8 @@ Exchange tokens, RWA funds and closed-source chains get a standard questionnaire
 | M6 | Migration playbook, disclosure checklist, more issuer reviews, MemeCore | 93 of 99, with sourced prior art |
 | M7 | Second clients (Firedancer, reth, Prysm), stricter detection, verified hosts | Depth rather than breadth |
 | M8 | Canton, sourced on-chain exposure, RLUSD issuer review, all verification resolved | 95 of 99 |
-| M9 | USDT/USD1 issuer reviews, Canton Coin (Splice), exchange-token chains, more exposure estimates | Depth |
+| M9 | Canton Coin (Splice), exchange-token host chains (X Layer, Whitechain, Morph, KCC), more sourced exposure | 95 of 99, deeper hosts |
+| M10 | USDT/USD1 from vendored explorer source, binary-only chains via disclosure, more exposure | Depth |
 
 ## Principles
 - Every claim links to code (path:line) or to a public source; uncertain items carry `verify: true` until checked.
