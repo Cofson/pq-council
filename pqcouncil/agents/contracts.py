@@ -47,6 +47,7 @@ class ContractScan:
     revision: str | None
     files: list[str]
     hits: list[FeatureHit]
+    explorer: str = ""  # "<chain> <address>" when the source is an explorer-verified copy
 
     def has(self, feature_id: str) -> bool:
         return any(h.feature == feature_id for h in self.hits)
@@ -166,8 +167,13 @@ def render(symbol: str, name: str, scan: ContractScan, include: list[str] | None
     w.append(f"# Issuer contract review: {name} ({symbol})\n")
     w.append(f"- **Source:** {scan.repo} at `{scan.revision or 'unknown'}`")
     w.append(f"- **Files reviewed:** {len(scan.files)}" + (f" (include: {', '.join(include)})" if include else ""))
-    w.append("- **Caveat:** source from a public repository; the deployed bytecode and the current role holders "
-             "(on-chain state) are not verified here.\n")
+    if scan.explorer:
+        w.append(f"- **Caveat:** source verified on a block explorer for {scan.explorer} and copied into "
+                 "`explorer-sources/` (see its `source.yaml`); the current role holders (on-chain state) are not "
+                 "verified here.\n")
+    else:
+        w.append("- **Caveat:** source from a public repository; the deployed bytecode and the current role holders "
+                 "(on-chain state) are not verified here.\n")
     w.append("## Assessment\n")
     for verdict in a["verdicts"]:
         w.append(f"- {verdict}")

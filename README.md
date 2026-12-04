@@ -15,7 +15,7 @@ PQ Council scans the source code of blockchain clients and produces, for each ch
 
 It runs across the **CoinGecko top 100** from a reviewed registry and publishes a leaderboard, plus a **dashboard for business readers**: a plain-language briefing per asset and a portfolio exposure report that exports to PDF.
 
-> **Status: v0.10, early.** 37 top-100 chains are scanned directly (Ethereum with four clients, Solana with two; plus the OP Stack as host for Base, OP Mainnet and World Chain tokens), from 58 repositories, plus host chains for exchange tokens (X Layer, Whitechain, Morph, KCC). 95 of the 99 tracked assets are covered: 37 directly and 58 through their host chains, 16 of which also have an issuer contract review. Every chain report links prior art from the [migration playbook](docs/playbook.md), and Bitcoin, Ethereum and Solana show published estimates of the value behind already-revealed keys. See the [roadmap](#roadmap).
+> **Status: v0.11, early.** 37 top-100 chains are scanned directly (Ethereum with four clients, Solana with two; plus the OP Stack as host for Base, OP Mainnet and World Chain tokens), from 58 repositories, plus host chains for exchange tokens (X Layer, Whitechain, Morph, KCC). 95 of the 99 tracked assets are covered: 37 directly and 58 through their host chains, 18 of which also have an issuer contract review. Every chain report links prior art from the [migration playbook](docs/playbook.md), and Bitcoin, Ethereum and Solana show published estimates of the value behind already-revealed keys. See the [roadmap](#roadmap).
 
 ---
 
@@ -179,6 +179,10 @@ Each profile carries a two-sentence `briefing:` (headline and plan) that the das
 
 Six top-100 assets cannot be assessed from public code (closed node software, an off-chain exchange balance), and tokenized funds and exchange tokens depend on keys nobody can see. [`docs/disclosure-checklist.md`](docs/disclosure-checklist.md) lists the questions to ask their issuers (who holds mint, freeze and upgrade keys and under which schemes, whether a dated plan names NIST standards and a hybrid phase, what happens on an early Q-Day, which ledger is legally authoritative), each with the reason it matters. The dashboard shows the relevant questions on those assets' pages.
 
+## Explorer-verified sources
+
+Some issuers do not publish the code they deployed. For those, [`explorer-sources/`](explorer-sources) keeps the source that a block explorer verified against the deployed bytecode, one folder per address. Each folder's `source.yaml` gives the chain, address, proxy (if any), contract name, compiler, explorer link, match type, retrieval date, who retrieved it, and a SHA-256 for every file; the scanner refuses a folder whose files no longer match. USDT (TetherToken, 2017) and USD1 (StablecoinV2 behind its proxy) are reviewed this way.
+
 ## On-chain exposure
 
 How much value already sits behind public keys that a quantum computer could attack is a measurement of chain data, which PQ Council does not do. [`pqcouncil/rules/exposure.yaml`](pqcouncil/rules/exposure.yaml) copies published estimates instead, each with what it counts, the date of its data and its source: Glassnode, Chaincode Labs, Project Eleven, CoinShares and the Quantum Horizon paper for Bitcoin; the Pittsburgh/SeQure measurement (arXiv 2611.25663) and Deloitte for Ethereum; Project Eleven's structural finding for Solana. The estimates sit side by side because they count different things (all exposed outputs, only pay-to-public-key outputs, or only coins large enough to move the market). They appear on the chain's page and in its report; token pages point to them for tokens held on those chains. Exposure does not change the score.
@@ -286,7 +290,8 @@ Coverage milestones are listed in [`docs/top100-plan.md`](docs/top100-plan.md):
 | M7 | Client diversity: Firedancer for Solana, reth and Prysm for Ethereum (each chain scores as its weakest client); stricter FN-DSA/Falcon detection; host chains verified for BUIDL, USDY, WLD, VVV and USD1; World Chain as a host | ✅ |
 | M8 | Canton (Scala support, opt-in ML-DSA-65 found), sourced on-chain exposure for Bitcoin, Ethereum and Solana, RLUSD issuer review, every `verify: true` entry resolved (HYPE, PI closed; LIT, OKB, BGB, WBT, WLFI, HTX, KCS, GT hosts confirmed) | ✅ |
 | M9 | Canton Coin's Splice apps (Super Validator onboarding signs with ECDSA P-256), profile-level excludes; host chains for exchange tokens: X Layer and Whitechain (both OP Stack) for OKB and WBT, Morph for BGB, KCC for KCS; Glassnode exposure estimate; EdDSA seed-proof playbook entry; 4-byte selector database no longer counted as Falcon code | ✅ |
-| M10 | USDT and USD1 issuer reviews from explorer-verified source checked into the repository with its address and verification metadata; GateChain and Gate Layer (binary-only nodes) through the disclosure checklist; exposure for XRP and other chains once a primary measurement is published | next |
+| M10 | USDT and USD1 issuer reviews from explorer-verified source kept in `explorer-sources/` with address, compiler, retrieval date and SHA-256 per file; detection of Tether's `BlackList`/`deprecate`, OpenZeppelin upgradeable permit, `ECDSAUpgradeable` and reinitializers; USD1's owner-only `drain` and `reallocate` of frozen balances | ✅ |
+| M11 | GateChain and Gate Layer (binary-only) through the disclosure checklist; TRON and Solana deployments of USDT/USD1; who holds issuer admin keys (EOA, multisig, timelock) from on-chain state; exposure for XRP and other chains once a primary measurement is published | next |
 
 Agents beyond the inventory:
 

@@ -152,6 +152,25 @@ def _playbook_section(profile: Profile, payload: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _explorer_scan(rel: Path, include):
+    """Scan an explorer-verified copy under explorer-sources/, after checking its recorded hashes."""
+    import hashlib
+
+    root = rel if rel.is_absolute() else Path(__file__).resolve().parent.parent / rel
+    meta_path = root / "source.yaml"
+    if not meta_path.exists():
+        return None
+    meta = yaml.safe_load(meta_path.read_text(encoding="utf-8"))
+    for name, digest in (meta.get("files") or {}).items():
+        f = root / name
+        if not f.exists() or hashlib.sha256(f.read_bytes()).hexdigest() != digest:
+            return None
+    scan = contract_agent.scan_contracts(root, include, f"{meta['address']} (retrieved {meta['retrieved']})",
+                                         meta["explorer_url"])
+    scan.explorer = f"{meta['chain']} {meta['address']}"
+    return scan
+
+
 def _inventory_job(dest: str, profile, primitives) -> Inventory:
     # Top-level so a process pool can pickle it.
     return run_inventory(Path(dest), profile=profile, primitives=primitives)
@@ -251,6 +270,17 @@ class Runner:
         sources = spec if isinstance(spec, list) else [spec]
         merged = None
         for src in sources:
+            if "explorer" in src:
+                scan = _explorer_scan(Path(src["explorer"]), src.get("include"))
+                if scan is None:
+                    self.log(f"skip contracts {src['explorer']}: missing files or hash mismatch")
+                    return None
+                if merged is None:
+                    merged = scan
+                else:
+                    merged.files += scan.files
+                    merged.hits += scan.hits
+                continue
             url = src["repo"]
             base, _ = split_ref(url)
             dest = self.workdir / "contracts" / base.rstrip("/").split("github.com/")[-1].replace("/", "_")

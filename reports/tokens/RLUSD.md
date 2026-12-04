@@ -23,7 +23,7 @@
 | admin | Asset-protection roles (pauser, blacklister, rescuer) | `contracts/StablecoinUpgradeableV2.sol`: 72, 94 |
 | admin | Proxy upgrade authority | `contracts/StablecoinUpgradeable.sol`: 6, 19, 161 |
 | signature | Raw ecrecover / ECDSA.recover | `contracts/MultiSign.sol`: 204 |
-| signature | EIP-2612 permit (approval by signature) | `contracts/StablecoinUpgradeableV2.sol`: 131 |
+| signature | EIP-2612 permit (approval by signature) | `contracts/StablecoinUpgradeableV2.sol`: 6, 17, 131, 139 |
 | lever | Freeze / blacklist accounts | `contracts/AccountPausableUpgradeable.sol`: 16, 18, 23, 25, 27, 76, 87, 96 … |
 | lever | Freeze / blacklist accounts | `contracts/StablecoinUpgradeable.sol`: 9, 20, 135 |
 | lever | Freeze / blacklist accounts | `contracts/StablecoinUpgradeableV2.sol`: 92 |
@@ -31,8 +31,8 @@
 | lever | Pausable | `contracts/StablecoinUpgradeableV2.sol`: 143 |
 | lever | Upgradeable implementation (logic can change) | `contracts/AccountPausableUpgradeable.sol`: 4, 16 |
 | lever | Upgradeable implementation (logic can change) | `contracts/StablecoinProxy.sol`: 4, 11, 13 |
-| lever | Upgradeable implementation (logic can change) | `contracts/StablecoinUpgradeable.sol`: 5, 6, 19 |
-| lever | Upgradeable implementation (logic can change) | `contracts/StablecoinUpgradeableV2.sol`: 4, 26 |
+| lever | Upgradeable implementation (logic can change) | `contracts/StablecoinUpgradeable.sol`: 5, 6, 19, 35 |
+| lever | Upgradeable implementation (logic can change) | `contracts/StablecoinUpgradeableV2.sol`: 4, 21, 26, 37, 57 |
 | lever | Wipe frozen balances / issuer reissue | `contracts/StablecoinUpgradeable.sol`: 53, 65, 103 |
 | lever | Wipe frozen balances / issuer reissue | `contracts/StablecoinUpgradeableV2.sol`: 56, 59, 64, 73 |
 

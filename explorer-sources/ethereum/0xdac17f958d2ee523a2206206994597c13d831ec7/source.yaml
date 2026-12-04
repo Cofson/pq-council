@@ -1,0 +1,13 @@
+# Source code verified on a block explorer, copied into this repository so the
+# issuer review can be reproduced. It is the explorer's copy, not the issuer's
+# own repository: check the explorer link before relying on it.
+chain: ethereum
+address: "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+contract: TetherToken
+compiler: v0.4.18+commit.9cf6e910
+explorer_url: https://etherscan.io/address/0xdac17f958d2ee523a2206206994597c13d831ec7#code
+match: exact (Etherscan "Source Code Verified, Exact Match")
+retrieved: 2026-12-04
+retrieved_by: Filip Dimitrijević, copied from the Etherscan Contract tab
+files:
+  TetherToken.sol: 36bf0b5747dfe7f79a03c9bc09af63e93e352d3c61199fbf025fd2c962b485f8

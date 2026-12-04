@@ -69,7 +69,7 @@
 | lever | Freeze / blacklist accounts | `contracts/interface/NativeFiatToken/INativeCoinControl.sol`: 32 |
 | lever | Freeze / blacklist accounts | `contracts/test/NativeFiatToken/MockNativeCoinAuthority.sol`: 73, 74, 134, 181, 230, 239 |
 | lever | Freeze / blacklist accounts | `contracts/test/NativeFiatToken/MockNativeCoinControl.sol`: 45, 71, 77, 84 |
-| lever | Freeze / blacklist accounts | `contracts/v1/Blacklistable.sol`: 27, 28, 31, 33, 40, 41, 53, 71 … |
+| lever | Freeze / blacklist accounts | `contracts/v1/Blacklistable.sol`: 27, 28, 31, 33, 40, 41, 53, 63 … |
 | lever | Freeze / blacklist accounts | `contracts/v1/FiatTokenV1.sol`: 25, 31, 88, 101 |
 | lever | Freeze / blacklist accounts | `contracts/v2/FiatTokenV2_2.sol`: 22, 56, 222 |
 | lever | Freeze / blacklist accounts | `contracts/v2/NativeFiatTokenV2_2.sol`: 284, 286 |

@@ -48,7 +48,7 @@ features:
     category: signature
     name: EIP-2612 permit (approval by signature)
     patterns:
-      - '\bfunction permit\b|\bPERMIT_TYPEHASH\b|\bERC20Permit\b|\bEIP2612\b'
+      - '\bfunction permit\b|\bPERMIT_TYPEHASH\b|\bERC20Permit\w*\b|\bEIP2612\b'
   - id: eip3009
     category: signature
     name: EIP-3009 transfer/receive with authorization
@@ -68,7 +68,7 @@ features:
     category: signature
     name: Raw ecrecover / ECDSA.recover
     patterns:
-      - '\becrecover\s*\(|\bECDSA\.(recover|tryRecover)\b|\bECRecover\.recover\b'
+      - '\becrecover\s*\(|\bECDSA\w*\.(recover|tryRecover)\b|\bECRecover\.recover\b'
 
   - id: erc1271
     category: pq-ready
@@ -80,7 +80,9 @@ features:
     category: lever
     name: Upgradeable implementation (logic can change)
     patterns:
-      - '\b\w*UpgradeabilityProxy\b|\bERC1967\w*\b|\bTransparentUpgradeableProxy\b|\bUUPSUpgradeable\b|\bInitializable\b|\bupgradeTo\b'
+      - '\b\w*UpgradeabilityProxy\b|\bERC1967\w*\b|\bTransparentUpgradeableProxy\b|\bUUPSUpgradeable\b|\bInitializable\b|\bupgradeTo\b|\breinitializer\b|\b_disableInitializers\b'
+      # Legacy pattern (e.g. Tether 2017): the owner deprecates the contract and forwards every call to a new address.
+      - '\bfunction deprecate\b|\bupgradedAddress\b'
   - id: pausable
     category: lever
     name: Pausable
@@ -90,9 +92,9 @@ features:
     category: lever
     name: Freeze / blacklist accounts
     patterns:
-      - '\bblacklist\w*\b|\bBlacklist\w*\b|\b[Bb]locklist\w*\b|\bfreeze\w*\b|\bisFrozen\b|\bfrozen\b|\bsetIsBlocked\b|\bpauseAccounts?\b|\bAccountPausable\w*'
+      - '\bblacklist\w*\b|\bBlacklist\w*\b|\b(add|remove|is|get)?[Bb]lack[Ll]ist\w*\b|\b[Bb]locklist\w*\b|\bfreeze\w*\b|\bisFrozen\b|\bfrozen\b|\bsetIsBlocked\b|\bpauseAccounts?\b|\bAccountPausable\w*'
   - id: wipe-reissue
     category: lever
     name: Wipe frozen balances / issuer reissue
     patterns:
-      - '\bwipeFrozenAddress\b|\bwipeBlacklisted\w*\b|\bdestroyBlackFunds\b|\bseize\w*\b|\bclawback\w*\b'
+      - '\bwipeFrozenAddress\b|\bwipeBlacklisted\w*\b|\bdestroyBlackFunds\b|\bseize\w*\b|\bclawback\w*\b|\bfunction (drain|reallocate)\b'
