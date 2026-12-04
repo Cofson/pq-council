@@ -120,8 +120,9 @@ def site(registry, reports, out, repo_url, commit):
 
 
 @main.command()
-@click.option("--rpc", envvar="PQC_ETH_RPC", default="https://ethereum-rpc.publicnode.com", show_default=True,
-              help="Ethereum JSON-RPC endpoint (read-only calls only).")
+@click.option("--rpc", envvar="PQC_ETH_RPC",
+              default="https://ethereum-rpc.publicnode.com,https://eth.drpc.org,https://1rpc.io/eth",
+              show_default=True, help="Ethereum JSON-RPC endpoints, comma-separated (read-only calls only).")
 @click.option("--out", type=click.Path(dir_okay=False, path_type=Path), default=Path("data/key-holders.json"),
               show_default=True)
 def keyholders(rpc, out):

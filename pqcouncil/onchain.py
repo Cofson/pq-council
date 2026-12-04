@@ -47,23 +47,31 @@ class RpcError(RuntimeError):
 
 
 class Rpc:
-    def __init__(self, url: str, timeout: float = 20.0):
-        self.url, self.timeout, self._id = url, timeout, 0
+    """JSON-RPC over HTTP. `url` may list several endpoints separated by commas; on an HTTP or
+    network error the next one is tried, so one rate-limited public node does not stop a run."""
+
+    def __init__(self, url: str, timeout: float = 30.0):
+        self.urls = [u.strip() for u in url.split(",") if u.strip()]
+        self.timeout, self._id, self._i = timeout, 0, 0
 
     def call(self, method: str, params: list):
         self._id += 1
         body = json.dumps({"jsonrpc": "2.0", "id": self._id, "method": method, "params": params}).encode()
-        req = urllib.request.Request(self.url, data=body, headers={"content-type": "application/json",
-                                                                    "user-agent": "pq-council"})
-        for attempt in range(3):
+        last: Exception | None = None
+        for attempt in range(2 * len(self.urls) + 1):
+            url = self.urls[self._i % len(self.urls)]
+            req = urllib.request.Request(url, data=body, headers={"content-type": "application/json",
+                                                                   "user-agent": "pq-council"})
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout) as r:
                     out = json.loads(r.read())
                 break
-            except OSError:
-                if attempt == 2:
-                    raise
-                time.sleep(1 + attempt)
+            except (OSError, ValueError) as e:
+                last = e
+                self._i += 1
+                time.sleep(min(4, 0.5 * (attempt + 1)))
+        else:
+            raise RpcError(f"all endpoints failed: {last}")
         if "error" in out:
             raise RpcError(str(out["error"]))
         return out["result"]
@@ -195,7 +203,7 @@ RELY = "0x" + keccak256(b"Rely(address)").hex()
 RELY_NOTE = selector("rely(address)") + "0" * 56
 
 
-def _logs(rpc: Rpc, address: str, topics: list, start: int, end: int, chunk: int = 500_000) -> list[dict]:
+def _logs(rpc: Rpc, address: str, topics: list, start: int, end: int, chunk: int = 100_000) -> list[dict]:
     """eth_getLogs over [start, end], halving the range when the node refuses it."""
     out, lo = [], start
     while lo <= end:
@@ -208,6 +216,7 @@ def _logs(rpc: Rpc, address: str, topics: list, start: int, end: int, chunk: int
             if chunk <= 2_000:
                 raise
             chunk //= 2
+        time.sleep(0.05)
     return out
 
 
