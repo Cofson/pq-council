@@ -79,12 +79,29 @@ def classify(http: str, hex20: str, rpc: Rpc | None = None, depth: int = 0) -> H
     keys = perm.get("keys") or [{"address": b58, "weight": 1}]
     thr = int(perm.get("threshold", 1))
     if len(keys) == 1 and thr <= 1 and keys[0]["address"] == b58:
-        # A plain account: one key. Whether its public key is on-chain is not checked here.
-        return Holder(b58, "eoa", revealed=None)
-    owners = [Holder(k["address"], "eoa", revealed=None) for k in keys]
+        return Holder(b58, "eoa", revealed=sent_transaction(acct))
+    owners = []
+    for k in keys:
+        if k["address"] == b58:
+            owners.append(Holder(k["address"], "eoa", revealed=None))
+            continue
+        # A key in a permission signs the account's transactions, so its own account may never send any.
+        sub = _post(http, "/wallet/getaccount", {"address": k["address"], "visible": True})
+        owners.append(Holder(k["address"], "eoa", revealed=True if sub and sent_transaction(sub) else None))
     h = Holder(b58, "safe", threshold=thr, owners=owners)
     h.label = "TRON account with multi-signature owner permission"
     return h
+
+
+def sent_transaction(acct: dict) -> bool:
+    """Has this TRON account paid for a transaction it sent (and so published its public key)?
+
+    Bandwidth and energy are charged to the sender, so a recorded consumption time means the
+    account has signed at least one transaction. Receiving TRX or tokens consumes nothing.
+    """
+    res = acct.get("account_resource") or {}
+    return bool(acct.get("latest_opration_time") or acct.get("latest_consume_free_time")  # sic: TRON's spelling
+                or acct.get("latest_consume_time") or res.get("latest_consume_time_for_energy"))
 
 
 def load_targets(path: Path | None = None) -> list[dict]:
