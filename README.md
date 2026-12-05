@@ -25,18 +25,18 @@ In December 2026 the NSA told operators of national security systems to accelera
 
 For a blockchain, "migrating to PQC" is not a single library swap. Signatures, validator votes, block propagation, P2P handshakes, stealth addresses, confidential amounts, ZK proof systems and the precompiles that smart contracts call can each rest on elliptic curves or pairings. Each chain combines these differently, and PQ Council shows that combination chain by chain.
 
-## Leaderboard (snapshot, 4 Dec 2026)
+## Leaderboard (snapshot, 5 Dec 2026; scores locked in [`data/score-lock.json`](data/score-lock.json))
 
 Full table with per-asset coverage: [`reports/index.md`](reports/index.md).
 
 | Asset | Client(s) | Score | Prod. files with Shor-broken crypto | Migration plan |
 |---|---|---|---|---|
+| PEARL | [pearl](reports/chains/pearl.md) | 90 | 11 | activated |
 | ALGO | [go-algorand](reports/chains/go-algorand.md) | 85 | 121 | activated |
-| PEARL | [pearl](reports/chains/pearl.md) | 85 | 228 | activated |
 | NEAR | [nearcore](reports/chains/nearcore.md) | 80 | 53 | activated |
-| ATOM | [cosmos-hub](reports/chains/cosmos-hub.md) | 70 | 73 | scheduled |
 | SUI | [sui](reports/chains/sui.md) | 63 | 140 | proposal |
 | XLM | [stellar-core](reports/chains/stellar-core.md) | 63 | 25 | proposal |
+| ATOM | [cosmos-hub](reports/chains/cosmos-hub.md) | 63 | 64 | proposal |
 | CC | [canton](reports/chains/canton.md) | 58 | 36 | proposal |
 | TRX | [java-tron](reports/chains/java-tron.md) | 58 | 70 | proposal |
 | XRP | [rippled](reports/chains/rippled.md) | 58 | 25 | proposal |
@@ -186,6 +186,10 @@ Issuer reviews say which powers exist; [`data/key-holders.json`](data/key-holder
 ## Explorer-verified sources
 
 Some issuers do not publish the code they deployed. For those, [`explorer-sources/`](explorer-sources) keeps the source that a block explorer verified against the deployed bytecode, one folder per address. Each folder's `source.yaml` gives the chain, address, proxy (if any), contract name, compiler, explorer link, match type, retrieval date, who retrieved it, and a SHA-256 for every file; the scanner refuses a folder whose files no longer match. USDT (TetherToken, 2017) and USD1 (StablecoinV2 behind its proxy) are reviewed this way.
+
+## Reviewed scores
+
+Every chain's score was reviewed by hand for v1.0 (December 2026) and locked in [`data/score-lock.json`](data/score-lock.json), with a note where the review changed something. CI fails if a profile's mitigations or migration plan change without the lock; the weekly batch runs `pqcouncil score-lock check` and the dashboard shows any unreviewed change until a reviewed PR updates the lock with `pqcouncil score-lock update`. The review changed two scores: the Cosmos Hub (70 → 63; its SDK and CometBFT are now scanned at the versions it runs, and its plan stage is a proposal, not scheduled) and Pearl (85 → 90; its Plonky2 proofs are FRI-based, not pairing-based). It also linked sources for the two plan stages that had none (Beldex, Midnight) and stopped Hedera's test-framework "Falcon" from being reported as FN-DSA.
 
 ## Freshness and pinned sources
 

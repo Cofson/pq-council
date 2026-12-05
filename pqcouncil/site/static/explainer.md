@@ -101,10 +101,10 @@ The review group's advice is the most useful part: keep migrating, because waiti
 
 PQ Council scans the code of the 37 top-100 chains whose source is public and scores each from 0 to 100: Shor-broken cryptography in the paths that decide ownership or consensus costs the most points, post-quantum code in production and an adopted migration plan earn them back ([method](https://cofson.github.io/pq-council/method.html)). As of December 2026:
 
-- **3 chains score A**: Algorand and Pearl (85) and NEAR (80), each with post-quantum signatures already usable on mainnet.
-- **3 score B**, led by the Cosmos Hub (70) and Stellar (63).
+- **3 chains score A**: Pearl (90), Algorand (85) and NEAR (80), each with post-quantum signatures already usable on mainnet.
+- **3 score B**: the Cosmos Hub, Stellar and Sui (63 each).
 - **31 score C**, Bitcoin and Ethereum among them.
-- By plan: 3 have activated one, 1 has scheduled it, 13 have a written proposal, 8 are at discussion, 12 have nothing public.
+- By plan: 3 have activated one, 14 have a written proposal, 8 are at discussion, 12 have nothing public. None has scheduled a date yet.
 
 The approaches worth copying, all with primary sources in the [migration playbook](https://github.com/Cofson/pq-council/blob/main/docs/playbook.md):
 

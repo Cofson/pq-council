@@ -105,6 +105,43 @@ def batch(registry, workdir, out, only, no_clone, jobs):
     click.echo(f"{covered}/{len(rows)} assets covered · index written to {out / 'index.md'}", err=True)
 
 
+@main.group(name="score-lock")
+def score_lock():
+    """Compare scores with the reviewed lock (data/score-lock.json), or update it."""
+
+
+@score_lock.command("check")
+@click.option("--reports", type=click.Path(exists=True, file_okay=False, path_type=Path), default=Path("reports"), show_default=True)
+@click.option("--out", type=click.Path(dir_okay=False, path_type=Path), help="Write the differences as JSON (the site reads reports/score-diff.json).")
+def score_lock_check(reports, out):
+    import json
+
+    from pqcouncil.scorelock import diff, load_lock
+
+    changes = diff(load_lock(), reports)
+    for c in changes:
+        click.echo(f"{c['profile']}: {c['was']} -> {c['now']} ({c['change']})")
+        if os.environ.get("GITHUB_ACTIONS"):
+            click.echo(f"::warning title=Score changed: {c['profile']}::{c['was']} -> {c['now']}: {c['change']}")
+    if not changes:
+        click.echo("all scores match the lock")
+    if out:
+        out.write_text(json.dumps(changes, indent=2), encoding="utf-8")
+
+
+@score_lock.command("update")
+@click.option("--reports", type=click.Path(exists=True, file_okay=False, path_type=Path), default=Path("reports"), show_default=True)
+def score_lock_update(reports):
+    """Rewrite data/score-lock.json from a batch run, keeping review notes. Commit it in a reviewed PR."""
+    import json
+
+    from pqcouncil.scorelock import LOCK_PATH, build_lock, load_lock
+
+    notes = {k: v.get("note", "") for k, v in load_lock()["chains"].items()} if LOCK_PATH.exists() else {}
+    LOCK_PATH.write_text(json.dumps(build_lock(reports, notes=notes), indent=2) + "\n", encoding="utf-8")
+    click.echo(f"wrote {LOCK_PATH}")
+
+
 @main.command()
 @click.option("--out", type=click.Path(dir_okay=False, path_type=Path), help="Also write the results as JSON (the site reads reports/pins.json).")
 def pins(out):

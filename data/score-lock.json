@@ -1,0 +1,997 @@
+{
+  "reviewed": "2026-12-05",
+  "chains": {
+    "agave": {
+      "score": 51,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "mitigation: An optional hash-based (Winternitz) vault program lets users hold funds behind one-time PQ signatures today",
+          3
+        ],
+        [
+          "migration plan: proposal",
+          8
+        ]
+      ],
+      "note": ""
+    },
+    "avalanchego": {
+      "score": 43,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "migration plan: discussion",
+          3
+        ]
+      ],
+      "note": ""
+    },
+    "beldex": {
+      "score": 43,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "migration plan: discussion",
+          3
+        ]
+      ],
+      "note": "M17 review: discussion stage now linked to the 2026 roadmap article (research, mainly BChat)."
+    },
+    "bitcoin-cash-node": {
+      "score": 53,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "Shor-broken crypto in node-integrity",
+          -5
+        ],
+        [
+          "mitigation: P2PKH and P2SH outputs hide the public key behind a hash until first spend",
+          5
+        ],
+        [
+          "mitigation: Quantumroot vaults let users protect coins with hash-based (LM-OTS) signatures in script, live since the May 2026 upgrade",
+          5
+        ],
+        [
+          "migration plan: proposal",
+          8
+        ]
+      ],
+      "note": ""
+    },
+    "bitcoin-core": {
+      "score": 53,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "mitigation: P2PKH/P2WPKH/P2SH outputs hide the public key behind a hash until first spend",
+          5
+        ],
+        [
+          "migration plan: proposal",
+          8
+        ]
+      ],
+      "note": ""
+    },
+    "bsc": {
+      "score": 50,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "mitigation: An EOA that has never sent a transaction exposes only the Keccak hash of its key",
+          5
+        ],
+        [
+          "mitigation: EIP-7702 / ERC-4337 smart accounts can switch signature verification without a protocol-wide migration",
+          5
+        ]
+      ],
+      "note": ""
+    },
+    "canton": {
+      "score": 58,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "post-quantum primitives present in production code",
+          10
+        ],
+        [
+          "migration plan: proposal",
+          8
+        ]
+      ],
+      "note": "M17 review: ML-DSA-65 is experimental and opt-in (release 3.6.1); counted as present in production code, plan proposal."
+    },
+    "cardano": {
+      "score": 51,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "mitigation: Addresses commit to a hash of the payment/stake key, hiding it until the first witness",
+          5
+        ],
+        [
+          "mitigation: Script credentials let funds move to new verification logic without a new address format",
+          3
+        ],
+        [
+          "migration plan: discussion",
+          3
+        ]
+      ],
+      "note": ""
+    },
+    "core-geth": {
+      "score": 45,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "mitigation: An EOA that has never sent a transaction exposes only the Keccak hash of its key",
+          5
+        ]
+      ],
+      "note": ""
+    },
+    "cosmos-hub": {
+      "score": 63,
+      "grade": "B",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "post-quantum primitives present in production code",
+          10
+        ],
+        [
+          "mitigation: Addresses are hashes of the public key until the account first signs",
+          5
+        ],
+        [
+          "migration plan: proposal",
+          8
+        ]
+      ],
+      "note": "M17 review: Cosmos SDK and CometBFT pinned to gaia's go.mod (v0.53.8, v0.38.26); plan proposal, not scheduled (70 -> 63). PQ credit stays: CometBFT v0.38.26 verifies ML-DSA-65 for counterparty chains."
+    },
+    "cronos": {
+      "score": 45,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "mitigation: Addresses are hashes of the public key until the account first signs",
+          5
+        ]
+      ],
+      "note": ""
+    },
+    "dogecoin": {
+      "score": 45,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "mitigation: P2PKH/P2WPKH/P2SH outputs hide the public key behind a hash until first spend",
+          5
+        ]
+      ],
+      "note": ""
+    },
+    "firedancer": {
+      "score": 51,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "mitigation: An optional hash-based (Winternitz) vault program lets users hold funds behind one-time PQ signatures today",
+          3
+        ],
+        [
+          "migration plan: proposal",
+          8
+        ]
+      ],
+      "note": ""
+    },
+    "go-algorand": {
+      "score": 85,
+      "grade": "A",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "post-quantum primitives present in production code",
+          10
+        ],
+        [
+          "mitigation: Accounts can rekey to a new authorising key without changing address",
+          5
+        ],
+        [
+          "mitigation: State proofs for light clients already use Falcon signatures",
+          5
+        ],
+        [
+          "migration plan: activated",
+          25
+        ]
+      ],
+      "note": ""
+    },
+    "go-ethereum": {
+      "score": 58,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "mitigation: An EOA that has never sent a transaction exposes only the Keccak hash of its key",
+          5
+        ],
+        [
+          "mitigation: EIP-7702 / ERC-4337 smart accounts can switch signature verification without a protocol-wide migration",
+          5
+        ],
+        [
+          "migration plan: proposal",
+          8
+        ]
+      ],
+      "note": ""
+    },
+    "hedera": {
+      "score": 53,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "mitigation: Account and admin keys can be replaced with an update transaction without changing the account ID",
+          5
+        ],
+        [
+          "migration plan: proposal",
+          8
+        ]
+      ],
+      "note": "M17 review: 'Falcon' from the Otter test framework excluded; no score change."
+    },
+    "ic": {
+      "score": 43,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "migration plan: discussion",
+          3
+        ]
+      ],
+      "note": ""
+    },
+    "java-tron": {
+      "score": 58,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "mitigation: Addresses are derived from a hash of the public key, hiding it until the first signed transaction",
+          5
+        ],
+        [
+          "mitigation: Owner/active permissions allow rotating keys and requiring multiple signatures without changing address",
+          5
+        ],
+        [
+          "migration plan: proposal",
+          8
+        ]
+      ],
+      "note": ""
+    },
+    "kcc": {
+      "score": 45,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "mitigation: An EOA that has never sent a transaction exposes only the Keccak hash of its key",
+          5
+        ]
+      ],
+      "note": ""
+    },
+    "lighthouse": {
+      "score": 48,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "migration plan: proposal",
+          8
+        ]
+      ],
+      "note": ""
+    },
+    "litecoin": {
+      "score": 45,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "mitigation: P2PKH/P2WPKH/P2SH outputs hide the public key behind a hash until first spend",
+          5
+        ]
+      ],
+      "note": ""
+    },
+    "lotus": {
+      "score": 40,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ]
+      ],
+      "note": ""
+    },
+    "mantle": {
+      "score": 40,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "Shor-broken crypto in node-integrity",
+          -5
+        ],
+        [
+          "mitigation: An EOA that has never sent a transaction exposes only the Keccak hash of its key",
+          5
+        ]
+      ],
+      "note": ""
+    },
+    "memecore": {
+      "score": 50,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "mitigation: An EOA that has never sent a transaction exposes only the Keccak hash of its key",
+          5
+        ],
+        [
+          "mitigation: EIP-7702 / ERC-4337 smart accounts can switch signature verification without a protocol-wide migration",
+          5
+        ]
+      ],
+      "note": ""
+    },
+    "midnight": {
+      "score": 43,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "migration plan: discussion",
+          3
+        ]
+      ],
+      "note": "M17 review: discussion stage now linked to the NightStream lab page."
+    },
+    "monero": {
+      "score": 43,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "migration plan: discussion",
+          3
+        ]
+      ],
+      "note": ""
+    },
+    "morph": {
+      "score": 40,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ]
+      ],
+      "note": ""
+    },
+    "nearcore": {
+      "score": 80,
+      "grade": "A",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "post-quantum primitives present in production code",
+          10
+        ],
+        [
+          "mitigation: Accounts add and delete access keys natively, so control can move to new keys without changing the account",
+          5
+        ],
+        [
+          "migration plan: activated",
+          25
+        ]
+      ],
+      "note": ""
+    },
+    "nitro": {
+      "score": 45,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "Shor-broken crypto in node-integrity",
+          -5
+        ],
+        [
+          "mitigation: The fraud-proof system resolves disputes over Keccak-hashed state, which is not broken by Shor",
+          5
+        ],
+        [
+          "mitigation: An EOA that has never sent a transaction exposes only the Keccak hash of its key",
+          5
+        ]
+      ],
+      "note": ""
+    },
+    "op-stack": {
+      "score": 53,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "Shor-broken crypto in node-integrity",
+          -5
+        ],
+        [
+          "mitigation: An EOA that has never sent a transaction exposes only the Keccak hash of its key",
+          5
+        ],
+        [
+          "mitigation: The fault-proof game resolves disputes over Keccak-hashed traces, which is not broken by Shor",
+          5
+        ],
+        [
+          "migration plan: proposal",
+          8
+        ]
+      ],
+      "note": ""
+    },
+    "pearl": {
+      "score": 90,
+      "grade": "A",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "post-quantum primitives present in production code",
+          10
+        ],
+        [
+          "mitigation: P2MR outputs commit only to a Merkle root of scripts; keys are revealed at spend time",
+          5
+        ],
+        [
+          "mitigation: OP_CHECKXMSSSIG lets outputs require a hash-based (XMSS) signature, live since genesis",
+          10
+        ],
+        [
+          "migration plan: activated",
+          25
+        ]
+      ],
+      "note": "M17 review: Plonky2 (FRI, hash-based) no longer counted as pairing-based PLONK; node-integrity -5 removed (85 -> 90)."
+    },
+    "polkadot-sdk": {
+      "score": 48,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "migration plan: proposal",
+          8
+        ]
+      ],
+      "note": ""
+    },
+    "polygon-pos": {
+      "score": 50,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "mitigation: An EOA that has never sent a transaction exposes only the Keccak hash of its key",
+          5
+        ],
+        [
+          "mitigation: EIP-7702 / ERC-4337 smart accounts can switch signature verification without a protocol-wide migration",
+          5
+        ]
+      ],
+      "note": ""
+    },
+    "prysm": {
+      "score": 48,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "migration plan: proposal",
+          8
+        ]
+      ],
+      "note": ""
+    },
+    "reth": {
+      "score": 58,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "mitigation: An EOA that has never sent a transaction exposes only the Keccak hash of its key",
+          5
+        ],
+        [
+          "mitigation: EIP-7702 / ERC-4337 smart accounts can switch signature verification without a protocol-wide migration",
+          5
+        ],
+        [
+          "migration plan: proposal",
+          8
+        ]
+      ],
+      "note": ""
+    },
+    "rippled": {
+      "score": 58,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "mitigation: Account addresses hide the public key behind a hash until the first signed transaction",
+          5
+        ],
+        [
+          "mitigation: Regular keys and master-key disabling allow moving control to new keys without changing address",
+          5
+        ],
+        [
+          "migration plan: proposal",
+          8
+        ]
+      ],
+      "note": ""
+    },
+    "rusty-kaspa": {
+      "score": 43,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "migration plan: discussion",
+          3
+        ]
+      ],
+      "note": ""
+    },
+    "stacks-core": {
+      "score": 43,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "migration plan: discussion",
+          3
+        ]
+      ],
+      "note": ""
+    },
+    "stellar-core": {
+      "score": 63,
+      "grade": "B",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "post-quantum primitives present in production code",
+          10
+        ],
+        [
+          "mitigation: Accounts support multiple weighted signers, so a new key can take control without changing the address",
+          5
+        ],
+        [
+          "migration plan: proposal",
+          8
+        ]
+      ],
+      "note": ""
+    },
+    "subtensor": {
+      "score": 50,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "post-quantum primitives present in production code",
+          10
+        ]
+      ],
+      "note": "M17 review: +10 is for the ML-DSA/Falcon hashed-accounts pallet in the repository; its mainnet runtime status is not verified."
+    },
+    "sui": {
+      "score": 63,
+      "grade": "B",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "post-quantum primitives present in production code",
+          10
+        ],
+        [
+          "mitigation: Addresses are hashes of the public key, hiding it until the first signature",
+          5
+        ],
+        [
+          "migration plan: proposal",
+          8
+        ]
+      ],
+      "note": ""
+    },
+    "ton": {
+      "score": 40,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ]
+      ],
+      "note": ""
+    },
+    "xdposchain": {
+      "score": 53,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "mitigation: An EOA that has never sent a transaction exposes only the Keccak hash of its key",
+          5
+        ],
+        [
+          "migration plan: proposal",
+          8
+        ]
+      ],
+      "note": ""
+    },
+    "zebra": {
+      "score": 48,
+      "grade": "C",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "migration plan: proposal",
+          8
+        ]
+      ],
+      "note": ""
+    }
+  }
+}

@@ -30,6 +30,8 @@ jobs:
       # Pinned repositories vs what the chains run; drift shows as a warning here and on the site.
       - run: pqcouncil pins --out reports/pins.json
         continue-on-error: true
+      # Scores vs the reviewed lock (data/score-lock.json); a change is a warning here and on the site.
+      - run: pqcouncil score-lock check --reports reports --out reports/score-diff.json
       - run: pqcouncil site registry/coingecko-top100.yaml --reports reports --out site
       - uses: actions/upload-artifact@v4
         with:

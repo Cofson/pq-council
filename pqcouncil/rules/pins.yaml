@@ -18,6 +18,24 @@
 review_days: 120
 
 pins:
+  - where: cosmos-hub
+    name: cosmos-sdk
+    repo: https://github.com/cosmos/cosmos-sdk
+    commit: 102db7cd8c9ade54b770e0f2eea1ca597fa97ed3
+    reviewed: 2026-12-05
+    check: gomod
+    parent: https://github.com/cosmos/gaia
+    file: go.mod
+    module: github.com/cosmos/cosmos-sdk
+  - where: cosmos-hub
+    name: cometbft
+    repo: https://github.com/cometbft/cometbft
+    commit: 94d77f9f51a72e2b7d832798859f6222f08028f8
+    reviewed: 2026-12-05
+    check: gomod
+    parent: https://github.com/cosmos/gaia
+    file: go.mod
+    module: github.com/cometbft/cometbft
   - where: cronos
     name: cosmos-sdk
     repo: https://github.com/crypto-org-chain/cosmos-sdk

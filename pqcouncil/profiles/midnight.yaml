@@ -55,6 +55,7 @@ components:
 
 migration_plan:
   status: discussion   # Nightstream lattice research announced; no protocol proposal
+  url: https://lf-decentralized-trust-labs.github.io/labs/lfdt/nightstream.html
 
 briefing:
   headline: Midnight authorises unshielded tokens with elliptic-curve signatures and proves shielded transfers with pairing-based proofs; recorded private data could be exposed later.

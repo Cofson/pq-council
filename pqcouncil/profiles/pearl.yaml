@@ -7,6 +7,9 @@ project: Pearl (pearld, Oyster wallet)
 repo: https://github.com/pearl-research-labs/pearl
 model: utxo
 chain: pearl
+# plonky2/ is Pearl's fork of Plonky2, a FRI (hash-based) proof system; its internal
+# PLONK identifiers are not the pairing-based PLONK-KZG the scanner flags (M17 review).
+exclude: ["plonky2/*"]
 detect:
   - node/txscript
   - xmss

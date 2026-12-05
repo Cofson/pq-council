@@ -323,7 +323,9 @@ primitives:
     patterns:
       - '\b[Gg]roth16\w*\b'
       - '\bVerify(WindowPoSt|WinningPoSt|AggregateSeals|ReplicaUpdate\w*)\b|\bGenerate(Window|Winning)PoSt\w*\b|\bffi\.VerifySeal\b|\bproof\w*\.VerifySeal\b'
-      - '\b[Pp]lonk\w*\b'
+      # PLONK over KZG (pairings) is Shor-broken; Plonky2/Plonky3 replace KZG with FRI (hashes) and are not.
+      # Module paths under plonky2:: (plonky2::plonk::...) are the FRI system too.
+      - '(?<!plonky2::)(?<!plonky3::)\b[Pp]lonk(?![Yy])\w*\b(?!::\{)'
 
   # ---------------------------------------------------------------- RSA / classic DH
   - id: rsa
