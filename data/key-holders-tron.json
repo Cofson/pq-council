@@ -1,7 +1,7 @@
 {
   "chain": "tron",
-  "block": 88581519,
-  "read_at": "2026-12-04",
+  "block": 88587565,
+  "read_at": "2026-12-05",
   "tokens": {
     "USDT": {
       "symbol": "USDT",
@@ -17,41 +17,53 @@
             {
               "address": "TYn9kGVaNbXCsdqDCvKu4ubDvj3ZSxmyN1",
               "kind": "eoa",
-              "revealed": null,
+              "revealed": true,
               "threshold": null,
               "owners": [],
               "delay_seconds": null,
               "controller": null,
               "label": "",
-              "proposers": []
+              "proposers": [],
+              "executors": [],
+              "cancellers": [],
+              "weights": []
             },
             {
               "address": "TKHuVq1oKVruCGLvqVexFs6dawKv6fQgFs",
               "kind": "eoa",
-              "revealed": null,
+              "revealed": true,
               "threshold": null,
               "owners": [],
               "delay_seconds": null,
               "controller": null,
               "label": "",
-              "proposers": []
+              "proposers": [],
+              "executors": [],
+              "cancellers": [],
+              "weights": []
             },
             {
               "address": "TRLi4KskHxfACnxKzLrf2wNHauWUQpwziN",
               "kind": "eoa",
-              "revealed": null,
+              "revealed": true,
               "threshold": null,
               "owners": [],
               "delay_seconds": null,
               "controller": null,
               "label": "",
-              "proposers": []
+              "proposers": [],
+              "executors": [],
+              "cancellers": [],
+              "weights": []
             }
           ],
           "delay_seconds": null,
           "controller": null,
           "label": "multisig wallet",
-          "proposers": []
+          "proposers": [],
+          "executors": [],
+          "cancellers": [],
+          "weights": []
         }
       },
       "error": "",
