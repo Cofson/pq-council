@@ -238,3 +238,9 @@ def test_tron_sent_transaction():
     assert sent_transaction({"latest_consume_free_time": 1700000000000})
     assert sent_transaction({"account_resource": {"latest_consume_time_for_energy": 1}})
     assert not sent_transaction({"balance": 5, "create_time": 1})
+
+
+def test_deep_multisig_owners_are_not_called_contracts():
+    h = Holder("0x" + "77" * 20, "safe", threshold=7, owners=[Holder("0x" + "01" * 20, "unknown")] * 11, weights=[2] * 11)
+    h.label = "Ripple MultiSign (weighted)"
+    assert "across 11 signers (not classified this deep)" in h.summary()

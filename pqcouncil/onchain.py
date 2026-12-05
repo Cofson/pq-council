@@ -111,6 +111,12 @@ class Holder:
             return "single key (EOA with EIP-7702 delegation)"
         if self.kind == "safe":
             eoas = sum(1 for o in self.owners if o.kind in ("eoa", "eip7702", "solana-key"))
+            if self.owners and all(o.kind == "unknown" for o in self.owners):
+                who = f"{len(self.owners)} signers" if self.weights else f"{len(self.owners)} owners"
+                if self.weights:
+                    return (f"{self.label or 'weighted multisig'}, quorum {self.threshold} of total weight "
+                            f"{sum(self.weights)} across {who} (not classified this deep)")
+                return f"{self.label or 'Safe multisig'}, {self.threshold} of {len(self.owners)} ({who} not classified this deep)"
             if self.weights:
                 return (f"{self.label or 'weighted multisig'}, quorum {self.threshold} of total weight "
                         f"{sum(self.weights)} across {len(self.owners)} signers ({eoas} are single keys)")

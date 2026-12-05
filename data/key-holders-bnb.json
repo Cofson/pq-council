@@ -1,7 +1,7 @@
 {
   "chain": "bnb",
-  "block": 137449511,
-  "read_at": "2026-12-04",
+  "block": 137489808,
+  "read_at": "2026-12-05",
   "tokens": {
     "USD1": {
       "symbol": "USD1",
@@ -30,7 +30,10 @@
                 "delay_seconds": null,
                 "controller": null,
                 "label": "",
-                "proposers": []
+                "proposers": [],
+                "executors": [],
+                "cancellers": [],
+                "weights": []
               },
               {
                 "address": "0x12f9facfa1a3f1658c060795083af4b07a9a2ff7",
@@ -41,7 +44,10 @@
                 "delay_seconds": null,
                 "controller": null,
                 "label": "",
-                "proposers": []
+                "proposers": [],
+                "executors": [],
+                "cancellers": [],
+                "weights": []
               },
               {
                 "address": "0x74c6551defb2e44fe888ed23818986d4fce23dea",
@@ -52,7 +58,10 @@
                 "delay_seconds": null,
                 "controller": null,
                 "label": "",
-                "proposers": []
+                "proposers": [],
+                "executors": [],
+                "cancellers": [],
+                "weights": []
               },
               {
                 "address": "0x99c9f601100ddc6debf6d24fc1a8cd673cd53a3c",
@@ -63,7 +72,10 @@
                 "delay_seconds": null,
                 "controller": null,
                 "label": "",
-                "proposers": []
+                "proposers": [],
+                "executors": [],
+                "cancellers": [],
+                "weights": []
               },
               {
                 "address": "0xb9019fd4503c90f524eec0807a80e4c8f3eb38cd",
@@ -74,7 +86,10 @@
                 "delay_seconds": null,
                 "controller": null,
                 "label": "",
-                "proposers": []
+                "proposers": [],
+                "executors": [],
+                "cancellers": [],
+                "weights": []
               },
               {
                 "address": "0x03e798b42d81d8328041de1e3294545b701550f0",
@@ -85,16 +100,25 @@
                 "delay_seconds": null,
                 "controller": null,
                 "label": "",
-                "proposers": []
+                "proposers": [],
+                "executors": [],
+                "cancellers": [],
+                "weights": []
               }
             ],
             "delay_seconds": null,
             "controller": null,
             "label": "Safe multisig",
-            "proposers": []
+            "proposers": [],
+            "executors": [],
+            "cancellers": [],
+            "weights": []
           },
           "label": "",
-          "proposers": []
+          "proposers": [],
+          "executors": [],
+          "cancellers": [],
+          "weights": []
         },
         "proxy admin (EIP-1967)": {
           "address": "0xa032fe6c496732bdfc0d235066f55f171fa4aece",
@@ -118,7 +142,10 @@
                 "delay_seconds": null,
                 "controller": null,
                 "label": "",
-                "proposers": []
+                "proposers": [],
+                "executors": [],
+                "cancellers": [],
+                "weights": []
               },
               {
                 "address": "0x4c89b2fbadb98c48e4584015977887bd0ff2e487",
@@ -129,7 +156,10 @@
                 "delay_seconds": null,
                 "controller": null,
                 "label": "",
-                "proposers": []
+                "proposers": [],
+                "executors": [],
+                "cancellers": [],
+                "weights": []
               },
               {
                 "address": "0x1c62da7dea0dc205f3217c430ac0580fdfbd7910",
@@ -140,7 +170,10 @@
                 "delay_seconds": null,
                 "controller": null,
                 "label": "",
-                "proposers": []
+                "proposers": [],
+                "executors": [],
+                "cancellers": [],
+                "weights": []
               },
               {
                 "address": "0x216db5a623a79229480aab22488563ed1982bb15",
@@ -151,7 +184,10 @@
                 "delay_seconds": null,
                 "controller": null,
                 "label": "",
-                "proposers": []
+                "proposers": [],
+                "executors": [],
+                "cancellers": [],
+                "weights": []
               },
               {
                 "address": "0xc5c20349006c8ecce65049d5a4e03b94d5baf0f7",
@@ -162,16 +198,25 @@
                 "delay_seconds": null,
                 "controller": null,
                 "label": "",
-                "proposers": []
+                "proposers": [],
+                "executors": [],
+                "cancellers": [],
+                "weights": []
               }
             ],
             "delay_seconds": null,
             "controller": null,
             "label": "Safe multisig",
-            "proposers": []
+            "proposers": [],
+            "executors": [],
+            "cancellers": [],
+            "weights": []
           },
           "label": "",
-          "proposers": []
+          "proposers": [],
+          "executors": [],
+          "cancellers": [],
+          "weights": []
         }
       },
       "error": "",
@@ -191,7 +236,10 @@
           "delay_seconds": null,
           "controller": null,
           "label": "",
-          "proposers": []
+          "proposers": [],
+          "executors": [],
+          "cancellers": [],
+          "weights": []
         }
       },
       "error": "",
@@ -211,7 +259,10 @@
           "delay_seconds": null,
           "controller": null,
           "label": "",
-          "proposers": []
+          "proposers": [],
+          "executors": [],
+          "cancellers": [],
+          "weights": []
         }
       },
       "error": "",
