@@ -136,7 +136,7 @@ PQ Council reads who holds those roles straight from chain state, on Ethereum, B
 | PYUSD, USDG, PAXG on Ethereum | Pause and asset-protection roles are single keys; USDG and PAXG changes go through a 1-day timelock proposed by a single key |
 | USDe, ENA | Behind a 1-day timelock controlled by a 5-of-10 Safe |
 | USDY | Admin held by a 4-of-7 Safe; one pauser is a 1-of-9 Safe |
-| RLUSD | All roles held by contracts, not single keys (Ripple's repository includes a multisig contract) |
+| RLUSD | Ripple's own weighted multisigs of single keys: admin and upgrades need 7 of 26 weight across 11 signers; pause, clawback and one minter need only 2 signatures out of 22 or 31 |
 | DAI, USDS, SKY | Controlled by governance contracts; USDS and SKY behind a 2-day timelock |
 
 Three things to read from this. A multisig of ECDSA keys is not post-quantum: it raises the bar from one key to several, and each one falls the same way. A key held in an HSM or by MPC custody is still one key on-chain. And a timelock does not remove the exposure; it gives holders a day or two to react.
