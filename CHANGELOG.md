@@ -2,6 +2,11 @@
 
 All notable changes to PQ Council. Scores are only comparable between runs of the same version: a change that moves a score names the chain here and updates the score lock (`data/score-lock.json`) in the same pull request.
 
+## 1.1.0 (unreleased)
+
+- GT is now hosted on Gate Layer (OP Stack, read as the upstream OP Stack because Gate publishes binaries only) as well as Ethereum; a disclosure request for GateChain and Gate Layer is prepared in `docs/disclosures/gate.md`.
+- XRP Ledger exposure: a full-history scan by an XRPL validator (76.82B XRP exposed, 2.94% of supply exposed and dormant for 5+ years), marked indicative because its data is unpublished. Added to the XRP page and the explainer.
+
 ## 1.0.0 (2026-12-05)
 
 The first stable release: every score reviewed by hand and locked, the method opened for independent review, the known gaps in key-holder data closed, and stale data shown as stale.

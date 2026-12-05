@@ -111,6 +111,16 @@ Migration plan reference: https://ripple.com/insights/post-quantum-readiness-on-
 - `src/xrpld/app/main/NodeIdentity.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · other · lines 48, 49
 - `src/libxrpl/ledger/Ledger.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · other · lines 168
 
+## Value behind already-revealed keys
+
+An XRP Ledger account reveals its public key when it first signs, but unlike Ethereum it can move signing to a new key (a regular key or a signer list) and disable the old one without moving funds. About three quarters of XRP sits in accounts whose current signing key is revealed.
+
+Published estimates (PQ Council does not measure this; scopes differ, so the numbers do too):
+
+| Estimate | What is counted | Data | Source |
+|---|---|---|---|
+| 76.82B XRP in about 5.6M accounts exposed; about 23.16B safe; 2.94% of supply exposed and dormant for 5+ years; 0.024% in exposed genesis-era (2013) accounts | Full-history scan of 7,810,364 accounts. Exposed: the account has signed with a key now visible on-ledger. Safe: never signed, or the master key is disabled and signing moved to an unrevealed regular key or signer list. Multisig accounts (36.6B XRP in 242 wallets, including Ripple's escrow distribution wallets) are reported as a separate category. A community analysis by an XRPL validator; its data and code are not published, so treat it as indicative. | not stated (published April 29, 2026) | [XRPL validator Vet (@Vet_X0): full-history quantum exposure scan, as reported by Bitcoinist](https://bitcoinist.com/new-ledger-scan-much-xrp-is-quantum-exposed/) |
+
 ## What other chains have done for the same problems
 
 Prior art matched by what this scan found; a pointer, not a recommendation. Trade-offs and primary sources are in the [playbook](../../docs/playbook.md).
