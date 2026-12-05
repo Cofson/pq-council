@@ -10,7 +10,10 @@ The first stable release: every score reviewed by hand and locked, the method op
 
 - Every chain's score reviewed against its findings and sources, and locked in `data/score-lock.json`. The weekly batch compares each run with the lock and shows any unreviewed change as a warning on the dashboard; CI fails if a profile's mitigations or plan change without the lock.
 - Cosmos Hub: 70 → 63. The Cosmos SDK and CometBFT are now scanned at the versions gaia runs (v0.53.8 and v0.38.26), not their main branches; the plan stage is `proposal`, not `scheduled`, because the Hub has not proposed moving to SDK v0.55. The Hub still gets post-quantum credit: its CometBFT verifies ML-DSA-65 for counterparty chains.
+- Pearl: 85 → 90. Its Plonky2 proofs use FRI (hashes), so they are no longer matched as pairing-based PLONK; the detection pattern skips Plonky2/Plonky3 and the vendored fork is excluded.
 - Hedera: "Falcon" matches from the Otter test framework's recorder are no longer reported as FN-DSA (no score change; they were in tests and comments).
+- Beldex and Midnight: their discussion-stage plans now link a source; a test requires a source for every credited plan stage.
+- Playbook: the crypto-agility entry cites Aggelos Kiayias (Input | Output, 2026-12-04) on keeping records trustworthy across a scheme change.
 
 ### Method review (M17b)
 
