@@ -81,7 +81,7 @@ coins:
   - {rank: 74, symbol: KCS, name: KuCoin, kind: custodial, hosts: [kcc, ethereum], note: native gas token of KCC (go-ethereum fork); also an ERC-20 on Ethereum}
   - {rank: 75, symbol: POL, name: POL (ex-MATIC), kind: client, profile: polygon-pos}
   - {rank: 76, symbol: NIGHT, name: Midnight, kind: client, profile: midnight, note: 'Cardano partner chain, ZK-heavy'}
-  - {rank: 77, symbol: GT, name: Gate, kind: custodial, hosts: [ethereum], note: 'ERC-20 on Ethereum; GateChain and its L2 Gate Layer publish node binaries only, so they cannot be scanned'}
+  - {rank: 77, symbol: GT, name: Gate, kind: custodial, hosts: [gatelayer, ethereum], note: 'gas token of GateChain (L1) and Gate Layer (OP Stack L2 settling on GateChain), also an ERC-20 on Ethereum; both Gate chains publish node binaries only, so Gate Layer is read as the upstream OP Stack (a best case) and GateChain through the disclosure questions in docs/disclosures/gate.md'}
   - {rank: 78, symbol: BTW, name: Bitway, kind: token, hosts: [bnb, ethereum], note: also native gas token of Bitway Ledger (not scanned)}
   - {rank: 79, symbol: RENDER, name: Render, kind: token, hosts: [solana]}
   - {rank: 80, symbol: KAS, name: Kaspa, kind: client, profile: rusty-kaspa}

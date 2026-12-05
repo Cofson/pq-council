@@ -54,8 +54,9 @@ How much value that is, according to published measurements:
 | Bitcoin | about 1.6M BTC in pay-to-public-key; about 10,200 BTC in outputs large enough to move the market | Legacy outputs only | [CoinShares, via The Block](https://www.theblock.co/post/388969/coinshares-says-only-10200-btc-face-real-quantum-risk) |
 | Ethereum | 54.6% of execution-layer ETH; 61% of staked ETH withdraws to exposed accounts | Accounts that have sent a transaction (a lower bound) | [Jin et al., arXiv 2611.25663, November 2026 data](https://arxiv.org/abs/2611.25663) |
 | Solana | all key-controlled accounts | Follows from the address format | [Project Eleven, 2026](https://blog.projecteleven.com/posts/the-quantum-threat-to-blockchains---2026-report) |
+| XRP Ledger | 76.82B XRP (about three quarters of supply); 2.94% of supply exposed and dormant for 5+ years | Accounts that have signed with their current key; a community scan whose data is not published | [XRPL validator Vet, via Bitcoinist, April 2026](https://bitcoinist.com/new-ledger-scan-much-xrp-is-quantum-exposed/) |
 
-The Bitcoin estimates differ by a factor of four because they count different things. The useful takeaway is the habit: a Bitcoin address used once and emptied once gives an attacker nothing to work with until you spend. On Ethereum and Solana there is no such habit; protection has to come from the protocol.
+The Bitcoin estimates differ by a factor of four because they count different things. The useful takeaway is the habit: a Bitcoin address used once and emptied once gives an attacker nothing to work with until you spend. On Ethereum and Solana there is no such habit; protection has to come from the protocol. The XRP Ledger sits in between: an account can switch to a new, never-revealed signing key and disable the old one without moving its funds, which is why its exposed share can shrink before any post-quantum upgrade.
 
 ## What "post-quantum" means
 

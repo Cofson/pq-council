@@ -83,3 +83,22 @@ chains:
           program.
         data: "not applicable"
         source: {kind: report, title: "Project Eleven: The Quantum Threat to Blockchains, 2026 report", url: "https://blog.projecteleven.com/posts/the-quantum-threat-to-blockchains---2026-report"}
+
+  - chain: xrpl
+    summary: >-
+      An XRP Ledger account reveals its public key when it first signs, but
+      unlike Ethereum it can move signing to a new key (a regular key or a
+      signer list) and disable the old one without moving funds. About three
+      quarters of XRP sits in accounts whose current signing key is revealed.
+    estimates:
+      - figure: "76.82B XRP in about 5.6M accounts exposed; about 23.16B safe; 2.94% of supply exposed and dormant for 5+ years; 0.024% in exposed genesis-era (2013) accounts"
+        scope: >-
+          Full-history scan of 7,810,364 accounts. Exposed: the account has
+          signed with a key now visible on-ledger. Safe: never signed, or the
+          master key is disabled and signing moved to an unrevealed regular
+          key or signer list. Multisig accounts (36.6B XRP in 242 wallets,
+          including Ripple's escrow distribution wallets) are reported as a
+          separate category. A community analysis by an XRPL validator; its
+          data and code are not published, so treat it as indicative.
+        data: "not stated (published April 29, 2026)"
+        source: {kind: report, title: "XRPL validator Vet (@Vet_X0): full-history quantum exposure scan, as reported by Bitcoinist", url: "https://bitcoinist.com/new-ledger-scan-much-xrp-is-quantum-exposed/"}

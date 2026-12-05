@@ -313,7 +313,8 @@ Coverage milestones are listed in [`docs/top100-plan.md`](docs/top100-plan.md):
 | M15 | "In plain words" on every asset page: how a holder's coins are exposed (address reuse, first transaction, address is the key), the published exposure estimate, whether a post-quantum option already works on mainnet, and for tokens who holds the issuer's keys (Binance-Peg tokens attributed to Binance) | ✅ |
 | M16 | Long-form explainer on the site ([explainer.html](https://cofson.github.io/pq-council/explainer.html), source in `pqcouncil/site/static/explainer.md`): what quantum computers break, timelines, exposed supply, the NIST schemes, the November 30 lattice result, chain progress, token key holders and what to do | ✅ |
 | M17 | v1.0: every score reviewed and locked (`data/score-lock.json`, checked by CI and the weekly batch); independent review package (`docs/review.md`); key-holder gaps closed (Paxos role names, timelock executors and cancellers, RLUSD MultiSign, TRON revealed keys); stale-data warnings and pinned-source policy; changelog, contributing guide, issue templates | ✅ |
-| M18 | GateChain and Gate Layer through the disclosure checklist; exposure for XRP once a primary measurement is published; findings from the independent review | next |
+| M18 | Gate: GT hosted on Gate Layer (OP Stack, read as upstream, a best case) and a prepared disclosure request for GateChain and Gate Layer ([docs/disclosures/gate.md](docs/disclosures/gate.md)); XRP exposure from a full-history validator scan (indicative, data unpublished) | ✅ |
+| M19 | Findings from the independent review; Gate's reply to the disclosure request | next |
 
 Agents beyond the inventory:
 

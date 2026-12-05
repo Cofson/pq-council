@@ -51,6 +51,9 @@ HOST_PROFILES = {
     # Exchange-token chains.
     "morph": ("morph",),
     "kcc": ("kcc",),
+    # Gate Layer: OP Stack per Gate's documentation, but its node software (gatelayer-node) is
+    # published as binaries only, so the upstream OP Stack scan is a best case (M18).
+    "gatelayer": ("op-stack",),
 }
 # Display names, and the top-100 coin whose page describes the host (if any).
 HOST_NAMES = {
@@ -58,7 +61,7 @@ HOST_NAMES = {
     "xrpl": "XRP Ledger", "arbitrum": "Arbitrum", "polygon": "Polygon PoS", "avalanche": "Avalanche",
     "stellar": "Stellar", "near": "NEAR", "sui": "Sui", "xdc": "XDC Network", "mantle": "Mantle",
     "optimism": "OP Mainnet", "base": "Base", "worldchain": "World Chain", "xlayer": "X Layer", "whitechain": "Whitechain",
-    "morph": "Morph", "kcc": "KCC",
+    "morph": "Morph", "kcc": "KCC", "gatelayer": "Gate Layer",
 }
 HOST_COINS = {
     "bitcoin": "BTC", "ethereum": "ETH", "solana": "SOL", "tron": "TRX", "bnb": "BNB", "xrpl": "XRP",
