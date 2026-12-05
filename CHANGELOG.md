@@ -2,7 +2,7 @@
 
 All notable changes to PQ Council. Scores are only comparable between runs of the same version: a change that moves a score names the chain here and updates the score lock (`data/score-lock.json`) in the same pull request.
 
-## 1.0.0 (unreleased)
+## 1.0.0 (2026-12-05)
 
 The first stable release: every score reviewed by hand and locked, the method opened for independent review, the known gaps in key-holder data closed, and stale data shown as stale.
 
