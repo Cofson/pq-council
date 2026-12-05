@@ -323,6 +323,10 @@ Agents beyond the inventory:
 | Adversary | Challenge the plan: signature sizes vs. throughput and fees, lattice-break fallback, coordination risk |
 | On-chain exposure | Value held behind already-revealed public keys (P2PK, reused addresses, Taproot, EOAs, Solana accounts) |
 
+## Review
+
+Before v1.0 the method, the playbook and the explainer go to independent reviewers in post-quantum cryptography and chain engineering. [`docs/review.md`](docs/review.md) lists what is asked, the status of each area and how findings are handled; findings can be filed with the **Methodology review** issue template.
+
 ## Limits
 
 - The scan is pattern-based. It shows where a primitive is **referenced**, not that a code path is reachable in production.
