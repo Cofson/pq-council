@@ -127,3 +127,48 @@ def test_explainer_markdown():
     assert '<h2 id="head-one">Head one</h2>' in html
     assert '<td><a href="https://example.org/a_b">y</a></td>' in html
     assert '<ul><li>one</li><li>two</li></ul>' in html and '<ol><li>first</li></ol>' in html
+
+
+def test_freshness_warnings():
+    from datetime import datetime, timezone
+
+    from pqcouncil.site.build import freshness, render_freshness
+
+    now = datetime(2026, 12, 30, tzinfo=timezone.utc)
+    ctx = {"snapshot": "2026-12-03", "snapshot_h": "3 Dec 2026",
+           "key_holders": [{"chain": "tron", "read_at": "2026-12-04"}, {"chain": "ethereum", "read_at": "2026-12-29"}],
+           "run": {"skipped": [{"what": "monero", "reason": "clone failed"}]},
+           "pins": [{"where": "cronos", "name": "cosmos-sdk", "state": "drift", "detail": "go.mod now names v2"},
+                    {"where": "canton", "name": "splice", "state": "ok", "detail": "moved"}]}
+    items = freshness(ctx, now)
+    scopes = [f["scope"] for f in items]
+    assert scopes == ["site", "keys:tron", "scan:monero", "scan:cronos"]
+    ctx["fresh"] = items
+    assert "TRON" in render_freshness(ctx, ("keys:tron",)) and render_freshness(ctx, ("keys:ethereum",)) == ""
+    assert render_freshness({"fresh": []}) == ""
+
+
+def test_pins_match_profiles_and_gomod():
+    import yaml
+
+    from pqcouncil.pins import check_pin, gomod_version, load_pins, pinned_refs
+
+    reg = yaml.safe_load(open("registry/coingecko-top100.yaml", encoding="utf-8"))
+    listed = {(p["where"], p["repo"], p["commit"]) for p in load_pins()["pins"]}
+    assert pinned_refs(reg) == listed  # every pinned ref has a policy entry, and nothing extra
+
+    gomod = ("module x\nrequire github.com/a/b v1.2.3\n"
+             "replace github.com/cosmos/cosmos-sdk => github.com/f/cosmos-sdk v0.54.4-0.20260924083050-23eef471a53c\n")
+    assert gomod_version(gomod, "github.com/cosmos/cosmos-sdk").endswith("23eef471a53c")
+    assert gomod_version(gomod, "github.com/a/b") == "v1.2.3"
+    from datetime import date
+    pin = {"where": "cronos", "name": "cosmos-sdk", "repo": "r", "commit": "23eef471a53c239c", "reviewed": "2026-12-04",
+           "check": "gomod", "parent": "p", "file": "go.mod", "module": "github.com/cosmos/cosmos-sdk"}
+    ok = check_pin(pin, date(2026, 12, 5), 120, fetch=lambda r, f: gomod, remote=lambda r, ref: None)
+    assert ok.state == "ok"
+    moved = gomod.replace("23eef471a53c", "aaaaaaaaaaaa")
+    assert check_pin(pin, date(2026, 12, 5), 120, fetch=lambda r, f: moved, remote=lambda r, ref: None).state == "drift"
+    assert check_pin(pin, date(2027, 6, 1), 120, fetch=lambda r, f: gomod, remote=lambda r, ref: None).state == "review"
+    tagged = "require github.com/cosmos/cosmos-sdk v0.3.12\n"
+    assert check_pin(pin, date(2026, 12, 5), 120, fetch=lambda r, f: tagged,
+                     remote=lambda r, ref: "23eef471a53c239c" if ref == "refs/tags/v0.3.12" else None).state == "ok"

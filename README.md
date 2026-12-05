@@ -187,6 +187,12 @@ Issuer reviews say which powers exist; [`data/key-holders.json`](data/key-holder
 
 Some issuers do not publish the code they deployed. For those, [`explorer-sources/`](explorer-sources) keeps the source that a block explorer verified against the deployed bytecode, one folder per address. Each folder's `source.yaml` gives the chain, address, proxy (if any), contract name, compiler, explorer link, match type, retrieval date, who retrieved it, and a SHA-256 for every file; the scanner refuses a folder whose files no longer match. USDT (TetherToken, 2017) and USD1 (StablecoinV2 behind its proxy) are reviewed this way.
 
+## Freshness and pinned sources
+
+Every weekly batch writes `reports/run.json` (when it ran, and which repositories or issuer sources it could not fetch) and `reports/pins.json`. The dashboard shows a warning on the overview, and on the affected page, when ranks are more than 14 days old (the registry refresh PR was not merged), when a chain's key-holder snapshot is more than 14 days old (its RPC reads kept failing), when a scan was skipped, or when a pinned source is out of date. Chain pages show the date of the scan itself, not the ranking snapshot.
+
+Some repositories are scanned at a fixed commit: a chain's fork of the Cosmos SDK or go-ethereum at the version its `go.mod` uses, or a reviewed commit of an issuer's contracts. [`pqcouncil/rules/pins.yaml`](pqcouncil/rules/pins.yaml) lists each pin with its source of truth, and `pqcouncil pins` checks them: a `gomod` pin must match the commit or tag the parent chain's `go.mod` names, a `head` pin is noted when the default branch moves, and every pin is re-reviewed at least every 120 days. A test fails if a pinned ref in a profile or the registry has no entry in that file.
+
 ## On-chain exposure
 
 How much value already sits behind public keys that a quantum computer could attack is a measurement of chain data, which PQ Council does not do. [`pqcouncil/rules/exposure.yaml`](pqcouncil/rules/exposure.yaml) copies published estimates instead, each with what it counts, the date of its data and its source: Glassnode, Chaincode Labs, Project Eleven, CoinShares and the Quantum Horizon paper for Bitcoin; the Pittsburgh/SeQure measurement (arXiv 2611.25663) and Deloitte for Ethereum; Project Eleven's structural finding for Solana. The estimates sit side by side because they count different things (all exposed outputs, only pay-to-public-key outputs, or only coins large enough to move the market). They appear on the chain's page and in its report; token pages point to them for tokens held on those chains. Exposure does not change the score.
@@ -223,6 +229,7 @@ pqcouncil playbook                          # validate the playbook, regenerate 
 |---|---|---|
 | `ci.yml` | every push and PR | tests on Python 3.10/3.12/3.13, plus a real Bitcoin Core scan through `batch` |
 | `batch.yml` | weekly and on demand | full top-100 run (parallel clones and scans); reports uploaded as an artifact; dashboard built and deployed to GitHub Pages (enable once: Settings → Pages → Source: GitHub Actions) |
+| `pins` step in `batch.yml` | with every batch | checks pinned sources against the chains' `go.mod` and default branches; drift is a workflow warning and a note on the site |
 | `registry.yml` | weekly and on demand | refreshes ranks from CoinGecko and opens a PR; new assets arrive as `kind: unknown` for human review |
 
 ## Adding a chain

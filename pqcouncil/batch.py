@@ -203,6 +203,7 @@ class Runner:
         self.profiles = {p.id: p for p in load_profiles()}
         self.primitives = load_primitives()
         self._cache: dict[str, ScanResult | None] = {}
+        self.skipped: list[dict] = []  # what could not be fetched this run, for the freshness banner
 
     # -- fetching and scanning ------------------------------------------------
 
@@ -221,6 +222,7 @@ class Runner:
             return True
         except subprocess.CalledProcessError as exc:
             self.log(f"skip {profile_id}: clone failed ({exc})")
+            self.skipped.append({"what": profile_id, "reason": "clone failed"})
             return False
 
     def _finish(self, profile_id: str, inv: Inventory | None) -> ScanResult | None:
@@ -291,6 +293,7 @@ class Runner:
                 scan = _explorer_scan(Path(src["explorer"]), src.get("include"))
                 if scan is None:
                     self.log(f"skip contracts {src['explorer']}: missing files or hash mismatch")
+                    self.skipped.append({"what": coin["symbol"], "reason": "explorer source missing or hash mismatch"})
                     return None
                 if merged is None:
                     merged = scan
@@ -306,6 +309,7 @@ class Runner:
                     _clone(url, dest)
             except subprocess.CalledProcessError as exc:
                 self.log(f"skip contracts {url}: clone failed ({exc})")
+                self.skipped.append({"what": coin["symbol"], "reason": f"issuer contracts clone failed ({base})"})
                 return None
             if not dest.exists():
                 self.log(f"skip contracts {url}: no checkout at {dest}")
@@ -467,3 +471,9 @@ def write_index(rows: list[CoinRow], out: Path, snapshot: str) -> None:
 
 def load_registry(path: Path) -> dict:
     return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def write_run(out: Path, started: str, finished: str, skipped: list[dict]) -> None:
+    """reports/run.json: when this batch ran and what it could not fetch (read by the site)."""
+    (out / "run.json").write_text(json.dumps({"started": started, "finished": finished, "skipped": skipped},
+                                             indent=2), encoding="utf-8")

@@ -318,7 +318,7 @@ def render_index(assets: list[Asset], ctx: dict) -> str:
 <section class="stack">
 <p class="eyebrow">Post-quantum readiness · CoinGecko top 100 ({len(assets)} tracked) · snapshot {_e(ctx["snapshot_h"])}</p>
 <h1>Every major chain still authorises spending with cryptography a quantum computer could break. What differs is how far each has got with replacing it.</h1>
-</section>
+</section>{render_freshness(ctx)}
 <section class="grid" aria-label="Key figures">
 <div class="card kpi"><span class="muted small">Assets covered</span><span class="v">{len(covered)} <small>of {len(assets)}</small></span>
 <span class="muted small">{len(chains)} chains scanned from source, {len(covered) - len(chains)} tokens through their chain</span></div>
@@ -432,6 +432,58 @@ def render_disclosure(kind: str, ctx: dict, title: str = "Questions to ask the i
             f'<p class="small muted">Its exposure cannot be read from public code alone. These questions come from the '
             f'<a href="disclosure.html">disclosure checklist</a>; each says why the answer matters.</p>'
             f'<div class="grid wide">{body}</div></section>')
+
+
+STALE_DAYS = 14  # weekly jobs: two missed runs before a source counts as stale
+
+
+def _days(iso: str, now: datetime) -> int | None:
+    try:
+        d = datetime.fromisoformat(str(iso)[:10]).replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+    return (now - d).days
+
+
+def freshness(ctx: dict, now: datetime) -> list[dict]:
+    """What on the site is older than it should be, or missing from this run.
+
+    Each item: {"scope": "site" | "keys:<chain>" | "scan:<profile>", "text": plain sentence}.
+    """
+    from pqcouncil.onchain import CHAIN_NAMES
+
+    out = []
+    age = _days(ctx.get("snapshot", ""), now)
+    if age is not None and age > STALE_DAYS:
+        out.append({"scope": "site", "text": f"Ranks and the asset list are from {ctx['snapshot_h']}, {age} days ago; "
+                    "the weekly registry refresh has not been merged since."})
+    for snap in ctx.get("key_holders") or []:
+        age = _days(snap.get("read_at", ""), now)
+        if age is not None and age > STALE_DAYS:
+            name = CHAIN_NAMES.get(snap.get("chain", "ethereum"), snap.get("chain", ""))
+            out.append({"scope": f"keys:{snap.get('chain', 'ethereum')}",
+                        "text": f"Key holders on {name} were last read on {snap['read_at']} ({age} days ago); "
+                        "later reads failed, so the previous snapshot is shown."})
+    for sk in (ctx.get("run") or {}).get("skipped", []):
+        out.append({"scope": f"scan:{sk['what']}",
+                    "text": f"{sk['what']} could not be scanned in this run ({sk['reason']}); its results are missing."})
+    for p in ctx.get("pins") or []:
+        if p.get("state") in ("drift", "review", "error"):
+            label = {"drift": "no longer matches what the chain runs", "review": "is due for review",
+                     "error": "could not be checked"}[p["state"]]
+            out.append({"scope": f"scan:{p['where']}",
+                        "text": f"The pinned {p['name']} source for {p['where']} {label}: {p.get('detail', '')}."})
+    return out
+
+
+def render_freshness(ctx: dict, scopes: tuple[str, ...] | None = None) -> str:
+    """Warning card: everything (scopes=None) on the overview, matching scopes elsewhere."""
+    items = [f for f in ctx.get("fresh") or [] if scopes is None or f["scope"] in scopes]
+    if not items:
+        return ""
+    lis = "".join(f"<li>{_e(f['text'])}</li>" for f in items)
+    return (f'<div class="card stale stack" role="status" style="gap:6px"><p class="small"><b>Some data is out of date</b></p>'
+            f'<ul class="plain small">{lis}</ul></div>')
 
 
 def _load_key_holders() -> list[dict]:
@@ -594,8 +646,8 @@ def render_chain(a: Asset, ctx: dict) -> str:
 </div>
 <div class="card kpi" style="min-width:220px"><span class="muted small">Migration progress</span>
 <span class="v">{_e(a.score if a.score is not None else "–")} <small>/ 100</small></span>
-<span class="muted small">Scanned {_e(ctx["snapshot_h"])}</span></div>
-</section>
+<span class="muted small">Scanned {_e(ctx["scanned_h"])}</span></div>
+</section>{render_freshness(ctx, tuple(f"scan:{p.id}" for p in a.profiles) + (f"scan:{a.symbol}",))}
 <section class="stack" aria-labelledby="risk-h"><h2 id="risk-h">What is at risk</h2>
 <p class="muted small">High: an attacker could move funds or rewrite consensus. Medium: node integrity. Low: privacy of network traffic.</p>
 <div class="grid risks">{risk_cards}</div></section>
@@ -656,6 +708,7 @@ def _key_holders_html(symbol: str, ctx: dict) -> str:
         where = f"slot {snap['slot']:,}" if "slot" in snap else f"block {snap['block']:,}"
         rows = "".join(f'<tr><td class="name">{_e(r)}</td><td class="small">{_e(_holder_from_dict(h).summary())}</td></tr>'
                        for r, h in t["roles"].items())
+        parts.append(render_freshness(ctx, (f"keys:{snap.get('chain', 'ethereum')}",)))
         parts.append(f'<h3>Who holds the keys on {name}</h3><div class="table"><table><thead><tr><th scope="col">Role</th>'
                      f'<th scope="col">Held by</th></tr></thead><tbody>{rows}</tbody></table></div>'
                      f'<p class="small muted">Read from chain state at {where} ({_e(snap["read_at"])}).</p>')
@@ -1018,6 +1071,13 @@ def render_explainer(ctx: dict) -> str:
     return page("Post-quantum, explained", "explainer.html", html, ctx)
 
 
+def _read_json(path: Path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
 def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str = REPO_URL,
                commit: str = "", now: datetime | None = None,
                profiles: list[Profile] | None = None) -> list[Path]:
@@ -1027,6 +1087,11 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
     ctx = {"playbook": load_playbook(), "exposure": load_exposure(), "key_holders": _load_key_holders(), "disclosure": _load_rule("disclosure.yaml"),
            "repo_url": repo_url.rstrip("/"), "commit": commit, "snapshot": str(registry.get("snapshot", "")),
            "snapshot_h": _fmt_date(str(registry.get("snapshot", ""))), "built_h": now.strftime("%-d %b %Y %H:%M UTC")}
+    ctx["run"] = _read_json(reports / "run.json") or {}
+    ctx["pins"] = _read_json(reports / "pins.json") or []
+    ran = ctx["run"].get("finished") or now.isoformat()
+    ctx["scanned_h"] = _fmt_date(ran[:10])
+    ctx["fresh"] = freshness(ctx, now)
     out.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
 
@@ -1052,6 +1117,7 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
     (out / "style.css").write_text(css, encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     data = {"snapshot": ctx["snapshot"], "built": now.isoformat(timespec="seconds"), "commit": commit,
+            "scanned": ctx["run"].get("finished", ""), "stale": ctx["fresh"],
             "assets": [{"rank": a.rank, "symbol": a.symbol, "name": a.name, "kind": a.kind, "coverage": a.coverage,
                         "stage": a.stage, "score": a.score, "headline": a.headline, "plan": a.plan,
                         "plan_source": a.plan_url, "hosts": a.hosts, "page": a.slug} for a in assets],
