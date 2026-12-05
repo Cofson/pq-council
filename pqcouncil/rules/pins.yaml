@@ -1,0 +1,77 @@
+# Every repository PQ Council scans at a fixed commit instead of its default branch.
+#
+# A pin is right while it matches what the chain actually runs. `pqcouncil pins` checks each
+# one against its source of truth and warns when they drift; the weekly batch runs that check
+# and the dashboard shows a warning while a pin is out of date or older than the review age.
+#
+# Policy:
+#   - gomod pins follow the parent chain's go.mod: when the parent bumps the replace (or
+#     require) line, update the pin to the commit it names, in the same PR as any score change.
+#   - head pins are scanned at a reviewed commit; newer commits on the default branch are a
+#     prompt to re-review (re-run the scan at the new head, check the diff), not an automatic bump.
+#   - every pin is re-reviewed at least every 120 days (`reviewed` below), even with no drift.
+#
+# Fields: where (profile id or registry symbol), name (repo key in the profile, or "contracts"),
+# repo, commit, reviewed (date the pin was last checked by hand), check, and for gomod checks
+# parent (repo), file (go.mod path in parent) and module (the module path the pin stands for).
+
+review_days: 120
+
+pins:
+  - where: cronos
+    name: cosmos-sdk
+    repo: https://github.com/crypto-org-chain/cosmos-sdk
+    commit: 23eef471a53c239ca8c24fc04954a6750cb40cfb
+    reviewed: 2026-12-04
+    check: gomod
+    parent: https://github.com/crypto-org-chain/cronos
+    file: go.mod
+    module: github.com/cosmos/cosmos-sdk
+  - where: cronos
+    name: cometbft
+    repo: https://github.com/crypto-org-chain/cometbft
+    commit: 14b7b93046e302364e62ab0f9031a1b8bc27acff
+    reviewed: 2026-12-04
+    check: gomod
+    parent: https://github.com/crypto-org-chain/cronos
+    file: go.mod
+    module: github.com/cometbft/cometbft
+  - where: cronos
+    name: ethermint
+    repo: https://github.com/crypto-org-chain/ethermint
+    commit: cdb246e9a1d2c83a054d3989c8c7c57ed6763009
+    reviewed: 2026-12-04
+    check: gomod
+    parent: https://github.com/crypto-org-chain/cronos
+    file: go.mod
+    module: github.com/evmos/ethermint
+  - where: morph
+    name: go-ethereum
+    repo: https://github.com/morph-l2/go-ethereum
+    commit: 830ffb64cb6e219952ba620a792a8ae5f094ee5e
+    reviewed: 2026-12-04
+    check: gomod
+    parent: https://github.com/morph-l2/morph
+    file: node/go.mod
+    module: github.com/morph-l2/go-ethereum
+  - where: morph
+    name: tendermint
+    repo: https://github.com/morph-l2/tendermint
+    commit: c6602384ae42e46edd992f92f53026d5961bba99
+    reviewed: 2026-12-04
+    check: gomod
+    parent: https://github.com/morph-l2/morph
+    file: node/go.mod
+    module: github.com/tendermint/tendermint
+  - where: canton
+    name: splice
+    repo: https://github.com/hyperledger-labs/splice
+    commit: e5cbf85bad3898e5a3cc6bd4d1f12e80adc7eecd
+    reviewed: 2026-12-04
+    check: head
+  - where: RLUSD
+    name: contracts
+    repo: https://github.com/ripple/RLUSD-Implementation
+    commit: 3632128f690aa8aaf1d23628adb54f4be60303f1
+    reviewed: 2026-12-04
+    check: head

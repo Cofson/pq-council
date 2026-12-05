@@ -141,3 +141,7 @@ footer .wrap { padding-top: 20px; padding-bottom: 28px; font-size: 13px; color: 
 .explainer .toc { padding: 16px 20px; }
 .explainer .toc ol { gap: 2px; }
 .explainer sup { font-size: .7em; }
+
+.stale { border-left: 3px solid #F59E0B; padding: 14px 18px; }
+.stale b { color: #F59E0B; }
+:root[data-theme="light"] .stale b { color: #B45309; }

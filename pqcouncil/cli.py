@@ -90,15 +90,37 @@ def inventory(path, profile_name, exclude, skip_vendored, md_out, json_out, llm,
               help="Parallel clones/scans (default: number of CPUs; 1 = sequential).")
 def batch(registry, workdir, out, only, no_clone, jobs):
     """Scan every asset in a REGISTRY file that a built-in profile covers."""
-    from pqcouncil.batch import Runner, load_registry, write_index
+    from datetime import datetime, timezone
 
+    from pqcouncil.batch import Runner, load_registry, write_index, write_run
+
+    started = datetime.now(timezone.utc).isoformat(timespec="seconds")
     reg = load_registry(registry)
     runner = Runner(workdir, out, clone=not no_clone, log=lambda m: click.echo(m, err=True),
                     jobs=jobs or os.cpu_count() or 1)
     rows = runner.run(reg, only=set(only.split(",")) if only else None)
     write_index(rows, out, str(reg.get("snapshot", "unknown")))
+    write_run(out, started, datetime.now(timezone.utc).isoformat(timespec="seconds"), runner.skipped)
     covered = sum(1 for r in rows if r.coverage != "none")
     click.echo(f"{covered}/{len(rows)} assets covered · index written to {out / 'index.md'}", err=True)
+
+
+@main.command()
+@click.option("--out", type=click.Path(dir_okay=False, path_type=Path), help="Also write the results as JSON (the site reads reports/pins.json).")
+def pins(out):
+    """Check pinned repositories (rules/pins.yaml) against their source of truth."""
+    import json
+
+    from pqcouncil.pins import check_all, to_json
+
+    statuses = check_all()
+    for st in statuses:
+        click.echo(f"{st.state:7} {st.where}/{st.name} @ {st.commit[:12]} (reviewed {st.reviewed}) {st.detail}")
+        if st.state != "ok" and os.environ.get("GITHUB_ACTIONS"):
+            click.echo(f"::warning title=Pin {st.where}/{st.name}::{st.state}: {st.detail}")
+    if out:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(to_json(statuses), indent=2), encoding="utf-8")
 
 
 @main.command()
