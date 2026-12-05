@@ -1,0 +1,58 @@
+# Changelog
+
+All notable changes to PQ Council. Scores are only comparable between runs of the same version: a change that moves a score names the chain here and updates the score lock (`data/score-lock.json`) in the same pull request.
+
+## 1.0.0 (unreleased)
+
+The first stable release: every score reviewed by hand and locked, the method opened for independent review, the known gaps in key-holder data closed, and stale data shown as stale.
+
+### Scores (M17a)
+
+- Every chain's score reviewed against its findings and sources, and locked in `data/score-lock.json`. The weekly batch compares each run with the lock and shows any unreviewed change as a warning on the dashboard; CI fails if a profile's mitigations or plan change without the lock.
+- Cosmos Hub: 70 → 63. The Cosmos SDK and CometBFT are now scanned at the versions gaia runs (v0.53.8 and v0.38.26), not their main branches; the plan stage is `proposal`, not `scheduled`, because the Hub has not proposed moving to SDK v0.55. The Hub still gets post-quantum credit: its CometBFT verifies ML-DSA-65 for counterparty chains.
+- Hedera: "Falcon" matches from the Otter test framework's recorder are no longer reported as FN-DSA (no score change; they were in tests and comments).
+
+### Method review (M17b)
+
+- `docs/review.md`: what independent reviewers are asked, a status table per area, and how findings are handled; a *Methodology review* issue template; linked from the Method page.
+
+### Key holders (M17c)
+
+- The six Paxos role ids shown by hash are named (USDG's rewards roles), plus Paxos supply-control roles.
+- Timelocks anywhere in the holder tree list proposers, executors and cancellers.
+- Ripple's weighted `MultiSign` contracts (RLUSD) show quorum, weights and signers.
+- TRON keys show whether they have signed a transaction.
+
+### Freshness (M17d)
+
+- The dashboard warns when ranks or a key-holder snapshot are more than 14 days old, a scan was skipped, or a pinned source is out of date; chain pages show the scan date.
+- `pqcouncil pins` checks pinned repositories against the parent chain's `go.mod` or default branch, with a 120-day review policy (`rules/pins.yaml`).
+
+### Release (M17e)
+
+- `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CITATION.cff`, issue templates for score and data corrections, a pull request template and `docs/releasing.md`.
+
+## Before 1.0
+
+Milestones M1 to M16 were released as 0.x versions between 3 and 5 December 2026. In short:
+
+| Milestone | Date | Highlights |
+|---|---|---|
+| M1 | 2026-12-03 | Engine (profile inheritance, batch, score, registry refresh); Bitcoin, Solana, XRP, TRON, BNB Chain, Dogecoin, Litecoin |
+| M2 | 2026-12-03 | Lighthouse, Cardano (multi-repository), issuer contract agent with 8 token reviews |
+| M3 | 2026-12-03 | 18 more layer-1 chains and Arbitrum Nitro |
+| M4 | 2026-12-03 | Dashboard for business readers, portfolio report, weekly GitHub Pages deploy |
+| M5 | 2026-12-04 | Bitcoin Cash, Cronos, Mantle, Beldex, Midnight, Pearl, OP Stack as host; pinned dependency commits |
+| M6 | 2026-12-04 | Migration playbook, disclosure checklist, MemeCore, 7 more issuer reviews |
+| M7 | 2026-12-04 | Client diversity (Firedancer, reth, Prysm); stricter Falcon detection |
+| M8 | 2026-12-04 | Canton, sourced on-chain exposure, RLUSD review, all `verify` entries resolved |
+| M9 | 2026-12-04 | Splice, profile excludes, exchange-token host chains |
+| M10 | 2026-12-04 | Explorer-verified sources for USDT and USD1 |
+| M11 | 2026-12-04 | Who holds issuer admin keys on Ethereum |
+| M12 | 2026-12-04 | Role registries through event logs |
+| M13 | 2026-12-04 | Key holders on Solana and TRON |
+| M14 | 2026-12-04 | Key holders on BNB Chain; Injective confirmed closed |
+| M15 | 2026-12-05 | "In plain words" on every asset page; dark theme by default |
+| M16 | 2026-12-05 | Long-form explainer on the site |
+
+Details for each are in the [roadmap](README.md#roadmap) and in the git history.

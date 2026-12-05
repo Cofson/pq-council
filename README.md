@@ -15,7 +15,7 @@ PQ Council scans the source code of blockchain clients and produces, for each ch
 
 It runs across the **CoinGecko top 100** from a reviewed registry and publishes a leaderboard, plus a **dashboard for business readers**: a plain-language briefing per asset and a portfolio exposure report that exports to PDF.
 
-> **Status: v0.16, early.** 37 top-100 chains are scanned directly (Ethereum with four clients, Solana with two; plus the OP Stack as host for Base, OP Mainnet and World Chain tokens), from 58 repositories, plus host chains for exchange tokens (X Layer, Whitechain, Morph, KCC). 95 of the 99 tracked assets are covered: 37 directly and 58 through their host chains, 18 of which also have an issuer contract review. Every chain report links prior art from the [migration playbook](docs/playbook.md), and Bitcoin, Ethereum and Solana show published estimates of the value behind already-revealed keys. See the [roadmap](#roadmap).
+> **Status: v1.0.** Every score is reviewed and locked ([changelog](CHANGELOG.md)); the method is open for [independent review](docs/review.md). 37 top-100 chains are scanned directly (Ethereum with four clients, Solana with two; plus the OP Stack as host for Base, OP Mainnet and World Chain tokens), from 58 repositories, plus host chains for exchange tokens (X Layer, Whitechain, Morph, KCC). 95 of the 99 tracked assets are covered: 37 directly and 58 through their host chains, 18 of which also have an issuer contract review. Every chain report links prior art from the [migration playbook](docs/playbook.md), and Bitcoin, Ethereum and Solana show published estimates of the value behind already-revealed keys. See the [roadmap](#roadmap).
 
 ---
 
@@ -301,7 +301,8 @@ Coverage milestones are listed in [`docs/top100-plan.md`](docs/top100-plan.md):
 | M14 | Key holders on BNB Chain (USD1, Binance-Peg USDT and USDC); INJ confirmed closed (its public repository holds only a notice that the source is private from 2026-09-09) | ✅ |
 | M15 | "In plain words" on every asset page: how a holder's coins are exposed (address reuse, first transaction, address is the key), the published exposure estimate, whether a post-quantum option already works on mainnet, and for tokens who holds the issuer's keys (Binance-Peg tokens attributed to Binance) | ✅ |
 | M16 | Long-form explainer on the site ([explainer.html](https://cofson.github.io/pq-council/explainer.html), source in `pqcouncil/site/static/explainer.md`): what quantum computers break, timelines, exposed supply, the NIST schemes, the November 30 lattice result, chain progress, token key holders and what to do | ✅ |
-| M17 | GateChain and Gate Layer through the disclosure checklist; exposure for XRP once a primary measurement is published | next |
+| M17 | v1.0: every score reviewed and locked (`data/score-lock.json`, checked by CI and the weekly batch); independent review package (`docs/review.md`); key-holder gaps closed (Paxos role names, timelock executors and cancellers, RLUSD MultiSign, TRON revealed keys); stale-data warnings and pinned-source policy; changelog, contributing guide, issue templates | ✅ |
+| M18 | GateChain and Gate Layer through the disclosure checklist; exposure for XRP once a primary measurement is published; findings from the independent review | next |
 
 Agents beyond the inventory:
 
@@ -315,11 +316,15 @@ Agents beyond the inventory:
 ## Limits
 
 - The scan is pattern-based. It shows where a primitive is **referenced**, not that a code path is reachable in production.
-- Issuer reviews read source from public repositories. Deployed bytecode can differ, and who currently holds each role is on-chain state that is not checked yet.
+- Issuer reviews read source from public repositories or explorer-verified source. Deployed bytecode behind an upgradeable proxy can change after a review. Key holders are read from chain state for 18 Ethereum tokens and a few on BNB Chain, Solana and TRON; other chains and tokens are not covered yet.
 - Profiles encode human judgement about impact and migration. Treat them as a reviewed starting point, not an audit.
 - Migration-plan statuses come from public announcements linked in each profile, and announcements can run ahead of code.
 - Structured-lattice schemes (ML-KEM, ML-DSA, Falcon) are the leading replacements, but November 2026 research lowered long-term confidence in them. Hybrid or hash-based fallbacks are noted where relevant.
 - **Not investment advice.** The project makes no claim about when a cryptographically relevant quantum computer will exist.
+
+## Contributing
+
+Corrections are the most useful contribution: see [CONTRIBUTING.md](CONTRIBUTING.md) for score and data corrections, [SECURITY.md](SECURITY.md) for anything sensitive, and [CHANGELOG.md](CHANGELOG.md) for what changed in each release. To cite the data or method, use [CITATION.cff](CITATION.cff).
 
 ## License
 
