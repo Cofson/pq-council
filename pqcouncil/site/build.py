@@ -224,7 +224,7 @@ LOGO = ('<svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rec
 
 def page(title: str, current: str, body: str, ctx: dict, *, scripts: str = "") -> str:
     nav = [("index.html", "Overview"), ("portfolio.html", "Portfolio report"), ("playbook.html", "Playbook"),
-           ("method.html", "Method")]
+           ("explainer.html", "Explainer"), ("method.html", "Method")]
     cur = ' aria-current="page"'
     links = "".join(f'<a href="{h}"{cur if h == current else ""}>{t}</a>' for h, t in nav)
     commit = ctx.get("commit") or ""
@@ -928,6 +928,96 @@ def _load_rule(name: str) -> dict:
     return yaml.safe_load(resources.files("pqcouncil.rules").joinpath(name).read_text(encoding="utf-8"))
 
 
+_MD_LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
+_MD_BOLD = re.compile(r"\*\*(.+?)\*\*")
+_MD_EM = re.compile(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])")
+_MD_SUP = re.compile(r"\^(\d+)")
+SITE_ROOT = "https://cofson.github.io/pq-council/"
+
+
+def _md_inline(text: str) -> str:
+    """Escape, then apply the inline subset the explainer uses: links, bold, emphasis, 2^n."""
+    links: list[str] = []
+
+    def keep(m: re.Match) -> str:
+        url = m.group(2)
+        if url.startswith(SITE_ROOT):
+            url = url[len(SITE_ROOT):] or "index.html"
+        links.append(f'<a href="{_e(url)}">{_md_inline(m.group(1))}</a>')
+        return f"\x00{len(links) - 1}\x00"
+
+    t = _e(_MD_LINK.sub(keep, text))
+    t = _MD_BOLD.sub(r"<b>\1</b>", t)
+    t = _MD_EM.sub(r"<em>\1</em>", t)
+    t = _MD_SUP.sub(r"<sup>\1</sup>", t)
+    return re.sub("\x00(\\d+)\x00", lambda m: links[int(m.group(1))], t)
+
+
+def markdown_to_html(md: str) -> tuple[str, str]:
+    """Render the small Markdown subset of the explainer. Returns (title, body html)."""
+    title, out, para = "", [], []
+    lines = md.splitlines()
+    i = 0
+
+    def flush() -> None:
+        if para:
+            out.append(f"<p>{_md_inline(' '.join(para))}</p>")
+            para.clear()
+
+    while i < len(lines):
+        line = lines[i].rstrip()
+        if not line.strip():
+            flush(); i += 1; continue
+        if line.startswith("# "):
+            flush(); title = line[2:].strip(); i += 1; continue
+        if line.startswith("## "):
+            flush()
+            text = line[3:].strip()
+            out.append(f'<h2 id="{_e(_slug(text))}">{_md_inline(text)}</h2>'); i += 1; continue
+        if line.startswith("|"):
+            flush()
+            rows = []
+            while i < len(lines) and lines[i].startswith("|"):
+                rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")]); i += 1
+            head, body = rows[0], [r for r in rows[1:] if not all(set(c) <= set("-: ") for c in r)]
+            th = "".join(f"<th>{_md_inline(c)}</th>" for c in head)
+            trs = "".join("<tr>" + "".join(f"<td>{_md_inline(c)}</td>" for c in r) + "</tr>" for r in body)
+            out.append(f'<div class="table"><table><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>')
+            continue
+        m = re.match(r"(-|\d+\.) ", line)
+        if m:
+            flush()
+            tag = "ul" if m.group(1) == "-" else "ol"
+            items = []
+            while i < len(lines) and re.match(r"(-|\d+\.) ", lines[i]):
+                items.append(re.sub(r"^(-|\d+\.) ", "", lines[i].strip())); i += 1
+            out.append(f"<{tag}>" + "".join(f"<li>{_md_inline(x)}</li>" for x in items) + f"</{tag}>")
+            continue
+        para.append(line.strip()); i += 1
+    flush()
+    return title, "\n".join(out)
+
+
+def _slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def render_explainer(ctx: dict) -> str:
+    md = resources.files("pqcouncil.site").joinpath("static/explainer.md").read_text(encoding="utf-8")
+    title, body = markdown_to_html(md)
+    byline, _, rest = body.partition("\n")
+    toc = "".join(f'<li><a href="#{_e(_slug(h))}">{_e(h)}</a></li>'
+                  for h in re.findall(r"^## (.+)$", md, re.M))
+    html = f"""<article class="explainer stack">
+<p class="eyebrow">Explainer</p>
+<h1>{_md_inline(title)}</h1>
+<div class="muted small byline">{byline.removeprefix("<p>").removesuffix("</p>")}</div>
+<nav class="card toc no-print" aria-label="Contents"><p class="small muted">Contents</p><ol class="small">{toc}</ol></nav>
+{rest}
+</article>"""
+    return page("Post-quantum, explained", "explainer.html", html, ctx)
+
+
 def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str = REPO_URL,
                commit: str = "", now: datetime | None = None,
                profiles: list[Profile] | None = None) -> list[Path]:
@@ -947,6 +1037,7 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
 
     w("index.html", render_index(assets, ctx))
     w("method.html", render_method(ctx))
+    w("explainer.html", render_explainer(ctx))
     w("playbook.html", render_playbook(ctx))
     w("disclosure.html", render_disclosure_page(ctx))
     w("portfolio.html", render_portfolio(assets, ctx))

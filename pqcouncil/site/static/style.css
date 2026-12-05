@@ -130,3 +130,14 @@ footer .wrap { padding-top: 20px; padding-bottom: 28px; font-size: 13px; color: 
   background: transparent; color: var(--top-nav); font: 500 13px var(--body); cursor: pointer; }
 .theme-toggle:hover { color: var(--top-ink); }
 .top .right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.explainer { max-width: 760px; gap: 16px; font-size: 16.5px; line-height: 1.7; }
+.explainer h1 { font-size: clamp(28px, 3.6vw, 40px); }
+.explainer h2 { margin-top: 24px; }
+.explainer p, .explainer li { color: var(--ink-2); }
+.explainer ul, .explainer ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+.explainer table { font-size: 14px; line-height: 1.5; }
+.explainer .table { margin: 4px 0; }
+.explainer .toc { padding: 16px 20px; }
+.explainer .toc ol { gap: 2px; }
+.explainer sup { font-size: .7em; }
