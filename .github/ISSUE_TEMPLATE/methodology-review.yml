@@ -1,0 +1,47 @@
+name: Methodology review
+description: A finding about how PQ Council classifies, scores or explains post-quantum readiness.
+title: "[review] "
+labels: ["methodology"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reviewing. See [docs/review.md](https://github.com/Cofson/pq-council/blob/main/docs/review.md) for what we ask. One finding per issue, please. For anything that should not be public yet, email instead (address on the maintainer's GitHub profile).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Quantum status of a primitive
+        - Readiness score or weights
+        - A chain profile (layers, migration stage)
+        - Migration playbook
+        - Key holders (on-chain reading or wording)
+        - Explainer or holder advice
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: finding
+    attributes:
+      label: Finding
+      description: What is wrong, missing or misleading, and where (file, page or chain).
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Papers, specifications, code links or reasoning that support the finding.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested change
+      description: Optional. What the classification, weight or text should be instead.
+  - type: input
+    id: credit
+    attributes:
+      label: How to credit you
+      description: Optional. Name and affiliation for docs/review.md, or "anonymous". Leave empty for no listing.

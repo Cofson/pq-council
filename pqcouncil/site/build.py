@@ -826,7 +826,8 @@ def render_method(ctx: dict) -> str:
 <li>Nothing here predicts when a quantum computer able to break these keys will exist.</li></ul></div>
 </section>
 <section class="card stack"><h2>Data</h2>
-<p class="small">The data behind these pages is in <a href="data.json">data.json</a>. Full technical reports, profiles and the scanner are on <a href="{_e(ctx["repo_url"])}">GitHub</a>. Corrections are welcome as issues or pull requests.</p></section>
+<p class="small">The data behind these pages is in <a href="data.json">data.json</a>. Full technical reports, profiles and the scanner are on <a href="{_e(ctx["repo_url"])}">GitHub</a>. Corrections are welcome as issues or pull requests.</p>
+<p class="small">The method is open for independent review before v1.0: <a href="{_e(ctx["repo_url"])}/blob/main/docs/review.md">what reviewers are asked and how findings are handled</a>.</p></section>
 """
     return page("Method", "method.html", body, ctx)
 
