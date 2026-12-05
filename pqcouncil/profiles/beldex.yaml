@@ -40,6 +40,7 @@ components:
 
 migration_plan:
   status: discussion   # research items in the 2026 roadmap only
+  url: https://blockchainreporter.net/beldex-2026-building-the-next-phase-of-privacy-infrastructure/
 
 briefing:
   headline: Beldex inherits Monero's elliptic-curve spend and privacy model, and its master nodes sign blocks with Ed25519.

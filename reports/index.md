@@ -43,8 +43,8 @@ Scores are a transparent heuristic (see `pqcouncil/scoring.py` and each chain re
 | 76 | NIGHT (Midnight) | [midnight](chains/midnight.md) | 43 | C | 93 | discussion | `6395b44bef` |
 | 80 | KAS (Kaspa) | [rusty-kaspa](chains/rusty-kaspa.md) | 43 | C | 55 | discussion | `68cf8a51ff` |
 | 82 | ALGO (Algorand) | [go-algorand](chains/go-algorand.md) | 85 | A | 121 | activated | `03f1f6dee0` |
-| 83 | ATOM (Cosmos Hub) | [cosmos-hub](chains/cosmos-hub.md) | 70 | B | 73 | scheduled | `05dbaef+be8b1c4+05af2f3` |
-| 89 | PEARL (Pearl) | [pearl](chains/pearl.md) | 85 | A | 228 | activated | `81327bd264` |
+| 83 | ATOM (Cosmos Hub) | [cosmos-hub](chains/cosmos-hub.md) | 63 | B | 64 | proposal | `94d77f9+102db7c+05af2f3` |
+| 89 | PEARL (Pearl) | [pearl](chains/pearl.md) | 90 | A | 11 | activated | `81327bd264` |
 | 91 | BDX (Beldex) | [beldex](chains/beldex.md) | 43 | C | 160 | discussion | `bc13fc8a79` |
 | 92 | XDC (XDC Network) | [xdposchain](chains/xdposchain.md) | 53 | C | 149 | proposal | `03a7b9fcc2` |
 | 97 | FIL (Filecoin) | [lotus](chains/lotus.md) | 40 | C | 57 | none | `ba38db3175` |

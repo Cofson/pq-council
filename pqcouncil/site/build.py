@@ -467,6 +467,11 @@ def freshness(ctx: dict, now: datetime) -> list[dict]:
     for sk in (ctx.get("run") or {}).get("skipped", []):
         out.append({"scope": f"scan:{sk['what']}",
                     "text": f"{sk['what']} could not be scanned in this run ({sk['reason']}); its results are missing."})
+    for c in ctx.get("score_diff") or []:
+        if c.get("was") is not None and c.get("now") is not None:
+            out.append({"scope": f"scan:{c['profile']}",
+                        "text": f"The {c['profile']} score changed from {c['was']} to {c['now']} since its last review "
+                        f"({c['change']}); the change is not reviewed yet."})
     for p in ctx.get("pins") or []:
         if p.get("state") in ("drift", "review", "error"):
             label = {"drift": "no longer matches what the chain runs", "review": "is due for review",
@@ -1089,6 +1094,7 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
            "snapshot_h": _fmt_date(str(registry.get("snapshot", ""))), "built_h": now.strftime("%-d %b %Y %H:%M UTC")}
     ctx["run"] = _read_json(reports / "run.json") or {}
     ctx["pins"] = _read_json(reports / "pins.json") or []
+    ctx["score_diff"] = _read_json(reports / "score-diff.json") or []
     ran = ctx["run"].get("finished") or now.isoformat()
     ctx["scanned_h"] = _fmt_date(ran[:10])
     ctx["fresh"] = freshness(ctx, now)

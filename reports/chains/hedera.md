@@ -2,8 +2,8 @@
 
 - **Revision:** `c98aa3bd856aa45e2c59a15e664c7403f402ee3c`
 - **Profile:** hedera
-- **Source files scanned:** 8119
-- **Findings:** 518 total, 150 outside tests/benchmarks
+- **Source files scanned:** 7629
+- **Findings:** 463 total, 147 outside tests/benchmarks
 
 ## Summary
 
@@ -11,9 +11,8 @@ Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside
 
 | Status | Primitives | Files | Code hits |
 |---|---|---|---|
-| 🔴 Shor-broken | 8 | 79 | 197 |
+| 🔴 Shor-broken | 8 | 78 | 197 |
 | 🟢 Quantum-safe | 2 | 52 | 127 |
-| 🔵 Post-quantum | 1 | 2 | 0 |
 
 ## PQ readiness: 53/100 (grade C)
 
@@ -33,7 +32,7 @@ Migration plan reference: https://hedera.com/blog/post-quantum-cryptography-and-
 | Component | Layer | Quantum-vulnerable primitives | Files | Impact | Migration path |
 |---|---|---|---|---|---|
 | **Account keys and transaction signatures (Ed25519, ECDSA secp256k1)** | consensus | ECDSA over secp256k1, Ed25519 signatures | 32 | Account keys (Ed25519 or ECDSA secp256k1, including threshold and key lists) are stored in network state, so they are public. Keys can be replaced with a CryptoUpdate, which gives an in-protocol path to new keys. | Hedera's published roadmap: PQ TLS for node-to-node and client connections first, then hybrid Ed25519 + FN-DSA signing for consensus events, then PQ account signatures. A draft HIP proposes ML-DSA-87. |
-| **Hashgraph consensus events (node signatures)** | consensus | ECDSA over secp256k1, Ed25519 signatures, Pedersen commitments and Bulletproofs (confidential amounts), RSA, X25519 / Curve25519 (key exchange, curve operations) | 23 | Nodes sign gossip events with node keys (RSA-3072 / SHA-384 in the platform code). Forged event signatures could inject events in another node's name. Hashing uses SHA-384, which is quantum-safe. | Hybrid classical + FN-DSA event signatures (stage 3 of Hedera's roadmap). |
+| **Hashgraph consensus events (node signatures)** | consensus | ECDSA over secp256k1, Ed25519 signatures, Pedersen commitments and Bulletproofs (confidential amounts), RSA, X25519 / Curve25519 (key exchange, curve operations) | 20 | Nodes sign gossip events with node keys (RSA-3072 / SHA-384 in the platform code). Forged event signatures could inject events in another node's name. Hashing uses SHA-384, which is quantum-safe. | Hybrid classical + FN-DSA event signatures (stage 3 of Hedera's roadmap). |
 | **Smart Contract Service (EVM precompiles, ECDSA accounts)** | consensus | ECDSA over secp256k1, Ed25519 signatures, KZG polynomial commitments, NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH | 27 | The EVM exposes ecrecover, BN254, KZG and P256VERIFY like Ethereum; contracts inherit their exposure. | Follows Ethereum precompile changes plus native PQ keys. |
 | **CLPR cross-ledger protocol** | consensus | BLS signatures (BLS12-381 / BN254 pairings), Ed25519 signatures, NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH | 29 | Cross-ledger proofs rely on classical signatures; forged proofs would be a bridge risk. | PQ signatures for cross-ledger proofs. |
 | **Address book, roster and node administration** | wallet | ECDSA over secp256k1, Ed25519 signatures | 10 | Node keys and admin keys are managed here with the same classical schemes. | PQ node and admin keys. |
@@ -46,7 +45,7 @@ Migration plan reference: https://hedera.com/blog/post-quantum-cryptography-and-
 
 | Primitive | Status | Use | Files | Code hits | Post-quantum replacement |
 |---|---|---|---|---|---|
-| Ed25519 signatures | 🔴 Shor-broken | signature | 47 | 112 | ML-DSA, SLH-DSA, FN-DSA |
+| Ed25519 signatures | 🔴 Shor-broken | signature | 46 | 112 | ML-DSA, SLH-DSA, FN-DSA |
 | ECDSA over secp256k1 | 🔴 Shor-broken | signature | 31 | 58 | ML-DSA, SLH-DSA, FN-DSA |
 | KZG polynomial commitments | 🔴 Shor-broken | data-availability | 6 | 13 | FRI / hash-based commitments |
 | NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH | 🔴 Shor-broken | signature | 4 | 6 | ML-DSA, ML-KEM |
@@ -56,7 +55,6 @@ Migration plan reference: https://hedera.com/blog/post-quantum-cryptography-and-
 | Pedersen commitments and Bulletproofs (confidential amounts) | 🔴 Shor-broken | privacy | 1 | 0 | lattice-based commitments, STARK range proofs (research) |
 | SHA-3 / Keccak-256 | 🟢 Quantum-safe | hashing | 47 | 112 | — |
 | Lattice-based homomorphic set hash (LtHash) | 🟢 Quantum-safe | state-commitment | 6 | 15 | — |
-| FN-DSA (Falcon) | 🔵 Post-quantum | signature | 2 | 0 | — |
 
 **Notes**
 
@@ -70,7 +68,6 @@ Migration plan reference: https://hedera.com/blog/post-quantum-cryptography-and-
 | test | 763 |
 | consensus | 154 |
 | wallet | 42 |
-| bench | 8 |
 | other | 1 |
 
 ## Call sites to migrate (top 40 of 75, by layer priority)

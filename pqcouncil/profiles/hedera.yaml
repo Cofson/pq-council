@@ -3,6 +3,9 @@
 
 project: Hiero consensus node (Hedera)
 repo: https://github.com/hiero-ledger/hiero-consensus-node
+# "Falcon" here is the Otter test framework's recorder (org.hiero.otter.fixtures.falcon), not
+# the FN-DSA signature scheme; skip it and the benchmark tools that mention it (M17 review).
+exclude: ["*/otter/*", "platform-sdk/consensus-benchmark-tools/*", "*/src/jmh/*"]
 chain: hedera
 detect:
   - platform-sdk

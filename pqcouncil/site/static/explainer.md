@@ -101,10 +101,10 @@ The review group's advice is the most useful part: keep migrating, because waiti
 
 PQ Council scans the code of the 37 top-100 chains whose source is public and scores each from 0 to 100: Shor-broken cryptography in the paths that decide ownership or consensus costs the most points, post-quantum code in production and an adopted migration plan earn them back ([method](https://cofson.github.io/pq-council/method.html)). As of December 2026:
 
-- **3 chains score A**: Algorand and Pearl (85) and NEAR (80), each with post-quantum signatures already usable on mainnet.
-- **3 score B**, led by the Cosmos Hub (70) and Stellar (63).
+- **3 chains score A**: Pearl (90), Algorand (85) and NEAR (80), each with post-quantum signatures already usable on mainnet.
+- **3 score B**: the Cosmos Hub, Stellar and Sui (63 each).
 - **31 score C**, Bitcoin and Ethereum among them.
-- By plan: 3 have activated one, 1 has scheduled it, 13 have a written proposal, 8 are at discussion, 12 have nothing public.
+- By plan: 3 have activated one, 14 have a written proposal, 8 are at discussion, 12 have nothing public. None has scheduled a date yet.
 
 The approaches worth copying, all with primary sources in the [migration playbook](https://github.com/Cofson/pq-council/blob/main/docs/playbook.md):
 
@@ -136,7 +136,7 @@ PQ Council reads who holds those roles straight from chain state, on Ethereum, B
 | PYUSD, USDG, PAXG on Ethereum | Pause and asset-protection roles are single keys; USDG and PAXG changes go through a 1-day timelock proposed by a single key |
 | USDe, ENA | Behind a 1-day timelock controlled by a 5-of-10 Safe |
 | USDY | Admin held by a 4-of-7 Safe; one pauser is a 1-of-9 Safe |
-| RLUSD | All roles held by contracts, not single keys (Ripple's repository includes a multisig contract) |
+| RLUSD | Ripple's own weighted multisigs of single keys: admin and upgrades need 7 of 26 weight across 11 signers; pause, clawback and one minter need only 2 signatures out of 22 or 31 |
 | DAI, USDS, SKY | Controlled by governance contracts; USDS and SKY behind a 2-day timelock |
 
 Three things to read from this. A multisig of ECDSA keys is not post-quantum: it raises the bar from one key to several, and each one falls the same way. A key held in an HSM or by MPC custody is still one key on-chain. And a timelock does not remove the exposure; it gives holders a day or two to react.

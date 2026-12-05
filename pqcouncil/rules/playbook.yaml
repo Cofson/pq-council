@@ -445,9 +445,12 @@ entries:
     tradeoffs:
       - "The 2026-11-30 review of Anthropic's lattice result recommends exactly this: hybrids of different math and systems that can swap a scheme quickly."
       - Agility adds code paths and test surface.
+      - "Input | Output's chief scientist adds that agility must preserve history: an authenticated registry of what was signed under the old scheme, a separate conservative key for authorising the switch, and verifiers that see one consistent history. Data already captured stays exposed whatever the upgrade."
     lesson: >-
       Version keys and signatures with an explicit scheme identifier from the
-      start; it is what makes the next migration cheap.
+      start, and decide before the old scheme is forgeable how records signed
+      under it stay trustworthy; that is what makes the next migration cheap.
     sources:
       - {kind: paper, title: "Santos, Ferrin, Kahat, Lodder: Post-Quantum Blockchains with Agility in Mind (ePrint 2026/609)", url: "https://eprint.iacr.org/2026/609"}
       - {kind: report, title: "Cryptography Incident Review Group: statement on Anthropic's module-lattice algorithm (2026-11-30)", url: "https://cirg.org/statements/1/"}
+      - {kind: report, title: "Kiayias (Input | Output): Threats against cryptography and the case for agility (2026-12-04)", url: "https://www.iog.io/news/threats-against-cryptography-and-the-case-for-agility"}
