@@ -172,3 +172,69 @@ def test_tron_addresses():
     import pytest
     with pytest.raises(ValueError):
         to_hex("TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6u")
+
+
+def test_paxos_role_names_resolve():
+    from pqcouncil.onchain import _ROLE_BY_ID
+
+    names = set(_ROLE_BY_ID.values())
+    for n in ("MULT_ADMIN_ROLE", "MULT_RATE_ROLE", "PAYOUT_GROUP_ADMIN_ROLE", "PAYOUT_GROUP_REGISTRAR_ROLE",
+              "CLAIM_ADMIN_ROLE", "CLAIM_OPERATOR_ROLE", "SUPPLY_CONTROLLER_ROLE"):
+        assert n in names
+    assert _ROLE_BY_ID["0x" + keccak256(b"MULT_ADMIN_ROLE").hex()].startswith("MULT_ADMIN")
+    assert keccak256(b"CLAIM_ADMIN_ROLE").hex().startswith("b552f1be")  # seen on-chain on USDG
+
+
+MS = "0x" + "77" * 20
+
+
+class MultiSignRpc(FakeRpc):
+    """Ripple MultiSign at MS: quorum 2, signers EOA1 (weight 1) and EOA2 (weight 2)."""
+
+    def call(self, method, params):
+        if method == "eth_call" and params[0]["to"] == MS:
+            data = params[0]["data"]
+            if data == selector("quorum()"):
+                return "0x" + (2).to_bytes(32, "big").hex()
+            if data == selector("signers()"):
+                return "0x" + (32).to_bytes(32, "big").hex() + (2).to_bytes(32, "big").hex() + word(EOA1)[2:] + word(EOA2)[2:]
+            if data.startswith(selector("signerWeight(address)")):
+                return "0x" + (1 if data.endswith(EOA1[2:]) else 2).to_bytes(32, "big").hex()
+        if method == "eth_getCode" and params[0] == MS:
+            return "0x6080"
+        return super().call(method, params)
+
+
+def test_ripple_multisign():
+    from pqcouncil.onchain import classify
+
+    h = classify(MultiSignRpc(), MS, "0x10")
+    assert h.kind == "safe" and h.threshold == 2 and h.weights == [1, 2]
+    assert h.owners[0].revealed is True and h.owners[1].revealed is None  # off-chain signer, nonce 0
+    assert "quorum 2 of total weight 3 across 2 signers" in h.summary()
+    from dataclasses import asdict
+
+    from pqcouncil.onchain import _holder_from_dict
+    assert _holder_from_dict(asdict(h)).summary() == h.summary()
+
+
+def test_timelock_groups(monkeypatch):
+    import pqcouncil.onchain as oc
+
+    members = {"PROPOSER_ROLE": [EOA1], "EXECUTOR_ROLE": [oc.ZERO], "CANCELLER_ROLE": [EOA1]}
+    monkeypatch.setattr(oc, "enumerable_members", lambda rpc, a, b: {})
+    monkeypatch.setattr(oc, "role_members", lambda rpc, a, s, b: members if a == ADMIN else {})
+    nested = oc.Holder("0x" + "99" * 20, "contract", controller=oc.Holder(ADMIN, "timelock", delay_seconds=86400))
+    oc.fill_timelocks(FakeRpc(), [nested], 1, "0x10")
+    tl = nested.controller
+    assert [p.address for p in tl.proposers] == [EOA1] and tl.executors[0].kind == "anyone"
+    s = tl.summary()
+    assert "proposers: single key" in s and "executors: anyone" in s and "cancellers: single key" in s
+
+
+def test_tron_sent_transaction():
+    from pqcouncil.onchain_tron import sent_transaction
+
+    assert sent_transaction({"latest_consume_free_time": 1700000000000})
+    assert sent_transaction({"account_resource": {"latest_consume_time_for_energy": 1}})
+    assert not sent_transaction({"balance": 5, "create_time": 1})

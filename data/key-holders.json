@@ -509,7 +509,7 @@
             }
           ]
         },
-        "role 0xf8708381\u2026": {
+        "MULT_ADMIN_ROLE": {
           "address": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
           "kind": "eoa",
           "revealed": true,
@@ -520,7 +520,7 @@
           "label": "",
           "proposers": []
         },
-        "role 0x14682d18\u2026 (1/2)": {
+        "MULT_RATE_ROLE (1/2)": {
           "address": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
           "kind": "eoa",
           "revealed": true,
@@ -531,7 +531,7 @@
           "label": "",
           "proposers": []
         },
-        "role 0x14682d18\u2026 (2/2)": {
+        "MULT_RATE_ROLE (2/2)": {
           "address": "0x4e4336d068df68000d6d6ab326feef9ad4faeef8",
           "kind": "eoa",
           "revealed": true,
@@ -542,7 +542,7 @@
           "label": "",
           "proposers": []
         },
-        "role 0x2a0ee64a\u2026": {
+        "PAYOUT_GROUP_ADMIN_ROLE": {
           "address": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
           "kind": "eoa",
           "revealed": true,
@@ -553,7 +553,7 @@
           "label": "",
           "proposers": []
         },
-        "role 0xf5c39a02\u2026": {
+        "PAYOUT_GROUP_REGISTRAR_ROLE": {
           "address": "0x55f78e37adb9d1f6931c1da7314b374558ae9684",
           "kind": "eoa",
           "revealed": true,
@@ -564,7 +564,7 @@
           "label": "",
           "proposers": []
         },
-        "role 0x36dc7495\u2026": {
+        "CLAIM_OPERATOR_ROLE": {
           "address": "0x5fd949b0fd3a994a6d7e364c82e43be23de22e38",
           "kind": "eoa",
           "revealed": true,
@@ -575,7 +575,7 @@
           "label": "",
           "proposers": []
         },
-        "role 0xb552f1be\u2026": {
+        "CLAIM_ADMIN_ROLE": {
           "address": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
           "kind": "eoa",
           "revealed": true,

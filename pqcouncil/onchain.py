@@ -92,6 +92,9 @@ class Holder:
     controller: "Holder | None" = None  # another contract's owner(), followed once
     label: str = ""  # "Safe multisig" or "multisig wallet" for kind == "safe"
     proposers: list["Holder"] = field(default_factory=list)  # timelocks: who can schedule a change
+    executors: list["Holder"] = field(default_factory=list)  # timelocks: who can execute a scheduled change
+    cancellers: list["Holder"] = field(default_factory=list)  # timelocks: who can cancel one
+    weights: list[int] = field(default_factory=list)  # weighted multisigs: one weight per owner
 
     def summary(self) -> str:
         if self.kind == "eoa":
@@ -108,14 +111,19 @@ class Holder:
             return "single key (EOA with EIP-7702 delegation)"
         if self.kind == "safe":
             eoas = sum(1 for o in self.owners if o.kind in ("eoa", "eip7702", "solana-key"))
+            if self.weights:
+                return (f"{self.label or 'weighted multisig'}, quorum {self.threshold} of total weight "
+                        f"{sum(self.weights)} across {len(self.owners)} signers ({eoas} are single keys)")
             return (f"{self.label or 'Safe multisig'}, {self.threshold} of {len(self.owners)} "
                     f"({eoas} owners are single keys)")
         if self.kind == "timelock":
             d = self.delay_seconds or 0
             s = f"{d // 86400} d" if d >= 86400 else f"{d // 3600} h" if d >= 3600 else f"{d} s"
             inner = f"; controlled by {self.controller.summary()}" if self.controller else ""
-            if self.proposers:
-                inner += "; proposers: " + ", ".join(p.summary() for p in self.proposers)
+            for word, group in (("proposers", self.proposers), ("executors", self.executors),
+                                ("cancellers", self.cancellers)):
+                if group:
+                    inner += f"; {word}: " + _group_summary(group)
             return f"timelock (delay {s}){inner}"
         inner = f"; its owner is {self.controller.summary()}" if self.controller else ""
         return f"contract{inner}"
@@ -160,6 +168,44 @@ def _decode_string(word: str) -> str:
     return raw.rstrip(b"\0").decode("utf-8", "replace")  # bytes32 symbols (e.g. old tokens)
 
 
+def _group_summary(group: list[Holder]) -> str:
+    """Summarise a timelock role group, collapsing repeats (cancellers are often the proposers again)."""
+    out: list[str] = []
+    for h in group:
+        s = h.summary()
+        if s not in out:
+            out.append(s)
+    return ", ".join(out)
+
+
+def _addr_array(word: str | None) -> list[str]:
+    """Decode an ABI-encoded address[] return value."""
+    if not word or len(word) < 130 or int(word[2:66], 16) != 32:
+        return []
+    raw = word[2:]
+    n = int(raw[64:128], 16)
+    return ["0x" + raw[128 + 64 * i + 24:128 + 64 * (i + 1)] for i in range(min(n, 50))]
+
+
+def _ripple_multisign(rpc: Rpc, addr: str, block: str, depth: int) -> Holder | None:
+    """Ripple's MultiSign (RLUSD): weighted signers that sign off-chain; quorum() and signers()."""
+    q = _call(rpc, addr, selector("quorum()"), block)
+    signers = _addr_array(_call(rpc, addr, selector("signers()"), block)) if _is_word(q) else []
+    if not signers:
+        return None
+    weights = []
+    for a in signers:
+        w = _call(rpc, addr, selector("signerWeight(address)") + "0" * 24 + a[2:], block)
+        weights.append(int(w, 16) if _is_word(w) else 0)
+    sub = [classify(rpc, a, block, depth + 1) if depth < 2 else Holder(a, "unknown") for a in signers]
+    for o in sub:  # signatures travel inside execute() calldata, so a nonce of 0 does not mean unrevealed
+        if o.kind == "eoa" and o.revealed is False:
+            o.revealed = None
+    h = Holder(addr, "safe", threshold=int(q, 16), owners=sub, weights=weights)
+    h.label = "Ripple MultiSign (weighted)"
+    return h
+
+
 def classify(rpc: Rpc, addr: str, block: str, depth: int = 0) -> Holder:
     code = rpc.call("eth_getCode", [addr, block])
     if code in ("0x", "0x0", None):
@@ -167,6 +213,9 @@ def classify(rpc: Rpc, addr: str, block: str, depth: int = 0) -> Holder:
         return Holder(addr, "eoa", revealed=nonce > 0)
     if code.lower().startswith("0xef0100"):
         return Holder(addr, "eip7702", revealed=True)
+    ms = _ripple_multisign(rpc, addr, block, depth)
+    if ms:
+        return ms
     thr = _call(rpc, addr, selector("getThreshold()"), block)
     multisig = "Safe multisig"
     if not _is_word(thr):  # Gnosis MultiSigWallet (pre-Safe), e.g. Tether's owner
@@ -209,6 +258,10 @@ ROLE_NAMES = ["MINTER_ROLE", "BURNER_ROLE", "PAUSER_ROLE", "UPGRADER_ROLE", "FRE
               "EXECUTOR_ROLE", "CANCELLER_ROLE", "TIMELOCK_ADMIN_ROLE", "LIST_CONFIGURER_ROLE", "ADMIN_ROLE",
               "OPERATOR_ROLE", "MANAGER_ROLE", "SANCTIONS_ROLE", "GUARDIAN_ROLE", "RESCUER_ROLE",
               "ASSET_PROTECTION_ROLE",
+              # Paxos (PYUSD, USDG, PAXG): supply control and the USDG rewards facets.
+              "SUPPLY_CONTROLLER_ROLE", "SUPPLY_CONTROLLER_MANAGER_ROLE", "TOKEN_CONTRACT_ROLE",
+              "MULT_ADMIN_ROLE", "MULT_RATE_ROLE", "PAYOUT_GROUP_ADMIN_ROLE", "PAYOUT_GROUP_REGISTRAR_ROLE",
+              "CLAIM_ADMIN_ROLE", "CLAIM_OPERATOR_ROLE",
               # Ripple's RLUSD names its roles without the _ROLE suffix.
               "MINTER", "BURNER", "PAUSER", "UPGRADER", "CLAWBACKER"]
 _ROLE_BY_ID = {"0x" + "00" * 32: "DEFAULT_ADMIN_ROLE"} | {"0x" + keccak256(n.encode()).hex(): n for n in ROLE_NAMES}
@@ -333,15 +386,38 @@ def read_token(rpc: Rpc, t: dict, block: str) -> TokenKeys:
                 _add_members(tk, role, ms, rpc, block, seen)
         elif reg == "wards":
             _add_members(tk, "ward", ward_members(rpc, t["address"], start, block), rpc, block, seen)
-        # Who can schedule changes on a timelock: its PROPOSER_ROLE members.
-        for h in list(seen.values()):
-            if h.kind == "timelock" and not h.controller and start:
-                props = (enumerable_members(rpc, h.address, block)
-                         or role_members(rpc, h.address, start, block)).get("PROPOSER_ROLE", [])
-                h.proposers = [classify(rpc, a, block) if a != ZERO else Holder(a, "anyone") for a in props]
+        # Who can schedule, execute and cancel changes on each OpenZeppelin timelock in the tree.
+        if start:
+            fill_timelocks(rpc, list(seen.values()), start, block)
     except LogsUnavailable as e:
         tk.note = f"role registry not listed: {e}"
     return tk
+
+
+TIMELOCK_GROUPS = (("PROPOSER_ROLE", "proposers"), ("EXECUTOR_ROLE", "executors"), ("CANCELLER_ROLE", "cancellers"))
+
+
+def _walk(holders: list[Holder]):
+    for h in holders:
+        yield h
+        yield from _walk(h.owners + h.proposers + h.executors + h.cancellers + ([h.controller] if h.controller else []))
+
+
+def fill_timelocks(rpc: Rpc, holders: list[Holder], start: int, block: str) -> None:
+    """Fill proposers, executors and cancellers of every timelock reachable from these holders.
+
+    Timelocks governed by owner() (e.g. Maker's pause) have a controller instead and are skipped.
+    """
+    cache: dict[str, dict[str, list[str]]] = {}
+    for h in list(_walk(holders)):
+        if h.kind != "timelock" or h.controller or h.proposers:
+            continue
+        key = h.address.lower()
+        if key not in cache:
+            cache[key] = enumerable_members(rpc, h.address, block) or role_members(rpc, h.address, start, block)
+        for role, attr in TIMELOCK_GROUPS:
+            members = cache[key].get(role, [])
+            setattr(h, attr, [classify(rpc, a, block, 1) if a != ZERO else Holder(a, "anyone") for a in members])
 
 
 CHAIN_IDS = {"ethereum": 1, "bnb": 56}
@@ -368,7 +444,10 @@ def _holder_from_dict(d: dict) -> Holder:
     return Holder(d["address"], d["kind"], d.get("revealed"), d.get("threshold"),
                   [_holder_from_dict(o) for o in d.get("owners") or []], d.get("delay_seconds"),
                   _holder_from_dict(d["controller"]) if d.get("controller") else None, d.get("label", ""),
-                  [_holder_from_dict(o) for o in d.get("proposers") or []])
+                  [_holder_from_dict(o) for o in d.get("proposers") or []],
+                  [_holder_from_dict(o) for o in d.get("executors") or []],
+                  [_holder_from_dict(o) for o in d.get("cancellers") or []],
+                  list(d.get("weights") or []))
 
 
 def render_markdown_section(snap: dict | None, symbol: str) -> str:
