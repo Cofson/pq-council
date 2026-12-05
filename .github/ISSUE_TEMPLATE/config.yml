@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a vulnerability privately
+    url: https://github.com/Cofson/pq-council/security/advisories/new
+    about: For flaws in PQ Council itself, or sensitive findings about a scanned project.

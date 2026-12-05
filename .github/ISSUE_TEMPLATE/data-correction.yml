@@ -1,0 +1,25 @@
+name: Data correction
+description: A key holder, exposure figure, link, rank or other fact is wrong or out of date.
+title: "[data] "
+labels: ["data"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Page or file (for example asset-usdt.html, data/key-holders.json, rules/exposure.yaml).
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong and what it should be
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Explorer link, transaction, publication or other primary source.
+    validations:
+      required: true

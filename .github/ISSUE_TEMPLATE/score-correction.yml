@@ -1,0 +1,33 @@
+name: Score correction
+description: A chain's score, migration stage or "what is at risk" looks wrong.
+title: "[score] "
+labels: ["score"]
+body:
+  - type: input
+    id: chain
+    attributes:
+      label: Chain
+      description: As named on the dashboard, with its page link if you have it.
+    validations:
+      required: true
+  - type: textarea
+    id: line
+    attributes:
+      label: Which part is wrong
+      description: The breakdown line, migration stage or risk card you dispute, and what it should say.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Code (file and line at a commit), specification, release notes or governance decision.
+    validations:
+      required: true
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Disclosure
+      options:
+        - label: This does not reveal an unfixed vulnerability in the project (if it does, see SECURITY.md instead).
+          required: true
