@@ -114,3 +114,16 @@ def test_plain_words():
                                                            page="asset-eth.html")])
     text = " ".join(plain_token(tok, dict(ctx, key_holders=[snap])))
     assert "as exposed as that account" in text and "on Ethereum some of the issuer's powers sit with single keys" in text
+
+
+def test_explainer_markdown():
+    from pqcouncil.site.build import markdown_to_html
+    title, html = markdown_to_html(
+        "# T\n\nA **b** and *c* with [link](https://cofson.github.io/pq-council/method.html) at 2^256.\n\n"
+        "## Head one\n\n| A | B |\n| --- | --- |\n| x | [y](https://example.org/a_b) |\n\n- one\n- two\n\n1. first\n")
+    assert title == "T"
+    assert '<b>b</b>' in html and '<em>c</em>' in html and '<sup>256</sup>' in html
+    assert '<a href="method.html">link</a>' in html
+    assert '<h2 id="head-one">Head one</h2>' in html
+    assert '<td><a href="https://example.org/a_b">y</a></td>' in html
+    assert '<ul><li>one</li><li>two</li></ul>' in html and '<ol><li>first</li></ol>' in html

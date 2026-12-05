@@ -300,7 +300,8 @@ Coverage milestones are listed in [`docs/top100-plan.md`](docs/top100-plan.md):
 | M13 | Key holders on Solana (mint, freeze and Token-2022 extension authorities; Ed25519 keys told apart from program-derived addresses) and TRON (TRC-20 role getters, multisig contracts, account permissions); one snapshot per chain | ✅ |
 | M14 | Key holders on BNB Chain (USD1, Binance-Peg USDT and USDC); INJ confirmed closed (its public repository holds only a notice that the source is private from 2026-09-09) | ✅ |
 | M15 | "In plain words" on every asset page: how a holder's coins are exposed (address reuse, first transaction, address is the key), the published exposure estimate, whether a post-quantum option already works on mainnet, and for tokens who holds the issuer's keys (Binance-Peg tokens attributed to Binance) | ✅ |
-| M16 | Long-form explainer on the site; GateChain and Gate Layer through the disclosure checklist; exposure for XRP once a primary measurement is published | next |
+| M16 | Long-form explainer on the site ([explainer.html](https://cofson.github.io/pq-council/explainer.html), source in `pqcouncil/site/static/explainer.md`): what quantum computers break, timelines, exposed supply, the NIST schemes, the November 30 lattice result, chain progress, token key holders and what to do | ✅ |
+| M17 | GateChain and Gate Layer through the disclosure checklist; exposure for XRP once a primary measurement is published | next |
 
 Agents beyond the inventory:
 
