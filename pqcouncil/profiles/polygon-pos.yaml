@@ -85,9 +85,12 @@ mitigations:
     points: 5
 
 migration_plan:
-  status: none
+  # Polygon (Dec 3, 2026): PQ signature verification live on a devnet, testnet and mainnet
+  # to follow, detailed roadmap due early 2027. No written specification yet (M19).
+  status: discussion
+  url: https://x.com/0xPolygon/status/2128574481497034859
 
 # Plain-language summary for the dashboard (business readers).
 briefing:
   headline: Polygon accounts use Ethereum-style keys, and validators sign blocks and Ethereum checkpoints with secp256k1.
-  plan: No public post-quantum plan found.
+  plan: Post-quantum signature verification runs on a devnet (December 2026); testnet, mainnet and a detailed roadmap are promised for early 2027, with no specification yet.

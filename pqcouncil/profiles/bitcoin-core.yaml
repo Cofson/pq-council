@@ -107,4 +107,4 @@ components:
 # Plain-language summary for the dashboard (business readers).
 briefing:
   headline: Coins on reused, Taproot or old pay-to-public-key outputs have their keys on-chain; hashed addresses are exposed once they spend.
-  plan: BIP-360 (P2MR) and BIP-361 are drafts; no activation date and no post-quantum signature scheme agreed.
+  plan: BIP-360 (P2MR) and BIP-361 are drafts; on December 3, 2026 nine developers including Pieter Wuille and Matt Corallo made post-quantum signatures their top priority, with draft proposals for a scheme, Script support and a new output type due by the end of January 2027. No activation date.

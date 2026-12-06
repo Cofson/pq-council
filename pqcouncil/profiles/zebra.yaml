@@ -78,4 +78,4 @@ migration_plan:
 # Plain-language summary for the dashboard (business readers).
 briefing:
   headline: Transparent addresses, shielded pools and their proof systems rely on breakable curves; shielded history could be exposed later.
-  plan: Quantum-recoverable wallets announced, with PQ signature opcodes for transparent payments targeted for January 2027.
+  plan: Quantum-recoverable wallets announced; the Zakura team's Bonsai proposal (December 2026) adds hash-based SLH-DSA-style signatures to the transparent pool, possibly before the end of 2026, with no activation date.

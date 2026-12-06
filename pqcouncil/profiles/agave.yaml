@@ -150,12 +150,13 @@ mitigations:
     points: 3
 
 migration_plan:
-  # Solana Foundation (Apr 2026): Anza and Firedancer both chose Falcon and published
-  # initial implementations; activation planned "if and when" needed. Not in Agave main.
+  # Solana Foundation (Dec 3, 2026, after the NSA advisory): PQ asset security on mainnet
+  # targeted by March 31, 2027 via pre-registered recovery keys; PQ consensus by end of 2027.
+  # A target date from the Foundation, not a scheduled feature activation, so still proposal (M19).
   status: proposal
-  url: https://solana.com/news/quantum-readiness
+  url: https://solana.com/news/solana-is-going-post-quantum
 
 # Plain-language summary for the dashboard (business readers).
 briefing:
   headline: A Solana address is its public key, so every account is exposed from the day it is created, not only after it signs.
-  plan: Falcon chosen by Anza and Firedancer, with implementations outside the main client; switch-on is planned for when the threat is credible, with no date.
+  plan: In December 2026 the Solana Foundation set a March 31, 2027 target for post-quantum protection of assets on mainnet through pre-registered recovery keys and the end of 2027 for post-quantum consensus; Anza and Firedancer have run test clusters with PQ signatures since October. A target, not a scheduled activation.

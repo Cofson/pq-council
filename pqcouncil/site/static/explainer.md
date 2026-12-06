@@ -1,6 +1,6 @@
 # Post-quantum, explained for crypto: what breaks, what doesn't, and what the November lattice result changes
 
-Dec 4, 2026 · Filip Dimitrijević
+Dec 4, 2026, updated Dec 6, 2026 · Filip Dimitrijević
 
 Quantum computers will not break blockchains. They will break the signatures that decide who owns what on them, and in most chains those signatures are the same kind that a large enough quantum computer solves outright.
 
@@ -32,6 +32,9 @@ Nobody knows the date. What is known is that the estimated size of the machine k
 | 2019 | RSA-2048 | about 20 million noisy qubits, 8 hours | Gidney and Ekerå, as recapped in [Gidney 2025](https://arxiv.org/abs/2505.15917) |
 | 2025 | RSA-2048 | under 1 million noisy qubits, under a week | [Gidney 2025](https://arxiv.org/abs/2505.15917) |
 | 2026 | secp256k1 (Bitcoin, Ethereum) | 1,200 logical qubits and 90 million Toffoli gates, or fewer than 500,000 physical qubits | [Google Quantum AI, Babbush et al., ePrint 2026/625](https://eprint.iacr.org/2026/625) |
+| Dec 2026 | secp256k1, the attack's core step (point addition) | 0.885 billion on a qubits-times-Toffoli score, against 2.99 billion for Google's March circuit | [ECDSA.fail open benchmark](https://quantum.starkware.co/research/ecdsa-resource-estimates) |
+
+The last row is an open competition that keeps shaving the core step of the attack: its record fell by about three and a half times between March and December 2026. It measures logical resources only; the hardware gap below is unchanged.
 
 The largest chips in public today have about a hundred physical qubits ([PC Gamer on Google's Willow](https://www.pcgamer.com/hardware/google-says-quantum-computing-will-crack-bitcoin-cryptography-sooner-than-expected-estimating-a-10-percent-chance-of-q-day-by-2032)). The gap is still three to four orders of magnitude. But the target has moved by more than one order of magnitude in seven years, and building it is now an engineering race between several well-funded labs.
 
@@ -105,7 +108,7 @@ PQ Council scans the code of the 37 top-100 chains whose source is public and sc
 - **3 chains score A**: Pearl (90), Algorand (85) and NEAR (80), each with post-quantum signatures already usable on mainnet.
 - **3 score B**: the Cosmos Hub, Stellar and Sui (63 each).
 - **31 score C**, Bitcoin and Ethereum among them.
-- By plan: 3 have activated one, 14 have a written proposal, 8 are at discussion, 12 have nothing public. None has scheduled a date yet.
+- By plan: 3 have activated one, 15 have a written proposal, 9 are at discussion, 10 have nothing public. None has scheduled an activation; several now have target dates (below).
 
 The approaches worth copying, all with primary sources in the [migration playbook](https://github.com/Cofson/pq-council/blob/main/docs/playbook.md):
 
@@ -121,6 +124,30 @@ The approaches worth copying, all with primary sources in the [migration playboo
 | A plan for the day the attack arrives early | [XRP Ledger roadmap](https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/) | Specification |
 
 The November result reorders this list a little. Chains that bet on one module-lattice scheme (ML-DSA) are fine today and should keep a second option ready. Chains that kept hash-based or multi-scheme paths, and above all chains that can rotate keys in place, are the ones best placed to follow whatever cryptanalysis finds next.
+
+## The first week of December: deadlines move
+
+Three days after the lattice papers, the story changed from mathematics to schedules.
+
+- **December 2.** The NSA told owners of US national security systems to "immediately accelerate" the move to post-quantum cryptography, citing discoveries disclosed by frontier AI companies; a joint statement with CISA and the National Cyber Director said they "do not present an immediate and widespread threat". Eight technology companies, Anthropic, OpenAI, Google, Microsoft, Apple, Amazon, Cloudflare and Oracle among them, asked every organisation to accelerate its migration.
+- **December 5.** OpenAI and Anthropic said the weaknesses their unreleased models found are in the underlying mathematics of some internet cryptography, have always existed, do not affect the NIST post-quantum standards and are unrelated to the lattice papers. They did not name the algorithms. Both moved their own migration up to the first half of 2027 ([The Block](https://www.theblock.co/news/ecosystems/2026-12-05-openai-anthropic-say-their-ai-models-found-weaknesses-in-internet-cryptography-as-binance-river-move-coins-450786)).
+
+The chains answered within a day:
+
+| Chain | What was announced (December 2026) | Stage in PQ Council |
+| --- | --- | --- |
+| Bitcoin | Nine developers, including Pieter Wuille and Matt Corallo, made post-quantum signatures their top priority; drafts for a scheme, Script support and a new output type by the end of January 2027 | Proposal (BIP-360, BIP-361), unchanged |
+| Ethereum | Researchers aim for production-grade hash-based wallet signatures within months; the official December 2029 target is reviewed in January 2027 | Proposal, unchanged |
+| Solana | Post-quantum protection for assets on mainnet targeted by March 31, 2027 through pre-registered recovery keys; post-quantum consensus by the end of 2027 ([Solana Foundation](https://solana.com/news/solana-is-going-post-quantum)) | Proposal: a target, not a scheduled activation |
+| BNB Chain | BEP-713: four phases, from verification tools on testnet around January 2027 to opt-in post-quantum keys that keep addresses ([BNB Chain](https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security)) | Proposal, was none (score 50 to 58) |
+| Zcash | "Bonsai", a hash-based SPHINCS variant for transparent payments, possibly before the end of 2026 ([Bonsai](https://bonsai.zakura.com/)) | Proposal, unchanged |
+| Polygon | Post-quantum signature verification on a devnet; roadmap due early 2027 | Discussion, was none (score 50 to 53) |
+| Avalanche | Post-quantum authentication for smart-contract wallets and signing on the P-Chain and X-Chain, no date | Discussion, unchanged |
+| Injective | Will adopt NIST lattice-based signatures | Not scannable: source is private |
+
+Custodians moved first. Binance began moving cold-wallet funds to addresses whose public keys have never appeared on-chain and committed at least US$10 million to post-quantum grants; River moved about 32,000 BTC off a cold address whose key was public. That is the advice of the "Whose keys are already public" section, applied at scale.
+
+Two new papers are worth knowing. A Hamburg physicist counted the quantum states the November lattice algorithm would need and confirmed it cannot run at standard sizes ([arXiv 2612.02416](https://arxiv.org/abs/2612.02416)). A Tsinghua team gave a quasi-polynomial quantum algorithm for the lattice isomorphism problem on Z^n ([ePrint 2026/3129](https://eprint.iacr.org/2026/3129)); it hits schemes built on that problem, whose best-known candidate, HAWK, had already been withdrawn, and not ML-DSA, Falcon or SLH-DSA.
 
 ## The part nobody talks about: who holds the master keys
 
@@ -181,4 +208,11 @@ Sources:
 - [Glassnode, Measuring Bitcoin's quantum-exposed supply](https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/)
 - [Project Eleven, The Quantum Threat to Blockchains, 2026 report](https://blog.projecteleven.com/posts/the-quantum-threat-to-blockchains---2026-report)
 - [Jin et al., Correctable Enrollment and One-Transaction Seed Proofs for Ethereum's Post-Quantum Migration (arXiv 2611.25663)](https://arxiv.org/abs/2611.25663)
+- [ECDSA.fail: resource estimates for the core step of Shor's algorithm on secp256k1](https://quantum.starkware.co/research/ecdsa-resource-estimates)
+- [The Block: OpenAI and Anthropic disclosure; Binance and River move coins (December 5, 2026)](https://www.theblock.co/news/ecosystems/2026-12-05-openai-anthropic-say-their-ai-models-found-weaknesses-in-internet-cryptography-as-binance-river-move-coins-450786)
+- [Solana Foundation: Solana is going post-quantum](https://solana.com/news/solana-is-going-post-quantum)
+- [BNB Chain: next steps in post-quantum security (BEP-713)](https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security)
+- [Zakura: Bonsai, a post-quantum signature for Zcash transparent](https://bonsai.zakura.com/)
+- [Riedinger, Thermodynamic limits of a quasi-polynomial quantum algorithm for module lattices (arXiv 2612.02416)](https://arxiv.org/abs/2612.02416)
+- [Jiang, Wang, Wang, Quantum Algorithms for Orthogonal Lattice Decomposition (IACR ePrint 2026/3129)](https://eprint.iacr.org/2026/3129)
 - [PQ Council source, reports and migration playbook](https://github.com/Cofson/pq-council)

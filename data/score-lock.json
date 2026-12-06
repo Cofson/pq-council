@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-05",
+  "reviewed": "2026-12-06",
   "chains": {
     "agave": {
       "score": 51,
@@ -117,7 +117,7 @@
       "note": ""
     },
     "bsc": {
-      "score": 50,
+      "score": 58,
       "grade": "C",
       "breakdown": [
         [
@@ -135,9 +135,13 @@
         [
           "mitigation: EIP-7702 / ERC-4337 smart accounts can switch signature verification without a protocol-wide migration",
           5
+        ],
+        [
+          "migration plan: proposal",
+          8
         ]
       ],
-      "note": ""
+      "note": "M19 (Dec 2026): BEP-713 four-phase roadmap counts as a proposal (50 -> 58)."
     },
     "canton": {
       "score": 58,
@@ -730,7 +734,7 @@
       "note": ""
     },
     "polygon-pos": {
-      "score": 50,
+      "score": 53,
       "grade": "C",
       "breakdown": [
         [
@@ -748,9 +752,13 @@
         [
           "mitigation: EIP-7702 / ERC-4337 smart accounts can switch signature verification without a protocol-wide migration",
           5
+        ],
+        [
+          "migration plan: discussion",
+          3
         ]
       ],
-      "note": ""
+      "note": "M19 (Dec 2026): PQ verification on a devnet and a roadmap promised for early 2027 count as discussion (50 -> 53)."
     },
     "prysm": {
       "score": 48,

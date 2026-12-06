@@ -72,4 +72,4 @@ migration_plan:
 # Plain-language summary for the dashboard (business readers).
 briefing:
   headline: X/P-chain outputs and C-chain accounts rely on secp256k1, and validator BLS signatures secure cross-chain Warp messages.
-  plan: Only a community proposal for a staged transition; Ava Labs is researching hash-based aggregate signatures.
+  plan: A community proposal for a staged transition; in December 2026 Ava Labs announced post-quantum authentication for smart-contract wallets and PQ signing on the P-Chain and X-Chain, with no date or specification.

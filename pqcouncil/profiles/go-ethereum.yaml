@@ -143,4 +143,4 @@ components:
 # Plain-language summary for the dashboard (business readers).
 briefing:
   headline: Every account that has sent a transaction has exposed its key; contracts, rollups and bridges verify breakable signatures and proofs.
-  plan: Ethereum Foundation roadmap via account abstraction, PQ precompiles and hash-based consensus signatures; hard forks not yet specified.
+  plan: Ethereum Foundation roadmap via account abstraction, PQ precompiles and hash-based consensus signatures; the official target is December 2029, under review in January 2027, while EF researchers now aim for production-grade hash-based wallet signatures within months (December 2026).

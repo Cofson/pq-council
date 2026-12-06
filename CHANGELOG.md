@@ -4,6 +4,13 @@ All notable changes to PQ Council. Scores are only comparable between runs of th
 
 ## 1.1.0 (unreleased)
 
+- December 2026 update (M19), after the NSA advisory of December 2 and the chains' responses:
+  - BNB Chain 50 → 58: BEP-713's four-phase roadmap counts as a written proposal.
+  - Polygon 50 → 53: post-quantum verification on a devnet, with a roadmap promised for early 2027, counts as discussion.
+  - Solana, Bitcoin, Ethereum, Zcash and Avalanche: plan notes and sources updated (Solana's March 31, 2027 target, the Bitcoin developers' January 2027 drafts, Ethereum's accelerated aims, Zcash's Bonsai, Avalanche's announcement); stages unchanged, because none is a scheduled activation.
+  - Injective: its announced lattice-based plan is noted; the chain stays unscannable.
+  - Explainer: ECDSA.fail's December record in the estimates table, and a "first week of December" section on the advisories, the chains' answers, custodians moving cold funds and two new papers.
+
 - GT is now hosted on Gate Layer (OP Stack, read as the upstream OP Stack because Gate publishes binaries only) as well as Ethereum; a disclosure request for GateChain and Gate Layer is prepared in `docs/disclosures/gate.md`.
 - XRP Ledger exposure: a full-history scan by an XRPL validator (76.82B XRP exposed, 2.94% of supply exposed and dormant for 5+ years), marked indicative because its data is unpublished. Added to the XRP page and the explainer.
 

@@ -41,9 +41,13 @@ components:
     layer: consensus
 
 migration_plan:
-  status: none
+  # BEP-713 (Dec 3, 2026): four phases (PQ smart-account verification tools, network
+  # communication, opt-in PQ keys that keep account addresses, consensus). Testnet tools
+  # around January 2027; no mainnet date; schemes specified in BEP-736 (M19).
+  status: proposal
+  url: https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security
 
 # Plain-language summary for the dashboard (business readers).
 briefing:
   headline: BNB Smart Chain inherits Ethereum-style account keys and adds validator sealing keys and BLS fast-finality votes.
-  plan: No public post-quantum plan found.
+  plan: BEP-713 (December 2026) proposes four phases, from post-quantum smart-account verification on testnet around January 2027 to opt-in post-quantum keys that keep addresses and, later, a consensus upgrade; no mainnet date.
