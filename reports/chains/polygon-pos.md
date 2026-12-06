@@ -15,7 +15,7 @@ Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside
 | 🟡 Grover-weakened | 1 | 1 | 13 |
 | 🟢 Quantum-safe | 5 | 139 | 299 |
 
-## PQ readiness: 50/100 (grade C)
+## PQ readiness: 53/100 (grade C)
 
 Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 
@@ -25,6 +25,9 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 | Shor-broken crypto authorises spends or consensus | -60 |
 | mitigation: An EOA that has never sent a transaction exposes only the Keccak hash of its key | +5 |
 | mitigation: EIP-7702 / ERC-4337 smart accounts can switch signature verification without a protocol-wide migration | +5 |
+| migration plan: discussion | +3 |
+
+Migration plan reference: https://x.com/0xPolygon/status/2128574481497034859
 
 ## Exposure by protocol component
 

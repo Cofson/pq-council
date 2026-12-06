@@ -25,7 +25,7 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 | mitigation: An optional hash-based (Winternitz) vault program lets users hold funds behind one-time PQ signatures today | +3 |
 | migration plan: proposal | +8 |
 
-Migration plan reference: https://solana.com/news/quantum-readiness
+Migration plan reference: https://solana.com/news/solana-is-going-post-quantum
 
 ## Exposure by protocol component
 

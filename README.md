@@ -25,7 +25,7 @@ In December 2026 the NSA told operators of national security systems to accelera
 
 For a blockchain, "migrating to PQC" is not a single library swap. Signatures, validator votes, block propagation, P2P handshakes, stealth addresses, confidential amounts, ZK proof systems and the precompiles that smart contracts call can each rest on elliptic curves or pairings. Each chain combines these differently, and PQ Council shows that combination chain by chain.
 
-## Leaderboard (snapshot, 5 Dec 2026; scores locked in [`data/score-lock.json`](data/score-lock.json))
+## Leaderboard (snapshot, 6 Dec 2026; scores locked in [`data/score-lock.json`](data/score-lock.json))
 
 Full table with per-asset coverage: [`reports/index.md`](reports/index.md).
 
@@ -40,15 +40,15 @@ Full table with per-asset coverage: [`reports/index.md`](reports/index.md).
 | CC | [canton](reports/chains/canton.md) | 58 | 36 | proposal |
 | TRX | [java-tron](reports/chains/java-tron.md) | 58 | 70 | proposal |
 | XRP | [rippled](reports/chains/rippled.md) | 58 | 25 | proposal |
+| BNB | [bsc](reports/chains/bsc.md) | 58 | 170 | proposal |
 | BCH | [bitcoin-cash-node](reports/chains/bitcoin-cash-node.md) | 53 | 35 | proposal |
 | BTC | [bitcoin-core](reports/chains/bitcoin-core.md) | 53 | 68 | proposal |
 | HBAR | [hedera](reports/chains/hedera.md) | 53 | 63 | proposal |
 | XDC | [xdposchain](reports/chains/xdposchain.md) | 53 | 149 | proposal |
+| POL | [polygon-pos](reports/chains/polygon-pos.md) | 53 | 186 | discussion |
 | ADA | [cardano](reports/chains/cardano.md) | 51 | 228 | discussion |
 | SOL | [agave](reports/chains/agave.md) + [firedancer](reports/chains/firedancer.md) | 51 | 453 | proposal |
-| BNB | [bsc](reports/chains/bsc.md) | 50 | 170 | none found |
 | M | [memecore](reports/chains/memecore.md) | 50 | 158 | none found |
-| POL | [polygon-pos](reports/chains/polygon-pos.md) | 50 | 186 | none found |
 | TAO | [subtensor](reports/chains/subtensor.md) | 50 | 181 | none found |
 | DOT | [polkadot-sdk](reports/chains/polkadot-sdk.md) | 48 | 316 | proposal |
 | ETH | [go-ethereum](reports/chains/go-ethereum.md) + [reth](reports/chains/reth.md) + [lighthouse](reports/chains/lighthouse.md) + [prysm](reports/chains/prysm.md) | 48 | 692 | proposal |
@@ -71,7 +71,7 @@ Full table with per-asset coverage: [`reports/index.md`](reports/index.md).
 
 Plan statuses are sourced from public announcements or from the code; each chain report links its source.
 
-**How to read it.** Every chain loses the same 60 points, because some Shor-broken primitive authorises spends or consensus on all of them. The spread comes from post-quantum code that is already live, from mitigations (key rotation, hash-hidden keys, account abstraction) and from how far each migration plan has got. **Algorand** (native Falcon-1024 transactions since consensus v42), **NEAR** (ML-DSA access keys since protocol 2.13) and **Pearl** (an XMSS signature opcode in P2MR scripts since its April 2026 launch) are the scanned chains with PQ signatures activated on mainnet. Bitcoin Cash users can already opt into hash-based Quantumroot vaults in script. The **Cosmos stack** has shipped ML-DSA for accounts and consensus keys; whether the Hub has enabled them was not verified. A chain with several clients takes its weakest client's score; Ethereum is scanned as go-ethereum, reth, Lighthouse and Prysm, and Solana as Agave and Firedancer. Tokens score as their weakest host chain.
+**How to read it.** Every chain loses the same 60 points, because some Shor-broken primitive authorises spends or consensus on all of them. The spread comes from post-quantum code that is already live, from mitigations (key rotation, hash-hidden keys, account abstraction) and from how far each migration plan has got. **Algorand** (native Falcon-1024 transactions since consensus v42), **NEAR** (ML-DSA access keys since protocol 2.13) and **Pearl** (an XMSS signature opcode in P2MR scripts since its April 2026 launch) are the scanned chains with PQ signatures activated on mainnet. Bitcoin Cash users can already opt into hash-based Quantumroot vaults in script. The **Cosmos stack** has shipped ML-DSA for accounts and consensus keys; the Hub runs an earlier SDK and verifies ML-DSA only for counterparty chains. A chain with several clients takes its weakest client's score; Ethereum is scanned as go-ethereum, reth, Lighthouse and Prysm, and Solana as Agave and Firedancer. Tokens score as their weakest host chain.
 
 ### Selected findings
 
@@ -314,7 +314,8 @@ Coverage milestones are listed in [`docs/top100-plan.md`](docs/top100-plan.md):
 | M16 | Long-form explainer on the site ([explainer.html](https://cofson.github.io/pq-council/explainer.html), source in `pqcouncil/site/static/explainer.md`): what quantum computers break, timelines, exposed supply, the NIST schemes, the November 30 lattice result, chain progress, token key holders and what to do | ✅ |
 | M17 | v1.0: every score reviewed and locked (`data/score-lock.json`, checked by CI and the weekly batch); independent review package (`docs/review.md`); key-holder gaps closed (Paxos role names, timelock executors and cancellers, RLUSD MultiSign, TRON revealed keys); stale-data warnings and pinned-source policy; changelog, contributing guide, issue templates | ✅ |
 | M18 | Gate: GT hosted on Gate Layer (OP Stack, read as upstream, a best case) and a prepared disclosure request for GateChain and Gate Layer ([docs/disclosures/gate.md](docs/disclosures/gate.md)); XRP exposure from a full-history validator scan (indicative, data unpublished) | ✅ |
-| M19 | Findings from the independent review; Gate's reply to the disclosure request | next |
+| M19 | December 2026 update: plan stages and sources after the NSA advisory (BNB Chain BEP-713 to proposal, Polygon devnet to discussion; new targets for Solana, Bitcoin, Ethereum, Zcash, Avalanche, Injective); ECDSA.fail record and a "first week of December" section in the explainer | ✅ |
+| M20 | Findings from the independent review; Gate's reply to the disclosure request; January 2027 checks (Bitcoin drafts, Ethereum timeline review, BNB testnet) | next |
 
 Agents beyond the inventory:
 

@@ -116,4 +116,4 @@ migration_plan:
 # Plain-language summary for the dashboard (business readers).
 briefing:
   headline: Ethereum validators sign blocks and attestations with BLS, and blob data relies on KZG commitments.
-  plan: Hash-based aggregate signatures and PQ blobs on the Ethereum Foundation roadmap; needs a consensus hard fork.
+  plan: Hash-based aggregate signatures and PQ blobs on the Ethereum Foundation roadmap; needs a consensus hard fork. A devnet with 65,536 validators on hash-based leanXMSS signatures is due in December 2026.
