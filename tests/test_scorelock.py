@@ -9,7 +9,18 @@ from pqcouncil.scoring import PLAN_POINTS
 
 
 def _scanned_profiles():
-    return {p.id: p for p in load_profiles() if p.repo or p.repos}
+    """Profiles the batch scans: chains in the registry and the hosts their tokens sit on."""
+    import yaml
+
+    from pqcouncil.batch import HOST_PROFILES
+
+    reg = yaml.safe_load(open("registry/coingecko-top100.yaml", encoding="utf-8"))
+    used = set()
+    for c in reg["coins"]:
+        used.update([c["profile"]] if c.get("profile") else c.get("profiles") or [])
+        for h in c.get("hosts") or []:
+            used.update(HOST_PROFILES.get(h, ()))
+    return {p.id: p for p in load_profiles() if p.id in used}
 
 
 def test_lock_covers_every_scanned_chain():
@@ -25,6 +36,7 @@ def test_profile_lines_match_the_lock():
     """Changing a profile's mitigations or plan needs a reviewed lock update in the same PR."""
     lock = load_lock()["chains"]
     profiles = _scanned_profiles()
+    assert set(lock) <= set(profiles), f"locked but no longer scanned: {sorted(set(lock) - set(profiles))}"
     for pid, entry in lock.items():
         expected = profile_lines(profiles[pid])
         locked = [x for x in entry["breakdown"] if x[0].startswith(("mitigation: ", "migration plan: "))]

@@ -194,7 +194,7 @@ The common thread is the one the review group named on November 30: crypto agili
 
 ## Method, limits and sources
 
-PQ Council finds cryptography by scanning source code; it does not run nodes or test exploits. Scores measure readiness to migrate, not how secure a chain is today. Exposure figures are copied from the publications linked above, not measured by PQ Council. Key-holder data comes from read-only calls against public nodes; it shows which keys hold which role, not who the people or companies behind them are. Four of the top 100 cannot be scanned because their code is closed (Hyperliquid, Pi Network, Injective) or there is no on-chain token (BFUSD).
+PQ Council finds cryptography by scanning source code; it does not run nodes or test exploits. Scores measure readiness to migrate, not how secure a chain is today. Exposure figures are copied from the publications linked above, not measured by PQ Council. Key-holder data comes from read-only calls against public nodes; it shows which keys hold which role, not who the people or companies behind them are. Five of the top 100 cannot be scanned: three because their code is closed (Hyperliquid, Pi Network, Injective), one because there is no on-chain token (BFUSD), and Figure's HELOC token because its chain, Provenance, is not profiled yet.
 
 Sources:
 

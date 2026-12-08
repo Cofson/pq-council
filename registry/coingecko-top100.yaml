@@ -13,7 +13,7 @@ coins:
   - {rank: 5, symbol: BNB, id: binancecoin, name: BNB, kind: fork, profile: bsc, fork_of: go-ethereum}
   - {rank: 6, symbol: XRP, id: ripple, name: XRP, kind: client, profile: rippled}
   - {rank: 7, symbol: SOL, id: solana, name: Solana, kind: client, profiles: [agave, firedancer]}
-  - {rank: 8, symbol: FIGR_HELOC, id: figure-heloc, name: Figure Heloc, kind: unknown, verify: true}
+  - {rank: 8, symbol: FIGR_HELOC, id: figure-heloc, name: Figure Heloc, kind: rwa, hosts: [provenance], note: 'tokenised home-equity loans recorded on the Provenance blockchain (Cosmos SDK with CometBFT); Provenance is not profiled yet, so the asset has no score'}
   - {rank: 9, symbol: TRX, id: tron, name: TRON, kind: client, profile: java-tron}
   - {rank: 10, symbol: HYPE, id: hyperliquid, name: Hyperliquid, kind: closed, note: node distributed as a signed binary; source not published}
   - {rank: 11, symbol: ZEC, id: zcash, name: Zcash, kind: client, profile: zebra, note: 'privacy: retroactive deanonymisation + proof-system soundness'}
@@ -99,10 +99,10 @@ coins:
   - {rank: 91, symbol: INJ, id: injective-protocol, name: Injective, kind: closed, note: 'source is private: github.com/InjectiveFoundation/injective-core holds only a notice that the code is private from 2026-09-09; binary releases only; Injective announced NIST lattice-based signatures on December 3, 2026, which cannot be checked without the source'}
   - {rank: 92, symbol: EURC, id: euro-coin, name: EURC, kind: token, hosts: [ethereum, solana], contracts: {repo: 'https://github.com/circlefin/stablecoin-evm', include: [contracts/**]}}
   - {rank: 93, symbol: XDC, id: xdce-crowd-sale, name: XDC Network, kind: fork, profile: xdposchain, fork_of: go-ethereum}
-  - {rank: 94, symbol: TUSD, id: true-usd, name: TrueUSD, kind: unknown, verify: true}
-  - {rank: 95, symbol: 币安人生, id: bianrensheng, name: 币安人生 (BinanceLife), kind: unknown, verify: true}
-  - {rank: 96, symbol: EUTBL, id: eutbl, name: Spiko EU T-Bills Money Market Fund, kind: unknown, verify: true}
+  - {rank: 94, symbol: TUSD, id: true-usd, name: TrueUSD, kind: token, hosts: [tron, ethereum, bnb], note: 'fiat-backed stablecoin; issuer contracts not reviewed yet'}
+  - {rank: 95, symbol: 币安人生, id: bianrensheng, name: 币安人生 (BinanceLife), kind: token, hosts: [bnb], note: 'BEP-20 meme token launched through Four.meme (contract 0x924fa68a0fc644485b8df8abfa0a41c2e7744444); no issuer, so its exposure is that of its holders and of BNB Chain'}
+  - {rank: 96, symbol: EUTBL, id: eutbl, name: Spiko EU T-Bills Money Market Fund, kind: rwa, hosts: [stellar, arbitrum, polygon, ethereum], note: 'tokenised shares of a EU money market fund, whitelisted transfers; also on Base, Starknet and Etherlink'}
   - {rank: 97, symbol: LIT, id: lighter, name: Lighter, kind: token, hosts: [ethereum], note: 'ERC-20 on Ethereum; Lighter itself is an app-specific ZK rollup with Plonky2 circuits, not scanned'}
   - {rank: 98, symbol: ZRO, id: layerzero, name: LayerZero, kind: token, hosts: [ethereum], note: 'cross-chain messaging: DVN/executor keys'}
   - {rank: 99, symbol: CAKE, id: pancakeswap-token, name: PancakeSwap, kind: token, hosts: [bnb]}
-  - {rank: 100, symbol: STRK, id: starknet, name: Starknet, kind: unknown, verify: true}
+  - {rank: 100, symbol: STRK, id: starknet, name: Starknet, kind: token, hosts: [ethereum], note: 'gas and staking token of Starknet, a STARK-proved L2 with native account abstraction; also an ERC-20 on Ethereum. Starknet itself (Pathfinder, Juno) is not profiled yet, so the score is the Ethereum host only'}
