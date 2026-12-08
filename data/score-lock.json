@@ -484,21 +484,6 @@
       ],
       "note": ""
     },
-    "lotus": {
-      "score": 40,
-      "grade": "C",
-      "breakdown": [
-        [
-          "baseline",
-          100
-        ],
-        [
-          "Shor-broken crypto authorises spends or consensus",
-          -60
-        ]
-      ],
-      "note": ""
-    },
     "mantle": {
       "score": 40,
       "grade": "C",
@@ -834,25 +819,6 @@
       "note": ""
     },
     "rusty-kaspa": {
-      "score": 43,
-      "grade": "C",
-      "breakdown": [
-        [
-          "baseline",
-          100
-        ],
-        [
-          "Shor-broken crypto authorises spends or consensus",
-          -60
-        ],
-        [
-          "migration plan: discussion",
-          3
-        ]
-      ],
-      "note": ""
-    },
-    "stacks-core": {
       "score": 43,
       "grade": "C",
       "breakdown": [

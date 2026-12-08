@@ -15,7 +15,7 @@ PQ Council scans the source code of blockchain clients and produces, for each ch
 
 It runs across the **CoinGecko top 100** from a reviewed registry and publishes a leaderboard, plus a **dashboard for business readers**: a plain-language briefing per asset and a portfolio exposure report that exports to PDF.
 
-> **Status: v1.0.** Every score is reviewed and locked ([changelog](CHANGELOG.md)); the method is open for [independent review](docs/review.md). 37 top-100 chains are scanned directly (Ethereum with four clients, Solana with two; plus the OP Stack as host for Base, OP Mainnet and World Chain tokens), from 58 repositories, plus host chains for exchange tokens (X Layer, Whitechain, Morph, KCC). 95 of the 99 tracked assets are covered: 37 directly and 58 through their host chains, 18 of which also have an issuer contract review. Every chain report links prior art from the [migration playbook](docs/playbook.md), and Bitcoin, Ethereum and Solana show published estimates of the value behind already-revealed keys. See the [roadmap](#roadmap).
+> **Status: v1.0.** Every score is reviewed and locked ([changelog](CHANGELOG.md)); the method is open for [independent review](docs/review.md). 35 top-100 chains are scanned directly (Ethereum with four clients, Solana with two; plus the OP Stack as host for Base, OP Mainnet and World Chain tokens), from 58 repositories, plus host chains for exchange tokens (X Layer, Whitechain, Morph, KCC). 95 of the 100 tracked assets are covered: 35 directly and 60 through their host chains, 18 of which also have an issuer contract review. Every chain report links prior art from the [migration playbook](docs/playbook.md), and Bitcoin, Ethereum and Solana show published estimates of the value behind already-revealed keys. See the [roadmap](#roadmap).
 
 ---
 
@@ -315,7 +315,7 @@ Coverage milestones are listed in [`docs/top100-plan.md`](docs/top100-plan.md):
 | M17 | v1.0: every score reviewed and locked (`data/score-lock.json`, checked by CI and the weekly batch); independent review package (`docs/review.md`); key-holder gaps closed (Paxos role names, timelock executors and cancellers, RLUSD MultiSign, TRON revealed keys); stale-data warnings and pinned-source policy; changelog, contributing guide, issue templates | ✅ |
 | M18 | Gate: GT hosted on Gate Layer (OP Stack, read as upstream, a best case) and a prepared disclosure request for GateChain and Gate Layer ([docs/disclosures/gate.md](docs/disclosures/gate.md)); XRP exposure from a full-history validator scan (indicative, data unpublished) | ✅ |
 | M19 | December 2026 update: plan stages and sources after the NSA advisory (BNB Chain BEP-713 to proposal, Polygon devnet to discussion; new targets for Solana, Bitcoin, Ethereum, Zcash, Avalanche, Injective); ECDSA.fail record and a "first week of December" section in the explainer | ✅ |
-| M20 | Findings from the independent review; Gate's reply to the disclosure request; January 2027 checks (Bitcoin drafts, Ethereum timeline review, BNB testnet) | next |
+| M20 | Findings from the independent review; Gate's reply to the disclosure request; January 2027 checks (Bitcoin drafts, Ethereum timeline review, BNB testnet); profiles for Starknet and Provenance (new in the top 100) | next |
 
 Agents beyond the inventory:
 

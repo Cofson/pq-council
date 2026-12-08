@@ -4,6 +4,9 @@ All notable changes to PQ Council. Scores are only comparable between runs of th
 
 ## 1.1.0 (unreleased)
 
+- Registry refresh of December 7, 2026: Figure Heloc (rank 8, on Provenance, not scored yet), TrueUSD, 币安人生, Spiko EU T-Bills and Starknet (scored on Ethereum for now) join; Filecoin, Stacks, WLFI and ether.fi leave, and the Lotus and Stacks locks are dropped. 95 of 100 assets covered.
+- The weekly registry workflow pushes a dated branch and links it in the run summary instead of opening the PR itself, which GitHub refused for Actions and which would have skipped CI.
+
 - December 2026 update (M19), after the NSA advisory of December 2 and the chains' responses:
   - BNB Chain 50 → 58: BEP-713's four-phase roadmap counts as a written proposal.
   - Polygon 50 → 53: post-quantum verification on a devnet, with a roadmap promised for early 2027, counts as discussion.

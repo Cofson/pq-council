@@ -1,5 +1,5 @@
 name: registry
-# Weekly: refresh the CoinGecko top 100 and open a PR. New assets arrive as
+# Weekly: refresh the CoinGecko top 100 and push a branch for a PR. New assets arrive as
 # kind: unknown, verify: true and need a human classification before merge.
 on:
   schedule:
@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 jobs:
   refresh:
@@ -24,20 +23,29 @@ jobs:
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
         run: |
           pqcouncil registry-refresh registry/coingecko-top100.yaml | tee changes.txt
+      # Push the refresh to a branch and link it in the run summary. The maintainer opens the PR,
+      # so CI runs on it (bot-created PRs do not trigger workflows) and nothing needs the repository
+      # setting that lets Actions create pull requests.
+      - name: Push refresh branch
+        run: |
+          if git diff --quiet -- registry/coingecko-top100.yaml; then
+            echo "No registry changes." >> "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          branch="chore/registry-refresh-$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add registry/coingecko-top100.yaml
+          git commit -m "Refresh CoinGecko top-100 registry"
+          git push --force origin "$branch"
           {
-            echo "body<<EOF"
+            echo "## Registry refresh ready"
+            echo
+            echo "Open the PR: https://github.com/${GITHUB_REPOSITORY}/pull/new/${branch}"
+            echo "Classify any \`kind: unknown\` entries before merging."
+            echo
+            echo '```'
             cat changes.txt
-            echo "EOF"
-          } >> "$GITHUB_OUTPUT"
-      - uses: peter-evans/create-pull-request@v7
-        with:
-          branch: chore/registry-refresh
-          title: "Refresh CoinGecko top-100 registry"
-          commit-message: "Refresh CoinGecko top-100 registry"
-          body: |
-            Automated weekly refresh. Classify any `kind: unknown` entries before merging.
-
-            ```
-            ${{ steps.refresh.outputs.body }}
-            ```
-          add-paths: registry/coingecko-top100.yaml
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice title=Registry refresh::Open the PR at https://github.com/${GITHUB_REPOSITORY}/pull/new/${branch}"
