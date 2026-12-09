@@ -55,7 +55,12 @@ components:
       Snowbridge verifies Ethereum sync-committee BLS signatures on Polkadot,
       and Ethereum verifies BEEFY ECDSA signatures. Both directions inherit
       classical exposure.
-    migration: Follows Ethereum's PQ sync-committee plans and Polkadot's BEEFY replacement.
+    # EIP-8530 (draft): https://eips.ethereum.org/EIPS/eip-8530
+    migration: >-
+      Snowbridge's Ethereum light client follows sync committees, which
+      Ethereum's post-quantum consensus draft (EIP-8530) removes, so it will
+      need another proof that Ethereum blocks are final. In the other
+      direction, BEEFY follows Polkadot's own signature replacement.
     user_actions:
       - Treat bridged assets as carrying the exposure of both chains' bridge signatures.
 

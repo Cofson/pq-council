@@ -4,6 +4,7 @@ All notable changes to PQ Council. Scores are only comparable between runs of th
 
 ## 1.1.0 (unreleased)
 
+- Ethereum: profiles and playbook follow the December drafts. EIP-8530 (hash-based validator signatures) removes sync committees and the light-client protocol (Lighthouse, Prysm, geth's blsync and Snowbridge's text updated), leanXMSS keys are stateful, and keys are registered in advance from the withdrawal address (EIP-8483). EIP-8141 is scheduled for Hegotá with a native hash-based signature, and ML-DSA precompiles were declined. The Ethereum Foundation's goal is post-quantum security before the end of 2027. No score changes.
 - Registry refresh of December 7, 2026: Figure Heloc (rank 8, on Provenance, not scored yet), TrueUSD, 币安人生, Spiko EU T-Bills and Starknet (scored on Ethereum for now) join; Filecoin, Stacks, WLFI and ether.fi leave, and the Lotus and Stacks locks are dropped. 95 of 100 assets covered.
 - The weekly registry workflow pushes a dated branch and links it in the run summary instead of opening the PR itself, which GitHub refused for Actions and which would have skipped CI.
 
