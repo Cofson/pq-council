@@ -32,7 +32,7 @@ Nobody knows the date. What is known is that the estimated size of the machine k
 | 2019 | RSA-2048 | about 20 million noisy qubits, 8 hours | Gidney and Ekerå, as recapped in [Gidney 2025](https://arxiv.org/abs/2505.15917) |
 | 2025 | RSA-2048 | under 1 million noisy qubits, under a week | [Gidney 2025](https://arxiv.org/abs/2505.15917) |
 | 2026 | secp256k1 (Bitcoin, Ethereum) | 1,200 logical qubits and 90 million Toffoli gates, or fewer than 500,000 physical qubits | [Google Quantum AI, Babbush et al., ePrint 2026/625](https://eprint.iacr.org/2026/625) |
-| Dec 2026 | secp256k1, the attack's core step (point addition) | 0.885 billion on a qubits-times-Toffoli score, against 2.99 billion for Google's March circuit | [ECDSA.fail open benchmark](https://quantum.starkware.co/research/ecdsa-resource-estimates) |
+| Dec 2026 | secp256k1, the attack's core step (point addition) | 0.877 billion on a qubits-times-Toffoli score (1,225 logical qubits × 716,264 Toffoli gates, as of 2026-12-09), against 2.99 billion for Google's March circuit | [ECDSA.fail open benchmark](https://quantum.starkware.co/research/ecdsa-resource-estimates) |
 
 The last row is an open competition that keeps shaving the core step of the attack: its record fell by about three and a half times between March and December 2026. It measures logical resources only; the hardware gap below is unchanged.
 
@@ -131,6 +131,7 @@ Three days after the lattice papers, the story changed from mathematics to sched
 
 - **December 2.** The NSA told owners of US national security systems to "immediately accelerate" the move to post-quantum cryptography, citing discoveries disclosed by frontier AI companies; a joint statement with CISA and the National Cyber Director said they "do not present an immediate and widespread threat". Eight technology companies, Anthropic, OpenAI, Google, Microsoft, Apple, Amazon, Cloudflare and Oracle among them, asked every organisation to accelerate its migration.
 - **December 5.** OpenAI and Anthropic said the weaknesses their unreleased models found are in the underlying mathematics of some internet cryptography, have always existed, do not affect the NIST post-quantum standards and are unrelated to the lattice papers. They did not name the algorithms. Both moved their own migration up to the first half of 2027 ([The Block](https://www.theblock.co/news/ecosystems/2026-12-05-openai-anthropic-say-their-ai-models-found-weaknesses-in-internet-cryptography-as-binance-river-move-coins-450786)).
+- **December 6.** The Ethereum Foundation warned that BN254, the pairing curve behind Tornado Cash and other SNARK-based systems, "should now be treated as insecure, including against classical, non-quantum attackers". It gave no paper or attack. It said Ethereum itself is not at risk and ordinary wallets need no action; Tornado Cash users should "calmly withdraw their funds in the coming weeks", and users of RAILGUN and Privacy Pools should follow those apps' guidance ([Ethereum Foundation](https://blog.ethereum.org/2026/12/06/bn254-security-warning)).
 
 The chains answered within a day:
 
@@ -142,6 +143,7 @@ The chains answered within a day:
 | BNB Chain | BEP-713: four phases, from verification tools on testnet around January 2027 to opt-in post-quantum keys that keep addresses ([BNB Chain](https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security)) | Proposal, was none (score 50 to 58) |
 | Zcash | "Bonsai", a hash-based SPHINCS variant for transparent payments, possibly before the end of 2026 ([Bonsai](https://bonsai.zakura.com/)) | Proposal, unchanged |
 | Polygon | Post-quantum signature verification on a devnet; roadmap due early 2027 | Discussion, was none (score 50 to 53) |
+| Arbitrum | Offchain Labs formed a post-quantum working group, favours hash-based SPHINCS-family signatures and will publish a roadmap aligned with Ethereum's ([Offchain Labs](https://offchain.io/blog/news/Post-Quantum-Cryptography)) | Discussion, was none (score 45 to 48) |
 | Avalanche | Post-quantum authentication for smart-contract wallets and signing on the P-Chain and X-Chain, no date | Discussion, unchanged |
 | Injective | Will adopt NIST lattice-based signatures | Not scannable: source is private |
 
@@ -212,6 +214,8 @@ Sources:
 - [The Block: OpenAI and Anthropic disclosure; Binance and River move coins (December 5, 2026)](https://www.theblock.co/news/ecosystems/2026-12-05-openai-anthropic-say-their-ai-models-found-weaknesses-in-internet-cryptography-as-binance-river-move-coins-450786)
 - [Solana Foundation: Solana is going post-quantum](https://solana.com/news/solana-is-going-post-quantum)
 - [BNB Chain: next steps in post-quantum security (BEP-713)](https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security)
+- [Offchain Labs: Preparing Arbitrum for Post-Quantum Cryptography](https://offchain.io/blog/news/Post-Quantum-Cryptography)
+- [Ethereum Foundation: A security warning about the BN254 curve (December 6, 2026)](https://blog.ethereum.org/2026/12/06/bn254-security-warning)
 - [Zakura: Bonsai, a post-quantum signature for Zcash transparent](https://bonsai.zakura.com/)
 - [Riedinger, Thermodynamic limits of a quasi-polynomial quantum algorithm for module lattices (arXiv 2612.02416)](https://arxiv.org/abs/2612.02416)
 - [Jiang, Wang, Wang, Quantum Algorithms for Orthogonal Lattice Decomposition (IACR ePrint 2026/3129)](https://eprint.iacr.org/2026/3129)

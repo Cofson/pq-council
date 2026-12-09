@@ -22,7 +22,11 @@ components:
     impact: >-
       Same exposure as Ethereum: secp256k1 EOAs (exposed after the first
       transaction) and the EVM precompiles, including P256VERIFY (RIP-7212).
-    migration: Account abstraction and PQ precompiles, following Ethereum's roadmap.
+    migration: >-
+      Offchain Labs favours hash-based signatures from the SPHINCS family and
+      is working on compressing a batch's signatures into one proof, on a path
+      aligned with Ethereum's; the Arbitrum DAO decides upgrades to Arbitrum
+      One.
     user_actions:
       - Keep long-term L2 holdings in an address that has never sent a transaction, or in a smart account.
 
@@ -82,10 +86,14 @@ mitigations:
     points: 5
 
 migration_plan:
-  # No Arbitrum-specific PQ roadmap found; community forum discussion only.
-  status: none
+  # Offchain Labs, "Preparing Arbitrum for Post-Quantum Cryptography" (December 2026; the page is
+  # undated): a PQ working group, SPHINCS-family hash-based signatures as the leading candidate,
+  # research on compressing a batch's signatures into one proof, and a roadmap aligned with
+  # Ethereum's still to come. No written proposal, so discussion (M20).
+  status: discussion
+  url: https://offchain.io/blog/news/Post-Quantum-Cryptography
 
 # Plain-language summary for the dashboard (business readers).
 briefing:
   headline: Arbitrum accounts, the sequencer and the bridge's admin keys rely on secp256k1, like Ethereum.
-  plan: No public post-quantum plan found; it follows Ethereum's account and precompile path.
+  plan: Offchain Labs is preparing a post-quantum plan aligned with Ethereum's, favouring hash-based SPHINCS-family signatures; no roadmap or date yet.

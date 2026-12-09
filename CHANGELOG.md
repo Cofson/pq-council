@@ -4,6 +4,10 @@ All notable changes to PQ Council. Scores are only comparable between runs of th
 
 ## 1.1.0 (unreleased)
 
+- December follow-up:
+  - Arbitrum 45 → 48: Offchain Labs' post-quantum working group and stated direction (SPHINCS-family signatures, a roadmap aligned with Ethereum's to follow) count as discussion.
+  - Catalogue: BN254 notes its classical weakness (IRTF CFRG estimate of about 100 bits; Ethereum Foundation warning of December 6, 2026). No score change, because BN254 was already Shor-broken.
+  - Explainer: the ECDSA.fail row shows the current record, 0.877 billion (1,225 logical qubits × 716,264 Toffoli gates, as of 2026-12-09).
 - Registry refresh of December 7, 2026: Figure Heloc (rank 8, on Provenance, not scored yet), TrueUSD, 币安人生, Spiko EU T-Bills and Starknet (scored on Ethereum for now) join; Filecoin, Stacks, WLFI and ether.fi leave, and the Lotus and Stacks locks are dropped. 95 of 100 assets covered.
 - The weekly registry workflow pushes a dated branch and links it in the run summary instead of opening the PR itself, which GitHub refused for Actions and which would have skipped CI.
 
