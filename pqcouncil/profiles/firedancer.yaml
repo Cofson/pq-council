@@ -36,7 +36,12 @@ components:
     impact: >-
       Validators vote with Ed25519 signatures and Alpenglow certificates
       aggregate BLS signatures. Forged votes could finalise conflicting forks.
-    migration: PQ vote keys and a hash-based or lattice aggregate for certificates.
+    migration: >-
+      Anza's Quantumglow proposal (July 2026) replaces BLS votes with Ax, a
+      hash-based XMSS-style signature, and drops aggregation: certificates
+      become local events at each node, and a single-signer "approval"
+      message replaces certificate broadcast. It needs a consensus change in
+      both Agave and Firedancer.
     user_actions: []
 
   - id: turbine-shreds
@@ -58,7 +63,9 @@ components:
       Programs verify Ed25519, secp256k1 and secp256r1 signatures and
       pairing-based proofs through precompiles and syscalls; bridges and
       smart wallets built on them inherit the exposure.
-    migration: PQ verification syscalls (Falcon, hash-based) once standardised for Solana.
+    migration: >-
+      PQ verification as program code (Falcon-512 runs today at about 175,000
+      compute units); a Falcon syscall (SIMD-0461) was closed unmerged.
     user_actions: []
 
   - id: confidential-balances

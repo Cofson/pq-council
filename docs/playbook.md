@@ -240,13 +240,15 @@ Open-source programs hold funds behind a hash of a Winternitz public key. Each s
 **Trade-offs and limits**
 
 - Opt-in programs, not a protocol account type; unaudited implementations exist.
-- A v0.1 implementation lacked the Winternitz checksum, which allows forgery from one observed signature (reported December 2026); use fixed versions.
+- solana-winternitz 0.1.0 and 0.1.1 (January 2025) have no Winternitz checksum, so one observed signature lets anyone forge another; the flaw was reported publicly in October 2026 and the 0.1 releases are still not yanked. Versions 0.2 and 0.3 (November 2026) are a new, incompatible scheme, so funds under a 0.1 key must be moved, not upgraded. The original 2025 vault program was built on 0.1.
 
 **What others can take from it:** Hash-based vaults are a stopgap any smart-contract chain can deploy, but they are easy to get subtly wrong.
 
 **Sources**
 
 - [winterwallet (Blueshift): Winternitz signatures for Solana, README and security model](https://github.com/blueshift-gg/winterwallet) (code)
+- [solana-winternitz (Blueshift): README, versions 0.2+ and the 0.1.x warning](https://github.com/blueshift-gg/solana-winternitz) (code)
+- [Winternitz signatures omit the checksum, so one time unforgeability fails after a single reveal (issue, 2026-10-24)](https://github.com/deanmlittle/solana-winternitz/issues/1) (report)
 
 <a id="bitcoin-p2mr"></a>
 ### Bitcoin: P2MR outputs that never expose a key on-chain until spend

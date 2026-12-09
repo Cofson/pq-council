@@ -22,13 +22,14 @@ components:
       Ed25519-controlled account. Program-derived addresses have no private
       key, but the authorities that control them usually do.
     migration: >-
-      Anza and Firedancer have both chosen Falcon as the PQ signature scheme
-      and published initial implementations outside the main client. The
-      Solana Foundation's plan is to adopt it for new wallets and then migrate
-      existing ones when the threat becomes credible. Note the November 2026
-      structured-lattice research when relying on Falcon alone. Until then,
-      optional Winternitz vault programs give hash-based protection; only
-      their upgrade authority stays classical.
+      The Solana Foundation plans pre-registered post-quantum recovery keys,
+      with protection of assets on mainnet targeted by March 31, 2027; Anza
+      has said its research is not a commitment to one signature scheme.
+      Falcon-512 already verifies inside a program without a protocol change.
+      Note the November 2026 structured-lattice research when relying on a
+      lattice scheme alone. Until then, optional Winternitz vault programs
+      give hash-based protection (not solana-winternitz 0.1.x, which lacks a
+      checksum); only their upgrade authority stays classical.
     user_actions:
       - Keep large holdings under programs that support hash-based signatures, once audited ones exist.
       - Prefer programs whose upgrade authority is held by a multisig with a documented PQ plan, or is frozen.
@@ -43,8 +44,11 @@ components:
       TowerBFT votes are Ed25519-signed transactions. Forged votes or
       certificates could finalise conflicting blocks.
     migration: >-
-      Hash-based aggregate or threshold signatures for votes; needs a
-      consensus change coordinated across Agave and Firedancer.
+      Anza's Quantumglow proposal (July 2026) replaces BLS votes with Ax, a
+      hash-based XMSS-style signature, and drops aggregation: certificates
+      become local events at each node, and a single-signer "approval"
+      message replaces certificate broadcast. It needs a consensus change in
+      both Agave and Firedancer.
     user_actions: []
 
   - id: turbine-shreds
@@ -68,8 +72,11 @@ components:
       pairing maths through BN254, BLS12-381 and Curve25519 syscalls. Programs
       inherit these weaknesses.
     migration: >-
-      Add PQ signature and hash-based proof-verification syscalls, then
-      migrate bridges, wallets and ZK programs to them.
+      Solana is moving PQ verification into program code instead of adding a
+      syscall per scheme: a Falcon syscall (SIMD-0461) was closed unmerged in
+      June 2026 because Falcon-512 already verifies inside a program (about
+      175,000 compute units; not audited). Bridges, wallets and ZK programs
+      then migrate to PQ verifiers.
     user_actions:
       - Check whether the bridges and smart wallets you use depend on secp256k1/secp256r1 verification and have a PQ plan.
 

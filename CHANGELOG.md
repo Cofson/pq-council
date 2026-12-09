@@ -4,6 +4,7 @@ All notable changes to PQ Council. Scores are only comparable between runs of th
 
 ## 1.1.0 (unreleased)
 
+- Solana: the Winternitz vault entry names the broken solana-winternitz 0.1.x releases and their incompatible replacements; migration texts drop "both chose Falcon" (Anza has not committed to a scheme), note that the Falcon syscall was closed in favour of verification in program code, and describe Quantumglow's hash-based votes without aggregation. No score changes.
 - Registry refresh of December 7, 2026: Figure Heloc (rank 8, on Provenance, not scored yet), TrueUSD, 币安人生, Spiko EU T-Bills and Starknet (scored on Ethereum for now) join; Filecoin, Stacks, WLFI and ether.fi leave, and the Lotus and Stacks locks are dropped. 95 of 100 assets covered.
 - The weekly registry workflow pushes a dated branch and links it in the run summary instead of opening the PR itself, which GitHub refused for Actions and which would have skipped CI.
 
