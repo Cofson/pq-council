@@ -82,5 +82,5 @@ migration_plan:
 
 # Plain-language summary for the dashboard (business readers).
 briefing:
-  headline: Accounts, block production (BABE VRF) and finality (GRANDPA) rely on sr25519, Ed25519 and BLS.
+  headline: Accounts and block production (BABE VRF) rely on sr25519, finality (GRANDPA) on Ed25519, and bridge commitments (BEEFY) on secp256k1 ECDSA.
   plan: Web3 Foundation published a PQ roadmap and a draft RFC adds FN-DSA/ML-DSA host calls; no dates.

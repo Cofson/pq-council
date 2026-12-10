@@ -315,7 +315,9 @@ Coverage milestones are listed in [`docs/top100-plan.md`](docs/top100-plan.md):
 | M17 | v1.0: every score reviewed and locked (`data/score-lock.json`, checked by CI and the weekly batch); independent review package (`docs/review.md`); key-holder gaps closed (Paxos role names, timelock executors and cancellers, RLUSD MultiSign, TRON revealed keys); stale-data warnings and pinned-source policy; changelog, contributing guide, issue templates | ✅ |
 | M18 | Gate: GT hosted on Gate Layer (OP Stack, read as upstream, a best case) and a prepared disclosure request for GateChain and Gate Layer ([docs/disclosures/gate.md](docs/disclosures/gate.md)); XRP exposure from a full-history validator scan (indicative, data unpublished) | ✅ |
 | M19 | December 2026 update: plan stages and sources after the NSA advisory (BNB Chain BEP-713 to proposal, Polygon devnet to discussion; new targets for Solana, Bitcoin, Ethereum, Zcash, Avalanche, Injective); ECDSA.fail record and a "first week of December" section in the explainer | ✅ |
+| M21 | December accuracy pass: Ethereum's Q1 2027 Hegota target and the EIP-8530/8483 consensus drafts, Solana's Winternitz 0.1 checksum flaw and multi-scheme recovery keys, the BN254 classical warning, qubit counts and the ECDSA.fail record corrected, Polkadot's signature schemes corrected | ✅ |
 | M20 | Findings from the independent review; Gate's reply to the disclosure request; January 2027 checks (Bitcoin drafts, Ethereum timeline review, BNB testnet); profiles for Starknet and Provenance (new in the top 100) | next |
+| v2 | Beyond blockchains: post-quantum readiness of banks, insurers, payment networks and other financial institutions, judged on what they publish about their authentication and encryption. Plan only, no code yet: [docs/v2-plan.md](docs/v2-plan.md) | later |
 
 Agents beyond the inventory:
 
