@@ -240,7 +240,7 @@
       "note": "M17 review: Cosmos SDK and CometBFT pinned to gaia's go.mod (v0.53.8, v0.38.26); plan proposal, not scheduled (70 -> 63). PQ credit stays: CometBFT v0.38.26 verifies ML-DSA-65 for counterparty chains."
     },
     "cronos": {
-      "score": 45,
+      "score": 53,
       "grade": "C",
       "breakdown": [
         [
@@ -254,9 +254,13 @@
         [
           "mitigation: Addresses are hashes of the public key until the account first signs",
           5
+        ],
+        [
+          "migration plan: proposal",
+          8
         ]
       ],
-      "note": ""
+      "note": "M24: v1.9 upgrade (merged 2026-12-09, unreleased) with ML-DSA-65 consensus keys and a migration guide counts as proposal."
     },
     "dogecoin": {
       "score": 45,

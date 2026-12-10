@@ -65,8 +65,13 @@ components:
     user_actions: []
 
 migration_plan:
-  status: none   # no Cronos-specific post-quantum plan found
+  # The v1.9 upgrade, merged on 9 December 2026 with a migration guide, moves to
+  # SDK v0.55 and a CometBFT fork with ML-DSA-65 consensus keys; turning the key
+  # type on needs a governance proposal. Written and merged, but not released or
+  # scheduled, so the stage is proposal (M24).
+  status: proposal
+  url: https://github.com/crypto-org-chain/cronos/blob/1ad6d7e55a6b37b0da935234f5f0a902a44c88e8/docs/migrations/v1.8-to-v1.9.md
 
 briefing:
   headline: Cronos accounts use Ethereum-style secp256k1 keys and its validators sign with Ed25519, on SDK and CometBFT versions without the new ML-DSA option.
-  plan: No announced post-quantum plan; the unreleased v1.9 upgrade (merged 9 December 2026) brings SDK v0.55 and ML-DSA-65 consensus keys behind a governance vote, but the v1.8.2 release Cronos runs has neither.
+  plan: The v1.9 upgrade, merged on 9 December 2026 but not yet released, brings SDK v0.55 and ML-DSA-65 validator keys, which a governance vote must then allow; the v1.8.2 release Cronos runs has neither, and accounts get no post-quantum option.
