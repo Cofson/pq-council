@@ -289,12 +289,13 @@ entries:
       a fresh vault, so no key is used twice.
     tradeoffs:
       - Opt-in programs, not a protocol account type; unaudited implementations exist.
-      - A v0.1 implementation lacked the Winternitz checksum, which allows forgery from one observed signature (reported December 2026); use fixed versions.
+      - The solana-winternitz 0.1 library signs without the Winternitz checksum, so one observed signature lets anyone forge another; the flaw was reported publicly in October 2026. Check that the vault you use includes the checksum, and move funds out of 0.1-based vaults rather than reusing their keys.
     lesson: >-
       Hash-based vaults are a stopgap any smart-contract chain can deploy, but
       they are easy to get subtly wrong.
     sources:
       - {kind: code, title: "winterwallet (Blueshift): Winternitz signatures for Solana, README and security model", url: "https://github.com/blueshift-gg/winterwallet"}
+      - {kind: code, title: "solana-winternitz issue #1: signatures omit the checksum (opened 2026-10-24)", url: "https://github.com/deanmlittle/solana-winternitz/issues/1"}
 
   - id: zcash-quantum-recoverability
     own: [zebra]
