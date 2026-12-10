@@ -88,10 +88,11 @@ def ls_remote(repo: str, ref: str) -> str | None:
     return (deref or [c for c, _ in lines] or [None])[0]
 
 
-def fetch_file(repo: str, path: str) -> str:
-    """One file from a repository's default branch, through git (no API token needed)."""
+def fetch_file(repo: str, path: str, ref: str | None = None) -> str:
+    """One file from a repository's default branch (or a tag/branch `ref`), through git (no API token needed)."""
     with tempfile.TemporaryDirectory() as d:
-        _git("clone", "--quiet", "--depth", "1", "--filter=blob:none", "--no-checkout", repo, d)
+        branch = ("--branch", ref) if ref else ()
+        _git("clone", "--quiet", "--depth", "1", "--filter=blob:none", "--no-checkout", *branch, repo, d)
         _git("-C", d, "checkout", "--quiet", "HEAD", "--", path)
         return (Path(d) / path).read_text(encoding="utf-8")
 
@@ -101,7 +102,10 @@ def check_pin(pin: dict, today: date, review_days: int, *, fetch: Callable[[str,
     st = PinStatus(pin["where"], pin["name"], pin["repo"], pin["commit"], str(pin["reviewed"]), pin["check"], "ok")
     try:
         if pin["check"] == "gomod":
-            ver = gomod_version(fetch(pin["parent"], pin["file"]), pin["module"])
+            # parent_ref: compare against the parent's released tag (what the chain runs), not its default branch.
+            ref = pin.get("parent_ref")
+            text = fetch(pin["parent"], pin["file"], ref) if ref else fetch(pin["parent"], pin["file"])
+            ver = gomod_version(text, pin["module"])
             if not ver:
                 st.state, st.detail = "error", f"{pin['module']} not found in {pin['file']}"
             else:
@@ -110,7 +114,8 @@ def check_pin(pin: dict, today: date, review_days: int, *, fetch: Callable[[str,
                 if not want:
                     st.state, st.detail = "error", f"tag {ver} not found in {pin['repo']}"
                 elif not pin["commit"].startswith(want) and not want.startswith(pin["commit"]):
-                    st.state, st.detail = "drift", f"{pin['file']} now names {ver} ({want[:12]}), pin is {pin['commit'][:12]}"
+                    at = f"{pin['file']} at {ref}" if ref else pin["file"]
+                    st.state, st.detail = "drift", f"{at} now names {ver} ({want[:12]}), pin is {pin['commit'][:12]}"
         elif pin["check"] == "head":
             head = remote(pin["repo"], "HEAD")
             if head and head != pin["commit"]:  # expected to move; informational until the review age

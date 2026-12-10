@@ -1,9 +1,9 @@
 # Project profile for the Cosmos Hub: gaia (the Hub's application) on the
 # Cosmos SDK and CometBFT. The SDK and CometBFT are pinned to the releases
-# gaia's go.mod requires (v0.53.8 and v0.38.26 as of the M17 review), so the
+# gaia's go.mod requires (v0.53.9 and v0.38.27 since gaia v29.2.1, 7 December 2026), so the
 # scan sees what the Hub runs. Their main branches already carry ML-DSA
 # (Ledger Security 2026.1: SDK v0.55, CometBFT v0.40); the Hub has not
-# upgraded to them. CometBFT v0.38.26 backports ML-DSA-65 verification, which
+# upgraded to them. CometBFT v0.38.26 and later backport ML-DSA-65 verification, which
 # gaia's v29.2.0 upgrade uses for counterparty chains over IBC; the Hub's own
 # validators stay on Ed25519 (gaia app/upgrades/v29_2_0/upgrade_test.go).
 # Pins are checked by `pqcouncil pins` (rules/pins.yaml).
@@ -12,8 +12,8 @@ project: Cosmos Hub (gaia, Cosmos SDK, CometBFT)
 chain: cosmos-hub
 repos:
   gaia: https://github.com/cosmos/gaia
-  cosmos-sdk: https://github.com/cosmos/cosmos-sdk@102db7cd8c9ade54b770e0f2eea1ca597fa97ed3
-  cometbft: https://github.com/cometbft/cometbft@94d77f9f51a72e2b7d832798859f6222f08028f8
+  cosmos-sdk: https://github.com/cosmos/cosmos-sdk@76c51770122517186c321ff36d34ce9d71cb6545
+  cometbft: https://github.com/cometbft/cometbft@5c01e19cd89342a8f9687000be177786f1014b2a
 detect:
   - cosmos-sdk/x/auth
   - cometbft/consensus
@@ -54,7 +54,7 @@ components:
     globs: ["cometbft/light/*", "cometbft/rpc/*"]
     impact: >-
       IBC light clients trust validator signatures. The Hub's CometBFT
-      (v0.38.26) can verify ML-DSA-65 signatures from counterparty chains
+      (v0.38.27) can verify ML-DSA-65 signatures from counterparty chains
       that have rotated; counterparties verifying the Hub still see Ed25519.
     migration: Light-client and IBC updates after validators rotate.
     user_actions: []

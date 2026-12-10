@@ -21,8 +21,8 @@ pins:
   - where: cosmos-hub
     name: cosmos-sdk
     repo: https://github.com/cosmos/cosmos-sdk
-    commit: 102db7cd8c9ade54b770e0f2eea1ca597fa97ed3
-    reviewed: 2026-12-05
+    commit: 76c51770122517186c321ff36d34ce9d71cb6545
+    reviewed: 2026-12-10
     check: gomod
     parent: https://github.com/cosmos/gaia
     file: go.mod
@@ -30,8 +30,8 @@ pins:
   - where: cosmos-hub
     name: cometbft
     repo: https://github.com/cometbft/cometbft
-    commit: 94d77f9f51a72e2b7d832798859f6222f08028f8
-    reviewed: 2026-12-05
+    commit: 5c01e19cd89342a8f9687000be177786f1014b2a
+    reviewed: 2026-12-10
     check: gomod
     parent: https://github.com/cosmos/gaia
     file: go.mod
@@ -39,28 +39,31 @@ pins:
   - where: cronos
     name: cosmos-sdk
     repo: https://github.com/crypto-org-chain/cosmos-sdk
-    commit: 23eef471a53c239ca8c24fc04954a6750cb40cfb
-    reviewed: 2026-12-04
+    commit: 1e7193afaaf811954b6a7e0bf0b440c88fb54954
+    reviewed: 2026-12-10
     check: gomod
     parent: https://github.com/crypto-org-chain/cronos
+    parent_ref: v1.8.2
     file: go.mod
     module: github.com/cosmos/cosmos-sdk
   - where: cronos
     name: cometbft
     repo: https://github.com/crypto-org-chain/cometbft
     commit: 14b7b93046e302364e62ab0f9031a1b8bc27acff
-    reviewed: 2026-12-04
+    reviewed: 2026-12-10
     check: gomod
     parent: https://github.com/crypto-org-chain/cronos
+    parent_ref: v1.8.2
     file: go.mod
     module: github.com/cometbft/cometbft
   - where: cronos
     name: ethermint
     repo: https://github.com/crypto-org-chain/ethermint
-    commit: cdb246e9a1d2c83a054d3989c8c7c57ed6763009
-    reviewed: 2026-12-04
+    commit: e874216e33c8d35f259ac5f103915097dfe4b5af
+    reviewed: 2026-12-10
     check: gomod
     parent: https://github.com/crypto-org-chain/cronos
+    parent_ref: v1.8.2
     file: go.mod
     module: github.com/evmos/ethermint
   - where: morph
@@ -81,6 +84,12 @@ pins:
     parent: https://github.com/morph-l2/morph
     file: node/go.mod
     module: github.com/tendermint/tendermint
+  - where: cronos
+    name: cronos
+    repo: https://github.com/crypto-org-chain/cronos
+    commit: f5ec24a8cacbb74b603c501b6189d5e36314987a
+    reviewed: 2026-12-10
+    check: head
   - where: canton
     name: splice
     repo: https://github.com/hyperledger-labs/splice
