@@ -175,6 +175,10 @@ Each profile carries a two-sentence `briefing:` (headline and plan) that the das
 - **Matching.** Each chain's problems are derived from its scan (for example, Ed25519 in a validator component is a validator-signature problem, BLS in consensus is an aggregation problem), and the chain's page and report list prior art from *other* projects for each problem, with the components that triggered it. It is a pointer to study, not a recommendation.
 - Edit [`pqcouncil/rules/playbook.yaml`](pqcouncil/rules/playbook.yaml) and run `pqcouncil playbook`; a test fails if the document is stale or an entry has no source.
 
+## Research reading
+
+[`docs/research.md`](docs/research.md) collects background research: the post-quantum, hash-based-wallet and proof-system papers from IOG's library, a16z crypto's lattice SNARK and signature-aggregation work, and university groups (Brown, Cornell, Columbia, Harvard, Princeton) working on lattice security and quantum resource estimates. It is reading, not a scoring input.
+
 ## Disclosure checklist
 
 Six top-100 assets cannot be assessed from public code (closed node software, an off-chain exchange balance), and tokenized funds and exchange tokens depend on keys nobody can see. [`docs/disclosure-checklist.md`](docs/disclosure-checklist.md) lists the questions to ask their issuers (who holds mint, freeze and upgrade keys and under which schemes, whether a dated plan names NIST standards and a hybrid phase, what happens on an early Q-Day, which ledger is legally authoritative), each with the reason it matters. The dashboard shows the relevant questions on those assets' pages.
