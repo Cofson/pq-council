@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-06",
+  "reviewed": "2026-12-16",
   "chains": {
     "agave": {
       "score": 51,
@@ -615,7 +615,7 @@
       "note": ""
     },
     "nitro": {
-      "score": 45,
+      "score": 48,
       "grade": "C",
       "breakdown": [
         [
@@ -637,9 +637,13 @@
         [
           "mitigation: An EOA that has never sent a transaction exposes only the Keccak hash of its key",
           5
+        ],
+        [
+          "migration plan: discussion",
+          3
         ]
       ],
-      "note": ""
+      "note": "M38 (Dec 2026): Offchain Labs' own post of December 4 on offchain.io (PQ working group, SPHINCS-family candidate, roadmap to follow) counts as discussion (45 -> 48)."
     },
     "op-stack": {
       "score": 53,

@@ -14,7 +14,7 @@ Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside
 | 🔴 Shor-broken | 6 | 54 | 273 |
 | 🟢 Quantum-safe | 4 | 148 | 366 |
 
-## PQ readiness: 45/100 (grade C)
+## PQ readiness: 48/100 (grade C)
 
 Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 
@@ -25,12 +25,15 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 | Shor-broken crypto in node-integrity | -5 |
 | mitigation: The fraud-proof system resolves disputes over Keccak-hashed state, which is not broken by Shor | +5 |
 | mitigation: An EOA that has never sent a transaction exposes only the Keccak hash of its key | +5 |
+| migration plan: discussion | +3 |
+
+Migration plan reference: https://offchain.io/blog/news/Post-Quantum-Cryptography
 
 ## Exposure by protocol component
 
 | Component | Layer | Quantum-vulnerable primitives | Files | Impact | Migration path |
 |---|---|---|---|---|---|
-| **L2 accounts and transaction signatures (secp256k1, EVM precompiles)** | consensus | ECDSA over secp256k1, KZG polynomial commitments | 20 | Same exposure as Ethereum: secp256k1 EOAs (exposed after the first transaction) and the EVM precompiles, including P256VERIFY (RIP-7212). | Account abstraction and PQ precompiles, following Ethereum's roadmap. |
+| **L2 accounts and transaction signatures (secp256k1, EVM precompiles)** | consensus | ECDSA over secp256k1, KZG polynomial commitments | 20 | Same exposure as Ethereum: secp256k1 EOAs (exposed after the first transaction) and the EVM precompiles, including P256VERIFY (RIP-7212). | Offchain Labs favours hash-based signatures from the SPHINCS family and is working on compressing a batch's signatures into one proof, on a path aligned with Ethereum's; the Arbitrum DAO decides upgrades to Arbitrum One. |
 | **Fraud proofs (BoLD) and the WAVM prover** | node-integrity | ECDSA over secp256k1, KZG polynomial commitments | 34 | Disputes bisect over Keccak-hashed execution states and are resolved by one-step proofs, which is hash-based and not broken by Shor. Validators and assertion posters still act through secp256k1 L1 accounts. | Validator accounts follow Ethereum's account migration; the proof system itself needs no change. |
 | **Sequencer feed, batch posting and blobs (ECDSA, KZG)** | consensus | ECDSA over secp256k1, KZG polynomial commitments, secp256k1 key generation / tweaking (incl. BIP32 derivation) | 20 | The sequencer signs its feed messages and the batch poster submits to L1 with secp256k1 keys; batches are posted as KZG-committed blobs. A forged sequencer key could equivocate on the feed, and the L1 inbox trusts the batch poster's address. | PQ sequencer and batch-poster keys (after Ethereum supports PQ accounts) and Ethereum's PQ blob commitments. |
 | **AnyTrust data availability committee (BLS)** | consensus | BLS signatures (BLS12-381 / BN254 pairings), ECDSA over secp256k1, KZG polynomial commitments, secp256k1 key generation / tweaking (incl. BIP32 derivation) | 14 | AnyTrust chains (such as Arbitrum Nova) rely on a committee's aggregated BLS signatures that data is available. Forged certificates could finalise batches whose data nobody can retrieve. | PQ committee signatures, or posting data to Ethereum. |

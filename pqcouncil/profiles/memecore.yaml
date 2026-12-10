@@ -24,6 +24,7 @@ components:
   - id: beacon-light-client
     name: Beacon light client (inherited; not used by PoSA)
     layer: consensus
+    user_actions: []
 
 migration_plan:
   status: none   # no MemeCore post-quantum plan found
