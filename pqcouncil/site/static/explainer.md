@@ -179,6 +179,7 @@ The full tables, with addresses and block numbers, are on each token's page on t
 
 - Bitcoin: use each address once, and never leave a balance on an address you have spent from. Coins in fresh addresses give an attacker nothing until you spend.
 - Ethereum and Solana: you cannot hide your key, so follow your wallet's post-quantum plans and move when your chain offers PQ accounts. Smart-contract wallets that can change their signature scheme are the easiest path.
+- Staking ETH: under the December drafts (EIP-8530, EIP-8483), each validator must register a post-quantum key before the migration fork, and only compounding (0x02) validators can register. Unregistered validators are exited at the fork and wait a long time to withdraw; 0x00 validators, which have no withdrawal address, stay locked. No fork date is set yet, but switching 0x00 and 0x01 credentials is possible today. If you stake through a provider, ask how they will register.
 - Keep seed phrases. Several rescue designs, like the EdDSA seed proof above, work only if you still hold the seed, not just the key.
 
 **If you build a chain or a wallet**

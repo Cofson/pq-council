@@ -27,7 +27,8 @@ components:
       a consensus-layer hard fork, and every validator must register a new
       key beforehand (EIP-8483).
     user_actions:
-      - Stakers should expect to rotate to new validator keys at a PQ fork; keep mnemonic backups available and offline.
+      - Under the current drafts, register a post-quantum key for each validator before the migration fork. A validator with no registered key is exited at the fork and becomes withdrawable only after a long delay (EIP-8530). Only compounding (0x02) validators can register, so 0x01 validators must first switch with a consolidation request (EIP-7251) and 0x00 validators must first change to an execution address (EIP-8483).
+      - Keep mnemonic backups available and offline; the registration is sent from the withdrawal address.
 
   - id: validator-signing
     name: Validator client signing and slashing protection
@@ -59,7 +60,7 @@ components:
       AES-128-CTR (Grover-weakened, not Shor-broken).
     migration: Withdrawal credentials pointing to PQ-capable smart accounts once those exist on the execution layer.
     user_actions:
-      - Move any remaining 0x00 (BLS) withdrawal credentials to an execution address now. Under the current post-quantum draft (EIP-8530), stake still on 0x00 at that fork is locked, and only compounding (0x02) validators can register a post-quantum key (EIP-8483).
+      - Move any remaining 0x00 (BLS) withdrawal credentials to an execution address now. Under the current post-quantum draft (EIP-8530), stake still on 0x00 at that fork has no withdrawal address and stays locked.
       - Prefer a withdrawal address that has never sent a transaction, or a smart account that can rotate its signer.
 
   - id: sync-committee-light-client
