@@ -155,11 +155,13 @@ entries:
     tradeoffs:
       - Only works where keys were derived from a seed per RFC 8032; keys imported as raw scalars, many HSM and custody setups, and ECDSA chains do not get it for free.
       - Proving a SHA-512 derivation in zero knowledge is expensive, and the chain must add a verifier for the proof.
+      - A related, older idea plans the fallback in from the start - a Winternitz (W-OTS+) backup key hidden inside the wallet's secret key ("sleeve"), usable as proof of ownership later - but it only helps wallets created that way.
     lesson: >-
       How keys were derived, not only which curve they use, decides whether
       dormant accounts can be rescued after the fact.
     sources:
       - {kind: paper, title: "Baldimtsi, Chalkias, Roy, Sedaghat: Post-Quantum Readiness in EdDSA Chains (IACR ePrint 2025/1368)", url: "https://eprint.iacr.org/2025/1368"}
+      - {kind: paper, title: "Chaum, Larangeira, Yaksetig, Carter: W-OTS+ up my Sleeve! A Hidden Secure Fallback for Cryptocurrency Wallets (IACR ePrint 2021/872)", url: "https://eprint.iacr.org/2021/872"}
 
   - id: ethereum-hash-based-multisig
     own: [lighthouse, go-ethereum]
@@ -178,6 +180,7 @@ entries:
       - Proofs are tens to hundreds of kilobytes against 96 bytes for a BLS aggregate.
       - Stateful signing moves risk from mathematics to operations - reusing a leaf for two messages lets anyone forge signatures at it.
       - Sync committees and the light-client protocol are removed, so light clients and bridges need another source of finality.
+      - A lattice alternative exists - a16z's Aerie proves 32,768 Falcon-512 signatures in one lattice SNARK (about 42 bytes per signature, 54 ms to verify) - but it adds a lattice assumption that hash-based signatures avoid.
     lesson: >-
       Pre-registering PQ keys before they are needed lets a chain switch fast
       if an emergency fork is ever required.
@@ -186,6 +189,7 @@ entries:
       - {kind: spec, title: "EIP-8450: Post-Quantum Validator Key Registry (draft)", url: "https://eips.ethereum.org/EIPS/eip-8450"}
       - {kind: spec, title: "EIP-8530: hash-based signatures in the consensus layer (draft, 2026-12-03)", url: "https://eips.ethereum.org/EIPS/eip-8530"}
       - {kind: spec, title: "EIP-8483: post-quantum key registration (draft)", url: "https://eips.ethereum.org/EIPS/eip-8483"}
+      - {kind: paper, title: "a16z crypto: Fast post-quantum signature aggregation with lattice SNARKs (Aerie, October 2026)", url: "https://a16zfrontier.com/posts/article/fast-post-quantum-signature-aggregation-with-lattice-snarks/"}
 
   - id: ethereum-account-abstraction
     own: [go-ethereum, op-stack]

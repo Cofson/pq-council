@@ -20,6 +20,7 @@ All notable changes to PQ Council. Scores are only comparable between runs of th
   - BN254: the Ethereum Foundation's December 6 warning that the curve is weak against classical attackers too, as a primitive note and in the explainer. Arbitrum's reported working group is not credited yet: no primary Offchain Labs source.
   - Explainer: ECDSA.fail record 0.877 billion as of December 10; qubit counts corrected (Willow 105, IBM Condor 1,121, a Caltech 6,100-atom array; the gap is two to three orders of magnitude, not three to four).
   - Polkadot: the summary no longer says Polkadot signs with BLS; BEEFY uses secp256k1 ECDSA.
+- Research reading (M22): `docs/research.md` lists post-quantum-relevant work from IOG's library, a16z crypto and university groups. Three items also go into the content: the neutral-atom estimate for Shor (arXiv 2603.28627, as few as 10,000 atomic qubits) in the explainer's estimates table, with the hardware-gap paragraph rewritten around it; the W-OTS+ "sleeve" fallback (ePrint 2021/872) in the seed-proof playbook entry; a16z's Aerie lattice aggregation as an alternative in the Ethereum validator-signature entry. No score changes.
 - v2 plan (no code): extend PQ Council beyond blockchains to banks, insurers and other financial institutions, in `docs/v2-plan.md`.
 
 - GT is now hosted on Gate Layer (OP Stack, read as the upstream OP Stack because Gate publishes binaries only) as well as Ethereum; a disclosure request for GateChain and Gate Layer is prepared in `docs/disclosures/gate.md`.
