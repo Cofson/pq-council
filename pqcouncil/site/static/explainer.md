@@ -131,6 +131,7 @@ Three days after the lattice papers, the story changed from mathematics to sched
 
 - **December 2.** The NSA told owners of US national security systems to "immediately accelerate" the move to post-quantum cryptography, citing discoveries disclosed by frontier AI companies; a joint statement with CISA and the National Cyber Director said they "do not present an immediate and widespread threat". Eight technology companies, Anthropic, OpenAI, Google, Microsoft, Apple, Amazon, Cloudflare and Oracle among them, asked every organisation to accelerate its migration.
 - **December 5.** OpenAI and Anthropic said the weaknesses their unreleased models found are in the underlying mathematics of some internet cryptography, have always existed, do not affect the NIST post-quantum standards and are unrelated to the lattice papers. They did not name the algorithms. Both moved their own migration up to the first half of 2027 ([The Block](https://www.theblock.co/news/ecosystems/2026-12-05-openai-anthropic-say-their-ai-models-found-weaknesses-in-internet-cryptography-as-binance-river-move-coins-450786)).
+- **December 6.** The Ethereum Foundation said BN254, the pairing curve behind most zero-knowledge proof verifiers on Ethereum (Groth16, PLONK), should now be treated as insecure even against classical, non-quantum attackers; Ethereum L1 itself is not at risk. It asked Tornado Cash users to withdraw calmly in the coming weeks, RAILGUN and Privacy Pools users to follow those projects' guidance, and rollups, bridges and apps that use BN254 proofs on any chain to re-examine their defences ([Ethereum Foundation](https://blog.ethereum.org/2026/12/06/bn254-security-warning)). PQ Council already counts BN254 as Shor-broken; this moves it from a quantum risk to a present one.
 
 The chains answered within a day:
 
@@ -210,6 +211,8 @@ Sources:
 - [Jin et al., Correctable Enrollment and One-Transaction Seed Proofs for Ethereum's Post-Quantum Migration (arXiv 2611.25663)](https://arxiv.org/abs/2611.25663)
 - [ECDSA.fail: resource estimates for the core step of Shor's algorithm on secp256k1](https://quantum.starkware.co/research/ecdsa-resource-estimates)
 - [The Block: OpenAI and Anthropic disclosure; Binance and River move coins (December 5, 2026)](https://www.theblock.co/news/ecosystems/2026-12-05-openai-anthropic-say-their-ai-models-found-weaknesses-in-internet-cryptography-as-binance-river-move-coins-450786)
+- [Ethereum Foundation: BN254 security warning (December 6, 2026)](https://blog.ethereum.org/2026/12/06/bn254-security-warning)
+- [IRTF CFRG: Pairing-Friendly Curves (draft 16), BN254 at about 100 bits](https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-pairing-friendly-curves)
 - [Solana Foundation: Solana is going post-quantum](https://solana.com/news/solana-is-going-post-quantum)
 - [BNB Chain: next steps in post-quantum security (BEP-713)](https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security)
 - [Zakura: Bonsai, a post-quantum signature for Zcash transparent](https://bonsai.zakura.com/)
