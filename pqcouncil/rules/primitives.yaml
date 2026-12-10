@@ -301,6 +301,13 @@ primitives:
     family: pairing
     use: zk-proof
     status: shor-broken
+    note: >-
+      Weak even without a quantum computer: the IRTF CFRG draft on
+      pairing-friendly curves puts BN254 at about 100 bits instead of 128,
+      and on December 6, 2026 the Ethereum Foundation said it should be
+      treated as insecure against classical attackers too, so forged proofs
+      against Groth16 or PLONK verifiers on this curve are a present risk.
+      Ethereum L1 itself is not at risk.
     replacement: [hash-based proof systems (STARK/FRI)]
     patterns:
       - '\b\w*(bn254|bn256|alt_bn128|BN254|Bn254|AltBn128|BN128)\w*\b'
