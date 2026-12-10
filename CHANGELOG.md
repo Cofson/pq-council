@@ -14,6 +14,14 @@ All notable changes to PQ Council. Scores are only comparable between runs of th
   - Injective: its announced lattice-based plan is noted; the chain stays unscannable.
   - Explainer: ECDSA.fail's December record in the estimates table, and a "first week of December" section on the advisories, the chains' answers, custodians moving cold funds and two new papers.
 
+- December accuracy pass (M21), checked against primary sources on December 10, 2026; no score changes:
+  - Ethereum: the Foundation favours the Hegota fork on mainnet in Q1 2027 (accounts move to hash-based signatures through EIP-8141; pq.ethereum.org shows H1 2027), replacing the December 2029 wording. The stage stays proposal: no fork date is set. EIP-8530 (validators on leanXMSS, sync committees removed) and EIP-8483 (only 0x02 validators register a PQ key) are reflected in the Lighthouse, go-ethereum and Polkadot bridge texts, with new user actions on light clients, key reuse and 0x00 credentials; no contract-callable PQ precompile is scheduled (EIP-8355 declined).
+  - Solana: the solana-winternitz 0.1 checksum flaw (public since October 24) in the playbook; the Falcon syscall (SIMD-0461) closed in favour of in-program verification; the Foundation's multi-scheme recovery keys.
+  - BN254: the Ethereum Foundation's December 6 warning that the curve is weak against classical attackers too, as a primitive note and in the explainer. Arbitrum's reported working group is not credited yet: no primary Offchain Labs source.
+  - Explainer: ECDSA.fail record 0.877 billion as of December 10; qubit counts corrected (Willow 105, IBM Condor 1,121, a Caltech 6,100-atom array; the gap is two to three orders of magnitude, not three to four).
+  - Polkadot: the summary no longer says Polkadot signs with BLS; BEEFY uses secp256k1 ECDSA.
+- v2 plan (no code): extend PQ Council beyond blockchains to banks, insurers and other financial institutions, in `docs/v2-plan.md`.
+
 - GT is now hosted on Gate Layer (OP Stack, read as the upstream OP Stack because Gate publishes binaries only) as well as Ethereum; a disclosure request for GateChain and Gate Layer is prepared in `docs/disclosures/gate.md`.
 - XRP Ledger exposure: a full-history scan by an XRPL validator (76.82B XRP exposed, 2.94% of supply exposed and dormant for 5+ years), marked indicative because its data is unpublished. Added to the XRP page and the explainer.
 
