@@ -53,7 +53,7 @@ Full table with per-asset coverage: [`reports/index.md`](reports/index.md).
 | DOT | [polkadot-sdk](reports/chains/polkadot-sdk.md) | 48 | 316 | proposal |
 | ETH | [go-ethereum](reports/chains/go-ethereum.md) + [reth](reports/chains/reth.md) + [lighthouse](reports/chains/lighthouse.md) + [prysm](reports/chains/prysm.md) | 48 | 692 | proposal |
 | ZEC | [zebra](reports/chains/zebra.md) | 48 | 100 | proposal |
-| ARB | [nitro](reports/chains/nitro.md) | 45 | 54 | none found |
+| ARB | [nitro](reports/chains/nitro.md) | 48 | 54 | discussion |
 | CRO | [cronos](reports/chains/cronos.md) | 45 | 83 | none found |
 | DOGE | [dogecoin](reports/chains/dogecoin.md) | 45 | 27 | none found |
 | ETC | [core-geth](reports/chains/core-geth.md) | 45 | 146 | none found |

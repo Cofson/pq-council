@@ -306,7 +306,7 @@ EIP-8530 (draft, December 2026) replaces validator BLS signatures with hash-base
 **Sources**
 
 - [Drake, Khovratovich, Kudinov, Wagner: Hash-Based Multi-Signatures for Post-Quantum Ethereum (IACR CiC, ePrint 2025/055)](https://eprint.iacr.org/2025/055) (paper)
-- [EIP-8450: Post-Quantum Validator Key Registry (draft)](https://eips.ethereum.org/EIPS/eip-8450) (spec)
+- [EIP-8450: Post-Quantum Consensus Key Registry (draft)](https://eips.ethereum.org/EIPS/eip-8450) (spec)
 - [EIP-8530: hash-based signatures in the consensus layer (draft, 2026-12-03)](https://eips.ethereum.org/EIPS/eip-8530) (spec)
 - [EIP-8483: post-quantum key registration (draft)](https://eips.ethereum.org/EIPS/eip-8483) (spec)
 - [a16z crypto: Fast post-quantum signature aggregation with lattice SNARKs (Aerie, October 2026)](https://a16zfrontier.com/posts/article/fast-post-quantum-signature-aggregation-with-lattice-snarks/) (paper)

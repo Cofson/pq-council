@@ -100,7 +100,8 @@ components:
       to hash-based signatures (EIP-8530) removes sync committees and the
       light-client protocol built on them, so a light client like blsync
       stops working at that fork and needs another way to follow the chain.
-    user_actions: []
+    user_actions:
+      - If you run geth with blsync instead of a consensus client, plan to run a consensus client before Ethereum's post-quantum consensus fork.
 
   - id: p2p-devp2p
     name: devp2p networking (RLPx ECIES handshake, discv4/discv5, ENR node identity)
