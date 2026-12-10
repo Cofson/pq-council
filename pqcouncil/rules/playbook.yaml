@@ -164,24 +164,28 @@ entries:
   - id: ethereum-hash-based-multisig
     own: [lighthouse, go-ethereum]
     project: Ethereum
-    title: Hash-based multi-signatures to replace BLS in consensus
-    status: research
+    title: Hash-based validator signatures, proven in STARKs instead of aggregated
+    status: spec
     since: 2025-01
     applies_to: [validator-aggregation, validator-signatures]
     approach: >-
-      Ethereum Foundation researchers propose XMSS-style hash-based signatures
-      for validators, aggregated by hash-based succinct arguments (no pairings).
-      EIP-8450 (draft, October 2026) would have every validator register a
-      dormant hash-based key ahead of the switch.
+      EIP-8530 (draft, December 2026) replaces validator BLS signatures with
+      hash-based leanXMSS signatures and replaces aggregation with STARK
+      proofs over them; validators register their new keys ahead of the fork
+      through EIP-8483. A devnet with 65,536 validators started on December 8,
+      2026.
     tradeoffs:
-      - Aggregates are tens of kilobytes against 48 to 96 bytes for BLS.
-      - Stateful signing moves risk from mathematics to operations (a validator must never reuse a one-time key).
+      - Proofs are tens to hundreds of kilobytes against 96 bytes for a BLS aggregate.
+      - Stateful signing moves risk from mathematics to operations - reusing a leaf for two messages lets anyone forge signatures at it.
+      - Sync committees and the light-client protocol are removed, so light clients and bridges need another source of finality.
     lesson: >-
       Pre-registering PQ keys before they are needed lets a chain switch fast
       if an emergency fork is ever required.
     sources:
       - {kind: paper, title: "Drake, Khovratovich, Kudinov, Wagner: Hash-Based Multi-Signatures for Post-Quantum Ethereum (IACR CiC, ePrint 2025/055)", url: "https://eprint.iacr.org/2025/055"}
       - {kind: spec, title: "EIP-8450: Post-Quantum Validator Key Registry (draft)", url: "https://eips.ethereum.org/EIPS/eip-8450"}
+      - {kind: spec, title: "EIP-8530: hash-based signatures in the consensus layer (draft, 2026-12-03)", url: "https://eips.ethereum.org/EIPS/eip-8530"}
+      - {kind: spec, title: "EIP-8483: post-quantum key registration (draft)", url: "https://eips.ethereum.org/EIPS/eip-8483"}
 
   - id: ethereum-account-abstraction
     own: [go-ethereum, op-stack]
@@ -194,9 +198,9 @@ entries:
       Instead of one protocol-wide signature swap, users move to smart
       accounts that can verify any scheme; the protocol later stops accepting
       raw ECDSA transactions. OP Labs set a ten-year window for OP Stack
-      chains; Ethereum's roadmap targets full post-quantum protection by 2029.
+      chains; the Ethereum Foundation favours the Hegota fork in Q1 2027 to give accounts hash-based signatures through frame transactions (EIP-8141).
     tradeoffs:
-      - Verifying PQ signatures in contracts costs far more gas than ecrecover until precompiles exist.
+      - Verifying PQ signatures in contracts costs far more gas than ecrecover; EIP-8141's protocol verifier only covers its own frame transactions.
       - Admin keys of bridges and contracts must migrate separately.
     lesson: >-
       Account abstraction gives every user a path without choosing one
@@ -204,6 +208,8 @@ entries:
     sources:
       - {kind: announcement, title: "OP Labs: A Post-Quantum Roadmap for the Superchain", url: "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain"}
       - {kind: announcement, title: "ethereum.org: Post-quantum cryptography on Ethereum", url: "https://ethereum.org/en/roadmap/security/quantum-resistance/"}
+      - {kind: spec, title: "EIP-8141: Frame transactions (draft, Scheduled for Inclusion in Hegota)", url: "https://eips.ethereum.org/EIPS/eip-8141"}
+      - {kind: announcement, title: "Ethereum Foundation: PQAI #2, Cryptographic War Mode (2026-12-08)", url: "https://blog.ethereum.org/2026/12/08/pqai-2"}
 
   - id: bitcoin-p2mr
     own: [bitcoin-core]

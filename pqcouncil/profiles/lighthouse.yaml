@@ -22,9 +22,10 @@ components:
       validator signatures can propose and attest in other validators' names,
       finalise conflicting checkpoints or get honest validators slashed.
     migration: >-
-      The EF roadmap replaces BLS with hash-based aggregate signatures
-      (the "Lean Ethereum" consensus track); this needs a consensus-layer
-      hard fork and new validator keys for every validator.
+      A draft (EIP-8530, December 2026) replaces BLS with hash-based leanXMSS
+      signatures and replaces aggregate signatures with STARK proofs. It needs
+      a consensus-layer hard fork, and every validator must register a new
+      key beforehand (EIP-8483).
     user_actions:
       - Stakers should expect to rotate to new validator keys at a PQ fork; keep mnemonic backups available and offline.
 
@@ -37,8 +38,13 @@ components:
       The validator client holds BLS signing keys and signs duties. Keys can
       be derived from a mnemonic, so a broken BLS public key exposes the
       signing key but not other keys from the same mnemonic.
-    migration: New PQ signing keys and remote-signer support once the PQ signature scheme is fixed.
-    user_actions: []
+    migration: >-
+      leanXMSS keys are stateful: signing two different messages at one leaf
+      lets anyone forge signatures at it (EIP-8530). Running one key on
+      several machines, or restoring it without its signing history, becomes
+      more dangerous than with BLS.
+    user_actions:
+      - With post-quantum validator keys, never run one key in two places at once and never restore a key without its slashing-protection and signing history.
 
   - id: deposits-withdrawals
     name: Validator keys, deposits and withdrawal credentials
@@ -53,7 +59,7 @@ components:
       AES-128-CTR (Grover-weakened, not Shor-broken).
     migration: Withdrawal credentials pointing to PQ-capable smart accounts once those exist on the execution layer.
     user_actions:
-      - Move any remaining 0x00 (BLS) withdrawal credentials to an execution address now.
+      - Move any remaining 0x00 (BLS) withdrawal credentials to an execution address now. Under the current post-quantum draft (EIP-8530), stake still on 0x00 at that fork is locked, and only compounding (0x02) validators can register a post-quantum key (EIP-8483).
       - Prefer a withdrawal address that has never sent a transaction, or a smart account that can rotate its signer.
 
   - id: sync-committee-light-client
@@ -65,8 +71,13 @@ components:
       Sync committees sign chain heads with aggregated BLS signatures, and
       light clients and bridges trust them. Forged aggregates let an attacker
       feed light clients a fake chain.
-    migration: PQ aggregate signatures for sync committees (same track as attestations).
-    user_actions: []
+    migration: >-
+      No post-quantum sync committee is planned: the draft that replaces BLS
+      (EIP-8530) removes sync committees and the light-client protocol, so
+      light clients and bridges that follow Ethereum through them stop working
+      at that fork.
+    user_actions:
+      - If you rely on a light client, or on a bridge that follows Ethereum through sync-committee signatures, ask how it will follow Ethereum after a post-quantum fork.
 
   - id: data-availability-kzg
     name: Blobs and PeerDAS (KZG commitments and cell proofs)
@@ -116,4 +127,4 @@ migration_plan:
 # Plain-language summary for the dashboard (business readers).
 briefing:
   headline: Ethereum validators sign blocks and attestations with BLS, and blob data relies on KZG commitments.
-  plan: Hash-based aggregate signatures and PQ blobs on the Ethereum Foundation roadmap; needs a consensus hard fork. A devnet with 65,536 validators on hash-based leanXMSS signatures is due in December 2026.
+  plan: A draft (EIP-8530) moves validators to hash-based leanXMSS signatures proven in STARKs and removes sync committees; a devnet with 65,536 validators started on December 8, 2026, and the Ethereum Foundation is exploring paths to a post-quantum consensus layer in Q1 2027. No fork date yet.

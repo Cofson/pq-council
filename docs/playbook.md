@@ -44,13 +44,13 @@ approach.
 
 - [Canton: ML-DSA-65 as an opt-in signing scheme next to existing key specs](#canton-ml-dsa) (Released in software)
 - [Cosmos SDK / CometBFT: ML-DSA account keys and in-place validator key rotation](#cosmos-ml-dsa) (Released in software)
+- [Ethereum: Hash-based validator signatures, proven in STARKs instead of aggregated](#ethereum-hash-based-multisig) (Specified)
 - [Stellar: PQ verification in contract accounts first, protocol accounts next](#stellar-qpp) (Specified)
-- [Ethereum: Hash-based multi-signatures to replace BLS in consensus](#ethereum-hash-based-multisig) (Research)
 - [Research: Designing for algorithm agility](#crypto-agility) (Research)
 
 ## Aggregated consensus signatures (BLS)
 
-- [Ethereum: Hash-based multi-signatures to replace BLS in consensus](#ethereum-hash-based-multisig) (Research)
+- [Ethereum: Hash-based validator signatures, proven in STARKs instead of aggregated](#ethereum-hash-based-multisig) (Specified)
 - [Research: Designing for algorithm agility](#crypto-agility) (Research)
 
 ## Pairing- or curve-based proof systems
@@ -286,16 +286,38 @@ CIP-0206 (proposed, submitted by Quantova Inc in response to CPS-0027) adds two 
 - [CPS-0027: post-quantum signatures](https://github.com/cardano-foundation/CIPs/tree/master/CPS-0027) (spec)
 - [Cryptography Incident Review Group: statement on Anthropic's module-lattice algorithm (2026-11-30)](https://cirg.org/statements/1/) (report)
 
+<a id="ethereum-hash-based-multisig"></a>
+### Ethereum: Hash-based validator signatures, proven in STARKs instead of aggregated
+
+**Status:** Specified (since 2025-01) · **Addresses:** aggregated consensus signatures (bls), validator block and vote signatures
+
+EIP-8530 (draft, December 2026) replaces validator BLS signatures with hash-based leanXMSS signatures and replaces aggregation with STARK proofs over them; validators register their new keys ahead of the fork through EIP-8483. A devnet with 65,536 validators started on December 8, 2026.
+
+**Trade-offs and limits**
+
+- Proofs are tens to hundreds of kilobytes against 96 bytes for a BLS aggregate.
+- Stateful signing moves risk from mathematics to operations - reusing a leaf for two messages lets anyone forge signatures at it.
+- Sync committees and the light-client protocol are removed, so light clients and bridges need another source of finality.
+
+**What others can take from it:** Pre-registering PQ keys before they are needed lets a chain switch fast if an emergency fork is ever required.
+
+**Sources**
+
+- [Drake, Khovratovich, Kudinov, Wagner: Hash-Based Multi-Signatures for Post-Quantum Ethereum (IACR CiC, ePrint 2025/055)](https://eprint.iacr.org/2025/055) (paper)
+- [EIP-8450: Post-Quantum Validator Key Registry (draft)](https://eips.ethereum.org/EIPS/eip-8450) (spec)
+- [EIP-8530: hash-based signatures in the consensus layer (draft, 2026-12-03)](https://eips.ethereum.org/EIPS/eip-8530) (spec)
+- [EIP-8483: post-quantum key registration (draft)](https://eips.ethereum.org/EIPS/eip-8483) (spec)
+
 <a id="ethereum-account-abstraction"></a>
 ### Ethereum and the OP Stack: Post-quantum accounts through account abstraction, then an ECDSA sunset
 
 **Status:** Specified (since 2026-01) · **Addresses:** transaction signatures in an account model, rollup sequencer, bridge and admin keys
 
-Instead of one protocol-wide signature swap, users move to smart accounts that can verify any scheme; the protocol later stops accepting raw ECDSA transactions. OP Labs set a ten-year window for OP Stack chains; Ethereum's roadmap targets full post-quantum protection by 2029.
+Instead of one protocol-wide signature swap, users move to smart accounts that can verify any scheme; the protocol later stops accepting raw ECDSA transactions. OP Labs set a ten-year window for OP Stack chains; the Ethereum Foundation favours the Hegota fork in Q1 2027 to give accounts hash-based signatures through frame transactions (EIP-8141).
 
 **Trade-offs and limits**
 
-- Verifying PQ signatures in contracts costs far more gas than ecrecover until precompiles exist.
+- Verifying PQ signatures in contracts costs far more gas than ecrecover; EIP-8141's protocol verifier only covers its own frame transactions.
 - Admin keys of bridges and contracts must migrate separately.
 
 **What others can take from it:** Account abstraction gives every user a path without choosing one scheme for everyone; a published sunset date gives wallets a deadline.
@@ -304,6 +326,8 @@ Instead of one protocol-wide signature swap, users move to smart accounts that c
 
 - [OP Labs: A Post-Quantum Roadmap for the Superchain](https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain) (announcement)
 - [ethereum.org: Post-quantum cryptography on Ethereum](https://ethereum.org/en/roadmap/security/quantum-resistance/) (announcement)
+- [EIP-8141: Frame transactions (draft, Scheduled for Inclusion in Hegota)](https://eips.ethereum.org/EIPS/eip-8141) (spec)
+- [Ethereum Foundation: PQAI #2, Cryptographic War Mode (2026-12-08)](https://blog.ethereum.org/2026/12/08/pqai-2) (announcement)
 
 <a id="stellar-qpp"></a>
 ### Stellar: PQ verification in contract accounts first, protocol accounts next
@@ -338,25 +362,6 @@ Ripple's roadmap targets native PQ signatures by 2028, tested in hybrid form on 
 **Sources**
 
 - [Ripple: Post-Quantum Readiness on the XRP Ledger](https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/) (announcement)
-
-<a id="ethereum-hash-based-multisig"></a>
-### Ethereum: Hash-based multi-signatures to replace BLS in consensus
-
-**Status:** Research (since 2025-01) · **Addresses:** aggregated consensus signatures (bls), validator block and vote signatures
-
-Ethereum Foundation researchers propose XMSS-style hash-based signatures for validators, aggregated by hash-based succinct arguments (no pairings). EIP-8450 (draft, October 2026) would have every validator register a dormant hash-based key ahead of the switch.
-
-**Trade-offs and limits**
-
-- Aggregates are tens of kilobytes against 48 to 96 bytes for BLS.
-- Stateful signing moves risk from mathematics to operations (a validator must never reuse a one-time key).
-
-**What others can take from it:** Pre-registering PQ keys before they are needed lets a chain switch fast if an emergency fork is ever required.
-
-**Sources**
-
-- [Drake, Khovratovich, Kudinov, Wagner: Hash-Based Multi-Signatures for Post-Quantum Ethereum (IACR CiC, ePrint 2025/055)](https://eprint.iacr.org/2025/055) (paper)
-- [EIP-8450: Post-Quantum Validator Key Registry (draft)](https://eips.ethereum.org/EIPS/eip-8450) (spec)
 
 <a id="eddsa-seed-proofs"></a>
 ### Mysten Labs research (Sui, applicable to other EdDSA chains): Prove knowledge of the EdDSA seed in zero knowledge to bind a PQ key to an existing address

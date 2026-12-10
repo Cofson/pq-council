@@ -83,7 +83,7 @@ def test_uncovered_and_hosted_pages_carry_the_disclosure_checklist(tmp_path, mon
     out = _build(tmp_path, monkeypatch)
     assert "Questions to ask the project" in (out / "asset-shut.html").read_text()
     assert "Questions to ask the issuer" in (out / "asset-tok.html").read_text()
-    assert "Hash-based multi-signatures" in (out / "playbook.html").read_text()
+    assert "Hash-based validator signatures" in (out / "playbook.html").read_text()
 
 
 

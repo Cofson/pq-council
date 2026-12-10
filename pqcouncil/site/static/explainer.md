@@ -137,7 +137,7 @@ The chains answered within a day:
 | Chain | What was announced (December 2026) | Stage in PQ Council |
 | --- | --- | --- |
 | Bitcoin | Nine developers, including Pieter Wuille and Matt Corallo, made post-quantum signatures their top priority; drafts for a scheme, Script support and a new output type by the end of January 2027 | Proposal (BIP-360, BIP-361), unchanged |
-| Ethereum | Researchers aim for production-grade hash-based wallet signatures within months; the official December 2029 target is reviewed in January 2027 | Proposal, unchanged |
+| Ethereum | A draft moving validators to hash-based signatures (EIP-8530) on December 3; on December 8 the Foundation said it favours the Hegota fork on mainnet in Q1 2027, giving accounts hash-based signatures, with the consensus layer to follow ([Ethereum Foundation](https://blog.ethereum.org/2026/12/08/pqai-2)) | Proposal: a favoured target, no fork date yet |
 | Solana | Post-quantum protection for assets on mainnet targeted by March 31, 2027 through pre-registered recovery keys; post-quantum consensus by the end of 2027 ([Solana Foundation](https://solana.com/news/solana-is-going-post-quantum)) | Proposal: a target, not a scheduled activation |
 | BNB Chain | BEP-713: four phases, from verification tools on testnet around January 2027 to opt-in post-quantum keys that keep addresses ([BNB Chain](https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security)) | Proposal, was none (score 50 to 58) |
 | Zcash | "Bonsai", a hash-based SPHINCS variant for transparent payments, possibly before the end of 2026 ([Bonsai](https://bonsai.zakura.com/)) | Proposal, unchanged |

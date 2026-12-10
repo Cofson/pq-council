@@ -20,10 +20,13 @@ mitigations:
     points: 5
 
 migration_plan:
-  # EF Post-Quantum team roadmap (pq.ethereum.org); native AA (EIP-8141) marked must-ship
-  # for Hegota; full PQ resistance targeted at a later fork (L*), around 2029.
+  # EF "PQAI #2" (Dec 8, 2026): the EF favours Hegota on mainnet in Q1 2027, giving the
+  # execution layer post-quantum signatures through EIP-8141 frame transactions (Scheduled
+  # for Inclusion in the Hegota meta, EIP-8081, which still has no activation dates).
+  # pq.ethereum.org (updated Dec 9) shows an H1 2027 target. A favoured target with no fork
+  # date is not a scheduled activation, so the stage stays proposal (M21).
   status: proposal
-  url: https://pq.ethereum.org/
+  url: https://blog.ethereum.org/2026/12/08/pqai-2
 
 components:
   - id: tx-signatures
@@ -39,11 +42,13 @@ components:
       sign as that account. EIP-7702 delegations are also secp256k1-signed.
       An account that has never signed only exposes a Keccak hash of its key.
     migration: >-
-      Short term: account abstraction (ERC-4337 smart accounts, or EIP-7702
-      delegation to a verifier contract) so accounts can switch to a PQ
-      signature check without a hard fork. Long term: a protocol-level PQ
-      transaction type and a way to freeze or migrate EOAs whose keys are
-      exposed. Both still need efficient PQ verification on the EVM.
+      Next on Ethereum: EIP-8141 frame transactions, scheduled for the Hegota
+      fork, let an account move to a hash-based signature; the draft has the
+      protocol itself verify leanSPHINCS signatures, each 7,740 bytes against
+      65 for ECDSA. Until then, account abstraction (ERC-4337 smart accounts,
+      or EIP-7702 delegation to a verifier contract) lets accounts switch to a
+      PQ signature check without a hard fork. EOAs whose keys are exposed
+      still need a way to migrate or be frozen.
     user_actions:
       - Keep long-term holdings in an address that has never sent a transaction, or in a smart account that can rotate its signer.
       - Prefer wallets with a documented plan to support PQ signatures via account abstraction.
@@ -59,9 +64,12 @@ components:
       aggregate-signature apps; P256VERIFY for passkey wallets; KZG for blob
       proofs. A break here hits applications even if Ethereum's own keys migrate.
     migration: >-
-      Add PQ verification precompiles (hash-based or lattice signatures,
-      STARK/FRI verification) and get contracts, rollups and bridges to upgrade
-      their verifiers. Contracts that cannot be upgraded will need to be retired.
+      No post-quantum precompile that contracts can call is scheduled on
+      Ethereum: ML-DSA precompiles (EIP-8355) were declined for Hegota, and
+      the leanSPHINCS verifier in EIP-8141 is not a precompile; it only checks
+      signatures inside frame transactions. Contracts, rollups and bridges
+      must upgrade their own verifiers, and those that cannot will need to be
+      retired.
     user_actions:
       - Check whether the rollups, bridges and multisigs you use have upgradeable verifiers and a PQ plan.
 
@@ -88,9 +96,10 @@ components:
       client a fake chain. The same primitive secures validator attestations
       in consensus clients.
     migration: >-
-      Hash-based aggregate signatures for validators and sync committees
-      (Ethereum research, e.g. the lean/beam chain direction); requires a
-      consensus-layer hard fork.
+      None planned in this form on Ethereum: the draft that moves validators
+      to hash-based signatures (EIP-8530) removes sync committees and the
+      light-client protocol built on them, so a light client like blsync
+      stops working at that fork and needs another way to follow the chain.
     user_actions: []
 
   - id: p2p-devp2p
@@ -143,4 +152,4 @@ components:
 # Plain-language summary for the dashboard (business readers).
 briefing:
   headline: Every account that has sent a transaction has exposed its key; contracts, rollups and bridges verify breakable signatures and proofs.
-  plan: Ethereum Foundation roadmap via account abstraction, PQ precompiles and hash-based consensus signatures; the official target is December 2029, under review in January 2027, while EF researchers now aim for production-grade hash-based wallet signatures within months (December 2026).
+  plan: On December 8, 2026 the Ethereum Foundation said it favours the Hegota fork on mainnet in Q1 2027, which would let accounts move to hash-based signatures through frame transactions (EIP-8141); the consensus layer is to follow, with paths still being explored. The earlier December 2029 target has been brought forward; no fork date is set yet.
