@@ -299,6 +299,7 @@ EIP-8530 (draft, December 2026) replaces validator BLS signatures with hash-base
 - Proofs are tens to hundreds of kilobytes against 96 bytes for a BLS aggregate.
 - Stateful signing moves risk from mathematics to operations - reusing a leaf for two messages lets anyone forge signatures at it.
 - Sync committees and the light-client protocol are removed, so light clients and bridges need another source of finality.
+- A lattice alternative exists - a16z's Aerie proves 32,768 Falcon-512 signatures in one lattice SNARK (about 42 bytes per signature, 54 ms to verify) - but it adds a lattice assumption that hash-based signatures avoid.
 
 **What others can take from it:** Pre-registering PQ keys before they are needed lets a chain switch fast if an emergency fork is ever required.
 
@@ -308,6 +309,7 @@ EIP-8530 (draft, December 2026) replaces validator BLS signatures with hash-base
 - [EIP-8450: Post-Quantum Validator Key Registry (draft)](https://eips.ethereum.org/EIPS/eip-8450) (spec)
 - [EIP-8530: hash-based signatures in the consensus layer (draft, 2026-12-03)](https://eips.ethereum.org/EIPS/eip-8530) (spec)
 - [EIP-8483: post-quantum key registration (draft)](https://eips.ethereum.org/EIPS/eip-8483) (spec)
+- [a16z crypto: Fast post-quantum signature aggregation with lattice SNARKs (Aerie, October 2026)](https://a16zfrontier.com/posts/article/fast-post-quantum-signature-aggregation-with-lattice-snarks/) (paper)
 
 <a id="ethereum-account-abstraction"></a>
 ### Ethereum and the OP Stack: Post-quantum accounts through account abstraction, then an ECDSA sunset
@@ -375,12 +377,14 @@ RFC 8032 derives an Ed25519 signing scalar from a seed by hashing. An owner prov
 
 - Only works where keys were derived from a seed per RFC 8032; keys imported as raw scalars, many HSM and custody setups, and ECDSA chains do not get it for free.
 - Proving a SHA-512 derivation in zero knowledge is expensive, and the chain must add a verifier for the proof.
+- A related, older idea plans the fallback in from the start - a Winternitz (W-OTS+) backup key hidden inside the wallet's secret key ("sleeve"), usable as proof of ownership later - but it only helps wallets created that way.
 
 **What others can take from it:** How keys were derived, not only which curve they use, decides whether dormant accounts can be rescued after the fact.
 
 **Sources**
 
 - [Baldimtsi, Chalkias, Roy, Sedaghat: Post-Quantum Readiness in EdDSA Chains (IACR ePrint 2025/1368)](https://eprint.iacr.org/2025/1368) (paper)
+- [Chaum, Larangeira, Yaksetig, Carter: W-OTS+ up my Sleeve! A Hidden Secure Fallback for Cryptocurrency Wallets (IACR ePrint 2021/872)](https://eprint.iacr.org/2021/872) (paper)
 
 <a id="lattice-threshold-signing"></a>
 ### Research: Lattice-based threshold signatures for custody
