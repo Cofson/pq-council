@@ -144,6 +144,7 @@ The chains answered within a day:
 | BNB Chain | BEP-713: four phases, from verification tools on testnet around January 2027 to opt-in post-quantum keys that keep addresses ([BNB Chain](https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security)) | Proposal, was none (score 50 to 58) |
 | Zcash | "Bonsai", a hash-based SPHINCS variant for transparent payments, possibly before the end of 2026 ([Bonsai](https://bonsai.zakura.com/)) | Proposal, unchanged |
 | Polygon | Post-quantum signature verification on a devnet; roadmap due early 2027 | Discussion, was none (score 50 to 53) |
+| Arbitrum | Offchain Labs has a post-quantum working group, names a hash-based SPHINCS-family scheme as the leading candidate and will publish a roadmap aligned with Ethereum's ([Offchain Labs](https://offchain.io/blog/news/Post-Quantum-Cryptography)) | Discussion, was none (score 45 to 48) |
 | Avalanche | Post-quantum authentication for smart-contract wallets and signing on the P-Chain and X-Chain, no date | Discussion, unchanged |
 | Injective | Will adopt NIST lattice-based signatures | Not scannable: source is private |
 
@@ -217,6 +218,7 @@ Sources:
 - [IRTF CFRG: Pairing-Friendly Curves (draft 16), BN254 at about 100 bits](https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-pairing-friendly-curves)
 - [Solana Foundation: Solana is going post-quantum](https://solana.com/news/solana-is-going-post-quantum)
 - [BNB Chain: next steps in post-quantum security (BEP-713)](https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security)
+- [Offchain Labs: Preparing Arbitrum for Post-Quantum Cryptography](https://offchain.io/blog/news/Post-Quantum-Cryptography)
 - [Zakura: Bonsai, a post-quantum signature for Zcash transparent](https://bonsai.zakura.com/)
 - [Riedinger, Thermodynamic limits of a quasi-polynomial quantum algorithm for module lattices (arXiv 2612.02416)](https://arxiv.org/abs/2612.02416)
 - [Jiang, Wang, Wang, Quantum Algorithms for Orthogonal Lattice Decomposition (IACR ePrint 2026/3129)](https://eprint.iacr.org/2026/3129)

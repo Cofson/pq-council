@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-06",
+  "reviewed": "2026-12-10",
   "chains": {
     "agave": {
       "score": 51,
@@ -611,7 +611,7 @@
       "note": ""
     },
     "nitro": {
-      "score": 45,
+      "score": 48,
       "grade": "C",
       "breakdown": [
         [
@@ -633,9 +633,13 @@
         [
           "mitigation: An EOA that has never sent a transaction exposes only the Keccak hash of its key",
           5
+        ],
+        [
+          "migration plan: discussion",
+          3
         ]
       ],
-      "note": ""
+      "note": "M21 follow-up (Dec 2026): Offchain Labs' own PQ post (offchain.io) counts as discussion (45 -> 48)."
     },
     "op-stack": {
       "score": 53,

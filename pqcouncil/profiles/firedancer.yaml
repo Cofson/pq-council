@@ -36,7 +36,14 @@ components:
     impact: >-
       Validators vote with Ed25519 signatures and Alpenglow certificates
       aggregate BLS signatures. Forged votes could finalise conflicting forks.
-    migration: PQ vote keys and a hash-based or lattice aggregate for certificates.
+    # Anza, "Quantumglow: Will Solana's Performance Survive Quantum Computing?" (2026-07-30):
+    # https://www.anza.xyz/blog/quantumglow-will-solana%E2%80%99s-performance-survive-quantum-computing
+    migration: >-
+      Anza's Quantumglow proposal (July 2026) replaces BLS votes with Ax, a
+      hash-based XMSS-style signature, and drops aggregation: certificates
+      become local events at each node, and a single-signer "approval"
+      message replaces certificate broadcast. It needs a consensus change in
+      both Agave and Firedancer; no date is set.
     user_actions: []
 
   - id: turbine-shreds
