@@ -69,10 +69,10 @@ components:
       pairing maths through BN254, BLS12-381 and Curve25519 syscalls. Programs
       inherit these weaknesses.
     migration: >-
-      Solana is moving post-quantum verification into program code rather
-      than adding a syscall per scheme: a Falcon syscall (SIMD-0461) was
-      closed unmerged because Falcon-512 already verifies inside a program
-      (about 175,000 compute units; that library is not audited). Bridges,
+      No post-quantum syscall is planned for now: a Falcon syscall
+      (SIMD-0461) was closed until there is more demand, and Falcon-512
+      already verifies inside a program at about 170,000 to 183,000 compute
+      units (those libraries are not audited). Bridges,
       wallets and ZK programs still have to migrate their own verifiers.
     user_actions:
       - Check whether the bridges and smart wallets you use depend on secp256k1/secp256r1 verification and have a PQ plan.
