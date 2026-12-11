@@ -386,7 +386,7 @@
       "note": "M17 review: 'Falcon' from the Otter test framework excluded; no score change."
     },
     "ic": {
-      "score": 43,
+      "score": 48,
       "grade": "C",
       "breakdown": [
         [
@@ -398,11 +398,11 @@
           -60
         ],
         [
-          "migration plan: discussion",
-          3
+          "migration plan: proposal",
+          8
         ]
       ],
-      "note": ""
+      "note": "M26: ML-DSA-65 ingress series (PR #12460) counts as proposal; ic pinned before the unused enum, so no +10 yet."
     },
     "java-tron": {
       "score": 58,

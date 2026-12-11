@@ -90,6 +90,12 @@ pins:
     commit: f5ec24a8cacbb74b603c501b6189d5e36314987a
     reviewed: 2026-12-10
     check: head
+  - where: ic
+    name: ic
+    repo: https://github.com/dfinity/ic
+    commit: 971368070b089d8c75394d5140aec27a3ab5c40e
+    reviewed: 2026-12-11
+    check: head
   - where: canton
     name: splice
     repo: https://github.com/hyperledger-labs/splice

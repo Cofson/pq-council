@@ -50,7 +50,7 @@ def pinned_refs(registry: dict | None = None) -> set[tuple[str, str, str]]:
     """(where, repo, commit) for every pinned ref in the profiles and, if given, the registry."""
     out = set()
     for p in load_profiles():
-        for _, url in p.repos or []:
+        for _, url in list(p.repos or ()) + ([("", p.repo)] if p.repo else []):
             repo, commit = split_ref(url)
             if commit:
                 out.add((p.id, repo, commit))
