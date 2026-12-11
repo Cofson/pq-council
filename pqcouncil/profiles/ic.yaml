@@ -1,7 +1,11 @@
 # Project profile for the Internet Computer replica (github.com/dfinity/ic).
 
 project: Internet Computer (dfinity/ic)
-repo: https://github.com/dfinity/ic
+# Scanned at the commit before AlgorithmId::MlDsa65 was added (PR #12460,
+# 10 December 2026). That PR adds only an unused enum value, which the detector
+# would credit as post-quantum code; the +10 waits until the series wires ML-DSA
+# verification in (re-check then and move the pin forward).
+repo: https://github.com/dfinity/ic@971368070b089d8c75394d5140aec27a3ab5c40e
 chain: icp
 detect:
   - rs/crypto
@@ -18,7 +22,12 @@ components:
       User principals are derived from public keys (Internet Identity uses
       canister signatures backed by the subnet's BLS key). A quantum attacker
       could sign ingress messages for any principal whose key is known.
-    migration: PQ ingress signature schemes and Internet Identity support for them.
+    migration: >-
+      DFINITY started a series of changes on 10 December 2026 that lets
+      clients sign ingress messages and delegations with ML-DSA-65 (FIPS 204):
+      an algorithm ID first, then a verifier built on RustCrypto's ml-dsa,
+      RFC 9881 public keys and ingress-validator support. Internet Identity
+      and canister signatures still need their own path.
     user_actions: []
 
   - id: subnet-threshold-crypto
@@ -51,11 +60,13 @@ components:
     user_actions: []
 
 migration_plan:
-  # 2021 long-term PQ R&D proposal on the DFINITY forum; no current spec found.
-  status: discussion
-  url: https://forum.dfinity.org/t/long-term-r-d-pq-security-proposal/9395
+  # PR #12460 (merged 10 December 2026) describes a concrete series that adds
+  # ML-DSA-65 ingress signatures; written and started, nothing enabled or
+  # scheduled, so proposal (M26). Earlier: 2021 forum R&D proposal (discussion).
+  status: proposal
+  url: https://github.com/dfinity/ic/pull/12460
 
 # Plain-language summary for the dashboard (business readers).
 briefing:
   headline: Ingress messages, Internet Identity and subnet threshold signatures all rely on breakable curves and pairings.
-  plan: Long-term research discussion only; practical post-quantum threshold signatures are an open problem.
+  plan: In December 2026 DFINITY began adding ML-DSA-65 signatures for ingress messages and delegations (the first change is merged, nothing is enabled yet, no date); post-quantum threshold signatures for subnets remain an open research problem.
