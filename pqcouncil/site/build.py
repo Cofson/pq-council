@@ -279,41 +279,73 @@ def legend() -> str:
         f'<span class="row" style="gap:6px">{chip(s)}</span>' for s in STAGE_ORDER) + "</div>"
 
 
+SCORE_BANDS = [("80", "80 and above"), ("60", "60 to 79"), ("40", "40 to 59"), ("0", "Below 40"), ("none", "No score")]
+
+
+def _band(score: int | None) -> str:
+    if score is None:
+        return "none"
+    return "80" if score >= 80 else "60" if score >= 60 else "40" if score >= 40 else "0"
+
+
 def render_index(assets: list[Asset], ctx: dict) -> str:
-    chains = sorted([a for a in assets if a.coverage == "client"],
-                    key=lambda a: (STAGE_ORDER.index(a.stage), -(a.score or 0), a.rank))
+    chains = [a for a in assets if a.coverage == "client"]
     covered = [a for a in assets if a.coverage != "none"]
     count = {s: sum(1 for a in chains if a.stage == s) for s in STAGE_ORDER}
     with_plan = count["live"] + count["released"] + count["plan"]
     live_names = _join([a.name for a in chains if a.stage == "live"]) if count["live"] else "none yet"
-    rows = []
-    for a in chains:
-        rows.append(f"""<tr data-stage="{_e(a.stage)}">
-<td class="name"><a href="{_e(a.slug)}">{_e(a.name)}</a><div class="sub">{_e(a.symbol)} · rank {a.rank}</div></td>
-<td>{chip(a.stage)}</td>
-<td>{_e(a.headline)}</td>
-<td>{_e(a.plan)}</td>
-<td class="num">{_e(a.score if a.score is not None else "–")}</td>
-</tr>""")
-    all_rows = []
+    stage_names = dict((k, v) for k, v in STAGES.values()) | {"na": "Not covered yet"}
+    stage_rank = {s: i for i, s in enumerate(STAGE_ORDER + ["na"])}
+    rows, types = [], []
     for a in sorted(assets, key=lambda a: a.rank):
+        kind = KIND_LABELS.get(a.kind, a.kind)
+        types.append(kind)
+        stage = a.stage if a.coverage != "none" else "na"
         if a.coverage == "client":
-            how = KIND_LABELS.get(a.kind, a.kind)
+            exposure, plan = a.headline, a.plan
         elif a.coverage == "host":
-            how = f"{KIND_LABELS.get(a.kind, a.kind)} on {_join([HOST_NAMES.get(h, h) for h in a.hosts])}"
+            exposure = f"Runs on {_join([HOST_NAMES.get(h, h) for h in a.hosts])}; issuer keys reviewed separately."
+            scored = [i for i in a.host_infos if i.score is not None]
+            plan = (f"Follows {min(scored, key=lambda i: i.score).name}, its least prepared host chain."
+                    if scored else a.plan)
         else:
-            how = KIND_LABELS.get(a.kind, a.kind)
-        all_rows.append(f"""<tr data-q="{_e((a.symbol + ' ' + a.name).lower())}">
+            exposure, plan = "Not scanned yet.", a.note
+        score = a.score if a.coverage != "none" else None
+        rows.append(f"""<tr data-rank="{a.rank}" data-asset="{_e((a.symbol + ' ' + a.name).lower())}" data-type="{_e(kind)}" \
+data-stage="{_e(stage)}" data-stage-order="{stage_rank[stage]}" data-score="{score if score is not None else -1}" data-band="{_band(score)}" \
+data-exposure="{_e(exposure.lower())}" data-plan="{_e(plan.lower())}">
 <td class="num">{a.rank}</td>
 <td class="name"><a href="{_e(a.slug)}">{_e(a.name)}</a><div class="sub">{_e(a.symbol)}</div></td>
-<td>{_e(how)}</td>
-<td>{chip(a.stage) if a.coverage != "none" else chip("na", "Not covered yet")}</td>
-<td class="num">{_e(a.score if a.score is not None else "–")}</td>
+<td>{_e(kind)}</td>
+<td>{chip(stage) if stage != "na" else chip("na", "Not covered yet")}</td>
+<td><div class="clamp" title="{_e(exposure)}">{_e(exposure)}</div></td>
+<td>{f'<div class="clamp" title="{_e(plan)}">{_e(plan)}</div>' if plan else '<span class="muted">–</span>'}</td>
+<td class="num">{_e(score if score is not None else "–")}</td>
 </tr>""")
-    filters = "".join(
-        f'<button type="button" data-f="{s}" aria-pressed="{"true" if s == "all" else "false"}">{t}</button>'
-        for s, t in [("all", "All"), ("live", "Live"), ("released", "Released"), ("plan", "Planned"),
-                     ("discussion", "Discussion"), ("none", "Nothing public")])
+
+    def options(pairs):
+        return '<option value="">All</option>' + "".join(f'<option value="{_e(v)}">{_e(t)}</option>' for v, t in pairs)
+
+    type_opts = options([(t, t) for t in dict.fromkeys(sorted(types))])
+    stage_opts = options([(s, stage_names[s]) for s in STAGE_ORDER + ["na"]])
+    band_opts = options(SCORE_BANDS)
+    cols = [("rank", "#", "num", "num"), ("asset", "Asset", "", "text"), ("type", "Type", "", "text"),
+            ("stage", "Stage", "", "stage"), ("exposure", "Main exposure", "", "text"),
+            ("plan", "Plan and timing", "", "text"), ("score", "Progress", "num", "num")]
+    heads = "".join(
+        f'<th scope="col" class="{c}" aria-sort="{"ascending" if k == "rank" else "none"}">'
+        f'<button type="button" class="sort" data-sort="{k}" data-kind="{kind}">{_e(t)}</button></th>'
+        for k, t, c, kind in cols)
+    filt = (
+        '<tr class="filters-row no-print">'
+        '<td></td>'
+        '<td><input type="search" data-filter="asset" aria-label="Filter by asset name or symbol" placeholder="Name or symbol" autocomplete="off"></td>'
+        f'<td><select data-filter="type" aria-label="Filter by type">{type_opts}</select></td>'
+        f'<td><select data-filter="stage" aria-label="Filter by stage">{stage_opts}</select></td>'
+        '<td><input type="search" data-filter="exposure" aria-label="Filter by main exposure" placeholder="e.g. secp256k1" autocomplete="off"></td>'
+        '<td><input type="search" data-filter="plan" aria-label="Filter by plan and timing" placeholder="e.g. 2027" autocomplete="off"></td>'
+        f'<td><select data-filter="band" aria-label="Filter by progress">{band_opts}</select></td>'
+        '</tr>')
     body = f"""
 <section class="stack">
 <p class="eyebrow">Post-quantum readiness · CoinGecko top 100 ({len(assets)} tracked) · snapshot {_e(ctx["snapshot_h"])}</p>
@@ -327,39 +359,60 @@ def render_index(assets: list[Asset], ctx: dict) -> str:
 <div class="card kpi"><span class="muted small">With a published plan or shipped code</span><span class="v">{with_plan} <small>chains</small></span>
 <span class="muted small">{count["discussion"]} more only discussing it, {count["none"]} with nothing public</span></div>
 </section>
-<section class="card stack" aria-labelledby="chains-h">
+<section class="card stack" aria-labelledby="all-h">
 <div class="row between">
-<div class="stack" style="gap:4px"><h2 id="chains-h">Migration progress by chain</h2>
-<p class="muted small">Sorted by how far each chain's migration has got. Select a chain for its plain-language briefing.</p></div>
-<div class="filters no-print" role="group" aria-label="Filter by stage">{filters}</div>
+<div class="stack" style="gap:4px"><h2 id="all-h">CoinGecko top 100 by market cap</h2>
+<p class="muted small">Ordered by market cap. Select a column heading to sort by it, or use the boxes under the headings to filter. Long text is shortened here; select an asset for the full plain-language briefing.</p></div>
+<div class="row no-print" style="gap:12px"><span class="muted small" id="shown" aria-live="polite"></span>
+<button type="button" class="btn" id="reset">Clear filters</button></div>
 </div>
 {legend()}
-<div class="table"><table class="min-760" id="chains">
-<thead><tr><th scope="col">Chain</th><th scope="col">Stage</th><th scope="col">Main exposure</th><th scope="col">Plan and timing</th><th scope="col" class="num">Progress</th></tr></thead>
+<div class="table"><table class="min-1000" id="all">
+<thead><tr>{heads}</tr>{filt}</thead>
 <tbody>{"".join(rows)}</tbody></table></div>
-<p class="muted small">Progress is a 0 to 100 heuristic for comparing migration progress (<a href="method.html">how it is built</a>). {_e(DISCLAIMER.split(". ")[1])}.</p>
-</section>
-<section class="card stack" aria-labelledby="all-h">
-<div class="row between"><h2 id="all-h">All tracked assets</h2>
-<label class="no-print"><span class="muted small" style="display:block">Find an asset</span>
-<input type="search" id="q" placeholder="e.g. USDC or Cardano" autocomplete="off"></label></div>
-<div class="table"><table class="min-760" id="all">
-<thead><tr><th scope="col" class="num">Rank</th><th scope="col">Asset</th><th scope="col">What it is</th><th scope="col">Stage</th><th scope="col" class="num">Progress</th></tr></thead>
-<tbody>{"".join(all_rows)}</tbody></table></div>
-<p class="muted small">Tokens take the stage and progress of their least prepared host chain. Issuer keys are reviewed separately on each token's page.</p>
+<p class="muted small">Progress is a 0 to 100 heuristic for comparing migration progress (<a href="method.html">how it is built</a>). {_e(DISCLAIMER.split(". ")[1])}. Tokens take the stage and progress of their least prepared host chain; issuer keys are reviewed separately on each token's page.</p>
 </section>
 """
     script = """<script>
 (function(){
-  var bs=document.querySelectorAll('[data-f]'), rows=document.querySelectorAll('#chains tbody tr');
-  bs.forEach(function(b){b.addEventListener('click',function(){
-    var f=b.getAttribute('data-f');
-    bs.forEach(function(x){x.setAttribute('aria-pressed', x===b?'true':'false');});
-    rows.forEach(function(r){r.hidden = !(f==='all' || r.getAttribute('data-stage')===f);});
+  var table=document.getElementById('all'), tbody=table.tBodies[0], rows=[].slice.call(tbody.rows);
+  var inputs=[].slice.call(table.querySelectorAll('[data-filter]')), shown=document.getElementById('shown');
+  var sortKey='rank', dir=1;
+  function key(r,k){
+    if(k==='rank') return +r.dataset.rank;
+    if(k==='score') return +r.dataset.score;
+    if(k==='stage') return +r.dataset.stageOrder;
+    if(k==='asset') return r.dataset.asset.split(' ').slice(1).join(' ');
+    return (r.dataset[k]||'').toLowerCase();
+  }
+  function apply(){
+    var f={}; inputs.forEach(function(i){f[i.dataset.filter]=i.value.trim().toLowerCase();});
+    var n=0;
+    rows.forEach(function(r){
+      var ok=(!f.asset||r.dataset.asset.indexOf(f.asset)>=0)
+        &&(!f.type||r.dataset.type.toLowerCase()===f.type)
+        &&(!f.stage||r.dataset.stage===f.stage)
+        &&(!f.exposure||r.dataset.exposure.indexOf(f.exposure)>=0)
+        &&(!f.plan||r.dataset.plan.indexOf(f.plan)>=0)
+        &&(!f.band||r.dataset.band===f.band);
+      r.hidden=!ok; if(ok) n++;
+    });
+    rows.slice().sort(function(a,b){
+      var x=key(a,sortKey), y=key(b,sortKey);
+      if(x<y) return -dir; if(x>y) return dir; return (+a.dataset.rank)-(+b.dataset.rank);
+    }).forEach(function(r){tbody.appendChild(r);});
+    shown.textContent=n===rows.length?rows.length+' assets':n+' of '+rows.length+' assets';
+  }
+  table.querySelectorAll('button.sort').forEach(function(b){b.addEventListener('click',function(){
+    var k=b.dataset.sort;
+    if(k===sortKey){dir=-dir;} else {sortKey=k; dir=(k==='score')?-1:1;}
+    table.querySelectorAll('th').forEach(function(th){th.setAttribute('aria-sort','none');});
+    b.parentNode.setAttribute('aria-sort',dir>0?'ascending':'descending');
+    apply();
   });});
-  var q=document.getElementById('q'), all=document.querySelectorAll('#all tbody tr');
-  q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();
-    all.forEach(function(r){r.hidden = v && r.getAttribute('data-q').indexOf(v)<0;});});
+  inputs.forEach(function(i){i.addEventListener(i.tagName==='SELECT'?'change':'input',apply);});
+  document.getElementById('reset').addEventListener('click',function(){inputs.forEach(function(i){i.value='';}); apply();});
+  apply();
 })();
 </script>"""
     return page("Overview", "index.html", body, ctx, scripts=script)

@@ -172,3 +172,15 @@ def test_pins_match_profiles_and_gomod():
     tagged = "require github.com/cosmos/cosmos-sdk v0.3.12\n"
     assert check_pin(pin, date(2026, 12, 5), 120, fetch=lambda r, f: tagged,
                      remote=lambda r, ref: "23eef471a53c239c" if ref == "refs/tags/v0.3.12" else None).state == "ok"
+
+
+def test_overview_is_one_table_by_market_cap(tmp_path, monkeypatch):
+    out = _build(tmp_path, monkeypatch)
+    html = (out / "index.html").read_text()
+    assert html.count("<table") == 1 and 'id="all"' in html
+    ranks = [int(r) for r in __import__("re").findall(r'<tr data-rank="(\d+)"', html)]
+    assert ranks == sorted(ranks) and len(ranks) == 3  # chain, token and uncovered asset, by market cap
+    for f in ["asset", "type", "stage", "exposure", "plan", "band"]:
+        assert f'data-filter="{f}"' in html, f
+    for k in ["rank", "asset", "type", "stage", "exposure", "plan", "score"]:
+        assert f'data-sort="{k}"' in html, k

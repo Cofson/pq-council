@@ -27,6 +27,7 @@ All notable changes to PQ Council. Scores are only comparable between runs of th
   - Cosmos Hub: SDK v0.53.9 and CometBFT v0.38.27, the versions in gaia v29.2.1 (7 December). Score unchanged at 63.
 - Cronos 45 → 53 (M24): the v1.9 upgrade, merged on 9 December with a migration guide, brings ML-DSA-65 validator keys behind a governance vote; written and merged but not released or scheduled, so it counts as a proposal. The score lock is updated with that note.
 - Detection (M24): `integration_tests/` directories now count as tests, not production code. A full local batch showed no other score change.
+- Overview (M25): the two tables ("Migration progress by chain" and "All tracked assets") are now one table of the CoinGecko top 100, ordered by market cap. Every column sorts (select its heading) and has its own filter: name or symbol, type, stage, main exposure, plan text and progress band. Long text is shortened to three lines; the asset page has it in full.
 - v2 plan (no code): extend PQ Council beyond blockchains to banks, insurers and other financial institutions, in `docs/v2-plan.md`.
 
 - GT is now hosted on Gate Layer (OP Stack, read as the upstream OP Stack because Gate publishes binaries only) as well as Ethereum; a disclosure request for GateChain and Gate Layer is prepared in `docs/disclosures/gate.md`.
