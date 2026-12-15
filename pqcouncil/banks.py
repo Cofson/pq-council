@@ -186,6 +186,7 @@ def crosscheck(reg: dict, probe: Iterable[dict]) -> dict:
     """Compare our probe with the tracker, host by host."""
     by_host = {p["host"]: p for p in probe}
     rows, counts = [], {"agree": 0, "disagree": 0, "not_comparable": 0}
+    reasons = {"tracker_undetermined": 0, "probe_error": 0, "not_probed": 0, "not_tested_by_tracker": 0}
     for b in reg["banks"]:
         for k in KINDS:
             h = b["hosts"].get(k)
@@ -201,11 +202,16 @@ def crosscheck(reg: dict, probe: Iterable[dict]) -> dict:
                 status = "agree" if ours == theirs else "disagree"
             else:
                 status = "not_comparable"
+            reason = ""
+            if status == "not_comparable":
+                reason = ("probe_error" if ours == "error" else "not_probed" if ours == "not probed"
+                          else "tracker_undetermined" if theirs == "undetermined" else "not_tested_by_tracker")
+                reasons[reason] += 1
             counts[status] += 1
             rows.append({"rank": b["rank"], "bank": b["name"], "kind": k, "host": h, "ours": ours,
-                         "theirs": theirs or "-", "status": status,
+                         "theirs": theirs or "-", "status": status, "reason": reason,
                          "note": (p or {}).get("error") or (p or {}).get("hybrid_error") or ""})
-    return {"counts": counts, "rows": rows}
+    return {"counts": counts, "reasons": reasons, "rows": rows}
 
 
 def crosscheck_markdown(cc: dict, reg: dict) -> str:
@@ -216,13 +222,34 @@ def crosscheck_markdown(cc: dict, reg: dict) -> str:
         f"Tracker data: [{PQS_TRACKER_URL}]({PQS_TRACKER_URL}) ({PQS_LICENSE}), retrieved {reg['source']['retrieved']}.",
         "Our probe offers only X25519MLKEM768 in the hybrid handshake; the tracker also offers SecP256r1MLKEM768 and SecP384r1MLKEM1024, scans on its own dates, and may use more IP addresses per host.",
         "",
-        f"Hosts: {c['agree']} agree, {c['disagree']} disagree, {c['not_comparable']} not comparable (probe error, or the tracker could not decide).",
+        f"Hosts: {c['agree']} agree, {c['disagree']} disagree, {c['not_comparable']} not comparable.",
         "",
     ]
+    rs = cc.get("reasons", {})
+    if c["not_comparable"]:
+        parts = [f"{n} {label}" for key, label in (("tracker_undetermined", "the tracker could not decide"),
+                                                    ("probe_error", "our probe got no answer"),
+                                                    ("not_probed", "not probed"),
+                                                    ("not_tested_by_tracker", "no tracker result"))
+                 if (n := rs.get(key))]
+        lines += ["Not comparable: " + ", ".join(parts) + ".", ""]
     dis = [r for r in cc["rows"] if r["status"] == "disagree"]
     if dis:
         lines += ["## Disagreements", "", "| # | Bank | Host | Ours | Tracker |", "|---|---|---|---|---|"]
         lines += [f"| {r['rank']} | {r['bank']} | {r['kind']}: `{r['host']}` | {r['ours']} | {r['theirs']} |" for r in dis]
+        lines.append("")
+    und = [r for r in cc["rows"] if r.get("reason") == "tracker_undetermined"]
+    if und:
+        lines += ["## Tracker undetermined", "",
+                  "Hosts where the tracker could not decide. Our probe's answer is shown; it is not counted as agreement.", "",
+                  "| # | Bank | Host | Ours |", "|---|---|---|---|"]
+        lines += [f"| {r['rank']} | {r['bank']} | {r['kind']}: `{r['host']}` | {r['ours']} |" for r in und]
+        lines.append("")
+    err = [r for r in cc["rows"] if r.get("reason") in ("probe_error", "not_probed")]
+    if err:
+        lines += ["## Probe errors", "", "| # | Bank | Host | Tracker | Error |", "|---|---|---|---|---|"]
+        lines += [f"| {r['rank']} | {r['bank']} | {r['kind']}: `{r['host']}` | {r['theirs']} | {r['note'][:120].replace('|', '/')} |"
+                  for r in err]
         lines.append("")
     lines += ["## All hosts", "", "| # | Bank | Host | Ours | Tracker | Status |", "|---|---|---|---|---|---|"]
     lines += [f"| {r['rank']} | {r['bank']} | {r['kind']}: `{r['host']}` | {r['ours']} | {r['theirs']} | {r['status'].replace('_', ' ')} |"
