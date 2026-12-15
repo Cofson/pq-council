@@ -1,6 +1,6 @@
 # v2 plan: beyond blockchains
 
-Status: plan, no code yet. v1 (the CoinGecko top 100) stays the priority. Decided 15 December 2026: v2 starts directly with the 100 largest banks by total assets (V2-M1 below), so its numbers can be compared one-to-one with the existing public scans.
+Status: plan, no code yet. v1 (the CoinGecko top 100) stays the priority. Decided 15 December 2026: v2 starts directly with the 100 largest banks by total assets (V2-M1 below), so its numbers can be compared one-to-one with the existing public scans; only live deployments count toward the score, plans are shown as a star; v2 lives in this repository; PostQuantumSecurity.org is cited, and we ask them about working together.
 
 ## Why
 
@@ -27,6 +27,8 @@ Others already scan banks from outside. v2 should reuse their method, cite them,
 | arXiv 2606.16473 | Hybrid KEX on about half of scanned domains, 0% hybrid PQ certificates. | Academic snapshot. |
 | arXiv 2608.02147, 2612.10319, 2612.02245; IACR ePrint 2026/959 | UK sectors; SMTP; banks vs VASPs (Brazil, US); operating hybrid TLS in a bank (OCBC/NTU). | Method references, not a tracker. |
 
+PostQuantumSecurity.org publishes its tracker data as CSV under CC BY 4.0 and takes corrections at contact@postquantumsecurity.org (methodology: <https://www.postquantumsecurity.org/methodology.html>, bank tracker: <https://www.postquantumsecurity.org/trackers/bank-adoption.html>). Its scanner, CipherScope, uses OpenSSL 3.6 and offers the standardised hybrid ML-KEM groups first, with classical fallbacks. v2 cites it on every bank page and in the cross-check (V2-M1), and the project contacts them about cooperation: sharing host lists, comparing results and pointing readers to each other.
+
 What v2 adds: one page per institution that combines what can be observed (TLS, certificates, authentication) with what the institution has published (roadmap, disclosures), scored on the same plan-stage scale as v1, with every point linked to evidence, and the same score lock and review discipline. Crypto readers get a direct comparison: their bank next to their chain.
 
 ## Scope
@@ -48,18 +50,22 @@ All observation is passive: ordinary connections and public documents, exactly w
 5. **Vendors (read, optional).** Publicly named core-banking, HSM and PKI vendors and those vendors' PQC status. Only where the institution names them.
 6. **Disclosure request.** As with Gate in v1: a short, public questionnaire sent through each institution's official channel, answers published as given. Claude never sends these; Filip does.
 
-## Scoring (draft, to be reviewed before any code)
+## Scoring (decided 15 December 2026)
 
-Keep v1's shape so the two lists can sit side by side, but replace the code-based parts:
+Only what is live counts. Published plans are shown, but they do not move the score until the thing they promise is deployed.
 
 - Baseline 100.
-- **Exposure:** -60 when the observed public endpoints negotiate only classical key exchange (the HNDL exposure for customer traffic). Partial credit if the homepage is hybrid but the login host is not: -45.
-- **Deployed PQ:** +10 when the login host and API host both negotiate hybrid key exchange (the v2 counterpart of v1's "PQ primitives in production").
-- **Plan stage** from published evidence, same points as v1: discussion +3 (the institution has publicly named PQC as a risk), proposal +8 (a published migration plan or programme with scope), scheduled +15 (a dated plan with milestones that meet or beat the regulatory dates above), activated +25 (a production PQ deployment beyond TLS that the institution itself documents, for example PQ-signed internal PKI or payment messaging).
-- Press releases and conference talks alone count as discussion at most. A target date alone is not "scheduled" (same rule as v1).
+- **Authentication:** -60 while the observed endpoints authenticate with Shor-broken signatures (classical RSA or ECDSA certificates). Today that is every bank, because no public CA issues post-quantum certificates yet; the deduction goes away when a bank's public hosts serve post-quantum or hybrid certificates. This mirrors v1's -60 for Shor-broken crypto authorising spends.
+- **Key exchange:** +10 when the login host and the API host both negotiate a hybrid post-quantum group (X25519MLKEM768 or another standardised hybrid ML-KEM group); +5 when only some of the bank's observed hosts do; 0 when none do.
+- **Live beyond TLS:** +25 when the bank itself documents a production post-quantum deployment beyond public TLS (for example PQ-signed internal PKI, payment messaging or customer authentication), with a source. This is v1's "activated".
+- **Plans: a star, not points.** A published discussion, proposal or dated plan earns a ★ next to the score, labelled with its stage (discussion, proposal, scheduled) and linked to the source. It adds nothing to the score. Press releases and conference talks alone are "discussion" at most; a target date alone is not "scheduled" (same rules as v1).
 - Grades: A >= 80, B >= 60, C >= 40, as in v1.
 
-Open point: whether TLS on public hosts should weigh this much, since the systems that matter most (interbank messaging, card authorisation, HSMs) are not observable. The page must say plainly what the score covers and what it cannot see, as PostQuantumSecurity.org does.
+So today a bank with hybrid key exchange on its login and API hosts scores 50 (C), one with none scores 40 (C), and only a documented live deployment beyond TLS lifts a bank into B. The table can be sorted by score or filtered by star stage.
+
+Why plans do not count for banks when they do for chains: a chain's plan is a public proposal in a repository we can read, while a bank's plan is a statement we cannot check against code. The star keeps the information visible without rewarding announcements.
+
+Every bank page says plainly what the score covers (public endpoints and what the bank itself documents) and what it cannot see (interbank messaging, card authorisation, HSMs, internal systems), as PostQuantumSecurity.org does.
 
 ## Architecture reuse
 
@@ -83,9 +89,9 @@ Open point: whether TLS on public hosts should weigh this much, since the system
 - **V2-M3:** disclosure questionnaire and correction channel; insurers and payment networks (V2.1).
 - **V2-M4:** v1-vs-v2 comparison on the explainer ("your chain vs your bank").
 
-## Open decisions
+## Decisions
 
-1. Same project (a second tab in PQ Council) or a sibling repo? Recommendation: same project, shared engine and site; split later if it grows.
-2. ~~Pilot set~~ - decided: the 100 largest banks by assets, with G-SIB status as a filter.
-3. Weight of TLS versus published plans in the score (see the open point above).
-4. Whether to collaborate with, or only cite, PostQuantumSecurity.org.
+1. Same repository as v1 (decided 15 December 2026); split later only if v2 outgrows it.
+2. Population: the 100 largest banks by assets, with G-SIB status as a filter (decided 15 December 2026).
+3. Score counts only what is live; published plans are a star, not points (decided 15 December 2026; see Scoring).
+4. PostQuantumSecurity.org: cite, and contact them about cooperation (decided 15 December 2026). Their answer, if any, is recorded here.
