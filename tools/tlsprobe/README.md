@@ -1,6 +1,6 @@
 # tlsprobe
 
-Passive TLS probe for PQ Council v2 (banks and other financial institutions). See [docs/v2-plan.md](../../docs/v2-plan.md).
+Passive TLS probe for the Institutions part of PQ Council (v2: banks and other financial institutions). See [docs/institutions-plan.md](../../docs/institutions-plan.md).
 
 For each host it makes two ordinary TLS handshakes on port 443 and sends no application data:
 

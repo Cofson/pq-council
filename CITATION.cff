@@ -12,6 +12,10 @@ version: 1.0.0
 keywords:
   - post-quantum cryptography
   - blockchain
+  - cryptocurrency
+  - banks
+  - financial institutions
+  - TLS
   - migration
   - ML-DSA
   - quantum readiness

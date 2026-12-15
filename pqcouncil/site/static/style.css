@@ -39,6 +39,15 @@ p { margin: 0; }
 .top nav a { color: var(--top-nav); text-decoration: none; padding: 10px 14px; border-radius: 8px; font-weight: 500; font-size: 14px; }
 .top nav a[aria-current="page"] { background: var(--top-cur); color: var(--top-ink); }
 .top nav a:hover { color: #fff; }
+.subnav { border-top: 1px solid var(--line); }
+.subnav .wrap { padding-top: 6px; padding-bottom: 6px; }
+.subnav nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.subnav nav a { color: var(--top-nav); text-decoration: none; padding: 6px 12px; border-radius: 8px; font-size: 13px; }
+.subnav nav a[aria-current="page"] { background: var(--top-cur); color: var(--top-ink); }
+.subnav nav a:hover { color: #fff; }
+a.card.part { text-decoration: none; color: inherit; }
+a.card.part:hover { border-color: var(--focus); }
+a.card.part span { color: var(--link, inherit); font-weight: 600; }
 
 .wrap { max-width: 1240px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
 main.wrap { padding-top: 36px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 28px; }

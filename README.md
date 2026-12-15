@@ -3,6 +3,18 @@
 [![ci](https://github.com/Cofson/pq-council/actions/workflows/ci.yml/badge.svg)](https://github.com/Cofson/pq-council/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
+**Post-quantum readiness of crypto networks and financial institutions: who is replacing the cryptography a quantum computer would break, how far each has got, and where every claim comes from.**
+
+PQ Council has three parts, each a section of the [dashboard](https://cofson.github.io/pq-council/):
+
+| Part | What it covers | On the dashboard | In this repository |
+|---|---|---|---|
+| **Learn** | What a quantum computer breaks and what it does not, the replacement schemes, timelines, and researchers' latest work | [Explainer](https://cofson.github.io/pq-council/explainer.html), [Learning path](https://cofson.github.io/pq-council/learn.html), [News](https://cofson.github.io/pq-council/news.html) | [`docs/learn.md`](docs/learn.md), [`docs/research.md`](docs/research.md) |
+| **Crypto** | The CoinGecko top 100: chains scanned from source, tokens through their host chains, issuer keys, scores and plans (the rest of this README) | [Crypto overview](https://cofson.github.io/pq-council/crypto.html), [Portfolio report](https://cofson.github.io/pq-council/portfolio.html), [Playbook](https://cofson.github.io/pq-council/playbook.html), [Method](https://cofson.github.io/pq-council/method.html) | `pqcouncil/`, `registry/coingecko-top100.yaml`, `reports/` |
+| **Institutions** (in preparation) | The 100 largest banks, then insurers and payment networks: public TLS and what they document; no scores published yet | [Institutions](https://cofson.github.io/pq-council/institutions.html) | [`docs/institutions-plan.md`](docs/institutions-plan.md), `registry/largest-banks-2026.yaml`, `tools/tlsprobe/` |
+
+## Crypto: the CoinGecko top 100
+
 **Which parts of a blockchain break when elliptic curves do, how far each chain is from fixing it, and what holders can do today.**
 
 PQ Council scans the source code of blockchain clients and produces, for each chain:
@@ -323,7 +335,7 @@ Coverage milestones are listed in [`docs/top100-plan.md`](docs/top100-plan.md):
 | M19 | December 2026 update: plan stages and sources after the NSA advisory (BNB Chain BEP-713 to proposal, Polygon devnet to discussion; new targets for Solana, Bitcoin, Ethereum, Zcash, Avalanche, Injective); ECDSA.fail record and a "first week of December" section in the explainer | ✅ |
 | M21 | December accuracy pass: Ethereum's Q1 2027 Hegota target and the EIP-8530/8483 consensus drafts, Solana's Winternitz 0.1 checksum flaw and multi-scheme recovery keys, the BN254 classical warning, qubit counts and the ECDSA.fail record corrected, Polkadot's signature schemes corrected | ✅ |
 | M20 | Findings from the independent review; Gate's reply to the disclosure request; January 2027 checks (Bitcoin drafts, Ethereum timeline review, BNB testnet); profiles for Starknet and Provenance (new in the top 100) | next |
-| v2 | Beyond blockchains: post-quantum readiness of banks, insurers, payment networks and other financial institutions, judged on what they publish about their authentication and encryption. Detailed plan (regulatory frame, prior art, signals, draft scoring, legal limits, milestones V2-M1 to V2-M4), no code yet: [docs/v2-plan.md](docs/v2-plan.md) | pilot next |
+| v2 · Institutions | Beyond blockchains: post-quantum readiness of banks, insurers, payment networks and other financial institutions, judged on what they publish about their authentication and encryption. Detailed plan (regulatory frame, prior art, signals, draft scoring, legal limits, milestones V2-M1 to V2-M4), no code yet: [docs/institutions-plan.md](docs/institutions-plan.md) | pilot next |
 
 Agents beyond the inventory:
 

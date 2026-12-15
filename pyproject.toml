@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "pq-council"
 version = "1.0.0"
-description = "Multi-agent post-quantum migration analysis for blockchain protocols"
+description = "Post-quantum readiness of crypto networks and financial institutions: learn, crypto (CoinGecko top 100) and institutions (largest banks)"
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.10"
