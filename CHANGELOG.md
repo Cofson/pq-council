@@ -29,6 +29,13 @@ All notable changes to PQ Council. Scores are only comparable between runs of th
 - Detection (M24): `integration_tests/` directories now count as tests, not production code. A full local batch showed no other score change.
 - Overview (M25): the two tables ("Migration progress by chain" and "All tracked assets") are now one table of the CoinGecko top 100, ordered by market cap. Every column sorts (select its heading) and has its own filter: name or symbol, type, stage, main exposure, plan text and progress band. Long text is shortened to three lines; the asset page has it in full.
 - Internet Computer 43 → 48 (M26): the 11 December batch showed 43 → 53 because DFINITY added an unused `AlgorithmId::MlDsa65` value (PR #12460), which the detector read as post-quantum code. That PR starts a described series for ML-DSA-65 ingress signatures, so the stage moves from discussion (+3) to proposal (+8); the repo is pinned to the commit before the enum, so the +10 waits until verification is wired in.
+- Second week of December (M27), checked against primary sources on December 15, 2026:
+  - Bittensor 50 → 75: opt-in ML-DSA-65 and Falcon accounts have been live on mainnet since runtime 488 (Opentensor Foundation), so the stage moves from none to activated; texts cover V500's same-address binding (irreversible, no released wallet signs for it yet) and the December 17 switch of block keys. Score lock updated.
+  - Bitcoin: the December 7 design (mandatory SHRINCS path, optional P-521) and the SHRINCS submission to the BIPs repository (pull request 2407). Stage unchanged (proposal).
+  - Polkadot: Parity's December 9 target of ML-DSA account keys by the end of Q1 2027 is now the plan source. Stage unchanged.
+  - Ethereum: hegota-devnet-0 (December 14) and the post-quantum-only Hegotá scope (EIP-8141, EIP-7851, EIP-8151, EIP-8483); final scope due December 17. Stage unchanged.
+  - Solana: the December 14 update (SIMD-0759, SIMD-0742, an 18,000 TPS post-quantum prototype cluster, a Squads Falcon-512 signer on mainnet). Stage unchanged.
+  - Explainer: a "second week of December" section, Chainalysis's count of US$30 billion moved out of exposed addresses, and the grade and stage counts (3 A, 4 B, 28 C; 4 activated, 17 proposal, 7 discussion, 7 none).
 - v2 plan (no code): extend PQ Council beyond blockchains to banks, insurers and other financial institutions, in `docs/v2-plan.md`.
 
 - GT is now hosted on Gate Layer (OP Stack, read as the upstream OP Stack because Gate publishes binaries only) as well as Ethereum; a disclosure request for GateChain and Gate Layer is prepared in `docs/disclosures/gate.md`.

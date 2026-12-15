@@ -104,12 +104,12 @@ The review group's advice is the most useful part: keep migrating, because waiti
 
 ## What the chains are doing
 
-PQ Council scans the code of the 37 top-100 chains whose source is public and scores each from 0 to 100: Shor-broken cryptography in the paths that decide ownership or consensus costs the most points, post-quantum code in production and an adopted migration plan earn them back ([method](https://cofson.github.io/pq-council/method.html)). As of December 2026:
+PQ Council scans the code of the 35 top-100 chains whose source is public and scores each from 0 to 100: Shor-broken cryptography in the paths that decide ownership or consensus costs the most points, post-quantum code in production and an adopted migration plan earn them back ([method](https://cofson.github.io/pq-council/method.html)). As of mid-December 2026:
 
 - **3 chains score A**: Pearl (90), Algorand (85) and NEAR (80), each with post-quantum signatures already usable on mainnet.
-- **3 score B**: the Cosmos Hub, Stellar and Sui (63 each).
-- **31 score C**, Bitcoin and Ethereum among them.
-- By plan: 3 have activated one, 15 have a written proposal, 9 are at discussion, 10 have nothing public. None has scheduled an activation; several now have target dates (below).
+- **4 score B**: Bittensor (75), whose opt-in post-quantum accounts are live on mainnet, and the Cosmos Hub, Stellar and Sui (63 each).
+- **28 score C**, Bitcoin and Ethereum among them.
+- By plan: 4 have activated one, 17 have a written proposal, 7 are at discussion, 7 have nothing public. None has scheduled an activation; several now have target dates (below).
 
 The approaches worth copying, all with primary sources in the [migration playbook](https://github.com/Cofson/pq-council/blob/main/docs/playbook.md):
 
@@ -117,6 +117,7 @@ The approaches worth copying, all with primary sources in the [migration playboo
 | --- | --- | --- |
 | Add a PQ key to an existing account instead of moving funds | [NEAR, ML-DSA-65 access keys](https://github.com/near/neps/pull/645) | Mainnet |
 | Native PQ accounts, first through scripts | [Algorand, Falcon](https://specs.algorand.co/crypto/crypto-falcon) | Mainnet |
+| Opt-in PQ accounts plus binding a PQ key to an existing address | [Bittensor, ML-DSA-65 and Falcon](https://x.com/opentensor/status/2129320891284627885) | Mainnet |
 | PQ account keys plus in-place validator key rotation | [Cosmos SDK, ML-DSA](https://docs.cosmos.network/sdk/latest/keys/post-quantum-keys) | Released |
 | Outputs that never show a key until spent | [Bitcoin BIP-360 (P2MR)](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki) | Specification |
 | Hash-based vaults with what the chain already has | [Solana Winternitz vaults](https://github.com/blueshift-gg/winterwallet), [Bitcoin Cash Quantumroot](https://bitcoincashresearch.org/t/quantumroot-quantum-secure-vaults-for-bitcoin-cash/1663) | Released / mainnet |
@@ -150,6 +151,14 @@ The chains answered within a day:
 Custodians moved first. Binance began moving cold-wallet funds to addresses whose public keys have never appeared on-chain and committed at least US$10 million to post-quantum grants; River moved about 32,000 BTC off a cold address whose key was public. That is the advice of the "Whose keys are already public" section, applied at scale.
 
 Two new papers are worth knowing. A Hamburg physicist counted the quantum states the November lattice algorithm would need and confirmed it cannot run at standard sizes ([arXiv 2612.02416](https://arxiv.org/abs/2612.02416)). A Tsinghua team gave a quasi-polynomial quantum algorithm for the lattice isomorphism problem on Z^n ([ePrint 2026/3129](https://eprint.iacr.org/2026/3129)); it hits schemes built on that problem, whose best-known candidate, HAWK, had already been withdrawn, and not ML-DSA, Falcon or SLH-DSA.
+
+## The second week of December: from pledges to drafts
+
+- **December 7.** Ten Bitcoin developers, led by Antoine Poinsot and including Pieter Wuille, posted a [design for a Bitcoin cryptography upgrade](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338): a new output type in which every coin must carry a SHRINCS spending path (hash-based, built only on SHA-256) and may add a path on the larger P-521 curve that the network could later switch off. secp256k1 is left out. On December 10 SHRINCS itself was [submitted to the BIPs repository](https://github.com/bitcoin/bips/pull/2407) (no BIP number yet). Bitcoin stays at proposal: no activation is scheduled.
+- **December 9.** Parity [set a target](https://www.parity.io/blog/preparing-polkadot-for-the-post-quantum-era) to make ML-DSA account keys available for adoption across Polkadot's parachains by the end of Q1 2027. Proposal, unchanged.
+- **December 11.** Chainalysis [counted](https://www.chainalysis.com/blog/quantum-vulnerable-bitcoin-addresses-december-2026/) more than US$30 billion of bitcoin moved out of addresses with exposed public keys in about a week, across more than 610,000 transactions, cutting the share of supply in such addresses from 35.9% to 33%. Moving to a fresh address hides the key again; it does not make the coins post-quantum.
+- **December 14.** Ethereum launched hegota-devnet-0, the first devnet with the post-quantum-only Hegotá scope: hash-based frame transactions (EIP-8141), a way for an existing account to switch off its ECDSA key (EIP-7851), a limit on ecrecover (EIP-8151) and validator key registration (EIP-8483). The final scope is due on December 17 ([Forkcast](https://forkcast.org/pqai/)). The Solana Foundation's [update](https://solana.com/news/post-quantum-update-december-14) the same day listed proposals to pay fees with post-quantum signatures and double the transaction size, an Anza prototype cluster at 18,000 transactions per second, and a Squads Falcon-512 signer on mainnet.
+- **Bittensor** is the one chain whose stage changed this week: its opt-in ML-DSA-65 and Falcon accounts have been live on mainnet since November ([Opentensor Foundation](https://x.com/opentensor/status/2129320891284627885)), which PQ Council now counts as activated (score 50 to 75). Its block-production and finality keys are due to switch to post-quantum on December 17; existing accounts stay classical unless their holders move.
 
 ## The part nobody talks about: who holds the master keys
 
