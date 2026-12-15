@@ -1,0 +1,5 @@
+rank,bank,country,region,total_assets_usd_bn,homepage_host,homepage_result,homepage_groups,login_host,login_result,login_groups,scan_time,api_host,api_entity,api_result,api_groups,api_scan_time
+1,Industrial and Commercial Bank of China Ltd.,Mainland China,Asia-Pacific,"7,645.80",www.icbc.com.cn,classical-only,x25519,mybank.icbc.com.cn,classical-only (TLS 1.2 only),,2026-12-01T00:00:00Z,,,,,
+2,Agricultural Bank of China Ltd.,Mainland China,Asia-Pacific,6974.82,www.abchina.com,classical-only,,perbank.abchina.com,undetermined,,2026-12-01T00:00:00Z,,,,,
+5,JPMorgan Chase & Co.,US,Americas,4424.90,https://www.jpmorganchase.com/,pqc,X25519MLKEM768,secure.chase.com,pqc,X25519MLKEM768,2026-12-01T00:00:00Z,api.chase.com,JPMorgan Chase Bank,pqc,X25519MLKEM768,2026-12-07T00:00:00Z
+40,Example Regional Bank,Norway,Europe,500,www.example-bank.no,,X25519MLKEM768,,,,2026-12-01T00:00:00Z,,,,,

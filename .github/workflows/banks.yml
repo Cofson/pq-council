@@ -1,0 +1,78 @@
+# v2 (banks), V2-M1: build the bank registry and cross-check our TLS probe against
+# PostQuantumSecurity.org's bank adoption tracker. Run by hand only; nothing is published.
+#
+# 1. Download the tracker CSV (CC BY 4.0) and rebuild registry/largest-banks-2026.yaml.
+#    If it changed, push a branch and link it in the run summary (the maintainer opens the PR).
+# 2. Probe every host in the registry with tools/tlsprobe (ordinary handshakes only).
+# 3. Compare host by host and put the report in the run summary and an artifact.
+name: banks
+
+on:
+  workflow_dispatch:
+    inputs:
+      push_registry:
+        description: "Push a branch with the refreshed registry if it changed"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  crosscheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: tools/tlsprobe/go.mod
+          cache: false
+      - run: pip install -e .
+      - name: Rebuild the registry from the tracker CSV
+        run: pqcouncil banks import --out registry/largest-banks-2026.yaml
+      - name: Push registry branch
+        if: inputs.push_registry
+        run: |
+          if [ -z "$(git status --porcelain -- registry/largest-banks-2026.yaml)" ]; then
+            echo "Bank registry unchanged." >> "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          branch="chore/bank-registry-$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add registry/largest-banks-2026.yaml
+          git commit -m "Refresh the v2 bank registry from PostQuantumSecurity.org (CC BY 4.0)"
+          git push --force origin "$branch"
+          {
+            echo "## Bank registry refreshed"
+            echo
+            echo "Open the PR: https://github.com/${GITHUB_REPOSITORY}/pull/new/${branch}"
+            echo
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice title=Bank registry::Open the PR at https://github.com/${GITHUB_REPOSITORY}/pull/new/${branch}"
+          git switch -
+      - name: Build the TLS probe
+        working-directory: tools/tlsprobe
+        run: go test ./... && go build -o /tmp/tlsprobe .
+      - name: Probe every host
+        run: |
+          pqcouncil banks hosts registry/largest-banks-2026.yaml > hosts.txt
+          echo "$(wc -l < hosts.txt) hosts"
+          /tmp/tlsprobe -f hosts.txt -parallel 8 -timeout 10s > tls-probe.json
+      - name: Cross-check
+        run: |
+          pqcouncil banks crosscheck registry/largest-banks-2026.yaml --probe tls-probe.json \
+            --out banks-crosscheck.md --json banks-crosscheck.json
+          cat banks-crosscheck.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: banks-crosscheck
+          path: |
+            registry/largest-banks-2026.yaml
+            tls-probe.json
+            banks-crosscheck.md
+            banks-crosscheck.json

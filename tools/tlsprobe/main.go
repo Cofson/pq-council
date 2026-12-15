@@ -9,12 +9,14 @@ import (
 	"net"
 	"os"
 	"strings"
+	"sync"
 	"time"
 )
 
 func main() {
 	timeout := flag.Duration("timeout", 10*time.Second, "per-handshake timeout")
 	file := flag.String("f", "", "file with one host per line (# comments allowed)")
+	parallel := flag.Int("parallel", 1, "hosts probed at the same time (each host still gets its handshakes one after another)")
 	flag.Usage = func() {
 		fmt.Fprintln(os.Stderr, "usage: tlsprobe [-timeout 10s] [-f hosts.txt] [host ...]")
 		flag.PrintDefaults()
@@ -42,11 +44,24 @@ func main() {
 		os.Exit(2)
 	}
 
-	// One host at a time: a handful of ordinary handshakes per host, nothing more.
-	out := make([]Result, 0, len(hosts))
-	for _, h := range hosts {
-		out = append(out, Probe(context.Background(), h, net.JoinHostPort(h, "443"), Options{Timeout: *timeout}))
+	// Each host gets a handful of ordinary handshakes, one after another; -parallel only
+	// spreads different hosts over a few workers. Output keeps the input order.
+	if *parallel < 1 {
+		*parallel = 1
 	}
+	out := make([]Result, len(hosts))
+	sem := make(chan struct{}, *parallel)
+	var wg sync.WaitGroup
+	for i, h := range hosts {
+		wg.Add(1)
+		sem <- struct{}{}
+		go func(i int, h string) {
+			defer wg.Done()
+			defer func() { <-sem }()
+			out[i] = Probe(context.Background(), h, net.JoinHostPort(h, "443"), Options{Timeout: *timeout})
+		}(i, h)
+	}
+	wg.Wait()
 	enc := json.NewEncoder(os.Stdout)
 	enc.SetIndent("", "  ")
 	if err := enc.Encode(out); err != nil {

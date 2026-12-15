@@ -1,0 +1,36 @@
+# FSB 2026 list of global systemically important banks (G-SIBs), published 25 November 2026.
+# Source: https://www.fsb.org/2026/11/2026-list-of-global-systemically-important-banks/
+# (bucket table in https://www.fsb.org/uploads/P251126.pdf). 29 banks, the same as in 2025.
+# `match`: case-insensitive substrings tried against the bank name in the bank registry.
+source: https://www.fsb.org/2026/11/2026-list-of-global-systemically-important-banks/
+published: 2026-11-25
+banks:
+  - {name: JP Morgan Chase, bucket: 4, match: ["jpmorgan", "jp morgan"]}
+  - {name: Bank of America, bucket: 3, match: ["bank of america"]}
+  - {name: BNP Paribas, bucket: 3, match: ["bnp paribas"]}
+  - {name: Citigroup, bucket: 3, match: ["citigroup"]}
+  - {name: HSBC, bucket: 3, match: ["hsbc"]}
+  - {name: Industrial and Commercial Bank of China, bucket: 3, match: ["industrial and commercial bank of china"]}
+  - {name: Agricultural Bank of China, bucket: 2, match: ["agricultural bank of china"]}
+  - {name: Bank of China, bucket: 2, match: ["^bank of china"]}
+  - {name: Barclays, bucket: 2, match: ["barclays"]}
+  - {name: China Construction Bank, bucket: 2, match: ["china construction bank"]}
+  - {name: Goldman Sachs, bucket: 2, match: ["goldman sachs"]}
+  - {name: Groupe Crédit Agricole, bucket: 2, match: ["crédit agricole", "credit agricole"]}
+  - {name: UBS, bucket: 2, match: ["ubs group", "^ubs"]}
+  - {name: Bank of Communications, bucket: 1, match: ["bank of communications"]}
+  - {name: Bank of New York Mellon, bucket: 1, match: ["bank of new york mellon", "bny"]}
+  - {name: Deutsche Bank, bucket: 1, match: ["deutsche bank"]}
+  - {name: Groupe BPCE, bucket: 1, match: ["bpce"]}
+  - {name: ING, bucket: 1, match: ["ing groep", "^ing "]}
+  - {name: Mizuho FG, bucket: 1, match: ["mizuho"]}
+  - {name: Morgan Stanley, bucket: 1, match: ["morgan stanley"]}
+  - {name: MUFG, bucket: 1, match: ["mitsubishi ufj", "mufg"]}
+  - {name: Royal Bank of Canada, bucket: 1, match: ["royal bank of canada"]}
+  - {name: Santander, bucket: 1, match: ["santander"]}
+  - {name: Société Générale, bucket: 1, match: ["société générale", "societe generale"]}
+  - {name: Standard Chartered, bucket: 1, match: ["standard chartered"]}
+  - {name: State Street, bucket: 1, match: ["state street"]}
+  - {name: Sumitomo Mitsui FG, bucket: 1, match: ["sumitomo mitsui financial"]}
+  - {name: Toronto Dominion, bucket: 1, match: ["toronto-dominion", "toronto dominion"]}
+  - {name: Wells Fargo, bucket: 1, match: ["wells fargo"]}

@@ -283,5 +283,81 @@ def list_profiles() -> None:
         click.echo(f"{p.id:20} {p.project}  ({p.repo})")
 
 
+
+@main.group(name="banks")
+def banks_group():
+    """v2: the 100 largest banks (registry, hosts, cross-check with PostQuantumSecurity.org)."""
+
+
+@banks_group.command("import")
+@click.option("--csv", "csv_path", type=click.Path(exists=True, dir_okay=False, path_type=Path),
+              help="Tracker CSV on disk. Default: download it from PostQuantumSecurity.org.")
+@click.option("--out", type=click.Path(dir_okay=False, path_type=Path),
+              default=Path("registry/largest-banks-2026.yaml"), show_default=True)
+@click.option("--retrieved", help="Retrieval date to record (default: today, UTC).")
+def banks_import(csv_path, out, retrieved):
+    """Build the bank registry from PostQuantumSecurity.org's bank adoption CSV (CC BY 4.0)."""
+    import datetime as dt
+    import urllib.request
+
+    from pqcouncil import banks
+
+    if csv_path:
+        text = csv_path.read_text(encoding="utf-8-sig")
+    else:
+        req = urllib.request.Request(banks.PQS_CSV_URL, headers={"User-Agent": "pq-council (+https://github.com/Cofson/pq-council)"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            text = r.read().decode("utf-8-sig")
+    retrieved = retrieved or dt.datetime.now(dt.timezone.utc).date().isoformat()
+    try:
+        reg = banks.build_registry(text, retrieved=retrieved)
+    except ValueError as e:
+        raise click.ClickException(str(e))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(banks.dump_registry(reg), encoding="utf-8")
+    n = reg["banks"]
+    g = sum(1 for b in n if b["gsib_bucket"])
+    click.echo(f"{len(n)} banks ({g} G-SIBs), {len(banks.hosts(reg))} hosts -> {out}", err=True)
+    if reg["gsibs_outside_list"]:
+        click.echo("G-SIBs not in the list: " + ", ".join(reg["gsibs_outside_list"]), err=True)
+
+
+@banks_group.command("hosts")
+@click.argument("registry", type=click.Path(exists=True, dir_okay=False, path_type=Path))
+def banks_hosts(registry):
+    """Print every host in the bank registry, one per line (input for tools/tlsprobe -f)."""
+    import yaml
+
+    from pqcouncil import banks
+
+    for h in banks.hosts(yaml.safe_load(registry.read_text(encoding="utf-8"))):
+        click.echo(h)
+
+
+@banks_group.command("crosscheck")
+@click.argument("registry", type=click.Path(exists=True, dir_okay=False, path_type=Path))
+@click.option("--probe", type=click.Path(exists=True, dir_okay=False, path_type=Path), required=True,
+              help="JSON output of tools/tlsprobe.")
+@click.option("--out", type=click.Path(dir_okay=False, path_type=Path), help="Write the Markdown report here.")
+@click.option("--json", "json_out", type=click.Path(dir_okay=False, path_type=Path), help="Also write JSON.")
+def banks_crosscheck(registry, probe, out, json_out):
+    """Compare our TLS probe with PostQuantumSecurity.org's results, host by host."""
+    import yaml
+
+    from pqcouncil import banks
+
+    reg = yaml.safe_load(registry.read_text(encoding="utf-8"))
+    cc = banks.crosscheck(reg, json.loads(probe.read_text(encoding="utf-8")))
+    md = banks.crosscheck_markdown(cc, reg)
+    if out:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(md, encoding="utf-8")
+    else:
+        click.echo(md)
+    if json_out:
+        json_out.write_text(json.dumps(cc, indent=2), encoding="utf-8")
+    c = cc["counts"]
+    click.echo(f"{c['agree']} agree, {c['disagree']} disagree, {c['not_comparable']} not comparable", err=True)
+
 if __name__ == "__main__":
     main()
