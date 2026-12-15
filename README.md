@@ -177,7 +177,7 @@ Each profile carries a two-sentence `briefing:` (headline and plan) that the das
 
 ## Research reading
 
-[`docs/research.md`](docs/research.md) collects background research: the post-quantum, hash-based-wallet and proof-system papers from IOG's library, a16z crypto's lattice SNARK and signature-aggregation work, and university groups (Brown, Cornell, Columbia, Harvard, Princeton) working on lattice security and quantum resource estimates. It is reading, not a scoring input.
+[`docs/research.md`](docs/research.md) collects background research: the post-quantum, hash-based-wallet and proof-system papers from IOG's library, a16z crypto's lattice SNARK and signature-aggregation work, and university groups (Brown, Cornell, Columbia, Harvard, Princeton) working on lattice security and quantum resource estimates. It also lists researchers to follow, grouped by question (Bitcoin, Ethereum, the schemes, quantum timelines, engineering). [`docs/learn.md`](docs/learn.md) is a learning path from "what does Shor break" to reading Delving Bitcoin and All Core Devs notes. Both are reading, not scoring inputs.
 
 ## Disclosure checklist
 
