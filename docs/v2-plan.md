@@ -1,6 +1,6 @@
 # v2 plan: beyond blockchains
 
-Status: plan, no code yet. v1 (the CoinGecko top 100) stays the priority; v2 starts with a small pilot (V2-M1 below).
+Status: plan, no code yet. v1 (the CoinGecko top 100) stays the priority. Decided 15 December 2026: v2 starts directly with the 100 largest banks by total assets (V2-M1 below), so its numbers can be compared one-to-one with the existing public scans.
 
 ## Why
 
@@ -31,7 +31,8 @@ What v2 adds: one page per institution that combines what can be observed (TLS, 
 
 ## Scope
 
-- **V2.0 pilot:** the 29 G-SIBs on the FSB's 2026 list (published 25 November 2026, unchanged from 2025). <https://www.fsb.org/2026/11/2026-list-of-global-systemically-important-banks/>
+- **V2.0:** the 100 largest banks in the world by total assets, as ranked by S&P Global Market Intelligence (April 2026 edition, mostly year-end 2025 assets, as reported). <https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/04/the-worlds-largest-banks-by-assets-2026> This is the same population PostQuantumSecurity.org scans, so every host-level result can be cross-checked. The ranking is refreshed each April; the registry records which edition it follows.
+  - Each bank also carries its G-SIB status and bucket from the FSB's 2026 list (29 banks, published 25 November 2026, unchanged from 2025) as a column and filter. <https://www.fsb.org/2026/11/2026-list-of-global-systemically-important-banks/> Any G-SIB that falls outside the asset top 100 is added so the G-SIB filter is complete.
 - **V2.1:** the insurers on the FSB's list of insurers subject to its resolution standards; the card schemes (Visa, Mastercard, ...), SWIFT and the large instant-payment systems.
 - **V2.2:** central securities depositories, CCPs and exchanges; large neobanks; selected custodians already in v1's orbit (for example the custodians behind wrapped assets).
 - **Later:** identity providers, governments, healthcare.
@@ -62,7 +63,7 @@ Open point: whether TLS on public hosts should weigh this much, since the system
 
 ## Architecture reuse
 
-- `registry/fsb-gsib-2026.yaml`: institution, country, FSB bucket, hosts (with the URL that names each host), documents.
+- `registry/largest-banks-2026.yaml`: rank and total assets (S&P edition), institution, country, G-SIB bucket (or none), hosts (with the URL on the bank's own site that names each host), documents.
 - New profile kind `institution` next to `chain`; same `profiles/` layout and score lock (`data/score-lock.json` gains an `institutions` map).
 - New scanner module `pqcouncil/tls_probe.py` using the Python `ssl` module where it supports the group, otherwise a pinned OpenSSL 3.5+ `s_client` in the Actions image; one handshake per host per group, with a timeout and a descriptive SNI-only connection.
 - Site: a second table "Financial institutions" with the same sortable/filterable columns, plus a v1-vs-v2 comparison note on the explainer.
@@ -77,14 +78,14 @@ Open point: whether TLS on public hosts should weigh this much, since the system
 
 ## Milestones
 
-- **V2-M1 (pilot, offline):** registry for 5 G-SIBs from different jurisdictions; TLS probe CLI; manual plan-stage review; numbers compared against PostQuantumSecurity.org's latest scan for the same hosts. Nothing published on the site.
-- **V2-M2:** all 29 G-SIBs; score lock; institution pages; "Financial institutions" table on the site.
+- **V2-M1 (offline):** registry of all 100 banks with homepage, retail login and public API hosts, each host sourced from the bank's own site; TLS probe CLI and tests; one run compared host by host with PostQuantumSecurity.org's latest monthly scan, with every disagreement explained (different host, date, or method). Nothing published on the site yet.
+- **V2-M2:** published-plan review (stages) for all 100, starting with the 29 G-SIBs; score lock; institution pages; "Banks" table on the site with G-SIB, country and region filters.
 - **V2-M3:** disclosure questionnaire and correction channel; insurers and payment networks (V2.1).
 - **V2-M4:** v1-vs-v2 comparison on the explainer ("your chain vs your bank").
 
 ## Open decisions
 
 1. Same project (a second tab in PQ Council) or a sibling repo? Recommendation: same project, shared engine and site; split later if it grows.
-2. Pilot set: 5 G-SIBs (one each from the US, UK, EU, Japan, China) or start with the 100 largest banks to match the existing public scans?
+2. ~~Pilot set~~ - decided: the 100 largest banks by assets, with G-SIB status as a filter.
 3. Weight of TLS versus published plans in the score (see the open point above).
 4. Whether to collaborate with, or only cite, PostQuantumSecurity.org.
