@@ -222,11 +222,38 @@ LOGO = ('<svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rec
         'stroke-width="2"/></svg>')
 
 
+# The site has three parts. Each part's first page is where its tab in the header leads.
+SECTIONS = [
+    ("learn", "Learn", [("explainer.html", "Explainer"), ("learn.html", "Learning path"), ("news.html", "News")]),
+    ("crypto", "Crypto", [("crypto.html", "Overview"), ("portfolio.html", "Portfolio report"),
+                          ("playbook.html", "Playbook"), ("method.html", "Method")]),
+    ("institutions", "Institutions", [("institutions.html", "Overview")]),
+]
+META_DESCRIPTION = ("Post-quantum readiness of crypto networks and financial institutions, in plain language: "
+                    "learn the basics, track the CoinGecko top 100, and follow the 100 largest banks.")
+
+
+def _section_of(current: str) -> str | None:
+    if current == "index.html":
+        return None
+    for key, _, pages in SECTIONS:
+        if any(h == current for h, _ in pages):
+            return key
+    return "crypto"  # asset pages and the disclosure checklist
+
+
 def page(title: str, current: str, body: str, ctx: dict, *, scripts: str = "") -> str:
-    nav = [("index.html", "Overview"), ("portfolio.html", "Portfolio report"), ("playbook.html", "Playbook"),
-           ("explainer.html", "Explainer"), ("news.html", "News"), ("method.html", "Method")]
     cur = ' aria-current="page"'
-    links = "".join(f'<a href="{h}"{cur if h == current else ""}>{t}</a>' for h, t in nav)
+    sec = _section_of(current)
+    present = ctx.get("pages", set())
+    links = "".join(f'<a href="{pages[0][0]}"{cur if key == sec else ""}>{label}</a>' for key, label, pages in SECTIONS)
+    sub = ""
+    if sec:
+        items = [(h, t) for h, t in dict((k, p) for k, _, p in SECTIONS)[sec] if not present or h in present]
+        if len(items) > 1:
+            sub = ('<div class="subnav no-print"><div class="wrap"><nav aria-label="' + _e(dict((k, l) for k, l, _ in SECTIONS)[sec])
+                   + '">' + "".join(f'<a href="{h}"{cur if h == current else ""}>{t}</a>' for h, t in items)
+                   + "</nav></div></div>")
     commit = ctx.get("commit") or ""
     commit_html = (f' · tool commit <a href="{_e(ctx["repo_url"])}/commit/{_e(commit)}">{_e(commit[:7])}</a>'
                    if commit else "")
@@ -236,7 +263,7 @@ def page(title: str, current: str, body: str, ctx: dict, *, scripts: str = "") -
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{_e(title)} · PQ Council</title>
-<meta name="description" content="Post-quantum migration readiness of the CoinGecko top 100, in plain language.">
+<meta name="description" content="{_e(META_DESCRIPTION)}">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#060B16">
 <link rel="stylesheet" href="style.css">
@@ -248,7 +275,7 @@ def page(title: str, current: str, body: str, ctx: dict, *, scripts: str = "") -
 <a class="brand" href="index.html">{LOGO}<span>PQ Council</span></a>
 <div class="right"><nav aria-label="Main">{links}</nav>
 <button type="button" class="theme-toggle no-print" id="theme-toggle" aria-pressed="false">Light mode</button></div>
-</div></header>
+</div>{sub}</header>
 <main id="main" class="wrap">
 {body}
 </main>
@@ -288,7 +315,7 @@ def _band(score: int | None) -> str:
     return "80" if score >= 80 else "60" if score >= 60 else "40" if score >= 40 else "0"
 
 
-def render_index(assets: list[Asset], ctx: dict) -> str:
+def render_crypto(assets: list[Asset], ctx: dict) -> str:
     chains = [a for a in assets if a.coverage == "client"]
     covered = [a for a in assets if a.coverage != "none"]
     count = {s: sum(1 for a in chains if a.stage == s) for s in STAGE_ORDER}
@@ -348,7 +375,7 @@ data-exposure="{_e(exposure.lower())}" data-plan="{_e(plan.lower())}">
         '</tr>')
     body = f"""
 <section class="stack">
-<p class="eyebrow">Post-quantum readiness · CoinGecko top 100 ({len(assets)} tracked) · snapshot {_e(ctx["snapshot_h"])}</p>
+<p class="eyebrow">Crypto · CoinGecko top 100 ({len(assets)} tracked) · snapshot {_e(ctx["snapshot_h"])}</p>
 <h1>Every major chain still authorises spending with cryptography a quantum computer could break. What differs is how far each has got with replacing it.</h1>
 </section>{render_freshness(ctx)}
 <section class="grid" aria-label="Key figures">
@@ -415,7 +442,99 @@ data-exposure="{_e(exposure.lower())}" data-plan="{_e(plan.lower())}">
   apply();
 })();
 </script>"""
-    return page("Overview", "index.html", body, ctx, scripts=script)
+    return page("Crypto overview", "crypto.html", body, ctx, scripts=script)
+
+
+def render_home(assets: list[Asset], ctx: dict) -> str:
+    chains = [a for a in assets if a.coverage == "client"]
+    live = sum(1 for a in chains if a.stage == "live")
+    planned = sum(1 for a in chains if a.stage in ("live", "released", "plan"))
+    banks = ctx.get("banks") or {}
+    n_banks = len(banks.get("banks", [])) or 100
+    n_gsib = sum(1 for b in banks.get("banks", []) if b.get("gsib_bucket"))
+    curated = len((ctx.get("news_rules") or {}).get("curated", []))
+    body = f"""
+<section class="stack" style="max-width:900px">
+<p class="eyebrow">PQ Council</p>
+<h1>How ready are crypto networks and the financial system for quantum computers?</h1>
+<p class="lede">A quantum computer large enough to run Shor's algorithm would break the signatures and key exchange that blockchains and banks rely on today. PQ Council tracks who is replacing them, how far each has got, and where the claims come from. It has three parts.</p>
+</section>
+<section class="grid" aria-label="Parts of PQ Council">
+<a class="card stack part" href="explainer.html">
+<p class="eyebrow">Learn</p>
+<h2>Start here</h2>
+<p class="small">What a quantum computer breaks and what it does not, the replacement schemes, and how far away it is. A plain-language explainer, a five-step learning path, and researchers' latest work{f" ({curated} summaries so far)" if curated else ""}.</p>
+<span class="small">Read the explainer →</span></a>
+<a class="card stack part" href="crypto.html">
+<p class="eyebrow">Crypto</p>
+<h2>CoinGecko top 100</h2>
+<p class="small">{len(chains)} chains scanned from their source code, tokens through the chains they run on. {live} {"chain has" if live == 1 else "chains have"} post-quantum signatures live on mainnet; {planned} have a published plan or shipped code. Snapshot {_e(ctx["snapshot_h"])}.</p>
+<span class="small">Open the crypto overview →</span></a>
+<a class="card stack part" href="institutions.html">
+<p class="eyebrow">Institutions · in preparation</p>
+<h2>The {n_banks} largest banks</h2>
+<p class="small">Next: banks, then insurers and payment networks. We start with what anyone can observe (their public TLS connections) and what they document themselves{f", with the {n_gsib} global systemically important banks in the list marked" if n_gsib else ""}. No scores are published yet.</p>
+<span class="small">See the plan →</span></a>
+</section>
+"""
+    script = """<script>if(location.hash&&location.hash.length>1)location.replace("crypto.html"+location.search+location.hash);</script>"""
+    return page("Post-quantum readiness", "index.html", body, ctx, scripts=script)
+
+
+def render_institutions(ctx: dict) -> str:
+    banks = ctx.get("banks") or {}
+    blist = banks.get("banks", [])
+    n_gsib = sum(1 for b in blist if b.get("gsib_bucket"))
+    outside = banks.get("gsibs_outside_list") or []
+    plan = f'{_e(ctx["repo_url"])}/blob/main/docs/institutions-plan.md'
+    pop = (f"{len(blist)} banks are in the list, {n_gsib} of them on the FSB's 2026 list of global systemically important banks"
+           + (f" ({_e(_join(outside))} is the only one outside the top 100 and will be added)" if outside else "") + "."
+           if blist else "The list is being assembled.")
+    body = f"""
+<section class="stack" style="max-width:900px">
+<p class="eyebrow">Institutions · in preparation</p>
+<h1>Banks, insurers and payment networks</h1>
+<p class="lede">The same Shor-broken cryptography protects online banking, payment messaging and the data insurers keep for decades. This part of PQ Council will track how far the largest financial institutions have got with replacing it. It is being built; no results or scores are published yet.</p>
+</section>
+<section class="grid wide">
+<div class="card stack"><h2>Who</h2>
+<p class="small">First the 100 largest banks in the world by total assets, as ranked by S&amp;P Global Market Intelligence (April 2026 edition). {pop} Insurers, card schemes, SWIFT and instant-payment systems follow.</p></div>
+<div class="card stack"><h2>What we look at</h2><ul class="plain small">
+<li>Each bank's public homepage, online-banking login and, where one is published, customer-data API: does the connection use a hybrid post-quantum key exchange (X25519MLKEM768), and what certificate does it present?</li>
+<li>What the bank itself documents: post-quantum deployments beyond its public website, and its published migration plans.</li>
+<li>Only ordinary connections, the same a browser makes, and public documents. Nothing is tested inside a bank's systems.</li></ul></div>
+</section>
+<section class="card stack" style="max-width:900px"><h2>How banks will be scored</h2>
+<p class="small">Only what is live counts. A bank starts at 100 and loses 60 while its public sites authenticate with classical certificates (today every bank, because no public certificate authority issues post-quantum certificates yet). It gains 10 when every observed host negotiates hybrid post-quantum key exchange (5 when some do), and 25 when it documents a production post-quantum deployment beyond its public website. Published plans earn a star, labelled discussion, proposal or scheduled and linked to the source, but no points until they are live: a bank's plan is a statement we cannot check against code.</p>
+<p class="small muted">The score will cover public endpoints and what banks document. It cannot see interbank messaging, card authorisation, hardware security modules or internal systems, and every bank page will say so.</p></section>
+<section class="grid wide">
+<div class="card stack"><h2>Why now</h2><ul class="plain small">
+<li>The G7 Cyber Expert Group published a roadmap for the financial sector's transition to post-quantum cryptography in January 2026.</li>
+<li>The EU's coordinated roadmap asks for national plans by the end of 2026 and for high-risk uses, finance included, to be migrated by the end of 2030.</li>
+<li>US and UK guidance targets 2030 to 2035 for retiring quantum-vulnerable algorithms.</li></ul></div>
+<div class="card stack"><h2>Others measuring this</h2>
+<p class="small"><a href="https://www.postquantumsecurity.org/trackers/bank-adoption.html">PostQuantumSecurity.org's bank adoption tracker</a> already scans the public TLS of the same 100 banks every few weeks. Our bank list and hosts come from its data (CC BY 4.0), and our own probe is checked against its results host by host before anything is published.</p></div>
+</section>
+<section class="card stack" style="max-width:900px"><h2>Plan and progress</h2>
+<p class="small">The full plan, decisions and milestones are in <a href="{plan}">docs/institutions-plan.md</a>. The probe, the bank list and the cross-check are open source in the <a href="{_e(ctx["repo_url"])}">repository</a>.</p></section>
+"""
+    return page("Institutions", "institutions.html", body, ctx)
+
+
+def render_learn(md: str, ctx: dict) -> str:
+    docs = f'{ctx["repo_url"]}/blob/main/docs/'
+    md = re.sub(r"\]\((?!https?://|#)([\w.-]+\.md)", lambda m: f"]({docs}{m.group(1)}", md)
+    title, body = markdown_to_html(md)
+    intro, _, rest = body.partition("\n")
+    toc = "".join(f'<li><a href="#{_e(_slug(h))}">{_e(h)}</a></li>' for h in re.findall(r"^## (.+)$", md, re.M))
+    html = f"""<article class="explainer stack">
+<p class="eyebrow">Learn</p>
+<h1>{_md_inline(title)}</h1>
+{intro}
+<nav class="card toc no-print" aria-label="Contents"><p class="small muted">Contents</p><ol class="small">{toc}</ol></nav>
+{rest}
+</article>"""
+    return page("Learning path", "learn.html", html, ctx)
 
 
 def _breakdown(report: dict | None) -> str:
@@ -696,7 +815,7 @@ def render_chain(a: Asset, ctx: dict) -> str:
         clients = (f'<p class="small muted">Clients scanned: {_e(names)}. The chain is only as ready as its least '
                    'prepared major client, so progress shows the lowest client score.</p>')
     body = f"""
-<a href="index.html" class="no-print small">← All chains</a>
+<a href="crypto.html" class="no-print small">← All chains</a>
 <section class="row between" style="gap:24px">
 <div class="stack" style="max-width:820px">
 <div class="row"><h1>{_e(a.name)}</h1><span class="muted">{_e(a.symbol)} · rank {a.rank} · {_e(KIND_LABELS.get(a.kind, a.kind))}</span>{chip(a.stage)}</div>
@@ -808,7 +927,7 @@ def render_hosted(a: Asset, ctx: dict) -> str:
         "custodial": "An exchange token's security rests mostly on the exchange's own key management, which is not public.",
     }.get(a.kind, "")
     body = f"""
-<a href="index.html" class="no-print small">← Overview</a>
+<a href="crypto.html" class="no-print small">← Crypto overview</a>
 <section class="row between" style="gap:24px">
 <div class="stack" style="max-width:820px">
 <div class="row"><h1>{_e(a.name)}</h1><span class="muted">{_e(a.symbol)} · rank {a.rank} · {_e(KIND_LABELS.get(a.kind, a.kind))}</span>{chip(a.stage)}</div>
@@ -844,7 +963,7 @@ def render_uncovered(a: Asset, ctx: dict) -> str:
     if a.planned_profile:
         reason = f"A scan profile ({a.planned_profile}) is planned but not written yet."
     body = f"""
-<a href="index.html" class="no-print small">← Overview</a>
+<a href="crypto.html" class="no-print small">← Crypto overview</a>
 <section class="stack" style="max-width:820px">
 <div class="row"><h1>{_e(a.name)}</h1><span class="muted">{_e(a.symbol)} · rank {a.rank} · {_e(KIND_LABELS.get(a.kind, a.kind))}</span>{chip("na", "Not covered yet")}</div>
 <p class="lede">{_e(reason)}</p>
@@ -1198,6 +1317,12 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
     ctx["pins"] = _read_json(reports / "pins.json") or []
     ctx["score_diff"] = _read_json(reports / "score-diff.json") or []
     ctx["news"] = _read_json(reports / "news.json") or {}
+    bank_reg = registry_path.parent / "largest-banks-2026.yaml"
+    ctx["banks"] = yaml.safe_load(bank_reg.read_text(encoding="utf-8")) if bank_reg.exists() else {}
+    from pqcouncil.news import load_rules
+    ctx["news_rules"] = load_rules()
+    learn_md = Path(__file__).resolve().parents[2] / "docs" / "learn.md"
+    ctx["pages"] = {h for _, _, ps in SECTIONS for h, _ in ps if h != "learn.html" or learn_md.exists()}
     ran = ctx["run"].get("finished") or now.isoformat()
     ctx["scanned_h"] = _fmt_date(ran[:10])
     ctx["fresh"] = freshness(ctx, now)
@@ -1209,7 +1334,11 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
         p.write_text(html, encoding="utf-8")
         written.append(p)
 
-    w("index.html", render_index(assets, ctx))
+    w("index.html", render_home(assets, ctx))
+    w("crypto.html", render_crypto(assets, ctx))
+    w("institutions.html", render_institutions(ctx))
+    if learn_md.exists():
+        w("learn.html", render_learn(learn_md.read_text(encoding="utf-8"), ctx))
     w("method.html", render_method(ctx))
     w("explainer.html", render_explainer(ctx))
     w("news.html", render_news(ctx))
@@ -1241,4 +1370,4 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
     return written
 
 
-__all__ = ["build_site", "load_assets", "STAGES"]
+__all__ = ["build_site", "load_assets", "STAGES", "SECTIONS"]

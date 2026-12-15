@@ -41,7 +41,8 @@ def _build(tmp_path, monkeypatch):
 
 def test_site_builds_every_page(tmp_path, monkeypatch):
     out = _build(tmp_path, monkeypatch)
-    for name in ["index.html", "portfolio.html", "method.html", "playbook.html", "disclosure.html", "style.css", "data.json",
+    for name in ["index.html", "crypto.html", "institutions.html", "learn.html", "portfolio.html", "method.html",
+                 "playbook.html", "disclosure.html", "style.css", "data.json",
                  "asset-mini.html", "asset-tok.html", "asset-shut.html"]:
         assert (out / name).exists(), name
     chain = (out / "asset-mini.html").read_text()
@@ -56,7 +57,7 @@ def test_site_builds_every_page(tmp_path, monkeypatch):
 
 def test_site_escapes_registry_text(tmp_path, monkeypatch):
     out = _build(tmp_path, monkeypatch)
-    for name in ["index.html", "asset-tok.html", "portfolio.html"]:
+    for name in ["crypto.html", "asset-tok.html", "portfolio.html"]:
         html = (out / name).read_text()
         assert "Token <script>" not in html, name
     assert "Token &lt;script&gt;" in (out / "asset-tok.html").read_text()
@@ -176,7 +177,7 @@ def test_pins_match_profiles_and_gomod():
 
 def test_overview_is_one_table_by_market_cap(tmp_path, monkeypatch):
     out = _build(tmp_path, monkeypatch)
-    html = (out / "index.html").read_text()
+    html = (out / "crypto.html").read_text()
     assert html.count("<table") == 1 and 'id="all"' in html
     ranks = [int(r) for r in __import__("re").findall(r'<tr data-rank="(\d+)"', html)]
     assert ranks == sorted(ranks) and len(ranks) == 3  # chain, token and uncovered asset, by market cap
@@ -191,4 +192,30 @@ def test_news_page_lists_digest_and_feed(tmp_path, monkeypatch):
     out = _build(tmp_path, monkeypatch)
     html = (out / "news.html").read_text()
     assert "Researcher news" in html and "Design for a Bitcoin Cryptography Upgrade" in html
-    assert "Read the original" in html and 'href="news.html"' in (out / "index.html").read_text()
+    assert "Read the original" in html and 'href="news.html"' in (out / "explainer.html").read_text()
+
+
+def test_three_parts_home_nav_and_institutions(tmp_path, monkeypatch):
+    import re
+    out = _build(tmp_path, monkeypatch)
+    home = (out / "index.html").read_text()
+    for href in ["explainer.html", "crypto.html", "institutions.html"]:
+        assert f'class="card stack part" href="{href}"' in home, href
+    assert "<table" not in home and 'location.replace("crypto.html"' in home
+    main_nav = re.search(r'<nav aria-label="Main">(.*?)</nav>', home).group(1)
+    assert [t for t in re.findall(r">([^<]+)</a>", main_nav)] == ["Learn", "Crypto", "Institutions"]
+    # Crypto pages: Crypto tab current, section sub-navigation with the overview first.
+    crypto = (out / "crypto.html").read_text()
+    assert re.search(r'<a href="crypto.html" aria-current="page">Crypto</a>', crypto)
+    assert '<nav aria-label="Crypto"><a href="crypto.html" aria-current="page">Overview</a>' in crypto
+    asset = (out / "asset-mini.html").read_text()
+    assert '<a href="crypto.html" aria-current="page">Crypto</a>' in asset and "← All chains" in asset
+    # Learn: explainer, learning path (rendered from docs/learn.md), news.
+    learn = (out / "learn.html").read_text()
+    assert '<nav aria-label="Learn">' in learn and "Learning path" in learn and "Hash-based signatures" in learn
+    assert "github.com/Cofson/pq-council/blob/main/docs/research.md" in learn  # relative .md links point to GitHub
+    # Institutions: in preparation, no results, links the plan and the tracker it cross-checks with.
+    inst = (out / "institutions.html").read_text()
+    assert "in preparation" in inst and "no results or scores are published yet" in inst
+    assert "docs/institutions-plan.md" in inst and "postquantumsecurity.org/trackers/bank-adoption.html" in inst
+    assert '<nav aria-label="Institutions">' not in inst  # one page, no sub-navigation
