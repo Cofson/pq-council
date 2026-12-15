@@ -236,7 +236,7 @@ pqcouncil playbook                          # validate the playbook, regenerate 
 | Workflow | When | What |
 |---|---|---|
 | `ci.yml` | every push and PR | tests on Python 3.10/3.12/3.13, plus a real Bitcoin Core scan through `batch` |
-| `batch.yml` | weekly and on demand | full top-100 run (parallel clones and scans); reports uploaded as an artifact; dashboard built and deployed to GitHub Pages (enable once: Settings → Pages → Source: GitHub Actions) |
+| `batch.yml` | twice a day (04:17 and 16:17 UTC) and on demand | full top-100 run (parallel clones and scans); reports uploaded as an artifact; dashboard built and deployed to GitHub Pages (enable once: Settings → Pages → Source: GitHub Actions) |
 | `pins` step in `batch.yml` | with every batch | checks pinned sources against the chains' `go.mod` and default branches; drift is a workflow warning and a note on the site |
 | `registry.yml` | weekly and on demand | refreshes ranks from CoinGecko and opens a PR; new assets arrive as `kind: unknown` for human review |
 

@@ -9,7 +9,7 @@ chain: morph
 repos:
   morph: https://github.com/morph-l2/morph
   go-ethereum: https://github.com/morph-l2/go-ethereum@830ffb64cb6e219952ba620a792a8ae5f094ee5e
-  tendermint: https://github.com/morph-l2/tendermint@c6602384ae42e46edd992f92f53026d5961bba99
+  tendermint: https://github.com/morph-l2/tendermint@b286d1e407e69323c0efd50336e640b2c54b7d22
 detect:
   - morph/node/sequencer
   - tendermint/crypto/ed25519
