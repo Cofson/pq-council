@@ -86,8 +86,12 @@ def test_hosts_and_crosscheck():
     ]
     cc = banks.crosscheck(r, probe)
     assert cc["counts"] == {"agree": 3, "disagree": 1, "not_comparable": 4}
+    assert cc["reasons"] == {"tracker_undetermined": 1, "probe_error": 1, "not_probed": 2, "not_tested_by_tracker": 0}
     md = banks.crosscheck_markdown(cc, r)
     assert "## Disagreements" in md and "mybank.icbc.com.cn" in md and "CC BY 4.0" in md
+    assert "## Tracker undetermined" in md and "perbank.abchina.com" in md
+    assert "## Probe errors" in md and "timeout" in md
+    assert "1 the tracker could not decide, 1 our probe got no answer, 2 not probed" in md
 
 
 def test_dump_roundtrip():

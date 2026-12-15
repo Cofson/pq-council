@@ -362,7 +362,12 @@ def banks_crosscheck(registry, probe, out, json_out):
     if json_out:
         json_out.write_text(json.dumps(cc, indent=2), encoding="utf-8")
     c = cc["counts"]
-    click.echo(f"{c['agree']} agree, {c['disagree']} disagree, {c['not_comparable']} not comparable", err=True)
+    click.echo(f"{c['agree']} agree, {c['disagree']} disagree, {c['not_comparable']} not comparable "
+               f"({', '.join(f'{k}: {v}' for k, v in cc['reasons'].items() if v) or 'none'})", err=True)
+    for r in cc["rows"]:
+        if r["status"] != "agree":  # also in the job log, which is easier to read than the artifact
+            click.echo(f"  {r['status']:<14} {r['reason'] or '-':<22} #{r['rank']} {r['kind']:<8} {r['host']:<40} "
+                       f"ours={r['ours']} tracker={r['theirs']} {r['note'][:100]}", err=True)
 
 if __name__ == "__main__":
     main()
