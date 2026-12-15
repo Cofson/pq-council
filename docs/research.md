@@ -126,7 +126,7 @@ People whose work is cited by the projects PQ Council scores, grouped by the que
 | Matthew Green | [A Few Thoughts on Cryptographic Engineering](https://blog.cryptographyengineering.com) | Plain-language analysis of new results as they land |
 | Cloudflare research (Bas Westerbaan and colleagues) | [Post-quantum cryptography is still safe (December 2026)](https://blog.cloudflare.com/pq-is-still-safe/) | What the November and December announcements mean for deployed systems |
 
-For a structured way into all of this, see the [learning path](learn.md).
+Their latest posts are summarised in one place on the dashboard's [News page](https://cofson.github.io/pq-council/news.html) (a hand-written digest plus titles from their feeds, refreshed weekly). For a structured way into all of this, see the [learning path](learn.md).
 
 ## Surveys
 

@@ -197,7 +197,7 @@ The common thread is the one the review group named on November 30: crypto agili
 
 ## Learn more
 
-New to this? The [learning path](https://github.com/Cofson/pq-council/blob/main/docs/learn.md) goes from what Shor's algorithm breaks to reading Bitcoin and Ethereum proposals in five steps, and the [reading list](https://github.com/Cofson/pq-council/blob/main/docs/research.md) names the researchers worth following.
+What researchers are publishing is collected on the [News page](https://cofson.github.io/pq-council/news.html). New to this? The [learning path](https://github.com/Cofson/pq-council/blob/main/docs/learn.md) goes from what Shor's algorithm breaks to reading Bitcoin and Ethereum proposals in five steps, and the [reading list](https://github.com/Cofson/pq-council/blob/main/docs/research.md) names the researchers worth following.
 
 ## Method, limits and sources
 

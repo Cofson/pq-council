@@ -177,7 +177,7 @@ Each profile carries a two-sentence `briefing:` (headline and plan) that the das
 
 ## Research reading
 
-[`docs/research.md`](docs/research.md) collects background research: the post-quantum, hash-based-wallet and proof-system papers from IOG's library, a16z crypto's lattice SNARK and signature-aggregation work, and university groups (Brown, Cornell, Columbia, Harvard, Princeton) working on lattice security and quantum resource estimates. It also lists researchers to follow, grouped by question (Bitcoin, Ethereum, the schemes, quantum timelines, engineering). [`docs/learn.md`](docs/learn.md) is a learning path from "what does Shor break" to reading Delving Bitcoin and All Core Devs notes. Both are reading, not scoring inputs.
+[`docs/research.md`](docs/research.md) collects background research: the post-quantum, hash-based-wallet and proof-system papers from IOG's library, a16z crypto's lattice SNARK and signature-aggregation work, and university groups (Brown, Cornell, Columbia, Harvard, Princeton) working on lattice security and quantum resource estimates. It also lists researchers to follow, grouped by question (Bitcoin, Ethereum, the schemes, quantum timelines, engineering). [`docs/learn.md`](docs/learn.md) is a learning path from "what does Shor break" to reading Delving Bitcoin and All Core Devs notes. Both are reading, not scoring inputs. The dashboard's **News** page puts their latest posts in one place: a hand-written digest (short summaries in our words, each linking the original) plus titles from their blogs and forums, fetched by `pqcouncil news` in the weekly batch and filtered to post-quantum topics; feeds are listed in [`pqcouncil/rules/research_news.yaml`](pqcouncil/rules/research_news.yaml).
 
 ## Disclosure checklist
 
