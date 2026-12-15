@@ -869,8 +869,8 @@
       "note": ""
     },
     "subtensor": {
-      "score": 50,
-      "grade": "C",
+      "score": 75,
+      "grade": "B",
       "breakdown": [
         [
           "baseline",
@@ -883,9 +883,13 @@
         [
           "post-quantum primitives present in production code",
           10
+        ],
+        [
+          "migration plan: activated",
+          25
         ]
       ],
-      "note": "M17 review: +10 is for the ML-DSA/Falcon hashed-accounts pallet in the repository; its mainnet runtime status is not verified."
+      "note": "M27: opt-in ML-DSA-65/Falcon accounts live on mainnet since runtime 488 (Opentensor Foundation) count as activated."
     },
     "sui": {
       "score": 63,

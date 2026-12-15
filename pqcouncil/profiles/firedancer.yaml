@@ -115,4 +115,4 @@ migration_plan:
 
 briefing:
   headline: A Solana address is its public key, so every account is exposed from the day it is created, not only after it signs.
-  plan: In December 2026 the Solana Foundation set a March 31, 2027 target for post-quantum protection of assets on mainnet through pre-registered recovery keys and the end of 2027 for post-quantum consensus; Anza and Firedancer have run test clusters with PQ signatures since October. A target, not a scheduled activation.
+  plan: The Solana Foundation targets March 31, 2027 for post-quantum protection of assets on mainnet through pre-registered recovery keys, and the end of 2027 for post-quantum consensus. Its December 14 update added proposals to pay fees with post-quantum signatures (SIMD-0759) and to double the transaction size limit to 8,192 bytes (SIMD-0742), an Anza prototype cluster at 18,000 transactions per second with only post-quantum signatures, and a Squads Falcon-512 signer on mainnet. A target, not a scheduled activation.

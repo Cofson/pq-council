@@ -19,12 +19,17 @@ components:
       itself, so they are exposed from creation. Coldkeys hold TAO and
       stake; hotkeys register miners and validators and set weights.
     migration: >-
-      The code contains a hashed-accounts pallet with ML-DSA and Falcon
-      verification, which can authorise accounts with post-quantum keys;
-      whether it is enabled on mainnet was not verified. Otherwise follows
-      Substrate's PQ account work.
+      Live on mainnet since runtime 488 (November 2026): opt-in accounts that
+      sign with ML-DSA-65, Falcon-512 or Falcon-1024, with optional key
+      rotation after every transaction. V500 (December 2026) also lets an
+      existing address bind a post-quantum key without changing address, and
+      adds a governance switch that could stop funds leaving classical
+      accounts (no date set). Existing sr25519/Ed25519 accounts and the EVM
+      stay classical unless their holders move.
     user_actions:
-      - Keep coldkeys offline and separate from hotkeys; plan to rotate both when PQ accounts are available.
+      - Large holders can move TAO to a post-quantum (ML-DSA-65 or Falcon) account now; check that your wallet supports it first.
+      - Do not bind a post-quantum key to an existing address until a released wallet can sign for bound addresses - binding cannot be undone.
+      - Keep coldkeys offline and separate from hotkeys.
 
   - id: evm
     name: EVM compatibility (Frontier precompiles, ECDSA accounts)
@@ -43,9 +48,13 @@ components:
     user_actions: []
 
 migration_plan:
-  status: none
+  # Opentensor Foundation: holders "can already keep their TAO in post-quantum wallets"
+  # (runtime 488, live since November 11, 2026); V500 adds same-address PQ binding and,
+  # from December 17, post-quantum block-production and finality keys (M27).
+  status: activated
+  url: https://x.com/opentensor/status/2129320891284627885
 
 # Plain-language summary for the dashboard (business readers).
 briefing:
-  headline: Bittensor accounts and hotkeys use sr25519 and Ed25519 from the Substrate stack.
-  plan: No published plan; the code contains an ML-DSA/Falcon hashed-accounts pallet whose mainnet status is unverified.
+  headline: Most Bittensor accounts and hotkeys still use sr25519 and Ed25519, but holders can opt into ML-DSA-65 or Falcon accounts on mainnet.
+  plan: Post-quantum accounts have been live on mainnet since November 2026, and the V500 upgrade (December 2026) lets existing addresses bind a post-quantum key; the keys that produce and finalise blocks are due to switch to post-quantum cryptography on December 17, 2026. Few holders have moved yet, and no released wallet can sign for a bound address.

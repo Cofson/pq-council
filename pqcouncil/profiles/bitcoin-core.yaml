@@ -107,4 +107,4 @@ components:
 # Plain-language summary for the dashboard (business readers).
 briefing:
   headline: Coins on reused, Taproot or old pay-to-public-key outputs have their keys on-chain; hashed addresses are exposed once they spend.
-  plan: BIP-360 (P2MR) and BIP-361 are drafts; on December 3, 2026 nine developers including Pieter Wuille and Matt Corallo made post-quantum signatures their top priority, with draft proposals for a scheme, Script support and a new output type due by the end of January 2027. No activation date.
+  plan: BIP-360 (P2MR) and BIP-361 are drafts. After nine developers made post-quantum signatures their top priority on December 3, 2026, ten of them posted a design on December 7 for a new output type in which every coin must carry a SHRINCS (hash-based) spending path, with the P-521 curve as an optional, later-removable path; SHRINCS itself was submitted to the BIPs repository on December 10 (pull request 2407, no number yet). Full drafts with code are due by the end of January 2027. No activation date.

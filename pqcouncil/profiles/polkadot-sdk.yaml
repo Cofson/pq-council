@@ -80,11 +80,13 @@ components:
     user_actions: []
 
 migration_plan:
-  # W3F research roadmap (Polkadot forum) + draft Fellowship RFC for hybrid PQ accounts.
+  # Parity (Dec 9, 2026): ML-DSA account keys available for adoption across parachains by
+  # the end of Q1 2027; earlier W3F research roadmap and a draft Fellowship RFC. A target,
+  # not a scheduled activation, so still proposal (M27).
   status: proposal
-  url: https://forum.polkadot.network/t/post-quantum-cryptography-roadmap-for-polkadot-and-jam/13232
+  url: https://www.parity.io/blog/preparing-polkadot-for-the-post-quantum-era
 
 # Plain-language summary for the dashboard (business readers).
 briefing:
   headline: Accounts and block production (BABE VRF) rely on sr25519, finality (GRANDPA) on Ed25519, and bridge commitments (BEEFY) on secp256k1 ECDSA.
-  plan: Web3 Foundation published a PQ roadmap and a draft RFC adds FN-DSA/ML-DSA host calls; no dates.
+  plan: On December 9, 2026 Parity set a target to make ML-DSA account keys available for adoption across Polkadot's parachains by the end of Q1 2027, first as new keys and then as a way to keep an existing account under a new ML-DSA key; validator keys move to ML-DSA with JAM (end of 2027) or earlier if needed. A target, not a scheduled activation.

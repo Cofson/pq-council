@@ -152,4 +152,4 @@ components:
 # Plain-language summary for the dashboard (business readers).
 briefing:
   headline: Every account that has sent a transaction has exposed its key; contracts, rollups and bridges verify breakable signatures and proofs.
-  plan: On December 8, 2026 the Ethereum Foundation said it favours the Hegota fork on mainnet in Q1 2027, which would let accounts move to hash-based signatures through frame transactions (EIP-8141); the consensus layer is to follow, with paths still being explored. The earlier December 2029 target has been brought forward; no fork date is set yet.
+  plan: The Ethereum Foundation favours the Hegota fork on mainnet in Q1 2027 (pq.ethereum.org targets H1 2027), cut down to post-quantum essentials - frame transactions with hash-based signatures (EIP-8141), a way for existing accounts to switch off their ECDSA key (SETSELFDELEGATE, EIP-7851), a limit on ecrecover (EIP-8151) and validator key registration (EIP-8483). The first joint devnet with that scope launched on December 14, 2026; the final scope is due on December 17. No fork date is set yet.
