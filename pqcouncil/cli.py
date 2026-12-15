@@ -318,6 +318,11 @@ def banks_import(csv_path, out, retrieved):
     n = reg["banks"]
     g = sum(1 for b in n if b["gsib_bucket"])
     click.echo(f"{len(n)} banks ({g} G-SIBs), {len(banks.hosts(reg))} hosts -> {out}", err=True)
+    for k in banks.KINDS:
+        res = [b["pqs"][k] for b in n if k in b["pqs"]]
+        if res:
+            click.echo(f"tracker {k}: {res.count('hybrid')} of {len(res)} hybrid, {res.count('classical')} classical, "
+                       f"{res.count('undetermined')} undetermined", err=True)
     if reg["gsibs_outside_list"]:
         click.echo("G-SIBs not in the list: " + ", ".join(reg["gsibs_outside_list"]), err=True)
 

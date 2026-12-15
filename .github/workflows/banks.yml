@@ -33,7 +33,18 @@ jobs:
           cache: false
       - run: pip install -e .
       - name: Rebuild the registry from the tracker CSV
-        run: pqcouncil banks import --out registry/largest-banks-2026.yaml
+        run: |
+          pqcouncil banks import --out registry/largest-banks-2026.yaml 2>&1 | tee import.txt
+          {
+            echo "## Registry import"
+            echo
+            echo '```'
+            cat import.txt
+            echo '```'
+            echo
+            echo "Compare with the tracker's headline figures: https://www.postquantumsecurity.org/trackers/data/bank-summary.json"
+            echo
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Push registry branch
         if: inputs.push_registry
         run: |
@@ -54,7 +65,8 @@ jobs:
             echo
           } >> "$GITHUB_STEP_SUMMARY"
           echo "::notice title=Bank registry::Open the PR at https://github.com/${GITHUB_REPOSITORY}/pull/new/${branch}"
-          git switch -
+          # Stay on the branch: switching back to main would remove the new registry file
+          # from the working tree, and the probe below needs it.
       - name: Build the TLS probe
         working-directory: tools/tlsprobe
         run: go test ./... && go build -o /tmp/tlsprobe .
