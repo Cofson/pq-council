@@ -1,0 +1,49 @@
+# v2 (banks), V2-M1: passive TLS probe, run by hand only.
+# For each host: one ordinary TLS 1.3 handshake offering only the hybrid group
+# X25519MLKEM768, and one offering only classical groups (TLS version and certificate).
+# No application data is sent. Results are uploaded as an artifact and shown in the
+# run summary; nothing is published to the site yet.
+name: tls-probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      hosts:
+        description: "Hosts to probe, separated by spaces"
+        required: true
+        default: "www.cloudflare.com www.google.com www.chase.com"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: tools/tlsprobe/go.mod
+          cache: false
+      - working-directory: tools/tlsprobe
+        run: go test ./... && go build -o /tmp/tlsprobe .
+      - env:
+          HOSTS: ${{ inputs.hosts }}
+        run: |
+          # word splitting is intended: one argument per host
+          /tmp/tlsprobe $HOSTS > tls-probe.json
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          rows = json.load(open("tls-probe.json"))
+          print("| Host | Hybrid (X25519MLKEM768) | TLS | Certificate | Note |")
+          print("|---|---|---|---|---|")
+          for r in rows:
+              note = r.get("error") or r.get("cert_error") or ""
+              cert = " ".join(x for x in (r.get("cert_signature_algorithm",""), r.get("cert_public_key","")) if x)
+              print(f"| {r['host']} | {'yes' if r['hybrid'] else 'no'} | {r.get('tls_version','')} | {cert} | {note[:80]} |")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tls-probe
+          path: tls-probe.json
