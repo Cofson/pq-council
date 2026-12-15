@@ -78,8 +78,8 @@ pins:
   - where: morph
     name: tendermint
     repo: https://github.com/morph-l2/tendermint
-    commit: c6602384ae42e46edd992f92f53026d5961bba99
-    reviewed: 2026-12-04
+    commit: b286d1e407e69323c0efd50336e640b2c54b7d22
+    reviewed: 2026-12-15
     check: gomod
     parent: https://github.com/morph-l2/morph
     file: node/go.mod
@@ -95,6 +95,12 @@ pins:
     repo: https://github.com/dfinity/ic
     commit: 971368070b089d8c75394d5140aec27a3ab5c40e
     reviewed: 2026-12-11
+    check: head
+  - where: go-ethereum
+    name: go-ethereum
+    repo: https://github.com/ethereum/go-ethereum
+    commit: 8f1cb1550562e2066276b9b815af025758e03926
+    reviewed: 2026-12-15
     check: head
   - where: canton
     name: splice

@@ -4,7 +4,11 @@
 # geth only verifies BLS in its beacon light client (blsync).
 
 project: go-ethereum (geth)
-repo: https://github.com/ethereum/go-ethereum
+# Scanned at the latest release, v1.17.11 (3 December 2026), which is what mainnet
+# nodes run. On 14 December master gained crypto/leansphincs (#36137) for Hegota
+# devnets; scanning master would credit +10 for post-quantum code that no released
+# node ships and no fork has scheduled. Move the pin when a release includes it (M29).
+repo: https://github.com/ethereum/go-ethereum@8f1cb1550562e2066276b9b815af025758e03926
 chain: ethereum
 detect:
   - core/vm/contracts.go
@@ -45,7 +49,8 @@ components:
       Next on Ethereum: EIP-8141 frame transactions, scheduled for the Hegota
       fork, let an account move to a hash-based signature; the draft has the
       protocol itself verify leanSPHINCS signatures, each 7,740 bytes against
-      65 for ECDSA. Until then, account abstraction (ERC-4337 smart accounts,
+      65 for ECDSA. Geth merged a leanSPHINCS implementation on 14 December
+      2026 (not yet in a release). Until then, account abstraction (ERC-4337 smart accounts,
       or EIP-7702 delegation to a verifier contract) lets accounts switch to a
       PQ signature check without a hard fork. EOAs whose keys are exposed
       still need a way to migrate or be frozen.

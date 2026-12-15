@@ -36,6 +36,10 @@ All notable changes to PQ Council. Scores are only comparable between runs of th
   - Ethereum: hegota-devnet-0 (December 14) and the post-quantum-only Hegotá scope (EIP-8141, EIP-7851, EIP-8151, EIP-8483); final scope due December 17. Stage unchanged.
   - Solana: the December 14 update (SIMD-0759, SIMD-0742, an 18,000 TPS post-quantum prototype cluster, a Squads Falcon-512 signer on mainnet). Stage unchanged.
   - Explainer: a "second week of December" section, Chainalysis's count of US$30 billion moved out of exposed addresses, and the grade and stage counts (3 A, 4 B, 28 C; 4 activated, 17 proposal, 7 discussion, 7 none).
+- Schedule and pins (M29):
+  - The batch now runs twice a day (04:17 and 16:17 UTC) instead of weekly, one run at a time, so score changes and pin drift show on the dashboard within hours.
+  - go-ethereum is scanned at its latest release, v1.17.11, instead of master. On 14 December master gained a leanSPHINCS implementation (#36137) for Hegotá devnets, which the 14 December batch credited as post-quantum code in production (58 → 68); no released node ships it and no fork is scheduled, so the score stays at the locked 58. The ingress text notes the new code.
+  - Morph's tendermint pin moves to b286d1e (v0.3.13; a sequencer fix, no cryptography change).
 - v2 plan (no code): extend PQ Council beyond blockchains to banks, insurers and other financial institutions, in `docs/v2-plan.md`.
 
 - GT is now hosted on Gate Layer (OP Stack, read as the upstream OP Stack because Gate publishes binaries only) as well as Ethereum; a disclosure request for GateChain and Gate Layer is prepared in `docs/disclosures/gate.md`.
