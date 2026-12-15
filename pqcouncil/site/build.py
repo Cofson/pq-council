@@ -224,7 +224,7 @@ LOGO = ('<svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rec
 
 def page(title: str, current: str, body: str, ctx: dict, *, scripts: str = "") -> str:
     nav = [("index.html", "Overview"), ("portfolio.html", "Portfolio report"), ("playbook.html", "Playbook"),
-           ("explainer.html", "Explainer"), ("method.html", "Method")]
+           ("explainer.html", "Explainer"), ("news.html", "News"), ("method.html", "Method")]
     cur = ' aria-current="page"'
     links = "".join(f'<a href="{h}"{cur if h == current else ""}>{t}</a>' for h, t in nav)
     commit = ctx.get("commit") or ""
@@ -1130,6 +1130,54 @@ def render_explainer(ctx: dict) -> str:
     return page("Post-quantum, explained", "explainer.html", html, ctx)
 
 
+NEWS_TOPICS = {"bitcoin": "Bitcoin", "ethereum": "Ethereum", "solana": "Solana", "polkadot": "Polkadot",
+               "schemes": "Schemes", "timelines": "Quantum timelines", "engineering": "Engineering"}
+
+
+def _news_date(d: str) -> str:
+    return _fmt_date(d) if len(d) == 10 else (datetime.strptime(d, "%Y-%m").strftime("%b %Y") if len(d) == 7 else d)
+
+
+def render_news(ctx: dict) -> str:
+    from pqcouncil.news import load_rules
+
+    rules = load_rules()
+    curated = sorted(rules.get("curated", []), key=lambda c: c["date"], reverse=True)
+    feed = ctx.get("news") or {}
+    cards = "".join(f"""<article class="card stack" style="gap:6px">
+<p class="small muted">{_e(_news_date(c["date"]))} · {_e(NEWS_TOPICS.get(c.get("topic", ""), c.get("topic", "")))}</p>
+<h3 style="margin:0">{_e(c["title"])}</h3>
+<p class="small"><strong>{_e(c["who"])}</strong></p>
+<p>{_e(c["summary"].strip())}</p>
+<p class="small"><a href="{_e(c["url"])}">Read the original</a></p>
+</article>""" for c in curated)
+    rows = "".join(f"""<tr><td class="small muted" style="white-space:nowrap">{_e(_news_date(i["date"]) if i.get("date") else "–")}</td>
+<td><a href="{_e(i["url"])}">{_e(i["title"])}</a></td><td class="small">{_e(i["feed"])}</td></tr>""" for i in feed.get("items", []))
+    failed = [f["feed"] for f in feed.get("feeds", []) if not f.get("ok")]
+    if feed:
+        fetched = _fmt_date(feed.get("fetched", "")[:10])
+        feed_html = (f'<div class="table"><table><thead><tr><th scope="col">Date</th><th scope="col">Title</th>'
+                     f'<th scope="col">Where</th></tr></thead><tbody>{rows}</tbody></table></div>' if rows else
+                     '<p class="muted">No post-quantum items in the last 60 days.</p>')
+        feed_html += (f'<p class="small muted">Fetched {_e(fetched)}.'
+                      + (f' Not reachable this time: {_e(", ".join(failed))}.' if failed else "") + "</p>")
+    else:
+        feed_html = '<p class="muted">The feed is filled in by the weekly batch run.</p>'
+    body = f"""<section class="stack">
+<p class="eyebrow">Researcher news</p>
+<h1>What the people building post-quantum blockchains are publishing</h1>
+<p class="muted">Short summaries in our own words, with a link to every original. The researchers and teams are listed in the
+<a href="{_e(ctx["repo_url"])}/blob/main/docs/research.md#researchers-to-follow">reading list</a>; new to the topic? Start with the
+<a href="{_e(ctx["repo_url"])}/blob/main/docs/learn.md">learning path</a>.</p>
+</section>
+<section class="stack" aria-labelledby="digest-h"><h2 id="digest-h">Digest</h2>
+<div class="grid">{cards}</div></section>
+<section class="card stack" aria-labelledby="feed-h"><h2 id="feed-h">Latest from their feeds</h2>
+<p class="small muted">Titles from the researchers' blogs and forums, filtered to post-quantum topics and refreshed every week. Only titles and links are shown.</p>
+{feed_html}</section>"""
+    return page("Researcher news", "news.html", body, ctx)
+
+
 def _read_json(path: Path):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -1149,6 +1197,7 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
     ctx["run"] = _read_json(reports / "run.json") or {}
     ctx["pins"] = _read_json(reports / "pins.json") or []
     ctx["score_diff"] = _read_json(reports / "score-diff.json") or []
+    ctx["news"] = _read_json(reports / "news.json") or {}
     ran = ctx["run"].get("finished") or now.isoformat()
     ctx["scanned_h"] = _fmt_date(ran[:10])
     ctx["fresh"] = freshness(ctx, now)
@@ -1163,6 +1212,7 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
     w("index.html", render_index(assets, ctx))
     w("method.html", render_method(ctx))
     w("explainer.html", render_explainer(ctx))
+    w("news.html", render_news(ctx))
     w("playbook.html", render_playbook(ctx))
     w("disclosure.html", render_disclosure_page(ctx))
     w("portfolio.html", render_portfolio(assets, ctx))

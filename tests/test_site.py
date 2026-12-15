@@ -184,3 +184,11 @@ def test_overview_is_one_table_by_market_cap(tmp_path, monkeypatch):
         assert f'data-filter="{f}"' in html, f
     for k in ["rank", "asset", "type", "stage", "exposure", "plan", "score"]:
         assert f'data-sort="{k}"' in html, k
+
+
+def test_news_page_lists_digest_and_feed(tmp_path, monkeypatch):
+    import json
+    out = _build(tmp_path, monkeypatch)
+    html = (out / "news.html").read_text()
+    assert "Researcher news" in html and "Design for a Bitcoin Cryptography Upgrade" in html
+    assert "Read the original" in html and 'href="news.html"' in (out / "index.html").read_text()

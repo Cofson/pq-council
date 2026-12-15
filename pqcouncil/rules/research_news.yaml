@@ -1,0 +1,145 @@
+# Researcher news: one place for what the people and teams in docs/research.md publish.
+#
+# `curated` is written by hand: a date, who, the title of their post, a link to it,
+# and a short summary in our own words (never their text). Keep summaries to one or
+# two sentences; the original stays one click away.
+#
+# `feeds` are fetched by `pqcouncil news` during the weekly batch. Only titles,
+# dates and links are kept, never the body. `filter: true` keeps only items whose
+# title matches the post-quantum keywords in pqcouncil/news.py (for general feeds).
+
+curated:
+  - date: 2026-12-14
+    who: Solana Foundation
+    topic: solana
+    title: "Post-Quantum Update: December 14"
+    url: https://solana.com/news/post-quantum-update-december-14
+    summary: >-
+      Proposals to pay fees with post-quantum signatures (SIMD-0759) and to double the
+      transaction size limit (SIMD-0742); an Anza prototype cluster running only
+      post-quantum signatures at 18,000 TPS; a Squads Falcon-512 signer on mainnet.
+      The March 31, 2027 target stands.
+
+  - date: 2026-12-10
+    who: conduition and the SHRINCS working group
+    topic: bitcoin
+    title: "BIP SHRINCS: a hash-based semi-stateful signature scheme"
+    url: https://github.com/bitcoin/bips/pull/2407
+    summary: >-
+      SHRINCS, built only on SHA-256, is now a pull request to the BIPs repository with
+      full specification and reference code. It defines the signatures only; using them
+      on Bitcoin needs a separate consensus proposal.
+
+  - date: 2026-12-09
+    who: Parity Technologies
+    topic: polkadot
+    title: Preparing Polkadot for the Post-Quantum Era
+    url: https://www.parity.io/blog/preparing-polkadot-for-the-post-quantum-era
+    summary: >-
+      Target: ML-DSA account keys available for adoption across Polkadot's parachains by
+      the end of Q1 2027, first as new keys, then as a way to keep an existing account
+      under a new key. Validator keys move to ML-DSA with JAM, or earlier if needed.
+
+  - date: 2026-12-08
+    who: Ethereum Foundation
+    topic: ethereum
+    title: "PQAI #2: Cryptographic War Mode"
+    url: https://blog.ethereum.org/2026/12/08/pqai-2
+    summary: >-
+      The Foundation favours shipping the Hegotá fork on mainnet in Q1 2027, which would
+      give the execution layer post-quantum signatures; paths to a post-quantum
+      consensus layer in the same quarter are being explored.
+
+  - date: 2026-12-07
+    who: Antoine Poinsot, Pieter Wuille, Tim Ruffing and seven other Bitcoin developers
+    topic: bitcoin
+    title: Design for a Bitcoin Cryptography Upgrade
+    url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338
+    summary: >-
+      A high-level design for a new output type: every coin must carry a SHRINCS spending
+      path, may add a cheaper P-521 path that the network could later switch off, and
+      leaves secp256k1 out. Formal proposals with code are due by the end of January 2027.
+
+  - date: 2026-12-06
+    who: Ethereum Foundation
+    topic: ethereum
+    title: BN254 security warning
+    url: https://blog.ethereum.org/2026/12/06/bn254-security-warning
+    summary: >-
+      BN254, the pairing curve behind most zero-knowledge proof verifiers on Ethereum,
+      should now be treated as insecure even against classical attackers. Ethereum L1 is
+      not at risk; privacy-pool users and rollups or bridges using BN254 proofs should act.
+
+  - date: 2026-12
+    who: Cloudflare research (Mari Galicer, Christopher Patton, Bas Westerbaan, JP Aumasson)
+    topic: schemes
+    title: Post-quantum cryptography is still safe
+    url: https://blog.cloudflare.com/pq-is-still-safe/
+    summary: >-
+      The November 30 lattice papers are theoretical and do not affect deployed
+      post-quantum cryptography; Cloudflare reports that 73% of human traffic to it is
+      already post-quantum encrypted.
+
+  - date: 2026-11-30
+    who: Scott Aaronson
+    topic: timelines
+    title: Now It Can Be Told
+    url: https://scottaaronson.blog/?p=10405
+    summary: >-
+      On the AI-found quantum algorithm against structured lattices: quasi-polynomial but
+      with constants that make it impractical even on a scalable quantum computer, while
+      warning that constants often improve.
+
+  - date: 2026-10
+    who: Filippo Valsorda
+    topic: engineering
+    title: (Post-Quantum) Cryptographic Right Answers
+    url: https://words.filippo.io/right-answers/
+    summary: >-
+      An update of the classic "what should I use" list for the post-quantum era, built
+      around the view that the transition now needs to finish by about 2029: hybrid
+      ML-KEM key exchange and ML-DSA signatures.
+
+  - date: 2026-04-06
+    who: Filippo Valsorda
+    topic: timelines
+    title: A Cryptography Engineer's Perspective on Quantum Computing Timelines
+    url: https://words.filippo.io/crqc-timeline/
+    summary: >-
+      After two papers in early 2026, he argues that classical public-key cryptography may
+      fall to quantum computers within a few years, so post-quantum authentication, not
+      only encryption, has to ship now with ML-KEM and ML-DSA.
+
+feeds:
+  - name: Delving Bitcoin
+    url: https://delvingbitcoin.org/latest.rss
+    topic: bitcoin
+    filter: true
+  - name: Ethereum Research (ethresear.ch)
+    url: https://ethresear.ch/latest.rss
+    topic: ethereum
+    filter: true
+  - name: Ethereum Foundation blog
+    url: https://blog.ethereum.org/feed.xml
+    topic: ethereum
+    filter: true
+  - name: Cloudflare blog, post-quantum tag
+    url: https://blog.cloudflare.com/tag/post-quantum/rss
+    topic: engineering
+    filter: false
+  - name: Shtetl-Optimized (Scott Aaronson)
+    url: https://scottaaronson.blog/?feed=rss2
+    topic: timelines
+    filter: true
+  - name: Filippo Valsorda
+    url: https://words.filippo.io/rss/
+    topic: engineering
+    filter: true
+  - name: A Few Thoughts on Cryptographic Engineering (Matthew Green)
+    url: https://blog.cryptographyengineering.com/feed/
+    topic: engineering
+    filter: true
+  - name: IACR ePrint archive
+    url: https://eprint.iacr.org/rss/rss.xml
+    topic: schemes
+    filter: true

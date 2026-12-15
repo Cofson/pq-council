@@ -161,6 +161,21 @@ def pins(out):
 
 
 @main.command()
+@click.option("--out", type=click.Path(dir_okay=False, path_type=Path), default=Path("reports/news.json"),
+              show_default=True)
+@click.option("--days", default=60, show_default=True, help="Keep feed items newer than this many days.")
+def news(out, days):
+    """Fetch titles and links from researchers' feeds (rules/research_news.yaml) for the news page."""
+    from pqcouncil import news as news_mod
+
+    data = news_mod.collect(news_mod.load_rules(), days=days)
+    news_mod.write(out, data)
+    bad = [f["feed"] for f in data["feeds"] if not f["ok"]]
+    click.echo(f"{len(data['items'])} feed items from {len(data['feeds']) - len(bad)} feeds"
+               + (f"; failed: {', '.join(bad)}" if bad else ""), err=True)
+
+
+@main.command()
 @click.argument("registry", type=click.Path(exists=True, dir_okay=False, path_type=Path))
 @click.option("--reports", type=click.Path(exists=True, file_okay=False, path_type=Path), default=Path("reports"),
               show_default=True, help="Batch output directory (needs index.json and chains/*.json).")

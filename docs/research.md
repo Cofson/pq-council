@@ -1,6 +1,6 @@
 # Research reading list
 
-Papers, posts and research groups relevant to post-quantum migration of blockchains, collected on 2026-12-10. This is background reading, not a scoring input: PQ Council scores only on code and primary project sources (see the [playbook](playbook.md) for those).
+Papers, posts, research groups and researchers relevant to post-quantum migration of blockchains, collected on 2026-12-10 and extended on 2026-12-15. This is background reading, not a scoring input: PQ Council scores only on code and primary project sources (see the [playbook](playbook.md) for those).
 
 Sources were read in full where listed; each entry says what it is useful for here.
 
@@ -79,6 +79,54 @@ Groups whose work bears directly on PQ Council's questions: how strong post-quan
 | Princeton | [CAREER: Cryptography and Privacy in the Age of Quantum Computers](https://collaborate.princeton.edu/en/projects/career-cryptography-and-privacy-in-the-age-of-quantum-computers/) (NSF, 2018–2023, Mark Zhandry) | Quantum security proofs for classical constructions. Zhandry has since moved to NTT Research ([homepage](https://mzhandry.github.io/)) |
 
 Yale, Penn and Dartmouth were checked; nothing found there was specific enough to blockchain post-quantum migration to list. Related non-Ivy work already used elsewhere in PQ Council: Caltech's 6,100-atom array and Google Quantum AI's secp256k1 estimates (see the [explainer](../pqcouncil/site/static/explainer.md)).
+
+## Researchers to follow
+
+People whose work is cited by the projects PQ Council scores, grouped by the question they help answer. Each entry links one piece of their own work as a starting point; affiliations are given only where a source from 2025–2026 states them. Checked on 2026-12-15.
+
+### Bitcoin's migration
+
+| Who | Work to start with | Why it matters here |
+| --- | --- | --- |
+| Jonas Nick and Mikhail Kudinov (Blockstream Research) | [Hash-based Signature Schemes for Bitcoin, ePrint 2025/2203](https://eprint.iacr.org/2025/2203) | The origin of SHRINCS; the authors describe the report as a gentle introduction to hash-based schemes. Kudinov also co-wrote [Lattice-based Signature Schemes for Bitcoin, ePrint 2026/1628](https://eprint.iacr.org/2026/1628) |
+| Ethan Heilman, Hunter Beast, Isabel Foxen Duke | [BIP-360: Pay-to-Merkle-Root (P2MR)](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki) | The output type that hides keys until spend; the base the December design builds on |
+| Jameson Lopp and co-authors | [BIP-361: Post Quantum Migration and Legacy Signature Sunset](https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki) | The only written proposal for retiring old signatures, and the hardest political question |
+| Antoine Poinsot, Pieter Wuille, Tim Ruffing and seven others | [Design for a Bitcoin Cryptography Upgrade (Delving Bitcoin, 2026-12-07)](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338) | The current direction: a mandatory SHRINCS path, optional P-521, no secp256k1 |
+| conduition and the SHRINCS working group | [BIP SHRINCS, bitcoin/bips#2407](https://github.com/bitcoin/bips/pull/2407) | The signature scheme itself, with reference code |
+
+### Ethereum's migration
+
+| Who | Work to start with | Why it matters here |
+| --- | --- | --- |
+| Justin Drake (Ethereum Foundation) | [lean Ethereum (EF blog, 2025-07-31)](https://blog.ethereum.org/2025/07/31/lean-ethereum) | The vision behind hash-based consensus, data and execution |
+| Justin Drake, Dmitry Khovratovich, Mikhail Kudinov, Benedikt Wagner | [Technical Note: LeanSig for Post-Quantum Ethereum, ePrint 2025/1332](https://eprint.iacr.org/2025/1332) and [hash-based multi-signatures, ePrint 2025/055](https://eprint.iacr.org/2025/055) | The signature family behind EIP-8530 (leanXMSS) and EIP-8141 (leanSPHINCS) |
+| Vitalik Buterin | [How to hard-fork to save most users' funds in a quantum emergency (ethresear.ch, 2024-03-09)](https://ethresear.ch/t/how-to-hard-fork-to-save-most-users-funds-in-a-quantum-emergency/18901) | The fallback plan if an attack arrives before migration: roll back, freeze, recover by proving the seed |
+
+### The schemes themselves
+
+| Who | Work to start with | Why it matters here |
+| --- | --- | --- |
+| Peter Schwabe (Max Planck Institute for Security and Privacy) | [MPI-SP on the NIST selections](https://www.mpg.de/18924407/nist-post-quantum-cryptography-standardization) | Co-designer of Kyber (ML-KEM), Dilithium (ML-DSA) and SPHINCS+ (SLH-DSA) |
+| Daniel J. Bernstein and Tanja Lange | [Post-quantum cryptography, Nature 549 (2017)](https://www.nature.com/articles/nature23461), free as [ePrint 2017/314](https://eprint.iacr.org/2017/314); Bernstein's [blog](https://blog.cr.yp.to) | The standard overview; Bernstein (a SPHINCS+ co-designer) is also the main voice for hybrid deployment (post-quantum on top of elliptic curves) |
+| Thomas Prest (PQShield), Thomas Pornin and the Falcon team | [Falcon page](https://tprest.github.io) | Falcon (FN-DSA), the lattice scheme Solana, Algorand and Bittensor use |
+| Chris Peikert | [A Decade of Lattice Cryptography, ePrint 2015/939](https://eprint.iacr.org/2015/939) | The survey to read before judging lattice news such as the November 30 result |
+
+### How far away the quantum computer is
+
+| Who | Work to start with | Why it matters here |
+| --- | --- | --- |
+| Craig Gidney (Google Quantum AI) | [How to factor 2048 bit RSA integers with less than a million noisy qubits, arXiv 2505.15917](https://arxiv.org/abs/2505.15917) | The reference method for resource estimates; the RSA estimate fell from 20 million qubits (2019) to under one million |
+| Scott Aaronson (UT Austin) | [Shtetl-Optimized](https://scottaaronson.blog) | Long the most careful sceptic of quantum claims; his 2026 posts on timelines and the lattice result are worth reading in order |
+
+### Engineering the transition
+
+| Who | Work to start with | Why it matters here |
+| --- | --- | --- |
+| Filippo Valsorda | [A Cryptography Engineer's Perspective on Quantum Computing Timelines](https://words.filippo.io/crqc-timeline/) and [(Post-Quantum) Cryptographic Right Answers](https://words.filippo.io/right-answers/) | Why the transition now has to finish around 2029, and which algorithms to pick |
+| Matthew Green | [A Few Thoughts on Cryptographic Engineering](https://blog.cryptographyengineering.com) | Plain-language analysis of new results as they land |
+| Cloudflare research (Bas Westerbaan and colleagues) | [Post-quantum cryptography is still safe (December 2026)](https://blog.cloudflare.com/pq-is-still-safe/) | What the November and December announcements mean for deployed systems |
+
+Their latest posts are summarised in one place on the dashboard's [News page](https://cofson.github.io/pq-council/news.html) (a hand-written digest plus titles from their feeds, refreshed weekly). For a structured way into all of this, see the [learning path](learn.md).
 
 ## Surveys
 

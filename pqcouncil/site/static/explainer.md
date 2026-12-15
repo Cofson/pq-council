@@ -204,6 +204,10 @@ The full tables, with addresses and block numbers, are on each token's page on t
 
 The common thread is the one the review group named on November 30: crypto agility. Nobody can promise which math will hold for fifty years. A system that can change its cryptography without a hard reset can follow whatever the research finds.
 
+## Learn more
+
+What researchers are publishing is collected on the [News page](https://cofson.github.io/pq-council/news.html). New to this? The [learning path](https://github.com/Cofson/pq-council/blob/main/docs/learn.md) goes from what Shor's algorithm breaks to reading Bitcoin and Ethereum proposals in five steps, and the [reading list](https://github.com/Cofson/pq-council/blob/main/docs/research.md) names the researchers worth following.
+
 ## Method, limits and sources
 
 PQ Council finds cryptography by scanning source code; it does not run nodes or test exploits. Scores measure readiness to migrate, not how secure a chain is today. Exposure figures are copied from the publications linked above, not measured by PQ Council. Key-holder data comes from read-only calls against public nodes; it shows which keys hold which role, not who the people or companies behind them are. Five of the top 100 cannot be scanned: three because their code is closed (Hyperliquid, Pi Network, Injective), one because there is no on-chain token (BFUSD), and Figure's HELOC token because its chain, Provenance, is not profiled yet.
