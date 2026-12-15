@@ -42,6 +42,7 @@ All notable changes to PQ Council. Scores are only comparable between runs of th
   - The batch now runs twice a day (04:17 and 16:17 UTC) instead of weekly, one run at a time, so score changes and pin drift show on the dashboard within hours.
   - go-ethereum is scanned at its latest release, v1.17.11, instead of master. On 14 December master gained a leanSPHINCS implementation (#36137) for Hegotá devnets, which the 14 December batch credited as post-quantum code in production (58 → 68); no released node ships it and no fork is scheduled, so the score stays at the locked 58. The ingress text notes the new code.
   - Morph's tendermint pin moves to b286d1e (v0.3.13; a sequencer fix, no cryptography change).
+- v2 plan expanded (M31): regulatory frame (G7 CEG January 2026, EU 2026/2030/2035, NIST IR 8547, UK NCSC), prior art (PostQuantumSecurity.org, F5 Labs, academic scans) and what v2 adds, scope starting with the 29 FSB G-SIBs, passive signals, draft scoring, architecture reuse, legal limits, milestones V2-M1 to V2-M4 and open decisions.
 - v2 plan (no code): extend PQ Council beyond blockchains to banks, insurers and other financial institutions, in `docs/v2-plan.md`.
 
 - GT is now hosted on Gate Layer (OP Stack, read as the upstream OP Stack because Gate publishes binaries only) as well as Ethereum; a disclosure request for GateChain and Gate Layer is prepared in `docs/disclosures/gate.md`.
