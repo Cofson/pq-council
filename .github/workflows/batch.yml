@@ -1,12 +1,17 @@
 name: batch
 # Full top-100 run: clones every covered client, scans it, uploads the reports
-# and publishes the dashboard to GitHub Pages. Runs twice a day (04:17 and 16:17 UTC) and on demand;
+# and publishes the dashboard to GitHub Pages. Aims for two runs a day, and on demand.
+#
+# GitHub may start scheduled runs hours late or drop them under load, so the schedule
+# ticks every four hours and a small "gate" job lets a tick through only if the last
+# successful batch started 10 or more hours ago. One dropped tick then costs a few
+# hours, not half a day. Manual runs always go through.
 # commit refreshed Markdown reports via a PR.
 #
 # Pages must be enabled once: Settings -> Pages -> Source: GitHub Actions.
 on:
   schedule:
-    - cron: "17 4,16 * * *"
+    - cron: "17 */4 * * *"
   workflow_dispatch:
 
 # One run at a time: a manual run started while a scheduled one is going waits for it.
@@ -18,7 +23,31 @@ permissions:
   contents: read
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ "$EVENT" != "schedule" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          last=$(gh api "repos/$REPO/actions/workflows/batch.yml/runs?status=success&per_page=1" \
+                 --jq '.workflow_runs[0].run_started_at // empty')
+          if [ -z "$last" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          age=$(( ( $(date -u +%s) - $(date -u -d "$last" +%s) ) / 3600 ))
+          echo "Last successful batch started $last ($age h ago)."
+          if [ "$age" -ge 10 ]; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+
   batch:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
