@@ -44,6 +44,7 @@ All notable changes to PQ Council. Scores are only comparable between runs of th
   - Morph's tendermint pin moves to b286d1e (v0.3.13; a sequencer fix, no cryptography change).
 - Schedule watchdog (M30): GitHub delays and sometimes drops scheduled runs (the 16:17 UTC run on 15 December never started). The batch workflow now ticks every four hours, and a small gate job starts a full run only when the last successful one began 10 or more hours ago, so a dropped tick costs a few hours instead of half a day. Manual runs are unaffected.
 - v2 plan (no code): extend PQ Council beyond blockchains to banks, insurers and other financial institutions, in `docs/v2-plan.md`.
+- v2 plan expanded (M31): regulatory frame (G7 CEG January 2026, EU 2026/2030/2035, NIST IR 8547, UK NCSC), prior art (PostQuantumSecurity.org, F5 Labs, academic scans) and what v2 adds, scope starting with the 100 largest banks by assets (S&P Global, April 2026) with FSB G-SIB status as a filter, passive signals, draft scoring, architecture reuse, legal limits, milestones V2-M1 to V2-M4 and open decisions.
 
 - GT is now hosted on Gate Layer (OP Stack, read as the upstream OP Stack because Gate publishes binaries only) as well as Ethereum; a disclosure request for GateChain and Gate Layer is prepared in `docs/disclosures/gate.md`.
 - XRP Ledger exposure: a full-history scan by an XRPL validator (76.82B XRP exposed, 2.94% of supply exposed and dormant for 5+ years), marked indicative because its data is unpublished. Added to the XRP page and the explainer.
