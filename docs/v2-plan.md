@@ -56,12 +56,12 @@ Only what is live counts. Published plans are shown, but they do not move the sc
 
 - Baseline 100.
 - **Authentication:** -60 while the observed endpoints authenticate with Shor-broken signatures (classical RSA or ECDSA certificates). Today that is every bank, because no public CA issues post-quantum certificates yet; the deduction goes away when a bank's public hosts serve post-quantum or hybrid certificates. This mirrors v1's -60 for Shor-broken crypto authorising spends.
-- **Key exchange:** +10 when the login host and the API host both negotiate a hybrid post-quantum group (X25519MLKEM768 or another standardised hybrid ML-KEM group); +5 when only some of the bank's observed hosts do; 0 when none do.
+- **Key exchange:** +10 when every observed host of the bank (homepage, retail login, and the customer-data API host where one is published) negotiates a hybrid post-quantum group (X25519MLKEM768 or another standardised hybrid ML-KEM group); +5 when some do; 0 when none do. Only some banks publish an API host (PostQuantumSecurity.org tests one for 27 of 100), so a missing API host is not held against a bank.
 - **Live beyond TLS:** +25 when the bank itself documents a production post-quantum deployment beyond public TLS (for example PQ-signed internal PKI, payment messaging or customer authentication), with a source. This is v1's "activated".
 - **Plans: a star, not points.** A published discussion, proposal or dated plan earns a ★ next to the score, labelled with its stage (discussion, proposal, scheduled) and linked to the source. It adds nothing to the score. Press releases and conference talks alone are "discussion" at most; a target date alone is not "scheduled" (same rules as v1).
 - Grades: A >= 80, B >= 60, C >= 40, as in v1.
 
-So today a bank with hybrid key exchange on its login and API hosts scores 50 (C), one with none scores 40 (C), and only a documented live deployment beyond TLS lifts a bank into B. The table can be sorted by score or filtered by star stage.
+So today a bank with hybrid key exchange on all its observed hosts scores 50 (C), one with none scores 40 (C), and only a documented live deployment beyond TLS lifts a bank into B. The table can be sorted by score or filtered by star stage.
 
 Why plans do not count for banks when they do for chains: a chain's plan is a public proposal in a repository we can read, while a bank's plan is a statement we cannot check against code. The star keeps the information visible without rewarding announcements.
 
