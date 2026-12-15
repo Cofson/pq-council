@@ -1,0 +1,21 @@
+# tlsprobe
+
+Passive TLS probe for PQ Council v2 (banks and other financial institutions). See [docs/v2-plan.md](../../docs/v2-plan.md).
+
+For each host it makes two ordinary TLS handshakes on port 443 and sends no application data:
+
+1. TLS 1.3 offering only the hybrid post-quantum group `X25519MLKEM768`. Because nothing else is offered, a completed handshake means the server negotiated that group.
+2. Offering only classical groups (X25519, P-256, P-384), to record the TLS version and the leaf certificate's signature and key algorithms.
+
+If the certificate does not verify, the error is recorded and the certificate is read from a second ordinary handshake without verification. Hosts are probed one at a time.
+
+```
+cd tools/tlsprobe
+go test ./...
+go run . www.cloudflare.com www.google.com
+go run . -f hosts.txt -timeout 10s > tls-probe.json
+```
+
+Output: a JSON array with `host`, `hybrid`, `hybrid_group`, `hybrid_error`, `tls_version`, `cert_signature_algorithm`, `cert_public_key`, `cert_issuer`, `cert_not_after`, `cert_error`, `error`, `probed_at`.
+
+Limits: only `X25519MLKEM768` is offered (the group browsers use; PostQuantumSecurity.org's scanner also offers `SecP256r1MLKEM768` and `SecP384r1MLKEM1024`), one IP per host as resolved by the system, and no mobile-app or internal endpoints.

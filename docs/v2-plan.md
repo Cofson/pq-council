@@ -65,7 +65,7 @@ Open point: whether TLS on public hosts should weigh this much, since the system
 
 - `registry/largest-banks-2026.yaml`: rank and total assets (S&P edition), institution, country, G-SIB bucket (or none), hosts (with the URL on the bank's own site that names each host), documents.
 - New profile kind `institution` next to `chain`; same `profiles/` layout and score lock (`data/score-lock.json` gains an `institutions` map).
-- New scanner module `pqcouncil/tls_probe.py` using the Python `ssl` module where it supports the group, otherwise a pinned OpenSSL 3.5+ `s_client` in the Actions image; one handshake per host per group, with a timeout and a descriptive SNI-only connection.
+- TLS probe: `tools/tlsprobe`, a small Go tool (built in M33). Go's `crypto/tls` (1.24+) negotiates X25519MLKEM768 natively, while Python's `ssl` module cannot select groups and the runners' OpenSSL 3.0 does not know ML-KEM. Two ordinary handshakes per host (hybrid-only, then classical for TLS version and certificate), one host at a time, JSON output.
 - Site: a second table "Financial institutions" with the same sortable/filterable columns, plus a v1-vs-v2 comparison note on the explainer.
 - Batch: the TLS probe runs in the existing twice-daily batch; documents are reviewed by hand like v1's plan stages.
 

@@ -18,6 +18,18 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: pytest -q
 
+  tlsprobe:
+    # v2 TLS probe (Go): unit tests against local TLS servers, no network.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: tools/tlsprobe/go.mod
+          cache: false
+      - working-directory: tools/tlsprobe
+        run: go vet ./... && go test ./...
+
   smoke:
     # One real scan per PR keeps the pattern catalogue honest against a live codebase.
     runs-on: ubuntu-latest
