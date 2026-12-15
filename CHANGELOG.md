@@ -42,6 +42,7 @@ All notable changes to PQ Council. Scores are only comparable between runs of th
   - The batch now runs twice a day (04:17 and 16:17 UTC) instead of weekly, one run at a time, so score changes and pin drift show on the dashboard within hours.
   - go-ethereum is scanned at its latest release, v1.17.11, instead of master. On 14 December master gained a leanSPHINCS implementation (#36137) for Hegotá devnets, which the 14 December batch credited as post-quantum code in production (58 → 68); no released node ships it and no fork is scheduled, so the score stays at the locked 58. The ingress text notes the new code.
   - Morph's tendermint pin moves to b286d1e (v0.3.13; a sequencer fix, no cryptography change).
+- Schedule watchdog (M30): GitHub delays and sometimes drops scheduled runs (the 16:17 UTC run on 15 December never started). The batch workflow now ticks every four hours, and a small gate job starts a full run only when the last successful one began 10 or more hours ago, so a dropped tick costs a few hours instead of half a day. Manual runs are unaffected.
 - v2 plan (no code): extend PQ Council beyond blockchains to banks, insurers and other financial institutions, in `docs/v2-plan.md`.
 
 - GT is now hosted on Gate Layer (OP Stack, read as the upstream OP Stack because Gate publishes binaries only) as well as Ethereum; a disclosure request for GateChain and Gate Layer is prepared in `docs/disclosures/gate.md`.
