@@ -7,7 +7,7 @@ source:
   tracker: https://www.postquantumsecurity.org/trackers/bank-adoption.html
   license: CC BY 4.0
   attribution: 'Bank list, hosts and per-host results: PostQuantumSecurity.org bank adoption tracker'
-  retrieved: '2026-12-15'
+  retrieved: '2026-12-16'
 gsib_source: https://www.fsb.org/2026/11/2026-list-of-global-systemically-important-banks/
 gsibs_outside_list:
 - State Street
