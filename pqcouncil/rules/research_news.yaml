@@ -9,6 +9,41 @@
 # title matches the post-quantum keywords in pqcouncil/news.py (for general feeds).
 
 curated:
+  - date: 2026-12-16
+    who: Justin Drake (Ethereum Foundation), reported by The Block
+    topic: curves
+    title: "EF researchers found a 'much more devastating attack' on elliptic curve cryptography"
+    url: https://www.theblock.co/news/ecosystems/2026-12-17-ethereum-foundation-researchers-found-a-much-more-devastating-attack-on-elliptic-curve-cryptography-justin-drake-says-455926
+    summary: >-
+      In a webinar, Drake said seven Foundation researchers have an unpublished attack on
+      elliptic curve cryptography, stronger than a classical preprint from the same week, and
+      are assessing it before going public. Nothing can be checked yet; the only curve he named
+      was BN254, already flagged on December 6. He advised custodians holding others' funds
+      under exposed keys to move them, and said there is no reason to panic.
+
+  - date: 2026-12-16
+    who: Kaiyi Zhang (Tsinghua University)
+    topic: curves
+    title: Elliptic Curve Discrete Logarithms in L[1/2] Time (preprint)
+    url: https://github.com/kzoacn/math/releases
+    summary: >-
+      A claimed classical, subexponential algorithm for the elliptic-curve discrete logarithm,
+      the third such claim in about a month (after Ruhr University Bochum and Zhejiang
+      University). None has been independently confirmed, and by Drake's account its cost is
+      still far too high to threaten real keys soon.
+
+  - date: 2026-12-11
+    who: Samson Umezulike and five co-authors (Fraunhofer SIT, Ruhr University Bochum and others)
+    topic: implementation
+    title: Recovering private keys from 10.7 billion signatures (arXiv 2612.18307, NDSS 2027)
+    url: https://arxiv.org/abs/2612.18307
+    summary: >-
+      Not a quantum or mathematical break: badly generated or reused nonces let the authors
+      compute 410,566 private keys from public Bitcoin, Ethereum, Solana, Cardano, TLS, SSH and
+      DNSSEC signatures. Most were empty Cardano keys; 678 Bitcoin Taproot keys held about
+      102.8 BTC, 98% of the funds found. Ledger separately fixed a Taproot nonce flaw
+      (Bitcoin app before 2.6.0); no link between the two is shown.
+
   - date: 2026-12-14
     who: Solana Foundation
     topic: solana
