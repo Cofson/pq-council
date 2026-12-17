@@ -252,6 +252,7 @@ pqcouncil playbook                          # validate the playbook, regenerate 
 | `pins` step in `batch.yml` | with every batch | checks pinned sources against the chains' `go.mod` and default branches; drift is a workflow warning and a note on the site |
 | `tls-probe.yml` | by hand only | v2 (banks) passive TLS probe: for each host given, one handshake offering only X25519MLKEM768 and one classical handshake; results in the run summary and as an artifact; nothing published ([tools/tlsprobe](tools/tlsprobe)) |
 | `banks.yml` | by hand only | v2: rebuilds `registry/largest-banks-2026.yaml` from PostQuantumSecurity.org's bank tracker CSV (CC BY 4.0) and pushes a branch if it changed; probes every bank host with `tools/tlsprobe`; cross-check report (ours vs theirs, host by host) in the run summary and as an artifact; nothing published |
+| `insurers.yml` | by hand only | Institutions (insurers): collects login and portal links from each insurer's own pages as candidates for review, probes the site hosts, and pushes the report to a dated work branch; nothing published |
 | `registry.yml` | weekly and on demand | refreshes ranks from CoinGecko and opens a PR; new assets arrive as `kind: unknown` for human review |
 
 ## Adding a chain

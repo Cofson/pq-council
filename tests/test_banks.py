@@ -86,7 +86,8 @@ def test_hosts_and_crosscheck():
     ]
     cc = banks.crosscheck(r, probe)
     assert cc["counts"] == {"agree": 3, "disagree": 1, "not_comparable": 4}
-    assert cc["reasons"] == {"tracker_undetermined": 1, "probe_error": 1, "not_probed": 2, "not_tested_by_tracker": 0}
+    assert cc["reasons"] == {"tracker_undetermined": 1, "client_cert_required": 0, "probe_error": 1, "not_probed": 2,
+                             "not_tested_by_tracker": 0}
     md = banks.crosscheck_markdown(cc, r)
     assert "## Disagreements" in md and "mybank.icbc.com.cn" in md and "CC BY 4.0" in md
     assert "## Tracker undetermined" in md and "perbank.abchina.com" in md
@@ -105,8 +106,11 @@ def test_insurer_registry_matches_iais_register():
     import yaml
     from pathlib import Path
     reg = yaml.safe_load((Path(__file__).parents[1] / "registry" / "insurers-iaig-2026.yaml").read_text())
-    ins = reg["insurers"]
+    ins = [i for i in reg["insurers"] if i["iaig"]]
     assert len(ins) == 61 and [i["number"] for i in ins] == list(range(1, 62))
     assert len({i["jurisdiction"] for i in ins}) == 19
+    extra = [i for i in reg["insurers"] if not i["iaig"]]
+    assert [i["name"].split()[0] for i in extra] == ["China", "Ping", "Life"] and all(i["added_because"] for i in extra)
+    assert all(i["sites"] and all(s.startswith("https://") for s in i["sites"]) for i in reg["insurers"])
     assert {i["name"] for i in ins} >= {"Allianz SE", "AXA", "Zurich Insurance Group", "MetLife, Inc."}
     assert reg["source"]["url"] == "https://www.iais.org/register-of-iaigs/"

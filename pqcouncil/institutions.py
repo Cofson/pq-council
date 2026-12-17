@@ -1,0 +1,140 @@
+"""Institutions (v2): find login and portal hosts on an institution's own web pages.
+
+`discover` fetches each page listed under `sites` in an institution registry (an ordinary
+GET, as a browser would), collects every link, and keeps those whose text or address looks
+like a customer, policyholder, client or broker login or portal. The result is a list of
+candidate hosts, each with the page that links to it, for a person to review before any
+host goes into the registry. Pages that build their links with JavaScript show no
+candidates; those are found by hand.
+"""
+
+from __future__ import annotations
+
+import re
+import urllib.error
+import urllib.request
+from dataclasses import dataclass, field
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlsplit
+
+UA = "pq-council (+https://github.com/Cofson/pq-council; passive host discovery)"
+
+# Words that mark a login or portal link, in the languages of the registry's markets.
+LOGIN_WORDS = [
+    "login", "log in", "log-in", "logon", "sign in", "sign-in", "signin", "my account", "myaccount",
+    "online services", "customer portal", "client portal", "policyholder", "broker portal", "agent portal",
+    "portal", "e-service", "eservice", "self-service", "selfservice", "my policy", "mypolicy", "manage your policy",
+    "anmelden", "meine ", "mein konto", "kundenportal", "login", "connexion", "se connecter", "espace client",
+    "mon espace", "accedi", "area clienti", "area riservata", "inloggen", "mijn ", "iniciar sesión", "área cliente",
+    "acceso clientes", "mi cuenta", "logga in", "mina sidor", "ログイン", "マイページ", "登录", "登入", "网上服务",
+    "lagin", "customer login", "e-services", "online account",
+]
+HREF_HINTS = re.compile(r"(login|logon|signin|sign-in|auth|sso|account|portal|myaccount|mypage|my\.|meine|mon-?espace|"
+                        r"espace-?client|area-?clienti|mijn|online|secure|eservice|customer|client)", re.I)
+
+
+class _Links(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links: list[tuple[str, str]] = []
+        self._href: str | None = None
+        self._text: list[str] = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            a = dict(attrs)
+            self._href = a.get("href")
+            self._text = [a.get("aria-label") or "", a.get("title") or ""]
+
+    def handle_data(self, data):
+        if self._href is not None:
+            self._text.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self._href is not None:
+            self.links.append((self._href, " ".join(t.strip() for t in self._text if t and t.strip())))
+            self._href = None
+
+
+@dataclass
+class PageResult:
+    url: str
+    final_url: str = ""
+    status: int | None = None
+    error: str = ""
+    candidates: list[dict] = field(default_factory=list)
+
+
+def candidates_from_html(html: str, page_url: str) -> list[dict]:
+    p = _Links()
+    try:
+        p.feed(html)
+    except Exception:  # malformed markup: keep what was parsed
+        pass
+    page_host = urlsplit(page_url).hostname or ""
+    seen, out = set(), []
+    for href, text in p.links:
+        if not href or href.startswith(("#", "mailto:", "tel:", "javascript:")):
+            continue
+        url = urljoin(page_url, href)
+        parts = urlsplit(url)
+        if parts.scheme not in ("http", "https") or not parts.hostname:
+            continue
+        low_text = text.lower()
+        word = next((w for w in LOGIN_WORDS if w in low_text), None)
+        hint = bool(HREF_HINTS.search(parts.hostname + parts.path))
+        if not word and not (hint and re.search(r"(login|logon|signin|sign-in|sso|auth)", url, re.I)):
+            continue
+        key = (parts.hostname, parts.path)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append({"host": parts.hostname.lower(), "url": url, "text": text[:80], "matched": word or "address",
+                    "same_host_as_page": parts.hostname.lower() == page_host.lower()})
+    return out
+
+
+def fetch(url: str, timeout: float = 20.0) -> tuple[int | None, str, str, str]:
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,*/*;q=0.5",
+                                               "Accept-Language": "en,de;q=0.8,fr;q=0.7,*;q=0.5"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            body = r.read(3_000_000).decode(r.headers.get_content_charset() or "utf-8", "replace")
+            return r.status, r.geturl(), body, ""
+    except urllib.error.HTTPError as e:
+        return e.code, url, "", f"HTTP {e.code}"
+    except Exception as e:  # network, TLS, timeout: recorded, not fatal
+        return None, url, "", f"{type(e).__name__}: {e}"[:200]
+
+
+def discover(registry: dict, key: str = "insurers", fetcher=fetch) -> list[dict]:
+    out = []
+    for inst in registry[key]:
+        pages = []
+        for site in inst.get("sites", []):
+            status, final, body, err = fetcher(site)
+            pr = PageResult(url=site, final_url=final, status=status, error=err)
+            if body:
+                pr.candidates = candidates_from_html(body, final or site)
+            pages.append(pr.__dict__)
+        out.append({"number": inst.get("number"), "name": inst["name"], "pages": pages})
+    return out
+
+
+def discover_markdown(found: list[dict]) -> str:
+    n_pages = sum(len(f["pages"]) for f in found)
+    n_err = sum(1 for f in found for p in f["pages"] if p["error"])
+    n_none = sum(1 for f in found if not any(p["candidates"] for p in f["pages"]))
+    lines = ["# Host discovery: login and portal links on institutions' own pages", "",
+             f"{len(found)} institutions, {n_pages} pages fetched, {n_err} pages failed, "
+             f"{n_none} institutions with no candidate (JavaScript-built pages or no login link).", "",
+             "Candidates are leads for review, not hosts: a person checks each before it goes into the registry.", ""]
+    for f in found:
+        lines.append(f"## {f['number']}. {f['name']}")
+        for p in f["pages"]:
+            state = p["error"] or f"HTTP {p['status']}"
+            lines.append(f"- `{p['url']}` -> {p['final_url'] or '-'} ({state})")
+            for c in p["candidates"]:
+                lines.append(f"  - `{c['host']}` from \"{c['text'] or c['matched']}\" ({c['url'][:120]})")
+        lines.append("")
+    return "\n".join(lines)

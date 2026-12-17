@@ -369,5 +369,34 @@ def banks_crosscheck(registry, probe, out, json_out):
             click.echo(f"  {r['status']:<14} {r['reason'] or '-':<22} #{r['rank']} {r['kind']:<8} {r['host']:<40} "
                        f"ours={r['ours']} tracker={r['theirs']} {r['note'][:100]}", err=True)
 
+
+@main.group(name="institutions")
+def institutions_group():
+    """v2: institutions other than banks (insurers first): host discovery."""
+
+
+@institutions_group.command("discover")
+@click.argument("registry", type=click.Path(exists=True, dir_okay=False, path_type=Path))
+@click.option("--key", default="insurers", show_default=True, help="List in the registry to read.")
+@click.option("--out", type=click.Path(dir_okay=False, path_type=Path), required=True, help="Markdown report.")
+@click.option("--json", "json_out", type=click.Path(dir_okay=False, path_type=Path), help="Also write JSON.")
+def institutions_discover(registry, key, out, json_out):
+    """Collect login and portal links from each institution's own pages, for review."""
+    import yaml
+
+    from pqcouncil import institutions
+
+    found = institutions.discover(yaml.safe_load(registry.read_text(encoding="utf-8")), key=key)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(institutions.discover_markdown(found), encoding="utf-8")
+    if json_out:
+        json_out.write_text(json.dumps(found, indent=2, ensure_ascii=False), encoding="utf-8")
+    n = sum(1 for f in found if any(p["candidates"] for p in f["pages"]))
+    click.echo(f"{len(found)} institutions, {n} with candidates -> {out}", err=True)
+    for f in found:
+        for p in f["pages"]:
+            hosts = sorted({c["host"] for c in p["candidates"]})
+            click.echo(f"  #{f['number']:<3} {p['url']:<45} {p['error'] or p['status']}  {' '.join(hosts)[:150]}", err=True)
+
 if __name__ == "__main__":
     main()

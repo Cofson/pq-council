@@ -42,7 +42,11 @@ type Result struct {
 	CertIssuer  string `json:"cert_issuer,omitempty"`
 	CertExpires string `json:"cert_not_after,omitempty"`
 	CertError   string `json:"cert_error,omitempty"`
-	Error       string `json:"error,omitempty"`
+	// ClientCertRequested is set when the server asked for a client certificate
+	// (typical of PSD2/open-banking API gateways). We never send one, so such hosts
+	// may refuse both handshakes; the request itself is still informative.
+	ClientCertRequested bool   `json:"client_cert_requested,omitempty"`
+	Error               string `json:"error,omitempty"`
 }
 
 // Options controls one probe.
@@ -92,11 +96,20 @@ func keyName(c *x509.Certificate) string {
 func Probe(ctx context.Context, serverName, addr string, o Options) Result {
 	r := Result{Host: serverName, Addr: addr, ProbedAt: time.Now().UTC().Format(time.RFC3339)}
 
+	// In TLS 1.3 a CertificateRequest arrives encrypted, i.e. after the key exchange
+	// with our single offered group has succeeded, so a request during the hybrid
+	// handshake proves the hybrid group was negotiated even if the server then
+	// aborts because we send no certificate.
+	hybridCertReq := false
 	hyb := &tls.Config{
 		ServerName:       serverName,
 		RootCAs:          o.Roots,
 		MinVersion:       tls.VersionTLS13,
 		CurvePreferences: []tls.CurveID{tls.X25519MLKEM768},
+		GetClientCertificate: func(*tls.CertificateRequestInfo) (*tls.Certificate, error) {
+			hybridCertReq = true
+			return &tls.Certificate{}, nil
+		},
 	}
 	if c, err := dial(ctx, addr, hyb, o.Timeout); err == nil {
 		r.Hybrid, r.HybridGroup = true, HybridGroup
@@ -107,9 +120,15 @@ func Probe(ctx context.Context, serverName, addr string, o Options) Result {
 			// The group was negotiated; only certificate verification failed.
 			r.Hybrid, r.HybridGroup = true, HybridGroup
 			r.CertError = err.Error()
+		} else if hybridCertReq {
+			r.Hybrid, r.HybridGroup = true, HybridGroup
+			r.HybridError = err.Error()
 		} else {
 			r.HybridError = err.Error()
 		}
+	}
+	if hybridCertReq {
+		r.ClientCertRequested = true
 	}
 
 	cl := &tls.Config{
@@ -117,6 +136,10 @@ func Probe(ctx context.Context, serverName, addr string, o Options) Result {
 		RootCAs:          o.Roots,
 		MinVersion:       tls.VersionTLS10,
 		CurvePreferences: []tls.CurveID{tls.X25519, tls.CurveP256, tls.CurveP384},
+		GetClientCertificate: func(*tls.CertificateRequestInfo) (*tls.Certificate, error) {
+			r.ClientCertRequested = true
+			return &tls.Certificate{}, nil
+		},
 	}
 	c, err := dial(ctx, addr, cl, o.Timeout)
 	if err != nil {

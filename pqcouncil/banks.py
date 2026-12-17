@@ -186,7 +186,8 @@ def crosscheck(reg: dict, probe: Iterable[dict]) -> dict:
     """Compare our probe with the tracker, host by host."""
     by_host = {p["host"]: p for p in probe}
     rows, counts = [], {"agree": 0, "disagree": 0, "not_comparable": 0}
-    reasons = {"tracker_undetermined": 0, "probe_error": 0, "not_probed": 0, "not_tested_by_tracker": 0}
+    reasons = {"tracker_undetermined": 0, "client_cert_required": 0, "probe_error": 0, "not_probed": 0,
+               "not_tested_by_tracker": 0}
     for b in reg["banks"]:
         for k in KINDS:
             h = b["hosts"].get(k)
@@ -204,7 +205,8 @@ def crosscheck(reg: dict, probe: Iterable[dict]) -> dict:
                 status = "not_comparable"
             reason = ""
             if status == "not_comparable":
-                reason = ("probe_error" if ours == "error" else "not_probed" if ours == "not probed"
+                reason = ("client_cert_required" if ours == "error" and (p or {}).get("client_cert_requested")
+                          else "probe_error" if ours == "error" else "not_probed" if ours == "not probed"
                           else "tracker_undetermined" if theirs == "undetermined" else "not_tested_by_tracker")
                 reasons[reason] += 1
             counts[status] += 1
@@ -228,6 +230,7 @@ def crosscheck_markdown(cc: dict, reg: dict) -> str:
     rs = cc.get("reasons", {})
     if c["not_comparable"]:
         parts = [f"{n} {label}" for key, label in (("tracker_undetermined", "the tracker could not decide"),
+                                                    ("client_cert_required", "the server requires a client certificate"),
                                                     ("probe_error", "our probe got no answer"),
                                                     ("not_probed", "not probed"),
                                                     ("not_tested_by_tracker", "no tracker result"))
@@ -245,7 +248,7 @@ def crosscheck_markdown(cc: dict, reg: dict) -> str:
                   "| # | Bank | Host | Ours |", "|---|---|---|---|"]
         lines += [f"| {r['rank']} | {r['bank']} | {r['kind']}: `{r['host']}` | {r['ours']} |" for r in und]
         lines.append("")
-    err = [r for r in cc["rows"] if r.get("reason") in ("probe_error", "not_probed")]
+    err = [r for r in cc["rows"] if r.get("reason") in ("client_cert_required", "probe_error", "not_probed")]
     if err:
         lines += ["## Probe errors", "", "| # | Bank | Host | Tracker | Error |", "|---|---|---|---|---|"]
         lines += [f"| {r['rank']} | {r['bank']} | {r['kind']}: `{r['host']}` | {r['theirs']} | {r['note'][:120].replace('|', '/')} |"
