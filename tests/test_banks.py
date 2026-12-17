@@ -99,3 +99,14 @@ def test_dump_roundtrip():
     text = banks.dump_registry(r)
     assert text.startswith("# v2 bank registry")
     assert yaml.safe_load(text)["banks"][0]["name"].startswith("Industrial")
+
+
+def test_insurer_registry_matches_iais_register():
+    import yaml
+    from pathlib import Path
+    reg = yaml.safe_load((Path(__file__).parents[1] / "registry" / "insurers-iaig-2026.yaml").read_text())
+    ins = reg["insurers"]
+    assert len(ins) == 61 and [i["number"] for i in ins] == list(range(1, 62))
+    assert len({i["jurisdiction"] for i in ins}) == 19
+    assert {i["name"] for i in ins} >= {"Allianz SE", "AXA", "Zurich Insurance Group", "MetLife, Inc."}
+    assert reg["source"]["url"] == "https://www.iais.org/register-of-iaigs/"
