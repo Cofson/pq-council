@@ -37,9 +37,49 @@ What v2 adds: one page per institution that combines what can be observed (TLS, 
 
 - **V2.0:** the 100 largest banks in the world by total assets, as ranked by S&P Global Market Intelligence (April 2026 edition, mostly year-end 2025 assets, as reported). <https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/04/the-worlds-largest-banks-by-assets-2026> This is the same population PostQuantumSecurity.org scans, so every host-level result can be cross-checked. The ranking is refreshed each April; the registry records which edition it follows.
   - Each bank also carries its G-SIB status and bucket from the FSB's 2026 list (29 banks, published 25 November 2026, unchanged from 2025) as a column and filter. <https://www.fsb.org/2026/11/2026-list-of-global-systemically-important-banks/> Any G-SIB that falls outside the asset top 100 is added so the G-SIB filter is complete.
-- **V2.1:** the insurers on the FSB's list of insurers subject to its resolution standards; the card schemes (Visa, Mastercard, ...), SWIFT and the large instant-payment systems.
+- **V2.1:** insurers: the 61 groups on the IAIS register of Internationally Active Insurance Groups (see [Insurers](#insurers-v21) below). Then the card schemes (Visa, Mastercard, ...), SWIFT and the large instant-payment systems.
 - **V2.2:** central securities depositories, CCPs and exchanges; large neobanks; selected custodians already in v1's orbit (for example the custodians behind wrapped assets).
 - **Later:** identity providers, governments, healthcare.
+
+## Insurers (V2.1)
+
+Planned 17 December 2026.
+
+### Why insurers
+
+Insurers hold some of the longest-lived sensitive data in finance: life and pension policies run for decades, and health, claims and underwriting records stay sensitive for a lifetime. That makes "harvest now, decrypt later" more relevant to them than to most banks' session traffic. Their customer portals, broker portals and data exchanges use the same TLS and certificates as banks.
+
+### Population
+
+- **The IAIS register of Internationally Active Insurance Groups (IAIGs)**, as of 14 October 2026: 61 groups from 19 jurisdictions, each with its group-wide supervisor. <https://www.iais.org/register-of-iaigs/> It is public, kept by the insurance supervisors' own standard setter, updated at least once a year, and plays the role the FSB's G-SIB list plays for banks. It replaces the earlier idea of using the FSB's list of insurers under its resolution standards, which is shorter and less clearly published.
+- `registry/insurers-iaig-2026.yaml` holds the 61 groups with supervisor and jurisdiction (V2.1-M1). Hosts are empty until V2.1-M2.
+- **Gap:** the register leaves out some of the largest insurers by assets, notably the big mainland Chinese life insurers (China Life, Ping An; China Re is the only mainland Chinese IAIG) and Japan Post Insurance. Open decision: add the insurers in AM Best's top 25 by non-banking assets (January 2026) that are not IAIGs, flagged as such.
+
+### Hosts and evidence
+
+- Per group: the main homepage; the policyholder login of its largest retail market; a customer-data API host where the group publishes one. Reinsurers (Swiss Re, Munich Re, SCOR, RGA, RenaissanceRe, China Re) have no retail login; their client or broker portal is used instead, and marked so.
+- Every host carries the URL on the insurer's own site that names it (`host_sources`), as decided for hosts we add ourselves.
+- **No partner tracker exists for insurers** (PostQuantumSecurity.org tracks banks, qubit estimates and deadlines only), so there is no cross-check. Instead: two probe runs on different days must agree, every host is checked by hand once, and the method note says plainly that this part has no independent comparison.
+
+### Supervisors that already ask for post-quantum work
+
+Each IAIG's group-wide supervisor is in the registry, so a bank-style "why now" can be specific per group:
+
+- **FINMA** (Switzerland; Helvetia Baloise, Swiss Life, Swiss Re, Zurich): Guidance 05/2026 (9 July 2026) expects a board-approved post-quantum roadmap by mid-2027.
+- **New York DFS** (AIG, MetLife): industry letter of 3 December 2026 on transitioning to post-quantum cryptography. <https://www.dfs.ny.gov/industry-guidance/industry-letters/il20261203-transitioning-to-post-quantum-cryptography>
+- **EU supervisors** (the French, German, Italian, Dutch, Belgian, Austrian, Spanish and Swedish groups): DORA's requirement to keep cryptography up to date, the EU's coordinated roadmap (finance migrated by the end of 2030), and the European Supervisory Authorities' warning about "harvest now, decrypt later".
+- **UK PRA** groups: the NCSC timelines and the G7 Cyber Expert Group roadmap.
+
+### Scoring and display
+
+Same rules as banks (only live counts; plans are a star). Insurers get their own table under Institutions, with filters for life / non-life / reinsurance, jurisdiction and supervisor.
+
+### Insurer milestones
+
+- **V2.1-M1** (this plan, 17 December 2026): population registry from the IAIS register; plan section.
+- **V2.1-M2:** hosts for all 61 groups with sources; reinsurers' portals marked; decision on adding non-IAIG giants.
+- **V2.1-M3:** generalise `pqcouncil banks` to institutions (one registry format, one probe run, a cross-check only where a partner tracker exists); two probe runs; manual review of every host.
+- **V2.1-M4:** published plans reviewed (stars), scores and the insurer table on the site, together with or after banks (V2-M2).
 
 ## Signals and how each is observed
 
@@ -88,7 +128,7 @@ Every bank page says plainly what the score covers (public endpoints and what th
 
 - **V2-M1 (offline):** TLS probe (M33); bank registry built from the tracker CSV and a manual `banks` workflow that probes every host and compares the result with the tracker host by host (M34); then every disagreement explained (different host, date, group offered or IP), before anything is scored. Nothing published on the site yet.
 - **V2-M2:** published-plan review (stages) for all 100, starting with the 29 G-SIBs; score lock; institution pages; "Banks" table on the site with G-SIB, country and region filters.
-- **V2-M3:** disclosure questionnaire and correction channel; insurers and payment networks (V2.1).
+- **V2-M3:** disclosure questionnaire and correction channel; payment networks. Insurers have their own milestones (V2.1-M1 to M4, above).
 - **V2-M4:** v1-vs-v2 comparison on the explainer ("your chain vs your bank").
 
 ## Decisions

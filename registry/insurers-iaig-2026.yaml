@@ -1,0 +1,376 @@
+# v2.1 insurer registry: the IAIS register of Internationally Active Insurance Groups.
+# `hosts` and `host_sources` are filled by hand in V2.1-M2 (see docs/institutions-plan.md).
+edition: IAIS register of Internationally Active Insurance Groups (IAIGs), as of 14 October 2026
+source:
+  url: https://www.iais.org/register-of-iaigs/
+  retrieved: '2026-12-17'
+  note: Names, group-wide supervisors and jurisdictions as published by the IAIS. 61 groups, 19 jurisdictions.
+status: 'V2.1-M1: population only. Hosts (homepage, policyholder login, customer-data API where published) are added in V2.1-M2,
+  each with the URL on the insurer''s own site that names it.'
+insurers:
+- number: 1
+  name: QBE Insurance Group Ltd.
+  group_wide_supervisor: APRA
+  jurisdiction: Australia
+  hosts: {}
+  host_sources: {}
+- number: 2
+  name: Vienna Insurance Group AG Wiener Versicherung Gruppe
+  group_wide_supervisor: FMA
+  jurisdiction: Austria
+  hosts: {}
+  host_sources: {}
+- number: 3
+  name: Ageas SA/NV
+  group_wide_supervisor: National Bank of Belgium
+  jurisdiction: Belgium
+  hosts: {}
+  host_sources: {}
+- number: 4
+  name: Aegon Ltd.
+  group_wide_supervisor: BMA
+  jurisdiction: Bermuda
+  hosts: {}
+  host_sources: {}
+- number: 5
+  name: Arch Capital Group Ltd.
+  group_wide_supervisor: BMA
+  jurisdiction: Bermuda
+  hosts: {}
+  host_sources: {}
+- number: 6
+  name: Athora Holding Ltd.
+  group_wide_supervisor: BMA
+  jurisdiction: Bermuda
+  hosts: {}
+  host_sources: {}
+- number: 7
+  name: RenaissanceRe Holdings Ltd
+  group_wide_supervisor: BMA
+  jurisdiction: Bermuda
+  hosts: {}
+  host_sources: {}
+- number: 8
+  name: Canada Life insurance group
+  group_wide_supervisor: OSFI
+  jurisdiction: Canada
+  hosts: {}
+  host_sources: {}
+- number: 9
+  name: Intact Financial Corporation
+  group_wide_supervisor: OSFI
+  jurisdiction: Canada
+  hosts: {}
+  host_sources: {}
+- number: 10
+  name: Manulife Financial Corporation
+  group_wide_supervisor: OSFI
+  jurisdiction: Canada
+  hosts: {}
+  host_sources: {}
+- number: 11
+  name: Sun Life Financial Inc.
+  group_wide_supervisor: OSFI
+  jurisdiction: Canada
+  hosts: {}
+  host_sources: {}
+- number: 12
+  name: China Re Group
+  group_wide_supervisor: NFRA
+  jurisdiction: China
+  hosts: {}
+  host_sources: {}
+- number: 13
+  name: FWD Group Holdings Limited
+  group_wide_supervisor: HK IA
+  jurisdiction: China, Hong Kong
+  hosts: {}
+  host_sources: {}
+- number: 14
+  name: Prudential Plc
+  group_wide_supervisor: HK IA
+  jurisdiction: China, Hong Kong
+  hosts: {}
+  host_sources: {}
+- number: 15
+  name: AIA Group Limited
+  group_wide_supervisor: HK IA
+  jurisdiction: China, Hong Kong
+  hosts: {}
+  host_sources: {}
+- number: 16
+  name: AXA
+  group_wide_supervisor: ACPR
+  jurisdiction: France
+  hosts: {}
+  host_sources: {}
+- number: 17
+  name: BNP Paribas Cardif
+  group_wide_supervisor: ACPR
+  jurisdiction: France
+  hosts: {}
+  host_sources: {}
+- number: 18
+  name: CNP Assurances
+  group_wide_supervisor: ACPR
+  jurisdiction: France
+  hosts: {}
+  host_sources: {}
+- number: 19
+  name: COVEA
+  group_wide_supervisor: ACPR
+  jurisdiction: France
+  hosts: {}
+  host_sources: {}
+- number: 20
+  name: Crédit Agricole Assurances
+  group_wide_supervisor: ACPR
+  jurisdiction: France
+  hosts: {}
+  host_sources: {}
+- number: 21
+  name: GROUPAMA
+  group_wide_supervisor: ACPR
+  jurisdiction: France
+  hosts: {}
+  host_sources: {}
+- number: 22
+  name: SCOR
+  group_wide_supervisor: ACPR
+  jurisdiction: France
+  hosts: {}
+  host_sources: {}
+- number: 23
+  name: HDI Haftpflichtverband der Deutschen Industrie V.a.G.
+  group_wide_supervisor: BaFin
+  jurisdiction: Germany
+  hosts: {}
+  host_sources: {}
+- number: 24
+  name: Münchener Rückversicherungs-Gesellschaft Aktiengesellschaft in München
+  group_wide_supervisor: BaFin
+  jurisdiction: Germany
+  hosts: {}
+  host_sources: {}
+- number: 25
+  name: Allianz SE
+  group_wide_supervisor: BaFin
+  jurisdiction: Germany
+  hosts: {}
+  host_sources: {}
+- number: 26
+  name: Assicurazioni Generali S.p.A.
+  group_wide_supervisor: IVASS
+  jurisdiction: Italy
+  hosts: {}
+  host_sources: {}
+- number: 27
+  name: Daiichi Life Group, Inc.
+  group_wide_supervisor: Japan FSA
+  jurisdiction: Japan
+  hosts: {}
+  host_sources: {}
+- number: 28
+  name: MS&AD Insurance Group Holdings, Inc.
+  group_wide_supervisor: Japan FSA
+  jurisdiction: Japan
+  hosts: {}
+  host_sources: {}
+- number: 29
+  name: Sompo Holdings, Inc.
+  group_wide_supervisor: Japan FSA
+  jurisdiction: Japan
+  hosts: {}
+  host_sources: {}
+- number: 30
+  name: Sumitomo Life Insurance Company
+  group_wide_supervisor: Japan FSA
+  jurisdiction: Japan
+  hosts: {}
+  host_sources: {}
+- number: 31
+  name: Tokio Marine Holdings, Inc.
+  group_wide_supervisor: Japan FSA
+  jurisdiction: Japan
+  hosts: {}
+  host_sources: {}
+- number: 32
+  name: Nippon Life Insurance Company
+  group_wide_supervisor: Japan FSA
+  jurisdiction: Japan
+  hosts: {}
+  host_sources: {}
+- number: 33
+  name: Meiji Yasuda Life Insurance Company
+  group_wide_supervisor: Japan FSA
+  jurisdiction: Japan
+  hosts: {}
+  host_sources: {}
+- number: 34
+  name: NN Group N.V.
+  group_wide_supervisor: DNB
+  jurisdiction: Netherlands
+  hosts: {}
+  host_sources: {}
+- number: 35
+  name: Great Eastern Holdings Group
+  group_wide_supervisor: MAS
+  jurisdiction: Singapore
+  hosts: {}
+  host_sources: {}
+- number: 36
+  name: Old Mutual Limited
+  group_wide_supervisor: Prudential Authority
+  jurisdiction: South Africa
+  hosts: {}
+  host_sources: {}
+- number: 37
+  name: Sanlam Limited
+  group_wide_supervisor: Prudential Authority
+  jurisdiction: South Africa
+  hosts: {}
+  host_sources: {}
+- number: 38
+  name: Grupo Mapfre
+  group_wide_supervisor: Dirección General de Seguros y Fondos de Pensiones
+  jurisdiction: Spain
+  hosts: {}
+  host_sources: {}
+- number: 39
+  name: Nordea Liv Försäkringsgrupp
+  group_wide_supervisor: Finansinspektionen
+  jurisdiction: Sweden
+  hosts: {}
+  host_sources: {}
+- number: 40
+  name: Helvetia Baloise Group
+  group_wide_supervisor: FINMA
+  jurisdiction: Switzerland
+  hosts: {}
+  host_sources: {}
+- number: 41
+  name: Swiss Life Group
+  group_wide_supervisor: FINMA
+  jurisdiction: Switzerland
+  hosts: {}
+  host_sources: {}
+- number: 42
+  name: Swiss Re Group
+  group_wide_supervisor: FINMA
+  jurisdiction: Switzerland
+  hosts: {}
+  host_sources: {}
+- number: 43
+  name: Zurich Insurance Group
+  group_wide_supervisor: FINMA
+  jurisdiction: Switzerland
+  hosts: {}
+  host_sources: {}
+- number: 44
+  name: Aviva plc
+  group_wide_supervisor: PRA
+  jurisdiction: United Kingdom
+  hosts: {}
+  host_sources: {}
+- number: 45
+  name: British United Provident Association Limited (BUPA)
+  group_wide_supervisor: PRA
+  jurisdiction: United Kingdom
+  hosts: {}
+  host_sources: {}
+- number: 46
+  name: Legal & General Group Plc
+  group_wide_supervisor: PRA
+  jurisdiction: United Kingdom
+  hosts: {}
+  host_sources: {}
+- number: 47
+  name: Prudential Group (M&G plc)
+  group_wide_supervisor: PRA
+  jurisdiction: United Kingdom
+  hosts: {}
+  host_sources: {}
+- number: 48
+  name: Standard Life plc
+  group_wide_supervisor: PRA
+  jurisdiction: United Kingdom
+  hosts: {}
+  host_sources: {}
+- number: 49
+  name: Fairfax Financial Holdings Limited
+  group_wide_supervisor: Delaware Department of Insurance
+  jurisdiction: United States
+  hosts: {}
+  host_sources: {}
+- number: 50
+  name: W. R. Berkley Corporation
+  group_wide_supervisor: Delaware Department of Insurance
+  jurisdiction: United States
+  hosts: {}
+  host_sources: {}
+- number: 51
+  name: CNA Financial
+  group_wide_supervisor: Illinois Department of Insurance
+  jurisdiction: United States
+  hosts: {}
+  host_sources: {}
+- number: 52
+  name: Markel Group
+  group_wide_supervisor: Illinois Department of Insurance
+  jurisdiction: United States
+  hosts: {}
+  host_sources: {}
+- number: 53
+  name: Athene Holding Company
+  group_wide_supervisor: Iowa Insurance Division
+  jurisdiction: United States
+  hosts: {}
+  host_sources: {}
+- number: 54
+  name: Liberty Mutual Insurance Group
+  group_wide_supervisor: Massachusetts Division of Insurance
+  jurisdiction: United States
+  hosts: {}
+  host_sources: {}
+- number: 55
+  name: Reinsurance Group of America, Incorporated
+  group_wide_supervisor: Missouri Department of Insurance, Financial Institutions & Professional Registration
+  jurisdiction: United States
+  hosts: {}
+  host_sources: {}
+- number: 56
+  name: Pacific Life Insurance Company
+  group_wide_supervisor: Nebraska Department of Insurance
+  jurisdiction: United States
+  hosts: {}
+  host_sources: {}
+- number: 57
+  name: Berkshire Hathaway, Inc.
+  group_wide_supervisor: Nebraska Department of Insurance
+  jurisdiction: United States
+  hosts: {}
+  host_sources: {}
+- number: 58
+  name: Prudential Financial, Inc.
+  group_wide_supervisor: New Jersey Department of Banking and Insurance
+  jurisdiction: United States
+  hosts: {}
+  host_sources: {}
+- number: 59
+  name: American International Group (AIG)
+  group_wide_supervisor: New York State Department of Financial Services
+  jurisdiction: United States
+  hosts: {}
+  host_sources: {}
+- number: 60
+  name: MetLife, Inc.
+  group_wide_supervisor: New York State Department of Financial Services
+  jurisdiction: United States
+  hosts: {}
+  host_sources: {}
+- number: 61
+  name: Chubb Group of Companies
+  group_wide_supervisor: Pennsylvania Insurance Department
+  jurisdiction: United States
+  hosts: {}
+  host_sources: {}
