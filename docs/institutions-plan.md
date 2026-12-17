@@ -67,6 +67,14 @@ Insurers hold some of the longest-lived sensitive data in finance: life and pens
 - `pqcouncil institutions discover` fetches those pages (one ordinary request each) and lists every link that looks like a customer, policyholder, client or broker login or portal, with the page it was found on. The manual `insurers` workflow runs it, probes the site hosts, and pushes the report to a dated work branch for review.
 - A person reviews the candidates; accepted hosts go into `hosts`, with the linking page in `host_sources`. Pages that build their links with JavaScript yield no candidates; those hosts are found by hand and sourced the same way.
 
+### First discovery run (17 December 2026)
+
+- 97 pages of 64 groups fetched: 77 answered, 20 failed (mostly HTTP 403 from bot protection, e.g. Allianz, Sun Life, Swiss Life, Sompo, Old Mutual; one refused connection, HDI's group site; ERGO answered 503). 40 groups had at least one candidate link.
+- After review, **every group has a homepage host** and **37 groups have a login or portal host**, each with the page that links to it, the link itself and its kind (customer, corporate customer, client portal, agent, partner) in `host_sources`. Two were found by hand where the discovery request was refused (Allianz: the Meine Allianz sign-in service; QBE Australia: the customer hub).
+- Candidates rejected in review: links that only matched a keyword (articles of association, "associations", careers and brand portals), quote tools, and pages about the customer area rather than the sign-in.
+- **27 groups still need a login or portal host**, by hand: QBE is done; open are VIG, Ageas, Arch, Athora, RenaissanceRe, Canada Life, Intact, Manulife, Sun Life, China Re, FWD, CNP, Covéa, Crédit Agricole Assurances, SCOR, HDI, Munich Re (ERGO), Sompo, Meiji Yasuda, Old Mutual, Sanlam, Swiss Life, Swiss Re, Bupa, Fairfax, W. R. Berkley and China Life. Reinsurers and holding companies among them (Arch, Athora, RenaissanceRe, China Re, SCOR, Swiss Re, Fairfax) may have no customer login at all; that is recorded, not guessed.
+- The `insurers` workflow now probes the reviewed hosts and writes a per-group summary (`insurer-probe.md`) to the work branch, with the JSON files committed too.
+
 ### Supervisors that already ask for post-quantum work
 
 Each IAIG's group-wide supervisor is in the registry, so a bank-style "why now" can be specific per group:

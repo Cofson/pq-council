@@ -375,6 +375,38 @@ def institutions_group():
     """v2: institutions other than banks (insurers first): host discovery."""
 
 
+@institutions_group.command("hosts")
+@click.argument("registry", type=click.Path(exists=True, dir_okay=False, path_type=Path))
+@click.option("--key", default="insurers", show_default=True)
+def institutions_hosts(registry, key):
+    """Print every reviewed host in an institution registry (input for tools/tlsprobe -f)."""
+    import yaml
+
+    from pqcouncil import institutions
+
+    for h in institutions.registry_hosts(yaml.safe_load(registry.read_text(encoding="utf-8")), key=key):
+        click.echo(h)
+
+
+@institutions_group.command("summary")
+@click.argument("registry", type=click.Path(exists=True, dir_okay=False, path_type=Path))
+@click.option("--probe", type=click.Path(exists=True, dir_okay=False, path_type=Path), required=True)
+@click.option("--key", default="insurers", show_default=True)
+@click.option("--out", type=click.Path(dir_okay=False, path_type=Path), required=True)
+def institutions_summary(registry, probe, key, out):
+    """Per-institution view of a tlsprobe run (work file, not published)."""
+    import yaml
+
+    from pqcouncil import institutions
+
+    s = institutions.probe_summary(yaml.safe_load(registry.read_text(encoding="utf-8")),
+                                   json.loads(probe.read_text(encoding="utf-8")), key=key)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(institutions.probe_summary_markdown(s), encoding="utf-8")
+    c = s["counts"]
+    click.echo(f"{c['all_hybrid']} all hybrid, {c['some_hybrid']} some, {c['none_hybrid']} none, {c['no_answer']} no answer", err=True)
+
+
 @institutions_group.command("discover")
 @click.argument("registry", type=click.Path(exists=True, dir_okay=False, path_type=Path))
 @click.option("--key", default="insurers", show_default=True, help="List in the registry to read.")

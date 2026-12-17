@@ -1,6 +1,6 @@
 # v2.1 insurer registry: the IAIS register of Internationally Active Insurance Groups,
 # plus the AM Best top-10 insurers by assets that are not on it (iaig: false).
-# `hosts` and `host_sources` are filled by hand in V2.1-M2 (see docs/institutions-plan.md).
+# `hosts` and `host_sources` are reviewed by hand from `pqcouncil institutions discover` (see docs/institutions-plan.md).
 edition: IAIS register of Internationally Active Insurance Groups (IAIGs), as of 14 October 2026
 source:
   url: https://www.iais.org/register-of-iaigs/
@@ -10,9 +10,8 @@ additional_source:
   url: https://www.businesswire.com/news/home/20260105520725/en
   note: 'AM Best, world''s largest insurers by non-banking assets (Best''s Review, January 2026): the three top-10 groups
     that are not IAIGs are added with iaig: false.'
-status: 'V2.1-M2 in progress: `sites` lists each group''s own websites (group site first, then its main retail site where
-  the group site has no customer login). `pqcouncil institutions discover` collects login and portal links from those pages;
-  reviewed hosts go into `hosts`, each with the page that links to it in `host_sources`.'
+status: 'V2.1-M2: homepage hosts for all 64 groups; login or portal hosts for 37 groups, each with the page that links to
+  it (discovery run of 17 December 2026, reviewed by hand). The rest are found by hand next (see docs/institutions-plan.md).'
 insurers:
 - number: 1
   name: QBE Insurance Group Ltd.
@@ -23,8 +22,16 @@ insurers:
   sites:
   - https://www.qbe.com
   - https://www.qbe.com/au
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.qbe.com
+    login: www.qbe.com
+  host_sources:
+    homepage: https://www.qbe.com
+    login:
+      page: https://www.qbe.com/au
+      link: https://www.qbe.com/au/customer-hub
+      kind: customer
+      note: Australia, customer hub on the same host; found by hand on 17 December 2026 (the discovery request got HTTP 403)
 - number: 2
   name: Vienna Insurance Group AG Wiener Versicherung Gruppe
   iaig: true
@@ -34,8 +41,10 @@ insurers:
   sites:
   - https://www.vig.com
   - https://www.wienerstaedtische.at
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: group.vig
+  host_sources:
+    homepage: https://www.vig.com
 - number: 3
   name: Ageas SA/NV
   iaig: true
@@ -45,8 +54,10 @@ insurers:
   sites:
   - https://www.ageas.com
   - https://www.aginsurance.be
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.ageas.com
+  host_sources:
+    homepage: https://www.ageas.com
 - number: 4
   name: Aegon Ltd.
   iaig: true
@@ -56,8 +67,15 @@ insurers:
   sites:
   - https://www.aegon.com
   - https://www.aegon.co.uk
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.aegon.com
+    login: www.aegon.co.uk
+  host_sources:
+    homepage: https://www.aegon.com
+    login:
+      page: https://www.aegon.co.uk
+      link: https://www.aegon.co.uk/customer/login
+      kind: customer
 - number: 5
   name: Arch Capital Group Ltd.
   iaig: true
@@ -66,8 +84,10 @@ insurers:
   line: P&C and reinsurance
   sites:
   - https://www.archgroup.com
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.archgroup.com
+  host_sources:
+    homepage: https://www.archgroup.com
 - number: 6
   name: Athora Holding Ltd.
   iaig: true
@@ -76,8 +96,10 @@ insurers:
   line: life
   sites:
   - https://www.athora.com
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.athora.com
+  host_sources:
+    homepage: https://www.athora.com
 - number: 7
   name: RenaissanceRe Holdings Ltd
   iaig: true
@@ -86,8 +108,10 @@ insurers:
   line: reinsurance
   sites:
   - https://www.renre.com
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.renre.com
+  host_sources:
+    homepage: https://www.renre.com
 - number: 8
   name: Canada Life insurance group
   iaig: true
@@ -96,8 +120,10 @@ insurers:
   line: life
   sites:
   - https://www.canadalife.com
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.canadalife.com
+  host_sources:
+    homepage: https://www.canadalife.com
 - number: 9
   name: Intact Financial Corporation
   iaig: true
@@ -107,8 +133,10 @@ insurers:
   sites:
   - https://www.intactfc.com
   - https://www.intact.ca
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.intactfc.com
+  host_sources:
+    homepage: https://www.intactfc.com
 - number: 10
   name: Manulife Financial Corporation
   iaig: true
@@ -118,8 +146,10 @@ insurers:
   sites:
   - https://www.manulife.com
   - https://www.manulife.ca
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.manulife.com
+  host_sources:
+    homepage: https://www.manulife.com
 - number: 11
   name: Sun Life Financial Inc.
   iaig: true
@@ -129,8 +159,10 @@ insurers:
   sites:
   - https://www.sunlife.com
   - https://www.sunlife.ca
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.sunlife.com
+  host_sources:
+    homepage: https://www.sunlife.com
 - number: 12
   name: China Re Group
   iaig: true
@@ -139,8 +171,10 @@ insurers:
   line: reinsurance
   sites:
   - https://www.chinare.com.cn
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.chinare.com.cn
+  host_sources:
+    homepage: https://www.chinare.com.cn
 - number: 13
   name: FWD Group Holdings Limited
   iaig: true
@@ -150,8 +184,10 @@ insurers:
   sites:
   - https://www.fwd.com
   - https://www.fwd.com.hk
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.fwd.com
+  host_sources:
+    homepage: https://www.fwd.com
 - number: 14
   name: Prudential Plc
   iaig: true
@@ -161,8 +197,16 @@ insurers:
   sites:
   - https://www.prudentialplc.com
   - https://www.prudential.com.hk
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.prudentialplc.com
+    login: www.prudential.com.hk
+  host_sources:
+    homepage: https://www.prudentialplc.com
+    login:
+      page: https://www.prudential.com.hk/tc/
+      link: https://www.prudential.com.hk/tc/claims-and-services/myprudential/login-myprudential/
+      kind: customer
+      note: Hong Kong, myPrudential
 - number: 15
   name: AIA Group Limited
   iaig: true
@@ -172,8 +216,16 @@ insurers:
   sites:
   - https://www.aia.com
   - https://www.aia.com.hk
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.aia.com
+    login: www.aia.com.hk
+  host_sources:
+    homepage: https://www.aia.com
+    login:
+      page: https://www.aia.com.hk
+      link: https://www.aia.com.hk/aia-plus/zh-hk/login.html
+      kind: customer
+      note: Hong Kong, AIA+
 - number: 16
   name: AXA
   iaig: true
@@ -183,8 +235,16 @@ insurers:
   sites:
   - https://www.axa.com
   - https://www.axa.fr
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.axa.com
+    login: www.axa.fr
+  host_sources:
+    homepage: https://www.axa.com
+    login:
+      page: https://www.axa.fr
+      link: https://www.axa.fr/particuliers/espace-client.html
+      kind: customer
+      note: France; the link leads to the customer-area page on the same host
 - number: 17
   name: BNP Paribas Cardif
   iaig: true
@@ -194,8 +254,16 @@ insurers:
   sites:
   - https://www.bnpparibascardif.com
   - https://www.cardif.fr
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.bnpparibascardif.com
+    login: www.cardif.fr
+  host_sources:
+    homepage: https://www.bnpparibascardif.com
+    login:
+      page: https://www.cardif.fr
+      link: https://www.cardif.fr/espace-client
+      kind: customer
+      note: France
 - number: 18
   name: CNP Assurances
   iaig: true
@@ -204,8 +272,10 @@ insurers:
   line: life
   sites:
   - https://www.cnp.fr
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.cnp.fr
+  host_sources:
+    homepage: https://www.cnp.fr
 - number: 19
   name: COVEA
   iaig: true
@@ -215,8 +285,10 @@ insurers:
   sites:
   - https://www.covea.com
   - https://www.mma.fr
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.covea.com
+  host_sources:
+    homepage: https://www.covea.com
 - number: 20
   name: Crédit Agricole Assurances
   iaig: true
@@ -225,8 +297,10 @@ insurers:
   line: composite
   sites:
   - https://www.ca-assurances.com
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.ca-assurances.com
+  host_sources:
+    homepage: https://www.ca-assurances.com
 - number: 21
   name: GROUPAMA
   iaig: true
@@ -236,8 +310,16 @@ insurers:
   sites:
   - https://www.groupama.com
   - https://www.groupama.fr
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.groupama.com
+    login: espaceclient.groupama.fr
+  host_sources:
+    homepage: https://www.groupama.com
+    login:
+      page: https://www.groupama.fr
+      link: https://espaceclient.groupama.fr/
+      kind: customer
+      note: France
 - number: 22
   name: SCOR
   iaig: true
@@ -246,8 +328,10 @@ insurers:
   line: reinsurance
   sites:
   - https://www.scor.com
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.scor.com
+  host_sources:
+    homepage: https://www.scor.com
 - number: 23
   name: HDI Haftpflichtverband der Deutschen Industrie V.a.G.
   iaig: true
@@ -257,8 +341,10 @@ insurers:
   sites:
   - https://www.hdi.group
   - https://www.hdi.de
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.hdi.group
+  host_sources:
+    homepage: https://www.hdi.group
 - number: 24
   name: Münchener Rückversicherungs-Gesellschaft Aktiengesellschaft in München
   iaig: true
@@ -268,8 +354,10 @@ insurers:
   sites:
   - https://www.munichre.com
   - https://www.ergo.de
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.munichre.com
+  host_sources:
+    homepage: https://www.munichre.com
 - number: 25
   name: Allianz SE
   iaig: true
@@ -279,8 +367,16 @@ insurers:
   sites:
   - https://www.allianz.com
   - https://www.allianz.de
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.allianz.com
+    login: cim.allianz.de
+  host_sources:
+    homepage: https://www.allianz.com
+    login:
+      page: https://www.allianz.de
+      link: https://cim.allianz.de/ui/login/de/allianz/password-forgotten?service=vzdKunde
+      kind: customer
+      note: Germany, Meine Allianz sign-in service; found by hand on 17 December 2026 (allianz.de refuses the discovery request)
 - number: 26
   name: Assicurazioni Generali S.p.A.
   iaig: true
@@ -290,8 +386,16 @@ insurers:
   sites:
   - https://www.generali.com
   - https://www.generali.it
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.generali.com
+    login: www.generali.it
+  host_sources:
+    homepage: https://www.generali.com
+    login:
+      page: https://www.generali.it
+      link: https://www.generali.it/area-clienti/
+      kind: customer
+      note: Italy, Area Clienti on the same host
 - number: 27
   name: Daiichi Life Group, Inc.
   iaig: true
@@ -301,8 +405,16 @@ insurers:
   sites:
   - https://www.dai-ichi-life-hd.com
   - https://www.dai-ichi-life.co.jp
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.daiichilife-group.com
+    login: www.wise.dai-ichi-life.co.jp
+  host_sources:
+    homepage: https://www.dai-ichi-life-hd.com
+    login:
+      page: https://www.dai-ichi-life.co.jp
+      link: https://www.wise.dai-ichi-life.co.jp/
+      kind: customer
+      note: Japan
 - number: 28
   name: MS&AD Insurance Group Holdings, Inc.
   iaig: true
@@ -312,8 +424,16 @@ insurers:
   sites:
   - https://www.ms-ad-hd.com
   - https://www.ms-ins.com
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.ms-ad-hd.com
+    login: oph.ms-ins.com
+  host_sources:
+    homepage: https://www.ms-ad-hd.com
+    login:
+      page: https://www.ms-ins.com
+      link: https://oph.ms-ins.com/ophmsuser/ACA91.xhtml
+      kind: customer
+      note: Japan, Mitsui Sumitomo user login; to confirm it serves policyholders
 - number: 29
   name: Sompo Holdings, Inc.
   iaig: true
@@ -323,8 +443,10 @@ insurers:
   sites:
   - https://www.sompo-hd.com
   - https://www.sompo-japan.co.jp
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.sompo-hd.com
+  host_sources:
+    homepage: https://www.sompo-hd.com
 - number: 30
   name: Sumitomo Life Insurance Company
   iaig: true
@@ -333,8 +455,16 @@ insurers:
   line: life
   sites:
   - https://www.sumitomolife.co.jp
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.sumitomolife.co.jp
+    login: www.sumitomolife.co.jp
+  host_sources:
+    homepage: https://www.sumitomolife.co.jp
+    login:
+      page: https://www.sumitomolife.co.jp
+      link: https://www.sumitomolife.co.jp/login/
+      kind: customer
+      note: Japan
 - number: 31
   name: Tokio Marine Holdings, Inc.
   iaig: true
@@ -344,8 +474,16 @@ insurers:
   sites:
   - https://www.tokiomarinehd.com
   - https://www.tokiomarine-nichido.co.jp
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.tokiomarinehd.com
+    login: wcs.tokiomarine-nichido.co.jp
+  host_sources:
+    homepage: https://www.tokiomarinehd.com
+    login:
+      page: https://www.tokiomarine-nichido.co.jp
+      link: https://wcs.tokiomarine-nichido.co.jp/mypage/dfw/customer_rp/MY/LOGIN
+      kind: customer
+      note: Japan, Tokio Marine Nichido My Page
 - number: 32
   name: Nippon Life Insurance Company
   iaig: true
@@ -354,8 +492,16 @@ insurers:
   line: life
   sites:
   - https://www.nissay.co.jp
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.nissay.co.jp
+    login: www.nissay.co.jp
+  host_sources:
+    homepage: https://www.nissay.co.jp
+    login:
+      page: https://www.nissay.co.jp
+      link: https://www.nissay.co.jp/hojin/keiyaku/kihokinen/kihonet/
+      kind: corporate customer
+      note: Japan, corporate insurance and pension service; no retail login link found
 - number: 33
   name: Meiji Yasuda Life Insurance Company
   iaig: true
@@ -364,8 +510,10 @@ insurers:
   line: life
   sites:
   - https://www.meijiyasuda.co.jp
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.meijiyasuda.co.jp
+  host_sources:
+    homepage: https://www.meijiyasuda.co.jp
 - number: 34
   name: NN Group N.V.
   iaig: true
@@ -375,8 +523,16 @@ insurers:
   sites:
   - https://www.nn-group.com
   - https://www.nn.nl
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.nn-group.com
+    login: www.nn.nl
+  host_sources:
+    homepage: https://www.nn-group.com
+    login:
+      page: https://www.nn.nl
+      link: https://www.nn.nl/mijn.nn.htm
+      kind: customer
+      note: Netherlands, mijn.nn page on the same host
 - number: 35
   name: Great Eastern Holdings Group
   iaig: true
@@ -385,8 +541,16 @@ insurers:
   line: life
   sites:
   - https://www.greateasternlife.com
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.greateasternlife.com
+    login: uip.greateasternlife.com
+  host_sources:
+    homepage: https://www.greateasternlife.com
+    login:
+      page: https://www.greateasternlife.com
+      link: https://uip.greateasternlife.com/econnect-new/#/login
+      kind: customer
+      note: Singapore
 - number: 36
   name: Old Mutual Limited
   iaig: true
@@ -395,8 +559,10 @@ insurers:
   line: composite
   sites:
   - https://www.oldmutual.co.za
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.oldmutual.co.za
+  host_sources:
+    homepage: https://www.oldmutual.co.za
 - number: 37
   name: Sanlam Limited
   iaig: true
@@ -405,8 +571,10 @@ insurers:
   line: composite
   sites:
   - https://www.sanlam.co.za
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.sanlamonline.co.za
+  host_sources:
+    homepage: https://www.sanlam.co.za
 - number: 38
   name: Grupo Mapfre
   iaig: true
@@ -416,8 +584,16 @@ insurers:
   sites:
   - https://www.mapfre.com
   - https://www.mapfre.es
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.mapfre.com
+    login: areadeclientes.mapfre.es
+  host_sources:
+    homepage: https://www.mapfre.com
+    login:
+      page: https://www.mapfre.es
+      link: https://areadeclientes.mapfre.es/login/particulares
+      kind: customer
+      note: Spain
 - number: 39
   name: Nordea Liv Försäkringsgrupp
   iaig: true
@@ -427,8 +603,16 @@ insurers:
   sites:
   - https://www.nordea.com
   - https://www.nordea.se
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.nordea.com
+    login: netbank.nordea.se
+  host_sources:
+    homepage: https://www.nordea.com
+    login:
+      page: https://www.nordea.se
+      link: https://netbank.nordea.se/login/
+      kind: customer
+      note: Sweden; Nordea's internet bank, through which Nordea Liv customers sign in (to confirm)
 - number: 40
   name: Helvetia Baloise Group
   iaig: true
@@ -438,8 +622,16 @@ insurers:
   sites:
   - https://www.helvetia.com
   - https://www.helvetia.ch
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.helvetia-baloise.com
+    login: www.helvetia.com
+  host_sources:
+    homepage: https://www.helvetia.com
+    login:
+      page: https://www.helvetia.ch
+      link: https://www.helvetia.com/ch/web/en/private-customers/contact/online-services-insurance.html
+      kind: customer
+      note: Switzerland, online-services page
 - number: 41
   name: Swiss Life Group
   iaig: true
@@ -449,8 +641,10 @@ insurers:
   sites:
   - https://www.swisslife.com
   - https://www.swisslife.ch
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.swisslife.com
+  host_sources:
+    homepage: https://www.swisslife.com
 - number: 42
   name: Swiss Re Group
   iaig: true
@@ -459,8 +653,10 @@ insurers:
   line: reinsurance
   sites:
   - https://www.swissre.com
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.swissre.com
+  host_sources:
+    homepage: https://www.swissre.com
 - number: 43
   name: Zurich Insurance Group
   iaig: true
@@ -470,8 +666,16 @@ insurers:
   sites:
   - https://www.zurich.com
   - https://www.zurich.ch
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.zurich.com
+    login: www.zurich.ch
+  host_sources:
+    homepage: https://www.zurich.com
+    login:
+      page: https://www.zurich.ch
+      link: https://www.zurich.ch/en/zurichone
+      kind: customer
+      note: Switzerland, Zurich One portal page
 - number: 44
   name: Aviva plc
   iaig: true
@@ -481,8 +685,16 @@ insurers:
   sites:
   - https://www.aviva.com
   - https://www.aviva.co.uk
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.aviva.com
+    login: www.direct.aviva.co.uk
+  host_sources:
+    homepage: https://www.aviva.com
+    login:
+      page: https://www.aviva.co.uk
+      link: https://www.direct.aviva.co.uk/MyAccount/login
+      kind: customer
+      note: UK, MyAviva
 - number: 45
   name: British United Provident Association Limited (BUPA)
   iaig: true
@@ -492,8 +704,10 @@ insurers:
   sites:
   - https://www.bupa.com
   - https://www.bupa.co.uk
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.bupa.com
+  host_sources:
+    homepage: https://www.bupa.com
 - number: 46
   name: Legal & General Group Plc
   iaig: true
@@ -503,8 +717,16 @@ insurers:
   sites:
   - https://group.legalandgeneral.com
   - https://www.legalandgeneral.com
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: group.legalandgeneral.com
+    login: myaccount.landg.com
+  host_sources:
+    homepage: https://group.legalandgeneral.com
+    login:
+      page: https://www.legalandgeneral.com
+      link: https://myaccount.landg.com
+      kind: customer
+      note: UK
 - number: 47
   name: Prudential Group (M&G plc)
   iaig: true
@@ -513,8 +735,16 @@ insurers:
   line: life
   sites:
   - https://www.mandg.com
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.mandg.com
+    login: login.mandg.com
+  host_sources:
+    homepage: https://www.mandg.com
+    login:
+      page: https://www.mandg.com
+      link: https://login.mandg.com
+      kind: customer
+      note: UK, Pru log-in
 - number: 48
   name: Standard Life plc
   iaig: true
@@ -523,8 +753,16 @@ insurers:
   line: life
   sites:
   - https://www.standardlife.co.uk
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.standardlife.co.uk
+    login: online.standardlife.com
+  host_sources:
+    homepage: https://www.standardlife.co.uk
+    login:
+      page: https://www.standardlife.co.uk
+      link: https://online.standardlife.com/secure/customer-authentication-client/customer/login
+      kind: customer
+      note: UK
 - number: 49
   name: Fairfax Financial Holdings Limited
   iaig: true
@@ -533,8 +771,10 @@ insurers:
   line: P&C and reinsurance
   sites:
   - https://www.fairfax.ca
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.fairfax.ca
+  host_sources:
+    homepage: https://www.fairfax.ca
 - number: 50
   name: W. R. Berkley Corporation
   iaig: true
@@ -543,8 +783,10 @@ insurers:
   line: P&C
   sites:
   - https://www.berkley.com
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.berkley.com
+  host_sources:
+    homepage: https://www.berkley.com
 - number: 51
   name: CNA Financial
   iaig: true
@@ -553,8 +795,16 @@ insurers:
   line: P&C
   sites:
   - https://www.cna.com
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.cna.com
+    login: www.cna.com
+  host_sources:
+    homepage: https://www.cna.com
+    login:
+      page: https://www.cna.com
+      link: https://www.cna.com/agentcenter
+      kind: agent
+      note: US; only an agent login is linked
 - number: 52
   name: Markel Group
   iaig: true
@@ -563,8 +813,16 @@ insurers:
   line: P&C
   sites:
   - https://www.markel.com
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.markel.com
+    login: account.markel.com
+  host_sources:
+    homepage: https://www.markel.com
+    login:
+      page: https://www.markel.com
+      link: https://account.markel.com
+      kind: customer
+      note: US, mPortal
 - number: 53
   name: Athene Holding Company
   iaig: true
@@ -573,8 +831,16 @@ insurers:
   line: life
   sites:
   - https://www.athene.com
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.athene.com
+    login: www.athene.com
+  host_sources:
+    homepage: https://www.athene.com
+    login:
+      page: https://www.athene.com
+      link: https://www.athene.com/myathene-login
+      kind: customer
+      note: US, myAthene
 - number: 54
   name: Liberty Mutual Insurance Group
   iaig: true
@@ -583,8 +849,16 @@ insurers:
   line: P&C
   sites:
   - https://www.libertymutual.com
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.libertymutual.com
+    login: eservice.libertymutual.com
+  host_sources:
+    homepage: https://www.libertymutual.com
+    login:
+      page: https://www.libertymutual.com
+      link: https://eservice.libertymutual.com/account/auth
+      kind: customer
+      note: US
 - number: 55
   name: Reinsurance Group of America, Incorporated
   iaig: true
@@ -593,8 +867,16 @@ insurers:
   line: reinsurance
   sites:
   - https://www.rgare.com
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.rgare.com
+    login: gatewayus.rgare.com
+  host_sources:
+    homepage: https://www.rgare.com
+    login:
+      page: https://www.rgare.com
+      link: https://gatewayus.rgare.com/login.aspx
+      kind: client portal
+      note: Reinsurer; RGA Gateway US
 - number: 56
   name: Pacific Life Insurance Company
   iaig: true
@@ -603,8 +885,16 @@ insurers:
   line: life
   sites:
   - https://www.pacificlife.com
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.pacificlife.com
+    login: life.myaccount.pacificlife.com
+  host_sources:
+    homepage: https://www.pacificlife.com
+    login:
+      page: https://www.pacificlife.com
+      link: https://life.myaccount.pacificlife.com/
+      kind: customer
+      note: US, life policyholders
 - number: 57
   name: Berkshire Hathaway, Inc.
   iaig: true
@@ -614,8 +904,16 @@ insurers:
   sites:
   - https://www.berkshirehathaway.com
   - https://www.geico.com
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.berkshirehathaway.com
+    login: www.geico.com
+  host_sources:
+    homepage: https://www.berkshirehathaway.com
+    login:
+      page: https://www.geico.com
+      link: https://www.geico.com/account/
+      kind: customer
+      note: US, GEICO (Berkshire Hathaway's main retail insurer)
 - number: 58
   name: Prudential Financial, Inc.
   iaig: true
@@ -624,8 +922,16 @@ insurers:
   line: life
   sites:
   - https://www.prudential.com
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.prudential.com
+    login: www.prudential.com
+  host_sources:
+    homepage: https://www.prudential.com
+    login:
+      page: https://www.prudential.com
+      link: https://www.prudential.com/login
+      kind: customer
+      note: US
 - number: 59
   name: American International Group (AIG)
   iaig: true
@@ -634,8 +940,16 @@ insurers:
   line: P&C
   sites:
   - https://www.aig.com
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.aig.com
+    login: www-1.aig.com
+  host_sources:
+    homepage: https://www.aig.com
+    login:
+      page: https://www.aig.com
+      link: https://www-1.aig.com/cplogin/login/cp/html/en/jsp/login.jsp
+      kind: client portal
+      note: US
 - number: 60
   name: MetLife, Inc.
   iaig: true
@@ -644,8 +958,16 @@ insurers:
   line: life
   sites:
   - https://www.metlife.com
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.metlife.com
+    login: identity.metlife.com
+  host_sources:
+    homepage: https://www.metlife.com
+    login:
+      page: https://www.metlife.com
+      link: https://identity.metlife.com/public/TargetUrlListPage
+      kind: customer
+      note: US
 - number: 61
   name: Chubb Group of Companies
   iaig: true
@@ -654,8 +976,16 @@ insurers:
   line: P&C
   sites:
   - https://www.chubb.com
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.chubb.com
+    login: prsclientview.chubb.com
+  host_sources:
+    homepage: https://www.chubb.com
+    login:
+      page: https://www.chubb.com
+      link: https://prsclientview.chubb.com/
+      kind: customer
+      note: US, Chubb Personal Risk Services client view
 - number: 62
   name: China Life Insurance (Group) Co.
   iaig: false
@@ -665,8 +995,10 @@ insurers:
   sites:
   - https://www.chinalife.com.cn
   - https://www.e-chinalife.com
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.chinalife.com.cn
+  host_sources:
+    homepage: https://www.chinalife.com.cn
   added_because: AM Best top 10 by non-banking assets (January 2026), rank 3; not on the IAIS register
 - number: 63
   name: Ping An Insurance (Group) Co. of China Ltd.
@@ -676,8 +1008,16 @@ insurers:
   line: composite
   sites:
   - https://www.pingan.com
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: www.pingan.com
+    login: pacas-super.paic.com.cn
+  host_sources:
+    homepage: https://www.pingan.com
+    login:
+      page: https://www.pingan.com
+      link: https://pacas-super.paic.com.cn/cas/PA003/ICORE_OPENAPI_UI_DMZ/login
+      kind: partner
+      note: China; partner login for Ping An P&C; no retail login link found
   added_because: AM Best top 10 by non-banking assets (January 2026), rank 4; not on the IAIS register
 - number: 64
   name: Life Insurance Corporation of India
@@ -687,6 +1027,14 @@ insurers:
   line: life
   sites:
   - https://licindia.in
-  hosts: {}
-  host_sources: {}
+  hosts:
+    homepage: licindia.in
+    login: ebiz.licindia.in
+  host_sources:
+    homepage: https://licindia.in
+    login:
+      page: https://licindia.in
+      link: https://ebiz.licindia.in/D2CPM/#Login
+      kind: customer
+      note: India, group customer and annuitant login
   added_because: AM Best top 10 by non-banking assets (January 2026), rank 10; not on the IAIS register

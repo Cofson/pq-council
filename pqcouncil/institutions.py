@@ -121,6 +121,54 @@ def discover(registry: dict, key: str = "insurers", fetcher=fetch) -> list[dict]
     return out
 
 
+def registry_hosts(registry: dict, key: str = "insurers") -> list[str]:
+    """Every reviewed host in an institution registry, de-duplicated, in registry order."""
+    seen, out = set(), []
+    for inst in registry[key]:
+        for h in (inst.get("hosts") or {}).values():
+            if h and h not in seen:
+                seen.add(h)
+                out.append(h)
+    return out
+
+
+def probe_summary(registry: dict, probe: list[dict], key: str = "insurers") -> dict:
+    """Per-institution view of a probe run: which observed hosts negotiate hybrid key exchange."""
+    by = {p["host"]: p for p in probe}
+    rows, counts = [], {"all_hybrid": 0, "some_hybrid": 0, "none_hybrid": 0, "no_answer": 0}
+    for inst in registry[key]:
+        hosts = inst.get("hosts") or {}
+        res = {}
+        for kind, h in hosts.items():
+            p = by.get(h)
+            res[kind] = ("error" if not p or p.get("error") else "hybrid" if p.get("hybrid") else "classical")
+        answered = [v for v in res.values() if v != "error"]
+        if not answered:
+            state = "no_answer"
+        elif all(v == "hybrid" for v in answered):
+            state = "all_hybrid"
+        elif any(v == "hybrid" for v in answered):
+            state = "some_hybrid"
+        else:
+            state = "none_hybrid"
+        counts[state] += 1
+        rows.append({"number": inst.get("number"), "name": inst["name"], "hosts": hosts, "result": res, "state": state})
+    return {"counts": counts, "rows": rows}
+
+
+def probe_summary_markdown(s: dict) -> str:
+    c = s["counts"]
+    lines = ["# Insurer TLS probe (work file, not published)", "",
+             f"{c['all_hybrid']} groups hybrid on every observed host, {c['some_hybrid']} on some, "
+             f"{c['none_hybrid']} on none, {c['no_answer']} with no answer.", "",
+             "| # | Group | Homepage | Login or portal |", "|---|---|---|---|"]
+    for r in s["rows"]:
+        h, res = r["hosts"], r["result"]
+        cell = lambda k: f"`{h[k]}` {res[k]}" if k in h else "-"
+        lines.append(f"| {r['number']} | {r['name']} | {cell('homepage')} | {cell('login')} |")
+    return "\n".join(lines) + "\n"
+
+
 def discover_markdown(found: list[dict]) -> str:
     n_pages = sum(len(f["pages"]) for f in found)
     n_err = sum(1 for f in found for p in f["pages"] if p["error"])
