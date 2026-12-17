@@ -186,7 +186,7 @@ entries:
       if an emergency fork is ever required.
     sources:
       - {kind: paper, title: "Drake, Khovratovich, Kudinov, Wagner: Hash-Based Multi-Signatures for Post-Quantum Ethereum (IACR CiC, ePrint 2025/055)", url: "https://eprint.iacr.org/2025/055"}
-      - {kind: spec, title: "EIP-8450: Post-Quantum Validator Key Registry (draft)", url: "https://eips.ethereum.org/EIPS/eip-8450"}
+      - {kind: spec, title: "EIP-8450: Post-Quantum Consensus Key Registry (draft)", url: "https://eips.ethereum.org/EIPS/eip-8450"}
       - {kind: spec, title: "EIP-8530: hash-based signatures in the consensus layer (draft, 2026-12-03)", url: "https://eips.ethereum.org/EIPS/eip-8530"}
       - {kind: spec, title: "EIP-8483: post-quantum key registration (draft)", url: "https://eips.ethereum.org/EIPS/eip-8483"}
       - {kind: paper, title: "a16z crypto: Fast post-quantum signature aggregation with lattice SNARKs (Aerie, October 2026)", url: "https://a16zfrontier.com/posts/article/fast-post-quantum-signature-aggregation-with-lattice-snarks/"}

@@ -109,7 +109,7 @@ PQ Council scans the code of the 35 top-100 chains whose source is public and sc
 - **3 chains score A**: Pearl (90), Algorand (85) and NEAR (80), each with post-quantum signatures already usable on mainnet.
 - **4 score B**: Bittensor (75), whose opt-in post-quantum accounts are live on mainnet, and the Cosmos Hub, Stellar and Sui (63 each).
 - **28 score C**, Bitcoin and Ethereum among them.
-- By plan: 4 have activated one, 17 have a written proposal, 7 are at discussion, 7 have nothing public. None has scheduled an activation; several now have target dates (below).
+- By plan: 4 have activated one, 17 have a written proposal, 8 are at discussion, 6 have nothing public. None has scheduled an activation; several now have target dates (below).
 
 The approaches worth copying, all with primary sources in the [migration playbook](https://github.com/Cofson/pq-council/blob/main/docs/playbook.md):
 
@@ -135,7 +135,7 @@ Three days after the lattice papers, the story changed from mathematics to sched
 - **December 5.** OpenAI and Anthropic said the weaknesses their unreleased models found are in the underlying mathematics of some internet cryptography, have always existed, do not affect the NIST post-quantum standards and are unrelated to the lattice papers. They did not name the algorithms. Both moved their own migration up to the first half of 2027 ([The Block](https://www.theblock.co/news/ecosystems/2026-12-05-openai-anthropic-say-their-ai-models-found-weaknesses-in-internet-cryptography-as-binance-river-move-coins-450786)).
 - **December 6.** The Ethereum Foundation said BN254, the pairing curve behind most zero-knowledge proof verifiers on Ethereum (Groth16, PLONK), should now be treated as insecure even against classical, non-quantum attackers; Ethereum L1 itself is not at risk. It asked Tornado Cash users to withdraw calmly in the coming weeks, RAILGUN and Privacy Pools users to follow those projects' guidance, and rollups, bridges and apps that use BN254 proofs on any chain to re-examine their defences ([Ethereum Foundation](https://blog.ethereum.org/2026/12/06/bn254-security-warning)). PQ Council already counts BN254 as Shor-broken; this moves it from a quantum risk to a present one.
 
-The chains answered within a day:
+The chains answered within days:
 
 | Chain | What was announced (December 2026) | Stage in PQ Council |
 | --- | --- | --- |
@@ -145,6 +145,7 @@ The chains answered within a day:
 | BNB Chain | BEP-713: four phases, from verification tools on testnet around January 2027 to opt-in post-quantum keys that keep addresses ([BNB Chain](https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security)) | Proposal, was none (score 50 to 58) |
 | Zcash | "Bonsai", a hash-based SPHINCS variant for transparent payments, possibly before the end of 2026 ([Bonsai](https://bonsai.zakura.com/)) | Proposal, unchanged |
 | Polygon | Post-quantum signature verification on a devnet; roadmap due early 2027 | Discussion, was none (score 50 to 53) |
+| Arbitrum | Offchain Labs (December 4) has a post-quantum working group, names a hash-based SPHINCS-family scheme as the leading candidate and will publish a roadmap aligned with Ethereum's ([Offchain Labs](https://offchain.io/blog/news/Post-Quantum-Cryptography)) | Discussion, was none (score 45 to 48) |
 | Avalanche | Post-quantum authentication for smart-contract wallets and signing on the P-Chain and X-Chain, no date | Discussion, unchanged |
 | Injective | Will adopt NIST lattice-based signatures | Not scannable: source is private |
 
@@ -239,6 +240,7 @@ Sources:
 - [IRTF CFRG: Pairing-Friendly Curves (draft 16), BN254 at about 100 bits](https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-pairing-friendly-curves)
 - [Solana Foundation: Solana is going post-quantum](https://solana.com/news/solana-is-going-post-quantum)
 - [BNB Chain: next steps in post-quantum security (BEP-713)](https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security)
+- [Offchain Labs: Preparing Arbitrum for Post-Quantum Cryptography](https://offchain.io/blog/news/Post-Quantum-Cryptography)
 - [Zakura: Bonsai, a post-quantum signature for Zcash transparent](https://bonsai.zakura.com/)
 - [Umezulike et al., private keys recovered from flawed signature nonces (arXiv 2612.18307)](https://arxiv.org/abs/2612.18307)
 - [The Block: Justin Drake on an unpublished Ethereum Foundation attack on elliptic curves (December 17, 2026)](https://www.theblock.co/news/ecosystems/2026-12-17-ethereum-foundation-researchers-found-a-much-more-devastating-attack-on-elliptic-curve-cryptography-justin-drake-says-455926)
