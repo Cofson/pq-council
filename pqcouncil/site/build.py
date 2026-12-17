@@ -1249,7 +1249,7 @@ def render_explainer(ctx: dict) -> str:
     return page("Post-quantum, explained", "explainer.html", html, ctx)
 
 
-NEWS_TOPICS = {"bitcoin": "Bitcoin", "ethereum": "Ethereum", "solana": "Solana", "polkadot": "Polkadot",
+NEWS_TOPICS = {"curves": "Elliptic curves", "implementation": "Implementation flaws", "bitcoin": "Bitcoin", "ethereum": "Ethereum", "solana": "Solana", "polkadot": "Polkadot",
                "schemes": "Schemes", "timelines": "Quantum timelines", "engineering": "Engineering"}
 
 

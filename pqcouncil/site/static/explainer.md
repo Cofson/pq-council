@@ -160,6 +160,15 @@ Two new papers are worth knowing. A Hamburg physicist counted the quantum states
 - **December 14.** Ethereum launched hegota-devnet-0, the first devnet with the post-quantum-only Hegotá scope: hash-based frame transactions (EIP-8141), a way for an existing account to switch off its ECDSA key (EIP-7851), a limit on ecrecover (EIP-8151) and validator key registration (EIP-8483). The final scope is due on December 17 ([Forkcast](https://forkcast.org/pqai/)). The Solana Foundation's [update](https://solana.com/news/post-quantum-update-december-14) the same day listed proposals to pay fees with post-quantum signatures and double the transaction size, an Anza prototype cluster at 18,000 transactions per second, and a Squads Falcon-512 signer on mainnet.
 - **Bittensor** is the one chain whose stage changed this week: its opt-in ML-DSA-65 and Falcon accounts have been live on mainnet since November ([Opentensor Foundation](https://x.com/opentensor/status/2129320891284627885)), which PQ Council now counts as activated (score 50 to 75). Its block-production and finality keys are due to switch to post-quantum on December 17; existing accounts stay classical unless their holders move.
 
+## The third week of December: claims about the curves themselves
+
+Two kinds of news this week are easy to confuse with the quantum threat. Neither changes a score.
+
+- **December 11. A key leak without any new mathematics.** Researchers from Fraunhofer SIT, Ruhr University Bochum and other German institutions [recovered 410,566 private keys](https://arxiv.org/abs/2612.18307) from about 10.7 billion public signatures, because the signing software produced predictable or repeated one-time numbers (nonces). Most of the keys were empty Cardano keys; 678 Bitcoin Taproot keys held about 102.8 BTC, 98% of the funds found. The lesson is about wallet software, not about the curves: a key signed with a broken nonce generator stays exposed after the software is fixed, so the funds have to move. Ledger fixed a nonce flaw in its Bitcoin app (versions before 2.6.0, Taproot sends) the same week and told affected users to move their coins; whether those were among the 678 keys has not been shown.
+- **December 16. Claims of faster classical attacks on elliptic curves.** Kaiyi Zhang (Tsinghua University) posted a preprint claiming a subexponential classical algorithm for the elliptic-curve discrete logarithm, the third such claim in about a month, after papers from Ruhr University Bochum and Zhejiang University. The same day, Justin Drake [said](https://www.theblock.co/news/ecosystems/2026-12-17-ethereum-foundation-researchers-found-a-much-more-devastating-attack-on-elliptic-curve-cryptography-justin-drake-says-455926) seven Ethereum Foundation researchers had found an unpublished, "much more devastating" attack and were assessing it before going public; he named only BN254 and told custodians holding others' funds under exposed keys to move them. None of these results has been independently confirmed or published in a form others can check.
+
+If any of them holds up, the risk would no longer wait for a quantum computer: every exposed elliptic-curve key would be in scope, and the migrations tracked here would become urgent rather than early. PQ Council keeps its scores on the quantum threat until a classical break is confirmed, and will say so here when that changes.
+
 ## The part nobody talks about: who holds the master keys
 
 A chain can migrate every user and still be exposed through its tokens. Stablecoins and tokenised assets have admin keys that can mint, freeze, seize or upgrade the contract. Those are ordinary keys too, and a quantum attacker who recovers one can act in that role.
@@ -231,6 +240,9 @@ Sources:
 - [Solana Foundation: Solana is going post-quantum](https://solana.com/news/solana-is-going-post-quantum)
 - [BNB Chain: next steps in post-quantum security (BEP-713)](https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security)
 - [Zakura: Bonsai, a post-quantum signature for Zcash transparent](https://bonsai.zakura.com/)
+- [Umezulike et al., private keys recovered from flawed signature nonces (arXiv 2612.18307)](https://arxiv.org/abs/2612.18307)
+- [The Block: Justin Drake on an unpublished Ethereum Foundation attack on elliptic curves (December 17, 2026)](https://www.theblock.co/news/ecosystems/2026-12-17-ethereum-foundation-researchers-found-a-much-more-devastating-attack-on-elliptic-curve-cryptography-justin-drake-says-455926)
+- [Kaiyi Zhang: Elliptic Curve Discrete Logarithms in L[1/2] Time (preprint)](https://github.com/kzoacn/math/releases)
 - [Riedinger, Thermodynamic limits of a quasi-polynomial quantum algorithm for module lattices (arXiv 2612.02416)](https://arxiv.org/abs/2612.02416)
 - [Jiang, Wang, Wang, Quantum Algorithms for Orthogonal Lattice Decomposition (IACR ePrint 2026/3129)](https://eprint.iacr.org/2026/3129)
 - [PQ Council source, reports and migration playbook](https://github.com/Cofson/pq-council)
