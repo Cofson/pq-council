@@ -53,13 +53,19 @@ Insurers hold some of the longest-lived sensitive data in finance: life and pens
 
 - **The IAIS register of Internationally Active Insurance Groups (IAIGs)**, as of 14 October 2026: 61 groups from 19 jurisdictions, each with its group-wide supervisor. <https://www.iais.org/register-of-iaigs/> It is public, kept by the insurance supervisors' own standard setter, updated at least once a year, and plays the role the FSB's G-SIB list plays for banks. It replaces the earlier idea of using the FSB's list of insurers under its resolution standards, which is shorter and less clearly published.
 - `registry/insurers-iaig-2026.yaml` holds the 61 groups with supervisor and jurisdiction (V2.1-M1). Hosts are empty until V2.1-M2.
-- **Gap:** the register leaves out some of the largest insurers by assets, notably the big mainland Chinese life insurers (China Life, Ping An; China Re is the only mainland Chinese IAIG) and Japan Post Insurance. Open decision: add the insurers in AM Best's top 25 by non-banking assets (January 2026) that are not IAIGs, flagged as such.
+- **Gap, decided 17 December 2026:** the register leaves out some of the largest insurers by assets. The three groups in AM Best's top 10 by non-banking assets (January 2026) that are not IAIGs are added with `iaig: false`: China Life (3rd), Ping An (4th) and Life Insurance Corporation of India (10th). China Re is the only mainland Chinese IAIG.
 
 ### Hosts and evidence
 
 - Per group: the main homepage; the policyholder login of its largest retail market; a customer-data API host where the group publishes one. Reinsurers (Swiss Re, Munich Re, SCOR, RGA, RenaissanceRe, China Re) have no retail login; their client or broker portal is used instead, and marked so.
 - Every host carries the URL on the insurer's own site that names it (`host_sources`), as decided for hosts we add ourselves.
 - **No partner tracker exists for insurers** (PostQuantumSecurity.org tracks banks, qubit estimates and deadlines only), so there is no cross-check. Instead: two probe runs on different days must agree, every host is checked by hand once, and the method note says plainly that this part has no independent comparison.
+
+### Finding hosts (V2.1-M2)
+
+- `sites` in the registry lists each group's own websites: the group site, and its main retail site where the group site has no customer login. The `line` field (life, P&C, composite, health, reinsurance) is our own classification and is checked in review.
+- `pqcouncil institutions discover` fetches those pages (one ordinary request each) and lists every link that looks like a customer, policyholder, client or broker login or portal, with the page it was found on. The manual `insurers` workflow runs it, probes the site hosts, and pushes the report to a dated work branch for review.
+- A person reviews the candidates; accepted hosts go into `hosts`, with the linking page in `host_sources`. Pages that build their links with JavaScript yield no candidates; those hosts are found by hand and sourced the same way.
 
 ### Supervisors that already ask for post-quantum work
 
@@ -123,6 +129,12 @@ Every bank page says plainly what the score covers (public endpoints and what th
 - Publish method and code, as in v1, and offer a correction channel for each institution.
 - Identify the probe with a descriptive SNI-only connection and a public page explaining it.
 - No legal advice is implied; before V2-M2 goes public, check the terms of use of each host type that is probed.
+
+## First bank cross-check (15-16 December 2026)
+
+- All 224 host entries were probed. **206 agree** with PostQuantumSecurity.org, **0 disagree**.
+- **12 hosts the tracker marked undetermined** got a clear answer from our probe, all classical: mostly mainland Chinese banks (Agricultural Bank, China Construction Bank, Postal Savings Bank, Bank of Communications, Shanghai Pudong Development Bank, China Minsheng, Bank of Beijing, China Zheshang) and Sberbank.
+- **6 hosts our probe could not reach:** two PSD2 open-banking API gateways (Crédit Agricole Italia, Intesa Sanpaolo) that refuse handshakes without a client certificate, and four hosts that time out or refuse connections from GitHub's runners (China Everbright Bank twice, Shinhan, Bank of Shanghai), which suggests geographic filtering. The probe now records `client_cert_requested`, and a certificate request during the hybrid handshake counts as proof that the hybrid group was negotiated.
 
 ## Milestones
 

@@ -68,3 +68,32 @@ func TestUnreachable(t *testing.T) {
 		t.Fatalf("want an error, got %+v", r)
 	}
 }
+
+func TestClientCertRequiredServer(t *testing.T) {
+	s := httptest.NewUnstartedServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {}))
+	s.TLS = &tls.Config{ClientAuth: tls.RequireAnyClientCert}
+	s.StartTLS()
+	t.Cleanup(s.Close)
+	pool := x509.NewCertPool()
+	pool.AddCert(s.Certificate())
+	r := Probe(context.Background(), "example.com", addr(s), Options{Timeout: 5 * time.Second, Roots: pool})
+	if !r.ClientCertRequested {
+		t.Fatalf("want client_cert_requested, got %+v", r)
+	}
+	if !r.Hybrid {
+		t.Fatalf("a TLS 1.3 certificate request proves the hybrid group was negotiated: %+v", r)
+	}
+}
+
+func TestClassicalServerRequestingClientCert(t *testing.T) {
+	s := httptest.NewUnstartedServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {}))
+	s.TLS = &tls.Config{ClientAuth: tls.RequireAnyClientCert, CurvePreferences: []tls.CurveID{tls.X25519}}
+	s.StartTLS()
+	t.Cleanup(s.Close)
+	pool := x509.NewCertPool()
+	pool.AddCert(s.Certificate())
+	r := Probe(context.Background(), "example.com", addr(s), Options{Timeout: 5 * time.Second, Roots: pool})
+	if r.Hybrid || !r.ClientCertRequested {
+		t.Fatalf("want classical with client_cert_requested, got %+v", r)
+	}
+}

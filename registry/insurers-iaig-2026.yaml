@@ -1,376 +1,692 @@
-# v2.1 insurer registry: the IAIS register of Internationally Active Insurance Groups.
+# v2.1 insurer registry: the IAIS register of Internationally Active Insurance Groups,
+# plus the AM Best top-10 insurers by assets that are not on it (iaig: false).
 # `hosts` and `host_sources` are filled by hand in V2.1-M2 (see docs/institutions-plan.md).
 edition: IAIS register of Internationally Active Insurance Groups (IAIGs), as of 14 October 2026
 source:
   url: https://www.iais.org/register-of-iaigs/
   retrieved: '2026-12-17'
   note: Names, group-wide supervisors and jurisdictions as published by the IAIS. 61 groups, 19 jurisdictions.
-status: 'V2.1-M1: population only. Hosts (homepage, policyholder login, customer-data API where published) are added in V2.1-M2,
-  each with the URL on the insurer''s own site that names it.'
+additional_source:
+  url: https://www.businesswire.com/news/home/20260105520725/en
+  note: 'AM Best, world''s largest insurers by non-banking assets (Best''s Review, January 2026): the three top-10 groups
+    that are not IAIGs are added with iaig: false.'
+status: 'V2.1-M2 in progress: `sites` lists each group''s own websites (group site first, then its main retail site where
+  the group site has no customer login). `pqcouncil institutions discover` collects login and portal links from those pages;
+  reviewed hosts go into `hosts`, each with the page that links to it in `host_sources`.'
 insurers:
 - number: 1
   name: QBE Insurance Group Ltd.
+  iaig: true
   group_wide_supervisor: APRA
   jurisdiction: Australia
+  line: P&C
+  sites:
+  - https://www.qbe.com
+  - https://www.qbe.com/au
   hosts: {}
   host_sources: {}
 - number: 2
   name: Vienna Insurance Group AG Wiener Versicherung Gruppe
+  iaig: true
   group_wide_supervisor: FMA
   jurisdiction: Austria
+  line: composite
+  sites:
+  - https://www.vig.com
+  - https://www.wienerstaedtische.at
   hosts: {}
   host_sources: {}
 - number: 3
   name: Ageas SA/NV
+  iaig: true
   group_wide_supervisor: National Bank of Belgium
   jurisdiction: Belgium
+  line: composite
+  sites:
+  - https://www.ageas.com
+  - https://www.aginsurance.be
   hosts: {}
   host_sources: {}
 - number: 4
   name: Aegon Ltd.
+  iaig: true
   group_wide_supervisor: BMA
   jurisdiction: Bermuda
+  line: life
+  sites:
+  - https://www.aegon.com
+  - https://www.aegon.co.uk
   hosts: {}
   host_sources: {}
 - number: 5
   name: Arch Capital Group Ltd.
+  iaig: true
   group_wide_supervisor: BMA
   jurisdiction: Bermuda
+  line: P&C and reinsurance
+  sites:
+  - https://www.archgroup.com
   hosts: {}
   host_sources: {}
 - number: 6
   name: Athora Holding Ltd.
+  iaig: true
   group_wide_supervisor: BMA
   jurisdiction: Bermuda
+  line: life
+  sites:
+  - https://www.athora.com
   hosts: {}
   host_sources: {}
 - number: 7
   name: RenaissanceRe Holdings Ltd
+  iaig: true
   group_wide_supervisor: BMA
   jurisdiction: Bermuda
+  line: reinsurance
+  sites:
+  - https://www.renre.com
   hosts: {}
   host_sources: {}
 - number: 8
   name: Canada Life insurance group
+  iaig: true
   group_wide_supervisor: OSFI
   jurisdiction: Canada
+  line: life
+  sites:
+  - https://www.canadalife.com
   hosts: {}
   host_sources: {}
 - number: 9
   name: Intact Financial Corporation
+  iaig: true
   group_wide_supervisor: OSFI
   jurisdiction: Canada
+  line: P&C
+  sites:
+  - https://www.intactfc.com
+  - https://www.intact.ca
   hosts: {}
   host_sources: {}
 - number: 10
   name: Manulife Financial Corporation
+  iaig: true
   group_wide_supervisor: OSFI
   jurisdiction: Canada
+  line: life
+  sites:
+  - https://www.manulife.com
+  - https://www.manulife.ca
   hosts: {}
   host_sources: {}
 - number: 11
   name: Sun Life Financial Inc.
+  iaig: true
   group_wide_supervisor: OSFI
   jurisdiction: Canada
+  line: life
+  sites:
+  - https://www.sunlife.com
+  - https://www.sunlife.ca
   hosts: {}
   host_sources: {}
 - number: 12
   name: China Re Group
+  iaig: true
   group_wide_supervisor: NFRA
   jurisdiction: China
+  line: reinsurance
+  sites:
+  - https://www.chinare.com.cn
   hosts: {}
   host_sources: {}
 - number: 13
   name: FWD Group Holdings Limited
+  iaig: true
   group_wide_supervisor: HK IA
   jurisdiction: China, Hong Kong
+  line: life
+  sites:
+  - https://www.fwd.com
+  - https://www.fwd.com.hk
   hosts: {}
   host_sources: {}
 - number: 14
   name: Prudential Plc
+  iaig: true
   group_wide_supervisor: HK IA
   jurisdiction: China, Hong Kong
+  line: life
+  sites:
+  - https://www.prudentialplc.com
+  - https://www.prudential.com.hk
   hosts: {}
   host_sources: {}
 - number: 15
   name: AIA Group Limited
+  iaig: true
   group_wide_supervisor: HK IA
   jurisdiction: China, Hong Kong
+  line: life
+  sites:
+  - https://www.aia.com
+  - https://www.aia.com.hk
   hosts: {}
   host_sources: {}
 - number: 16
   name: AXA
+  iaig: true
   group_wide_supervisor: ACPR
   jurisdiction: France
+  line: composite
+  sites:
+  - https://www.axa.com
+  - https://www.axa.fr
   hosts: {}
   host_sources: {}
 - number: 17
   name: BNP Paribas Cardif
+  iaig: true
   group_wide_supervisor: ACPR
   jurisdiction: France
+  line: composite
+  sites:
+  - https://www.bnpparibascardif.com
+  - https://www.cardif.fr
   hosts: {}
   host_sources: {}
 - number: 18
   name: CNP Assurances
+  iaig: true
   group_wide_supervisor: ACPR
   jurisdiction: France
+  line: life
+  sites:
+  - https://www.cnp.fr
   hosts: {}
   host_sources: {}
 - number: 19
   name: COVEA
+  iaig: true
   group_wide_supervisor: ACPR
   jurisdiction: France
+  line: composite
+  sites:
+  - https://www.covea.com
+  - https://www.mma.fr
   hosts: {}
   host_sources: {}
 - number: 20
   name: Crédit Agricole Assurances
+  iaig: true
   group_wide_supervisor: ACPR
   jurisdiction: France
+  line: composite
+  sites:
+  - https://www.ca-assurances.com
   hosts: {}
   host_sources: {}
 - number: 21
   name: GROUPAMA
+  iaig: true
   group_wide_supervisor: ACPR
   jurisdiction: France
+  line: composite
+  sites:
+  - https://www.groupama.com
+  - https://www.groupama.fr
   hosts: {}
   host_sources: {}
 - number: 22
   name: SCOR
+  iaig: true
   group_wide_supervisor: ACPR
   jurisdiction: France
+  line: reinsurance
+  sites:
+  - https://www.scor.com
   hosts: {}
   host_sources: {}
 - number: 23
   name: HDI Haftpflichtverband der Deutschen Industrie V.a.G.
+  iaig: true
   group_wide_supervisor: BaFin
   jurisdiction: Germany
+  line: composite
+  sites:
+  - https://www.hdi.group
+  - https://www.hdi.de
   hosts: {}
   host_sources: {}
 - number: 24
   name: Münchener Rückversicherungs-Gesellschaft Aktiengesellschaft in München
+  iaig: true
   group_wide_supervisor: BaFin
   jurisdiction: Germany
+  line: reinsurance and primary
+  sites:
+  - https://www.munichre.com
+  - https://www.ergo.de
   hosts: {}
   host_sources: {}
 - number: 25
   name: Allianz SE
+  iaig: true
   group_wide_supervisor: BaFin
   jurisdiction: Germany
+  line: composite
+  sites:
+  - https://www.allianz.com
+  - https://www.allianz.de
   hosts: {}
   host_sources: {}
 - number: 26
   name: Assicurazioni Generali S.p.A.
+  iaig: true
   group_wide_supervisor: IVASS
   jurisdiction: Italy
+  line: composite
+  sites:
+  - https://www.generali.com
+  - https://www.generali.it
   hosts: {}
   host_sources: {}
 - number: 27
   name: Daiichi Life Group, Inc.
+  iaig: true
   group_wide_supervisor: Japan FSA
   jurisdiction: Japan
+  line: life
+  sites:
+  - https://www.dai-ichi-life-hd.com
+  - https://www.dai-ichi-life.co.jp
   hosts: {}
   host_sources: {}
 - number: 28
   name: MS&AD Insurance Group Holdings, Inc.
+  iaig: true
   group_wide_supervisor: Japan FSA
   jurisdiction: Japan
+  line: P&C
+  sites:
+  - https://www.ms-ad-hd.com
+  - https://www.ms-ins.com
   hosts: {}
   host_sources: {}
 - number: 29
   name: Sompo Holdings, Inc.
+  iaig: true
   group_wide_supervisor: Japan FSA
   jurisdiction: Japan
+  line: P&C
+  sites:
+  - https://www.sompo-hd.com
+  - https://www.sompo-japan.co.jp
   hosts: {}
   host_sources: {}
 - number: 30
   name: Sumitomo Life Insurance Company
+  iaig: true
   group_wide_supervisor: Japan FSA
   jurisdiction: Japan
+  line: life
+  sites:
+  - https://www.sumitomolife.co.jp
   hosts: {}
   host_sources: {}
 - number: 31
   name: Tokio Marine Holdings, Inc.
+  iaig: true
   group_wide_supervisor: Japan FSA
   jurisdiction: Japan
+  line: P&C
+  sites:
+  - https://www.tokiomarinehd.com
+  - https://www.tokiomarine-nichido.co.jp
   hosts: {}
   host_sources: {}
 - number: 32
   name: Nippon Life Insurance Company
+  iaig: true
   group_wide_supervisor: Japan FSA
   jurisdiction: Japan
+  line: life
+  sites:
+  - https://www.nissay.co.jp
   hosts: {}
   host_sources: {}
 - number: 33
   name: Meiji Yasuda Life Insurance Company
+  iaig: true
   group_wide_supervisor: Japan FSA
   jurisdiction: Japan
+  line: life
+  sites:
+  - https://www.meijiyasuda.co.jp
   hosts: {}
   host_sources: {}
 - number: 34
   name: NN Group N.V.
+  iaig: true
   group_wide_supervisor: DNB
   jurisdiction: Netherlands
+  line: composite
+  sites:
+  - https://www.nn-group.com
+  - https://www.nn.nl
   hosts: {}
   host_sources: {}
 - number: 35
   name: Great Eastern Holdings Group
+  iaig: true
   group_wide_supervisor: MAS
   jurisdiction: Singapore
+  line: life
+  sites:
+  - https://www.greateasternlife.com
   hosts: {}
   host_sources: {}
 - number: 36
   name: Old Mutual Limited
+  iaig: true
   group_wide_supervisor: Prudential Authority
   jurisdiction: South Africa
+  line: composite
+  sites:
+  - https://www.oldmutual.co.za
   hosts: {}
   host_sources: {}
 - number: 37
   name: Sanlam Limited
+  iaig: true
   group_wide_supervisor: Prudential Authority
   jurisdiction: South Africa
+  line: composite
+  sites:
+  - https://www.sanlam.co.za
   hosts: {}
   host_sources: {}
 - number: 38
   name: Grupo Mapfre
+  iaig: true
   group_wide_supervisor: Dirección General de Seguros y Fondos de Pensiones
   jurisdiction: Spain
+  line: composite
+  sites:
+  - https://www.mapfre.com
+  - https://www.mapfre.es
   hosts: {}
   host_sources: {}
 - number: 39
   name: Nordea Liv Försäkringsgrupp
+  iaig: true
   group_wide_supervisor: Finansinspektionen
   jurisdiction: Sweden
+  line: life
+  sites:
+  - https://www.nordea.com
+  - https://www.nordea.se
   hosts: {}
   host_sources: {}
 - number: 40
   name: Helvetia Baloise Group
+  iaig: true
   group_wide_supervisor: FINMA
   jurisdiction: Switzerland
+  line: composite
+  sites:
+  - https://www.helvetia.com
+  - https://www.helvetia.ch
   hosts: {}
   host_sources: {}
 - number: 41
   name: Swiss Life Group
+  iaig: true
   group_wide_supervisor: FINMA
   jurisdiction: Switzerland
+  line: life
+  sites:
+  - https://www.swisslife.com
+  - https://www.swisslife.ch
   hosts: {}
   host_sources: {}
 - number: 42
   name: Swiss Re Group
+  iaig: true
   group_wide_supervisor: FINMA
   jurisdiction: Switzerland
+  line: reinsurance
+  sites:
+  - https://www.swissre.com
   hosts: {}
   host_sources: {}
 - number: 43
   name: Zurich Insurance Group
+  iaig: true
   group_wide_supervisor: FINMA
   jurisdiction: Switzerland
+  line: composite
+  sites:
+  - https://www.zurich.com
+  - https://www.zurich.ch
   hosts: {}
   host_sources: {}
 - number: 44
   name: Aviva plc
+  iaig: true
   group_wide_supervisor: PRA
   jurisdiction: United Kingdom
+  line: composite
+  sites:
+  - https://www.aviva.com
+  - https://www.aviva.co.uk
   hosts: {}
   host_sources: {}
 - number: 45
   name: British United Provident Association Limited (BUPA)
+  iaig: true
   group_wide_supervisor: PRA
   jurisdiction: United Kingdom
+  line: health
+  sites:
+  - https://www.bupa.com
+  - https://www.bupa.co.uk
   hosts: {}
   host_sources: {}
 - number: 46
   name: Legal & General Group Plc
+  iaig: true
   group_wide_supervisor: PRA
   jurisdiction: United Kingdom
+  line: life
+  sites:
+  - https://group.legalandgeneral.com
+  - https://www.legalandgeneral.com
   hosts: {}
   host_sources: {}
 - number: 47
   name: Prudential Group (M&G plc)
+  iaig: true
   group_wide_supervisor: PRA
   jurisdiction: United Kingdom
+  line: life
+  sites:
+  - https://www.mandg.com
   hosts: {}
   host_sources: {}
 - number: 48
   name: Standard Life plc
+  iaig: true
   group_wide_supervisor: PRA
   jurisdiction: United Kingdom
+  line: life
+  sites:
+  - https://www.standardlife.co.uk
   hosts: {}
   host_sources: {}
 - number: 49
   name: Fairfax Financial Holdings Limited
+  iaig: true
   group_wide_supervisor: Delaware Department of Insurance
   jurisdiction: United States
+  line: P&C and reinsurance
+  sites:
+  - https://www.fairfax.ca
   hosts: {}
   host_sources: {}
 - number: 50
   name: W. R. Berkley Corporation
+  iaig: true
   group_wide_supervisor: Delaware Department of Insurance
   jurisdiction: United States
+  line: P&C
+  sites:
+  - https://www.berkley.com
   hosts: {}
   host_sources: {}
 - number: 51
   name: CNA Financial
+  iaig: true
   group_wide_supervisor: Illinois Department of Insurance
   jurisdiction: United States
+  line: P&C
+  sites:
+  - https://www.cna.com
   hosts: {}
   host_sources: {}
 - number: 52
   name: Markel Group
+  iaig: true
   group_wide_supervisor: Illinois Department of Insurance
   jurisdiction: United States
+  line: P&C
+  sites:
+  - https://www.markel.com
   hosts: {}
   host_sources: {}
 - number: 53
   name: Athene Holding Company
+  iaig: true
   group_wide_supervisor: Iowa Insurance Division
   jurisdiction: United States
+  line: life
+  sites:
+  - https://www.athene.com
   hosts: {}
   host_sources: {}
 - number: 54
   name: Liberty Mutual Insurance Group
+  iaig: true
   group_wide_supervisor: Massachusetts Division of Insurance
   jurisdiction: United States
+  line: P&C
+  sites:
+  - https://www.libertymutual.com
   hosts: {}
   host_sources: {}
 - number: 55
   name: Reinsurance Group of America, Incorporated
+  iaig: true
   group_wide_supervisor: Missouri Department of Insurance, Financial Institutions & Professional Registration
   jurisdiction: United States
+  line: reinsurance
+  sites:
+  - https://www.rgare.com
   hosts: {}
   host_sources: {}
 - number: 56
   name: Pacific Life Insurance Company
+  iaig: true
   group_wide_supervisor: Nebraska Department of Insurance
   jurisdiction: United States
+  line: life
+  sites:
+  - https://www.pacificlife.com
   hosts: {}
   host_sources: {}
 - number: 57
   name: Berkshire Hathaway, Inc.
+  iaig: true
   group_wide_supervisor: Nebraska Department of Insurance
   jurisdiction: United States
+  line: P&C and reinsurance
+  sites:
+  - https://www.berkshirehathaway.com
+  - https://www.geico.com
   hosts: {}
   host_sources: {}
 - number: 58
   name: Prudential Financial, Inc.
+  iaig: true
   group_wide_supervisor: New Jersey Department of Banking and Insurance
   jurisdiction: United States
+  line: life
+  sites:
+  - https://www.prudential.com
   hosts: {}
   host_sources: {}
 - number: 59
   name: American International Group (AIG)
+  iaig: true
   group_wide_supervisor: New York State Department of Financial Services
   jurisdiction: United States
+  line: P&C
+  sites:
+  - https://www.aig.com
   hosts: {}
   host_sources: {}
 - number: 60
   name: MetLife, Inc.
+  iaig: true
   group_wide_supervisor: New York State Department of Financial Services
   jurisdiction: United States
+  line: life
+  sites:
+  - https://www.metlife.com
   hosts: {}
   host_sources: {}
 - number: 61
   name: Chubb Group of Companies
+  iaig: true
   group_wide_supervisor: Pennsylvania Insurance Department
   jurisdiction: United States
+  line: P&C
+  sites:
+  - https://www.chubb.com
   hosts: {}
   host_sources: {}
+- number: 62
+  name: China Life Insurance (Group) Co.
+  iaig: false
+  group_wide_supervisor: null
+  jurisdiction: China
+  line: life
+  sites:
+  - https://www.chinalife.com.cn
+  - https://www.e-chinalife.com
+  hosts: {}
+  host_sources: {}
+  added_because: AM Best top 10 by non-banking assets (January 2026), rank 3; not on the IAIS register
+- number: 63
+  name: Ping An Insurance (Group) Co. of China Ltd.
+  iaig: false
+  group_wide_supervisor: null
+  jurisdiction: China
+  line: composite
+  sites:
+  - https://www.pingan.com
+  hosts: {}
+  host_sources: {}
+  added_because: AM Best top 10 by non-banking assets (January 2026), rank 4; not on the IAIS register
+- number: 64
+  name: Life Insurance Corporation of India
+  iaig: false
+  group_wide_supervisor: null
+  jurisdiction: India
+  line: life
+  sites:
+  - https://licindia.in
+  hosts: {}
+  host_sources: {}
+  added_because: AM Best top 10 by non-banking assets (January 2026), rank 10; not on the IAIS register
