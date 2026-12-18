@@ -34,35 +34,32 @@ jobs:
           pqcouncil institutions discover registry/insurers-iaig-2026.yaml \
             --out reports/institutions/insurer-host-discovery.md \
             --json reports/institutions/insurer-host-discovery.json
-      - name: Probe the site hosts
+      - name: Build the TLS probe
         working-directory: tools/tlsprobe
+        run: go test ./... && go build -o /tmp/tlsprobe .
+      - name: Probe the reviewed hosts
         run: |
-          go test ./... && go build -o /tmp/tlsprobe .
-          python3 - <<'PY' > /tmp/site-hosts.txt
-          import yaml, urllib.parse
-          reg = yaml.safe_load(open("../../registry/insurers-iaig-2026.yaml"))
-          seen = []
-          for i in reg["insurers"]:
-              for s in i["sites"]:
-                  h = urllib.parse.urlsplit(s).hostname
-                  if h not in seen:
-                      seen.append(h)
-          print("\n".join(seen))
-          PY
-          /tmp/tlsprobe -f /tmp/site-hosts.txt -parallel 8 -timeout 10s > ../../reports/institutions/insurer-site-probe.json
+          pqcouncil institutions hosts registry/insurers-iaig-2026.yaml > /tmp/insurer-hosts.txt
+          echo "$(wc -l < /tmp/insurer-hosts.txt) hosts"
+          /tmp/tlsprobe -f /tmp/insurer-hosts.txt -parallel 8 -timeout 10s > reports/institutions/insurer-probe.json
+          pqcouncil institutions summary registry/insurers-iaig-2026.yaml --probe reports/institutions/insurer-probe.json \
+            --out reports/institutions/insurer-probe.md
       - name: Push the report branch
         run: |
           branch="chore/insurer-host-discovery-$(date -u +%Y-%m-%d)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git add reports/institutions
-          git commit -m "Insurer host discovery and site probe ($(date -u +%Y-%m-%d)), for review"
+          # *.json is ignored repo-wide; these work files are added on purpose.
+          git add -f reports/institutions
+          git commit -m "Insurer host discovery and probe ($(date -u +%Y-%m-%d)), for review"
           git push --force origin "$branch"
           {
             echo "## Insurer host discovery"
             echo
             echo "Report branch: https://github.com/${GITHUB_REPOSITORY}/tree/${branch}/reports/institutions"
             echo
-            head -c 60000 reports/institutions/insurer-host-discovery.md
+            cat reports/institutions/insurer-probe.md
+            echo
+            head -c 40000 reports/institutions/insurer-host-discovery.md
           } >> "$GITHUB_STEP_SUMMARY"

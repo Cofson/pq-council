@@ -34,3 +34,34 @@ def test_discover_records_errors_and_candidates():
     md = institutions.discover_markdown(found)
     assert "1 institutions, 2 pages fetched, 1 pages failed, 0 institutions with no candidate" in md
     assert "`login.example-insurer.com`" in md
+
+
+def test_registry_hosts_and_probe_summary():
+    reg = {"insurers": [
+        {"number": 1, "name": "A", "hosts": {"homepage": "a.example", "login": "login.a.example"}},
+        {"number": 2, "name": "B", "hosts": {"homepage": "b.example", "login": "a.example"}},
+        {"number": 3, "name": "C", "hosts": {"homepage": "c.example"}},
+        {"number": 4, "name": "D", "hosts": {"homepage": "d.example"}},
+    ]}
+    assert institutions.registry_hosts(reg) == ["a.example", "login.a.example", "b.example", "c.example", "d.example"]
+    probe = [{"host": "a.example", "hybrid": True}, {"host": "login.a.example", "hybrid": True},
+             {"host": "b.example", "hybrid": False}, {"host": "c.example", "hybrid": False},
+             {"host": "d.example", "hybrid": False, "error": "timeout"}]
+    s = institutions.probe_summary(reg, probe)
+    assert s["counts"] == {"all_hybrid": 1, "some_hybrid": 1, "none_hybrid": 1, "no_answer": 1}
+    md = institutions.probe_summary_markdown(s)
+    assert "| 2 | B | `b.example` classical | `a.example` hybrid |" in md
+
+
+def test_insurer_registry_hosts_are_sourced():
+    import yaml
+    from pathlib import Path
+    reg = yaml.safe_load((Path(__file__).parents[1] / "registry" / "insurers-iaig-2026.yaml").read_text())
+    for i in reg["insurers"]:
+        assert i["hosts"]["homepage"], i["name"]
+        for kind in i["hosts"]:
+            assert kind in i["host_sources"], (i["name"], kind)
+        if "login" in i["hosts"]:
+            src = i["host_sources"]["login"]
+            assert src["page"].startswith("https://") and src["link"].startswith("https://") and src["kind"]
+            assert i["hosts"]["login"] in src["link"], i["name"]
