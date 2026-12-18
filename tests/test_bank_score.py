@@ -48,10 +48,22 @@ def test_evidence_file_rules():
     ev = bank_score.load_evidence()
     for e in ev["banks"]:
         assert e["star"] in ("none", "discussion", "proposal", "scheduled"), e["name"]
-        assert isinstance(e["live_beyond_tls"], bool) and e["evidence"] and e["reviewed"]
+        assert isinstance(e["live_beyond_tls"], bool) and e["reviewed"]
+        assert e["evidence"] or (e["star"] == "none" and e.get("searched")), e["name"]
         assert all(x["url"].startswith("https://") and x["what"] for x in e["evidence"])
     names = [e["name"] for e in ev["banks"]]
     assert {"JPMorgan Chase", "HSBC", "Industrial and Commercial Bank of China"} <= set(names)
+    assert len(names) == len(set(names))
+
+
+def test_evidence_matches_registry_names_uniquely():
+    import yaml
+    from pathlib import Path
+    reg = yaml.safe_load((Path(__file__).parents[1] / "registry" / "largest-banks-2026.yaml").read_text())
+    ev = bank_score.load_evidence()
+    for e in ev["banks"]:
+        hits = [b["name"] for b in reg["banks"] if bank_score._match(b["name"], e["match"])]
+        assert len(hits) == 1, (e["name"], hits)
 
 
 def test_markdown():
