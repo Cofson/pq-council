@@ -1,0 +1,90 @@
+# Institutions (v2): what banks themselves document about post-quantum work.
+#
+# Scoring rules (docs/institutions-plan.md, decided 15 December 2026): only what is live counts.
+# - `live_beyond_tls`: a production post-quantum deployment beyond public TLS that the bank itself
+#   documents (+25). Quantum key distribution (QKD) is recorded in `notes` but is not
+#   post-quantum cryptography and earns no points.
+# - `star`: the stage of the bank's published plans, shown as a star and worth no points:
+#   discussion (the bank publicly names post-quantum migration as its own task), proposal (a
+#   published programme with scope), scheduled (a dated plan with milestones). Press interviews
+#   and conference talks count as discussion at most; a target date alone is not "scheduled".
+# - `reviewed`: date of the last review. Banks without an entry are "not yet reviewed".
+#
+# `match` uses the same rules as rules/gsib_2026.yaml (case-insensitive substring, ^ = prefix).
+# Summaries are in our own words; quotes stay at the source.
+
+banks:
+  - name: JPMorgan Chase
+    match: ["jpmorgan"]
+    reviewed: 2026-12-18
+    star: proposal
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.jpmorganchase.com/content/dam/jpmorganchase/documents/supplier-post-quantum-cryptography-practices.pdf
+        what: Published post-quantum cryptography practices that the bank expects from its suppliers.
+      - url: https://www.jpmorganchase.com/about/technology/blog/pioneering-advanced-cryptography
+        what: Blog by the bank's Head of Post-Quantum Cryptography Modernization (22 September 2025) on quantum-safe signatures for public ledgers; research, not a deployment.
+    notes: >-
+      Runs a quantum-secured (QKD) crypto-agile network and describes a dual PQC-plus-QKD strategy;
+      QKD earns no points. A named PQC modernization function and supplier requirements make this a
+      programme with scope (proposal); no dated plan was found.
+
+  - name: Bank of America
+    match: ["bank of america"]
+    reviewed: 2026-12-18
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.americanbanker.com/news/big-banks-rush-to-replace-encryption-with-no-deadline-set
+        what: The CEO said the bank is accelerating its move to post-quantum cryptography (press, December 2026).
+      - url: https://careers.bankofamerica.com/en-us/job-detail/24046553/post-quantum-cryptography-engineer-multiple-locations
+        what: Post-quantum cryptography engineering roles on the bank's own careers site.
+    notes: No published programme or plan found; press statements count as discussion at most.
+
+  - name: Citigroup
+    match: ["citigroup"]
+    reviewed: 2026-12-18
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://jobs.citi.com/job/jacksonville/senior-program-manager-cybersecurity-and-technology-risk/287/102910128144
+        what: The bank's careers site describes an enterprise-wide Post Quantum Readiness Program (November 2026).
+      - url: https://www.citigroup.com/global/insights/quantum-threat
+        what: Citi Institute report on the quantum threat (January 2026); research about the sector, not Citi's own plan.
+    notes: A programme exists, but its scope and dates are not published, so discussion.
+
+  - name: HSBC
+    match: ["hsbc"]
+    reviewed: 2026-12-18
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.hsbc.com/news-and-views/views/hsbc-views/increasing-focus-on-quantum-timelines-demands-a-disciplined-response
+        what: HSBC view on migration timelines and the need to plan now (2026).
+      - url: https://www.hsbc.com/news-and-views/news/media-releases/2024/hsbc-pilots-quantum-safe-technology-for-tokenised-gold
+        what: Pilot (2024) using post-quantum cryptography for tokenised gold; a pilot, not production.
+    notes: >-
+      Publishes its approach (cryptographic inventory, crypto-agility, PQC and QKD trials, a quantum
+      centre in Singapore) but no programme scope or dates; pilots earn no points.
+
+  - name: BNP Paribas
+    match: ["bnp paribas"]
+    reviewed: 2026-12-18
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.enisa.europa.eu/media/56881
+        what: A BNP Paribas cryptography expert's ENISA webinar on post-quantum status and financial-industry updates (December 2025); a talk, not a bank plan.
+      - url: https://cib.bnpparibas/cybersecurity-in-the-quantum-era-we-must-prepare-for-the-future/
+        what: Interview on the bank's site about preparing for post-quantum cryptography.
+    notes: No published programme or plan found.
+
+  - name: Industrial and Commercial Bank of China
+    match: ["industrial and commercial bank of china"]
+    reviewed: 2026-12-18
+    star: none
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.icbc.com.cn/icbc/en/newsupdates/icbc%20news/ICBCSucceedsinApplyingThousandkmlevelQuantumCommunicationTechnology.htm
+        what: Quantum key distribution in production between Beijing and Shanghai since 2017, including internet-banking data transfers.
+    notes: QKD, not post-quantum cryptography, so no points and no star; no published PQC plan found.

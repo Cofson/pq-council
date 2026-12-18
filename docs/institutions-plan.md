@@ -144,6 +144,13 @@ Every bank page says plainly what the score covers (public endpoints and what th
 - **12 hosts the tracker marked undetermined** got a clear answer from our probe, all classical: mostly mainland Chinese banks (Agricultural Bank, China Construction Bank, Postal Savings Bank, Bank of Communications, Shanghai Pudong Development Bank, China Minsheng, Bank of Beijing, China Zheshang) and Sberbank.
 - **6 hosts our probe could not reach:** two PSD2 open-banking API gateways (Crédit Agricole Italia, Intesa Sanpaolo) that refuse handshakes without a client certificate, and four hosts that time out or refuse connections from GitHub's runners (China Everbright Bank twice, Shinhan, Bank of Shanghai), which suggests geographic filtering. The probe now records `client_cert_requested`, and a certificate request during the hybrid handshake counts as proof that the hybrid group was negotiated.
 
+## Bank review and scores (V2-M2, started 18 December 2026)
+
+- `pqcouncil/rules/bank_evidence.yaml` records, per bank, what the bank itself documents: the star stage of its published plans, whether a production post-quantum deployment beyond public TLS is documented, the sources, and the review date. Banks without an entry show as "not yet reviewed".
+- First review: the six G-SIBs in buckets 3 and 4. JPMorgan Chase: proposal (a named PQC modernization function and published supplier requirements, no dated plan). Bank of America, Citigroup, HSBC, BNP Paribas: discussion. ICBC: no star. None documents a production post-quantum deployment beyond public TLS; pilots (HSBC's tokenised gold) earn nothing.
+- **Quantum key distribution is recorded but earns no points.** JPMorgan Chase and ICBC run QKD links in production; QKD is not post-quantum cryptography and is not recommended by the NSA, NCSC or ANSSI as a replacement, so it stays in the notes. This is a decision to confirm.
+- `pqcouncil banks score` computes scores from our probe and the evidence file; the `banks` workflow writes them to the run summary and the artifact as a work file. Nothing is published until all 28 G-SIBs in the list are reviewed.
+
 ## Milestones
 
 - **V2-M1 (offline):** TLS probe (M33); bank registry built from the tracker CSV and a manual `banks` workflow that probes every host and compares the result with the tracker host by host (M34); then every disagreement explained (different host, date, group offered or IP), before anything is scored. Nothing published on the site yet.

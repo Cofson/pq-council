@@ -339,6 +339,28 @@ def banks_hosts(registry):
         click.echo(h)
 
 
+@banks_group.command("score")
+@click.argument("registry", type=click.Path(exists=True, dir_okay=False, path_type=Path))
+@click.option("--probe", type=click.Path(exists=True, dir_okay=False, path_type=Path), required=True,
+              help="JSON output of tools/tlsprobe.")
+@click.option("--out", type=click.Path(dir_okay=False, path_type=Path), required=True, help="Markdown work file.")
+@click.option("--json", "json_out", type=click.Path(dir_okay=False, path_type=Path), help="Also write JSON.")
+def banks_score(registry, probe, out, json_out):
+    """Score banks from the probe and rules/bank_evidence.yaml (work file, not published)."""
+    import yaml
+
+    from pqcouncil import bank_score
+
+    rows = bank_score.score_all(yaml.safe_load(registry.read_text(encoding="utf-8")),
+                                json.loads(probe.read_text(encoding="utf-8")))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(bank_score.scores_markdown(rows), encoding="utf-8")
+    if json_out:
+        json_out.write_text(json.dumps(rows, indent=2, ensure_ascii=False), encoding="utf-8")
+    scored = [r for r in rows if r["score"] is not None]
+    click.echo(f"{len(scored)} of {len(rows)} banks scored, {sum(r['reviewed'] for r in rows)} reviewed", err=True)
+
+
 @banks_group.command("crosscheck")
 @click.argument("registry", type=click.Path(exists=True, dir_okay=False, path_type=Path))
 @click.option("--probe", type=click.Path(exists=True, dir_okay=False, path_type=Path), required=True,

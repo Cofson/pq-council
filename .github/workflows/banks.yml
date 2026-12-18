@@ -80,6 +80,11 @@ jobs:
           pqcouncil banks crosscheck registry/largest-banks-2026.yaml --probe tls-probe.json \
             --out banks-crosscheck.md --json banks-crosscheck.json
           cat banks-crosscheck.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Scores (work file, not published)
+        run: |
+          pqcouncil banks score registry/largest-banks-2026.yaml --probe tls-probe.json \
+            --out banks-scores.md --json banks-scores.json
+          cat banks-scores.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: banks-crosscheck
@@ -88,3 +93,5 @@ jobs:
             tls-probe.json
             banks-crosscheck.md
             banks-crosscheck.json
+            banks-scores.md
+            banks-scores.json
