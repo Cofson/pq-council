@@ -1,0 +1,2236 @@
+[
+  {
+    "number": 1,
+    "name": "QBE Insurance Group Ltd.",
+    "pages": [
+      {
+        "url": "https://www.qbe.com",
+        "final_url": "https://www.qbe.com",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      },
+      {
+        "url": "https://www.qbe.com/au",
+        "final_url": "https://www.qbe.com/au",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "name": "Vienna Insurance Group AG Wiener Versicherung Gruppe",
+    "pages": [
+      {
+        "url": "https://www.vig.com",
+        "final_url": "https://group.vig/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "group.vig",
+            "url": "https://group.vig/karriere/vielfaeltig-arbeiten/meine-vig-story/",
+            "text": "Meine VIG Story Meine VIG Story",
+            "matched": "meine ",
+            "same_host_as_page": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.wienerstaedtische.at",
+        "final_url": "https://www.wienerstaedtische.at",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.wienerstaedtische.at",
+            "url": "https://www.wienerstaedtische.at/vertriebspartner/bestadvice/download-center-login.html",
+            "text": "bestADVICE Downloadcenter",
+            "matched": "address",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "name": "Ageas SA/NV",
+    "pages": [
+      {
+        "url": "https://www.ageas.com",
+        "final_url": "https://www.ageas.com",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      },
+      {
+        "url": "https://www.aginsurance.be",
+        "final_url": "https://www.aginsurance.be",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "name": "Aegon Ltd.",
+    "pages": [
+      {
+        "url": "https://www.aegon.com",
+        "final_url": "https://www.aegon.com",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      },
+      {
+        "url": "https://www.aegon.co.uk",
+        "final_url": "https://www.aegon.co.uk",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.aegon.co.uk",
+            "url": "https://www.aegon.co.uk/login",
+            "text": "Login",
+            "matched": "login",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.aegon.co.uk",
+            "url": "https://www.aegon.co.uk/customer/login",
+            "text": "Customer Login Login",
+            "matched": "login",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.aegon.co.uk",
+            "url": "https://www.aegon.co.uk/employer/login",
+            "text": "Employer Login Login",
+            "matched": "login",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.aegon.co.uk",
+            "url": "https://www.aegon.co.uk/adviser/login",
+            "text": "Adviser Login Login",
+            "matched": "login",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 5,
+    "name": "Arch Capital Group Ltd.",
+    "pages": [
+      {
+        "url": "https://www.archgroup.com",
+        "final_url": "https://www.archgroup.com",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 6,
+    "name": "Athora Holding Ltd.",
+    "pages": [
+      {
+        "url": "https://www.athora.com",
+        "final_url": "https://www.athora.com",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 7,
+    "name": "RenaissanceRe Holdings Ltd",
+    "pages": [
+      {
+        "url": "https://www.renre.com",
+        "final_url": "https://www.renre.com",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 8,
+    "name": "Canada Life insurance group",
+    "pages": [
+      {
+        "url": "https://www.canadalife.com",
+        "final_url": "https://www.canadalife.com",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 9,
+    "name": "Intact Financial Corporation",
+    "pages": [
+      {
+        "url": "https://www.intactfc.com",
+        "final_url": "https://www.intactfc.com",
+        "status": 405,
+        "error": "HTTP 405",
+        "candidates": []
+      },
+      {
+        "url": "https://www.intact.ca",
+        "final_url": "https://www.intact.ca",
+        "status": 405,
+        "error": "HTTP 405",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 10,
+    "name": "Manulife Financial Corporation",
+    "pages": [
+      {
+        "url": "https://www.manulife.com",
+        "final_url": "https://www.manulife.com/ca/en/personal",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      },
+      {
+        "url": "https://www.manulife.ca",
+        "final_url": "https://www.manulife.com/ca/en/personal",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 11,
+    "name": "Sun Life Financial Inc.",
+    "pages": [
+      {
+        "url": "https://www.sunlife.com",
+        "final_url": "https://www.sunlife.com",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      },
+      {
+        "url": "https://www.sunlife.ca",
+        "final_url": "https://www.sunlife.ca",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 12,
+    "name": "China Re Group",
+    "pages": [
+      {
+        "url": "https://www.chinare.com.cn",
+        "final_url": "https://www.chinare.com.cn",
+        "status": null,
+        "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 13,
+    "name": "FWD Group Holdings Limited",
+    "pages": [
+      {
+        "url": "https://www.fwd.com",
+        "final_url": "https://www.fwd.com/en/",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      },
+      {
+        "url": "https://www.fwd.com.hk",
+        "final_url": "https://www.fwd.com.hk/zh/",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 14,
+    "name": "Prudential Plc",
+    "pages": [
+      {
+        "url": "https://www.prudentialplc.com",
+        "final_url": "https://www.prudentialplc.com/en/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.prudentialplc.com",
+            "url": "https://www.prudentialplc.com/en/about-us/corporate-governance-and-corporate-actions/articles-of-association/",
+            "text": "Articles of association Link Articles of association",
+            "matched": "address",
+            "same_host_as_page": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.prudential.com.hk",
+        "final_url": "https://www.prudential.com.hk/tc/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.prudential.com.hk",
+            "url": "https://www.prudential.com.hk/tc/claims-and-services/myprudential/login-myprudential/",
+            "text": "登入 myPrudential 關聯 登入 myPrudential",
+            "matched": "登入",
+            "same_host_as_page": true
+          },
+          {
+            "host": "salesforce.prudential.com.hk",
+            "url": "https://salesforce.prudential.com.hk/sap/login?challenge_url=https%3A%2F%2Fsalesforce.prudential.com.hk%2Fsap%2Flogin&username=string&contextType=external&password=secure_string&request_id=3810853567057279136&authn_try_count=0&locale=zh_TW&resource_url=https%253A%252F%252Fsalesforce.prudential.com.hk%252Fsap%252Fhome",
+            "text": "理財顧問",
+            "matched": "address",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 15,
+    "name": "AIA Group Limited",
+    "pages": [
+      {
+        "url": "https://www.aia.com",
+        "final_url": "https://www.aia.com/en",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      },
+      {
+        "url": "https://www.aia.com.hk",
+        "final_url": "https://www.aia.com.hk",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.aia.com.hk",
+            "url": "https://www.aia.com.hk/aia-plus/zh-hk/login.html",
+            "text": "登入 AIA+",
+            "matched": "登入",
+            "same_host_as_page": true
+          },
+          {
+            "host": "gmd.aia.com.hk",
+            "url": "https://gmd.aia.com.hk/eCOMPASS/com/aig/ecompass/admin/jsp/Login.jsp?locale=zh_HK",
+            "text": "團體保險",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "aiahk-agency-prd.aia.com.hk",
+            "url": "https://aiahk-agency-prd.aia.com.hk/agency/loginb_c.do",
+            "text": "營業員專頁",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www3.aia-pt.com.hk",
+            "url": "https://www3.aia-pt.com.hk/broker_corner/broker_login.jsp?lang=zh_TW",
+            "text": "強積金 / 公積金 / 澳門退休金",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www.aia.com.hk",
+            "url": "https://www.aia.com.hk/zh-hk/aia-connect/account-activation-v6.html",
+            "text": "忘記個人密碼 / AIA EASY LOGIN用戶名稱",
+            "matched": "login",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.aia.com.hk",
+            "url": "https://www.aia.com.hk/zh-hk/help-and-support/aia-plus/guides-resources/user-guides-and-resources/login-and-registration/existing-customer-login",
+            "text": "首次登入",
+            "matched": "登入",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 16,
+    "name": "AXA",
+    "pages": [
+      {
+        "url": "https://www.axa.com",
+        "final_url": "https://www.axa.com",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      },
+      {
+        "url": "https://www.axa.fr",
+        "final_url": "https://www.axa.fr",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.axa.fr",
+            "url": "https://www.axa.fr/particuliers/espace-client.html",
+            "text": "Espace client Espace client Mon compte Mon compte",
+            "matched": "espace client",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 17,
+    "name": "BNP Paribas Cardif",
+    "pages": [
+      {
+        "url": "https://www.bnpparibascardif.com",
+        "final_url": "https://www.bnpparibascardif.com",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      },
+      {
+        "url": "https://www.cardif.fr",
+        "final_url": "https://www.cardif.fr",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 18,
+    "name": "CNP Assurances",
+    "pages": [
+      {
+        "url": "https://www.cnp.fr",
+        "final_url": "https://www.cnp.fr/particuliers",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.cnp.fr",
+            "url": "https://www.cnp.fr/partenaires/associations-et-collectivites-locales",
+            "text": "Associations et collectivités locales",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.cnp.fr",
+            "url": "https://www.cnp.fr/partenaires/associations-et-collectivites-locales/collectivite-locale",
+            "text": "Collectivité locale",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.cnp.fr",
+            "url": "https://www.cnp.fr/partenaires/associations-et-collectivites-locales/association",
+            "text": "Association",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.cnp.fr",
+            "url": "https://www.cnp.fr/le-groupe-cnp-assurances/qui-sommes-nous/la-fondation-cnp-assurances/les-associations-soutenues-par-la-fondation",
+            "text": "Les associations soutenues par la Fondation",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.cnp.fr",
+            "url": "https://www.cnp.fr/resultats-de-recherche?search%5Btext%5D=mon+espace+client+am%C3%A9tis&sectionId=",
+            "text": "Espace client",
+            "matched": "espace client",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 19,
+    "name": "COVEA",
+    "pages": [
+      {
+        "url": "https://www.covea.com",
+        "final_url": "https://www.covea.com/fr",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      },
+      {
+        "url": "https://www.mma.fr",
+        "final_url": "https://www.mma.fr",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 20,
+    "name": "Crédit Agricole Assurances",
+    "pages": [
+      {
+        "url": "https://www.ca-assurances.com",
+        "final_url": "https://www.ca-assurances.com",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 21,
+    "name": "GROUPAMA",
+    "pages": [
+      {
+        "url": "https://www.groupama.com",
+        "final_url": "https://www.groupama.com/en/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.groupama.com",
+            "url": "https://www.groupama.com/en/our-commitments/responsible-insurer-general-policy-and-strategy/groupama-prevention-association/",
+            "text": "Prevention",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.groupama.com",
+            "url": "https://www.groupama.com/en/journalist/groupama-prevention-association/",
+            "text": "The Groupama Group has created Groupama Prévention to strengthen risk prevention",
+            "matched": "address",
+            "same_host_as_page": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.groupama.fr",
+        "final_url": "https://www.groupama.fr",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "espaceclient.groupama.fr",
+            "url": "https://espaceclient.groupama.fr/",
+            "text": "Compte : me connecter à mon espace client Compte",
+            "matched": "espace client",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www.groupama.fr",
+            "url": "https://www.groupama.fr/assurance-associations/",
+            "text": "Associations",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.groupama.fr",
+            "url": "https://www.groupama.fr/assurance/conseils/premiere-visite-espace-client/",
+            "text": "Activer mon compte - Première connexion Activer mon compte",
+            "matched": "connexion",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.groupama.fr",
+            "url": "https://www.groupama.fr/assurance/conseils/espace-client-vos-services-en-ligne/",
+            "text": "Espace client",
+            "matched": "espace client",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 22,
+    "name": "SCOR",
+    "pages": [
+      {
+        "url": "https://www.scor.com",
+        "final_url": "https://www.scor.com/en",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 23,
+    "name": "HDI Haftpflichtverband der Deutschen Industrie V.a.G.",
+    "pages": [
+      {
+        "url": "https://www.hdi.group",
+        "final_url": "https://www.hdi.group",
+        "status": null,
+        "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+        "candidates": []
+      },
+      {
+        "url": "https://www.hdi.de",
+        "final_url": "https://www.hdi.de",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 24,
+    "name": "Münchener Rückversicherungs-Gesellschaft Aktiengesellschaft in München",
+    "pages": [
+      {
+        "url": "https://www.munichre.com",
+        "final_url": "https://www.munichre.com/en.html",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.munichre.com",
+            "url": "https://www.munichre.com/specialty/north-america/en/solutions/binding-authorities.html",
+            "text": "Munich Re Specialty - NA, Binding Authorities",
+            "matched": "address",
+            "same_host_as_page": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.ergo.de",
+        "final_url": "https://www.ergo.de",
+        "status": 503,
+        "error": "HTTP 503",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 25,
+    "name": "Allianz SE",
+    "pages": [
+      {
+        "url": "https://www.allianz.com",
+        "final_url": "https://www.allianz.com",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      },
+      {
+        "url": "https://www.allianz.de",
+        "final_url": "https://www.allianz.de",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 26,
+    "name": "Assicurazioni Generali S.p.A.",
+    "pages": [
+      {
+        "url": "https://www.generali.com",
+        "final_url": "https://www.generali.com",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.generali.com",
+            "url": "https://www.generali.com/governance/corporate-governance-system/articles-of-association",
+            "text": "Articles of association",
+            "matched": "address",
+            "same_host_as_page": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.generali.it",
+        "final_url": "https://www.generali.it",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.generali.it",
+            "url": "https://www.generali.it/area-clienti/",
+            "text": "Area Clienti",
+            "matched": "area clienti",
+            "same_host_as_page": true
+          },
+          {
+            "host": "preventivi.generali.it",
+            "url": "https://preventivi.generali.it/preventivatori/immagina-adesso-casa/step-1",
+            "text": "FAI UNA SIMULAZIONE",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www.generali.it",
+            "url": "https://www.generali.it/assicurazione-salute-malattia-e-infortuni/immagina-adesso-salute-benessere-assicurazione-salute/",
+            "text": "L'assicurazione sanitaria per tenersi in forma",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.generali.it",
+            "url": "https://www.generali.it/assicurazione-multirischio-multiesigenza/immagina-adesso-assicurazione-casa-salute-infortuni-rc/",
+            "text": "L'assicurazione casa, salute, infortuni, R.C. e animali domestici",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.generali.it",
+            "url": "https://www.generali.it/assicurazione-casa-e-tempo-libero/immagina-adesso-casa/",
+            "text": "L'assicurazione casa per proteggere la tua abitazione",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.generali.it",
+            "url": "https://www.generali.it/assicurazione-casa-e-tempo-libero/immagina-adesso-armonia-responsabilita-civile-tutela-legale/",
+            "text": "Per la tua responsabilità civile verso terzi",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.generali.it",
+            "url": "https://www.generali.it/assicurazione-animali/immagina-adesso-cucciolo/",
+            "text": "L'assicurazione per il cane, il gatto e altri animali domestici",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.generali.it",
+            "url": "https://www.generali.it/assicurazione-associazioni-non-profit/generali-non-profit-assicurazione-per-associazioni-non-profit/",
+            "text": "L'assicurazione per il terzo settore",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "assistenza.generali.it",
+            "url": "https://assistenza.generali.it/cosa-fare-in-caso-di/polizze-vita/liquidazione-decesso-assicurato/",
+            "text": "POLIZZE VITA",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "preventivi.generali.it",
+            "url": "https://preventivi.generali.it/preventivatori/immagina-adesso-salute/step-1",
+            "text": "Simulazione Assicurazione Sanitaria",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "preventivi.generali.it",
+            "url": "https://preventivi.generali.it/preventivatori/immagina-adesso-cucciolo/step-1",
+            "text": "Simulazione Assicurazione Cane e Gatto",
+            "matched": "address",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 27,
+    "name": "Daiichi Life Group, Inc.",
+    "pages": [
+      {
+        "url": "https://www.dai-ichi-life-hd.com",
+        "final_url": "https://www.daiichilife-group.com/",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      },
+      {
+        "url": "https://www.dai-ichi-life.co.jp",
+        "final_url": "https://www.dai-ichi-life.co.jp",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.dai-ichi-life.co.jp",
+            "url": "https://www.dai-ichi-life.co.jp/legal/contractor/index.html",
+            "text": "法人の会員向け専用サイト （ 各種サービスのログインはこちら ）",
+            "matched": "ログイン",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.wise.dai-ichi-life.co.jp",
+            "url": "https://www.wise.dai-ichi-life.co.jp/html/jva/JVARegulations1.html",
+            "text": "ログイン・新規登録 新規ウィンドウを開きます",
+            "matched": "ログイン",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 28,
+    "name": "MS&AD Insurance Group Holdings, Inc.",
+    "pages": [
+      {
+        "url": "https://www.ms-ad-hd.com",
+        "final_url": "https://www.ms-ad-hd.com",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      },
+      {
+        "url": "https://www.ms-ins.com",
+        "final_url": "https://www.ms-ins.com",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "oph.ms-ins.com",
+            "url": "https://oph.ms-ins.com/ophmsuser/ACA91.xhtml",
+            "text": "ユーザーログイン",
+            "matched": "ログイン",
+            "same_host_as_page": false
+          },
+          {
+            "host": "oph.ms-ins.com",
+            "url": "https://oph.ms-ins.com/ophmsuser/ACA92.xhtml",
+            "text": "管理責任者ログイン",
+            "matched": "ログイン",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 29,
+    "name": "Sompo Holdings, Inc.",
+    "pages": [
+      {
+        "url": "https://www.sompo-hd.com",
+        "final_url": "https://www.sompo-hd.com",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      },
+      {
+        "url": "https://www.sompo-japan.co.jp",
+        "final_url": "https://www.sompo-japan.co.jp",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 30,
+    "name": "Sumitomo Life Insurance Company",
+    "pages": [
+      {
+        "url": "https://www.sumitomolife.co.jp",
+        "final_url": "https://www.sumitomolife.co.jp",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.sumitomolife.co.jp",
+            "url": "https://www.sumitomolife.co.jp/login/",
+            "text": "ログイン",
+            "matched": "ログイン",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.sumitomolife.co.jp",
+            "url": "https://www.sumitomolife.co.jp/association/",
+            "text": "生命保険業務に関する紛争解決 (ADR)機関について",
+            "matched": "address",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 31,
+    "name": "Tokio Marine Holdings, Inc.",
+    "pages": [
+      {
+        "url": "https://www.tokiomarinehd.com",
+        "final_url": "https://www.tokiomarinehd.com",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      },
+      {
+        "url": "https://www.tokiomarine-nichido.co.jp",
+        "final_url": "https://www.tokiomarine-nichido.co.jp",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 32,
+    "name": "Nippon Life Insurance Company",
+    "pages": [
+      {
+        "url": "https://www.nissay.co.jp",
+        "final_url": "https://www.nissay.co.jp",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.nissay.co.jp",
+            "url": "https://www.nissay.co.jp/hojin/keiyaku/kihokinen/kihonet/",
+            "text": "企業保険・企業年金インターネットサービスログイン",
+            "matched": "ログイン",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 33,
+    "name": "Meiji Yasuda Life Insurance Company",
+    "pages": [
+      {
+        "url": "https://www.meijiyasuda.co.jp",
+        "final_url": "https://www.meijiyasuda.co.jp",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 34,
+    "name": "NN Group N.V.",
+    "pages": [
+      {
+        "url": "https://www.nn-group.com",
+        "final_url": "https://www.nn-group.com",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      },
+      {
+        "url": "https://www.nn.nl",
+        "final_url": "https://www.nn.nl",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.nn.nl",
+            "url": "https://www.nn.nl/Inspiratie/Hoe-conditie-opbouwen-vanaf-nul.htm",
+            "text": "Hoe kan ik mijn conditie opbouwen vanaf nul?",
+            "matched": "mijn ",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.nn.nl",
+            "url": "https://www.nn.nl/mijn.nn.htm",
+            "text": "Inloggen op mijn.nn",
+            "matched": "inloggen",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 35,
+    "name": "Great Eastern Holdings Group",
+    "pages": [
+      {
+        "url": "https://www.greateasternlife.com",
+        "final_url": "https://www.greateasternlife.com/sg/en/personal-insurance.html",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.greateasternlife.com",
+            "url": "https://www.greateasternlife.com/sg/en/customer-services/guides.html",
+            "text": "Self-service guides Self-service guides",
+            "matched": "self-service",
+            "same_host_as_page": true
+          },
+          {
+            "host": "uip.greateasternlife.com",
+            "url": "https://uip.greateasternlife.com/econnect-new/#/login",
+            "text": "Log in Log in",
+            "matched": "log in",
+            "same_host_as_page": false
+          },
+          {
+            "host": "lifehub.greateasternlife.com",
+            "url": "https://lifehub.greateasternlife.com",
+            "text": "link to Lifehub sign in Lifehub sign in",
+            "matched": "sign in",
+            "same_host_as_page": false
+          },
+          {
+            "host": "surge.greateasterngeneral.com",
+            "url": "https://surge.greateasterngeneral.com/SG/AgencySales/",
+            "text": "link to SurGE sign in SurGE sign in",
+            "matched": "sign in",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 36,
+    "name": "Old Mutual Limited",
+    "pages": [
+      {
+        "url": "https://www.oldmutual.co.za",
+        "final_url": "https://www.oldmutual.co.za",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "secure.oldmutual.co.za",
+            "url": "https://secure.oldmutual.co.za/",
+            "text": "log in here",
+            "matched": "log in",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 37,
+    "name": "Sanlam Limited",
+    "pages": [
+      {
+        "url": "https://www.sanlam.co.za",
+        "final_url": "https://www.sanlamonline.co.za/",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 38,
+    "name": "Grupo Mapfre",
+    "pages": [
+      {
+        "url": "https://www.mapfre.com",
+        "final_url": "https://www.mapfre.com",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      },
+      {
+        "url": "https://www.mapfre.es",
+        "final_url": "https://www.mapfre.es/particulares/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "areadeclientes.mapfre.es",
+            "url": "https://areadeclientes.mapfre.es/login/particulares",
+            "text": "Acceso Particulares",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "areadeclientes.mapfre.es",
+            "url": "https://areadeclientes.mapfre.es/login/empresas",
+            "text": "Acceso Empresas",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "areadeclientes.mapfre.es",
+            "url": "https://areadeclientes.mapfre.es/sin-registro/formulario?origin=LandCapA&in=CaptAutos&utm_source=mapfrees&utm_source=mapfrees&utm_medium=interno&utm_campaign=Abierto_SoftLogin_DarParteAUTOMenuMapfrees",
+            "text": "Dar parte de auto",
+            "matched": "address",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 39,
+    "name": "Nordea Liv Försäkringsgrupp",
+    "pages": [
+      {
+        "url": "https://www.nordea.com",
+        "final_url": "https://www.nordea.com/en",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "netbank.nordea.no",
+            "url": "https://netbank.nordea.no/login/",
+            "text": "Norway Norway (Opens in new window)",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "corporate.nordea.no",
+            "url": "https://corporate.nordea.no/login/",
+            "text": "Norway Norway (Opens in new window)",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www.nordea.com",
+            "url": "https://www.nordea.com/en/log-in",
+            "text": "More log in options More log in options",
+            "matched": "log in",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.nordea.com",
+            "url": "https://www.nordea.com/en/about-us/corporate-governance/articles-of-association",
+            "text": "Articles of association",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.nordea.com",
+            "url": "https://www.nordea.com/en/about-us/supplier-portal",
+            "text": "Supplier portal",
+            "matched": "portal",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.nordea.com",
+            "url": "https://www.nordea.com/en/careers/product-design-innovation",
+            "text": "Product, Design & Innovation",
+            "matched": "address",
+            "same_host_as_page": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.nordea.se",
+        "final_url": "https://www.nordea.se",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "netbank.nordea.se",
+            "url": "https://netbank.nordea.se/login/",
+            "text": "Nätbanken",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "digital.nordea.se",
+            "url": "https://digital.nordea.se/digital-login/",
+            "text": "Avtal och meddelanden - Öppnas i nytt fönster Avtal och meddelanden",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "myprofile.nordea.com",
+            "url": "https://myprofile.nordea.com/se",
+            "text": "Mina sidor – kundinformation - Öppnas i nytt fönster Mina sidor – kundinformatio",
+            "matched": "mina sidor",
+            "same_host_as_page": false
+          },
+          {
+            "host": "secure.speedledger.com",
+            "url": "https://secure.speedledger.com/f/tintin/login?theme=nordea",
+            "text": "Nordea Bokföring - Öppnas i nytt fönster Nordea Bokföring",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "bilportal.nffleet.se",
+            "url": "https://bilportal.nffleet.se/",
+            "text": "Nordea Bilportal - Öppnas i nytt fönster Nordea Bilportal",
+            "matched": "portal",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www.blanketthotell.com",
+            "url": "https://www.blanketthotell.com/SmartBase/SBLogin.aspx?aid=bb46d99e-18d0-46e4-ba4d-edaa95bdeb9c",
+            "text": "eBeställningar - Öppnas i nytt fönster eBeställningar",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "nfbusiness.nordeafinance.se",
+            "url": "https://nfbusiness.nordeafinance.se/login/",
+            "text": "Nordea Finans internettjänst - Öppnas i nytt fönster Nordea Finans internettjäns",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "mcol.firstcard.se",
+            "url": "https://mcol.firstcard.se/nasa/login?country=SWE",
+            "text": "First Card Login - Öppnas i nytt fönster First Card Login",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "pensionsserviceforetag.nordea.se",
+            "url": "https://pensionsserviceforetag.nordea.se/loggain?redirect=%2Foversikt%3Ftriggerlogin%3D1",
+            "text": "Självserviceportalen  - Öppnas i nytt fönster Självserviceportalen",
+            "matched": "portal",
+            "same_host_as_page": false
+          },
+          {
+            "host": "nordeanode.se",
+            "url": "https://nordeanode.se/app/login?next=/",
+            "text": "Nordea Node - Öppnas i nytt fönster Nordea Node",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www.nordea.se",
+            "url": "https://www.nordea.se/privat/liv/privatekonomi/beteendeekonomi/",
+            "text": "Förstå psykologin bakom dina beslut",
+            "matched": "login",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.nordea.se",
+            "url": "https://www.nordea.se/privat/liv/student/",
+            "text": "Studentportalen",
+            "matched": "portal",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 40,
+    "name": "Helvetia Baloise Group",
+    "pages": [
+      {
+        "url": "https://www.helvetia.com",
+        "final_url": "https://www.helvetia.com",
+        "status": 504,
+        "error": "HTTP 504",
+        "candidates": []
+      },
+      {
+        "url": "https://www.helvetia.ch",
+        "final_url": "https://www.helvetia.ch",
+        "status": 504,
+        "error": "HTTP 504",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 41,
+    "name": "Swiss Life Group",
+    "pages": [
+      {
+        "url": "https://www.swisslife.com",
+        "final_url": "https://www.swisslife.com",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      },
+      {
+        "url": "https://www.swisslife.ch",
+        "final_url": "https://www.swisslife.ch",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 42,
+    "name": "Swiss Re Group",
+    "pages": [
+      {
+        "url": "https://www.swissre.com",
+        "final_url": "https://www.swissre.com",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "career2.successfactors.eu",
+            "url": "https://career2.successfactors.eu/career?career_company=SwissRe&lang=en_GB&company=SwissRe&site=&loginFlowRequired=true",
+            "text": "Login in to My Careers Profile",
+            "matched": "login",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 43,
+    "name": "Zurich Insurance Group",
+    "pages": [
+      {
+        "url": "https://www.zurich.com",
+        "final_url": "https://www.zurich.com",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      },
+      {
+        "url": "https://www.zurich.ch",
+        "final_url": "https://www.zurich.ch",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.zurich.ch",
+            "url": "https://www.zurich.ch/en/zurichone",
+            "text": "Customer portal",
+            "matched": "customer portal",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 44,
+    "name": "Aviva plc",
+    "pages": [
+      {
+        "url": "https://www.aviva.com",
+        "final_url": "https://www.aviva.com",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.aviva.com",
+            "url": "https://www.aviva.com/investors/corporate-governance-overview/articles-of-association/",
+            "text": "Articles of association",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "thirdparty.brand.aviva.com",
+            "url": "https://thirdparty.brand.aviva.com/login/aviva-brand/",
+            "text": "Aviva Brand site",
+            "matched": "address",
+            "same_host_as_page": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.aviva.co.uk",
+        "final_url": "https://www.aviva.co.uk",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.direct.aviva.co.uk",
+            "url": "https://www.direct.aviva.co.uk/MyAccount/login",
+            "text": "Log in \"Log in to MyAviva\"",
+            "matched": "log in",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 45,
+    "name": "British United Provident Association Limited (BUPA)",
+    "pages": [
+      {
+        "url": "https://www.bupa.com",
+        "final_url": "https://www.bupa.com",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.bupa.com",
+            "url": "https://www.bupa.com/company/about-us/governance/association-members",
+            "text": "Go to Association members Link to Association members page",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.bupa.com",
+            "url": "https://www.bupa.com/company/about-us/governance/articles-of-association",
+            "text": "Go to Articles of association Link to Articles of association page",
+            "matched": "address",
+            "same_host_as_page": true
+          }
+        ]
+      },
+      {
+        "url": "https://www.bupa.co.uk",
+        "final_url": "https://www.bupa.co.uk",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 46,
+    "name": "Legal & General Group Plc",
+    "pages": [
+      {
+        "url": "https://group.legalandgeneral.com",
+        "final_url": "https://group.legalandgeneral.com",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "myaccount.landg.com",
+            "url": "https://myaccount.landg.com/",
+            "text": "Log in to My Account",
+            "matched": "log in",
+            "same_host_as_page": false
+          }
+        ]
+      },
+      {
+        "url": "https://www.legalandgeneral.com",
+        "final_url": "https://www.legalandgeneral.com",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "myaccount.landg.com",
+            "url": "https://myaccount.landg.com",
+            "text": "Log in",
+            "matched": "log in",
+            "same_host_as_page": false
+          },
+          {
+            "host": "auth.landg.com",
+            "url": "https://auth.landg.com/register",
+            "text": "Register",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "myaccount.landg.com",
+            "url": "https://myaccount.landg.com/",
+            "text": "Login to see my pensions",
+            "matched": "login",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 47,
+    "name": "Prudential Group (M&G plc)",
+    "pages": [
+      {
+        "url": "https://www.mandg.com",
+        "final_url": "https://www.mandg.com",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "login.mandg.com",
+            "url": "https://login.mandg.com",
+            "text": "Login to use our online service Pru Log In",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "login.mandg.com",
+            "url": "https://login.mandg.com/",
+            "text": "Pru Log In",
+            "matched": "log in",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 48,
+    "name": "Standard Life plc",
+    "pages": [
+      {
+        "url": "https://www.standardlife.co.uk",
+        "final_url": "https://www.standardlife.co.uk",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "online.standardlife.com",
+            "url": "https://online.standardlife.com/secure/customer-authentication-client/customer/journeys#/welcome",
+            "text": "Register Register",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "online.standardlife.com",
+            "url": "https://online.standardlife.com/secure/customer-authentication-client/customer/login",
+            "text": "Login Personal login",
+            "matched": "login",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 49,
+    "name": "Fairfax Financial Holdings Limited",
+    "pages": [
+      {
+        "url": "https://www.fairfax.ca",
+        "final_url": "https://www.fairfax.ca",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 50,
+    "name": "W. R. Berkley Corporation",
+    "pages": [
+      {
+        "url": "https://www.berkley.com",
+        "final_url": "https://www.berkley.com",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 51,
+    "name": "CNA Financial",
+    "pages": [
+      {
+        "url": "https://www.cna.com",
+        "final_url": "https://www.cna.com",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.cna.com",
+            "url": "https://www.cna.com/industries/affinity/community-associations",
+            "text": "Community Associations",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.cna.com",
+            "url": "https://www.cna.com/agentcenter",
+            "text": "Agent Login",
+            "matched": "login",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.cna.com",
+            "url": "https://www.cna.com/from-the-experts/authorbio/blogdetails/daniel-ehrhardt/severe-storm-risk-new-baseline-property-owners",
+            "text": "Discover the Hidden Risks to your Property",
+            "matched": "address",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 52,
+    "name": "Markel Group",
+    "pages": [
+      {
+        "url": "https://www.markel.com",
+        "final_url": "https://www.markel.com",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.markel.com",
+            "url": "https://www.markel.com/us/my-account",
+            "text": "Log in",
+            "matched": "log in",
+            "same_host_as_page": true
+          },
+          {
+            "host": "account.markel.com",
+            "url": "https://account.markel.com",
+            "text": "Log in to mPortal",
+            "matched": "log in",
+            "same_host_as_page": false
+          },
+          {
+            "host": "account.markel.com",
+            "url": "https://account.markel.com/#register",
+            "text": "Register for access to mPortal",
+            "matched": "portal",
+            "same_host_as_page": false
+          },
+          {
+            "host": "magic.markelamerican.com",
+            "url": "https://magic.markelamerican.com/default.aspx",
+            "text": "Log in to MAGIC",
+            "matched": "log in",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www.markelinsurance.com",
+            "url": "https://www.markelinsurance.com/for-agents/personal-lines-login/register-for-magic",
+            "text": "Register a new MAGIC user for an already authorized agent",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "connect.markelsurety.com",
+            "url": "https://connect.markelsurety.com",
+            "text": "Log in to Markel Surety Connect",
+            "matched": "log in",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 53,
+    "name": "Athene Holding Company",
+    "pages": [
+      {
+        "url": "https://www.athene.com",
+        "final_url": "https://www.athene.com",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.athene.com",
+            "url": "https://www.athene.com/myathene-login",
+            "text": "Individuals",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.athene.com",
+            "url": "https://www.athene.com/producer/login",
+            "text": "Financial Professional",
+            "matched": "address",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 54,
+    "name": "Liberty Mutual Insurance Group",
+    "pages": [
+      {
+        "url": "https://www.libertymutual.com",
+        "final_url": "https://www.libertymutual.com",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.libertymutual.com",
+            "url": "https://www.libertymutual.com/customer-support/manage-your-policy",
+            "text": "Manage your policy",
+            "matched": "manage your policy",
+            "same_host_as_page": true
+          },
+          {
+            "host": "secureupload.libertymutual.com",
+            "url": "https://secureupload.libertymutual.com/",
+            "text": "Secure upload portal",
+            "matched": "portal",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www.mybusinessonline.libertymutual.com",
+            "url": "https://www.mybusinessonline.libertymutual.com/",
+            "text": "Manage your policy",
+            "matched": "manage your policy",
+            "same_host_as_page": false
+          },
+          {
+            "host": "eservice.libertymutual.com",
+            "url": "https://eservice.libertymutual.com/account/auth",
+            "text": "Log in",
+            "matched": "log in",
+            "same_host_as_page": false
+          },
+          {
+            "host": "personal-agent.libertymutual.com",
+            "url": "https://personal-agent.libertymutual.com/",
+            "text": "Agent portal log in",
+            "matched": "log in",
+            "same_host_as_page": false
+          },
+          {
+            "host": "commercial-agent.libertymutual.com",
+            "url": "https://commercial-agent.libertymutual.com/",
+            "text": "Agent portal log in",
+            "matched": "log in",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 55,
+    "name": "Reinsurance Group of America, Incorporated",
+    "pages": [
+      {
+        "url": "https://www.rgare.com",
+        "final_url": "https://www.rgare.com",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "gatewaytk.rgare.com",
+            "url": "https://gatewaytk.rgare.com/login.aspx",
+            "text": "Gateway TK",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "gatewayuk.rgare.com",
+            "url": "https://gatewayuk.rgare.com/login.aspx",
+            "text": "Gateway UK",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "gatewayus.rgare.com",
+            "url": "https://gatewayus.rgare.com/login.aspx",
+            "text": "Gateway US",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www.rgare.com",
+            "url": "https://www.rgare.com/portal-login/asap",
+            "text": "ASAP",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.rgare.com",
+            "url": "https://www.rgare.com/portal-login/rga-central",
+            "text": "RGA Central",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.rgare.com",
+            "url": "https://www.rgare.com/portal-login/gateway/gateway-tk",
+            "text": "Gateway TK",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.rgare.com",
+            "url": "https://www.rgare.com/portal-login/gateway/gateway-uk",
+            "text": "Gateway UK",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.rgare.com",
+            "url": "https://www.rgare.com/portal-login/gateway/gateway-us",
+            "text": "Gateway US",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.rgare.com",
+            "url": "https://www.rgare.com/portal-login/fac-exchange",
+            "text": "FAC Exchange",
+            "matched": "address",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 56,
+    "name": "Pacific Life Insurance Company",
+    "pages": [
+      {
+        "url": "https://www.pacificlife.com",
+        "final_url": "https://www.pacificlife.com",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "annuities.myaccount.pacificlife.com",
+            "url": "https://annuities.myaccount.pacificlife.com/home/misc/client-login.html",
+            "text": "Annuity Clients",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "life.myaccount.pacificlife.com",
+            "url": "https://life.myaccount.pacificlife.com/",
+            "text": "Life Insurance Policyholders",
+            "matched": "policyholder",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www.pacificlife.com",
+            "url": "https://www.pacificlife.com/home/logins.html",
+            "text": "All Login Sites",
+            "matched": "login",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.annuities.pacificlife.com",
+            "url": "https://www.annuities.pacificlife.com/home/misc/advisor-login.html",
+            "text": "Annuities for Financial Professionals",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "ria.pacificlife.com",
+            "url": "https://ria.pacificlife.com/home_ria/misc/ria-login.html",
+            "text": "Annuities for RIAs",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "life.pacificlife.com",
+            "url": "https://life.pacificlife.com/login/account/fp-landing-page.html",
+            "text": "Life Insurance for Financial Professionals",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www.pacificlife.com",
+            "url": "https://www.pacificlife.com/home/logins/employee-benefits.html",
+            "text": "Employee Benefits",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.pacificlife.com",
+            "url": "https://www.pacificlife.com/home/logins/workforce-benefits-for-brokers.html",
+            "text": "Workforce Benefits",
+            "matched": "address",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 57,
+    "name": "Berkshire Hathaway, Inc.",
+    "pages": [
+      {
+        "url": "https://www.berkshirehathaway.com",
+        "final_url": "https://www.berkshirehathaway.com",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      },
+      {
+        "url": "https://www.geico.com",
+        "final_url": "https://www.geico.com",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.geico.com",
+            "url": "https://www.geico.com/about/associates/alumni/",
+            "text": "Alumni Resources",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.geico.com",
+            "url": "https://www.geico.com/account/",
+            "text": "Update My Account",
+            "matched": "my account",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 58,
+    "name": "Prudential Financial, Inc.",
+    "pages": [
+      {
+        "url": "https://www.prudential.com",
+        "final_url": "https://www.prudential.com",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.prudential.com",
+            "url": "https://www.prudential.com/login",
+            "text": "Personal log in Manage policies, contracts and more for your personal financial ",
+            "matched": "log in",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.prudential.com",
+            "url": "https://www.prudential.com/advisor-login",
+            "text": "Advisor log in Access professional tools and resources to manage your clients",
+            "matched": "log in",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.prudential.com",
+            "url": "https://www.prudential.com/employers/group-insurance/associations",
+            "text": "Association & Affinity Marketplace",
+            "matched": "address",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 59,
+    "name": "American International Group (AIG)",
+    "pages": [
+      {
+        "url": "https://www.aig.com",
+        "final_url": "https://www.aig.com/home",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.privateclientselect.com",
+            "url": "https://www.privateclientselect.com/contact-us/make-a-payment",
+            "text": "Private Client Group Login Login",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www-249.aig.com",
+            "url": "https://www-249.aig.com/",
+            "text": "Worker Compensation Login Login",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "claims.agbenefitsolutions.com",
+            "url": "https://claims.agbenefitsolutions.com/lin/faces/LinLogin.jsp",
+            "text": "Login",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www-271.aig.com",
+            "url": "https://www-271.aig.com/irweb/login.jsp",
+            "text": "Login",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www-1.aig.com",
+            "url": "https://www-1.aig.com/cplogin/login/cp/html/en/jsp/login.jsp",
+            "text": "Login",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "learner.intuition.com",
+            "url": "https://learner.intuition.com/AIG/login",
+            "text": "Login",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www-1.aig.com",
+            "url": "https://www-1.aig.com/",
+            "text": "Login",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www.producermanagementportal.aig.com",
+            "url": "https://www.producermanagementportal.aig.com/",
+            "text": "Login Login",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www.privateclientselect.com",
+            "url": "https://www.privateclientselect.com/producer-login",
+            "text": "Private Client Group Login Login",
+            "matched": "login",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 60,
+    "name": "MetLife, Inc.",
+    "pages": [
+      {
+        "url": "https://www.metlife.com",
+        "final_url": "https://www.metlife.com",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 61,
+    "name": "Chubb Group of Companies",
+    "pages": [
+      {
+        "url": "https://www.chubb.com",
+        "final_url": "https://www.chubb.com/us-en/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "prsclientview.chubb.com",
+            "url": "https://prsclientview.chubb.com/",
+            "text": "Login",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www.chubb.com",
+            "url": "https://www.chubb.com/us-en/log-in/businesses-log-in.html",
+            "text": "Login",
+            "matched": "login",
+            "same_host_as_page": true
+          },
+          {
+            "host": "secure.chubb.com",
+            "url": "https://secure.chubb.com/",
+            "text": "Login to Agent Portal",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "sso.acegroup.com",
+            "url": "https://sso.acegroup.com/idp/startSSO.ping?PartnerSpId=https://sso.acegroup.com",
+            "text": "Login to Worldview",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "agent.chubbtravelinsurance.com",
+            "url": "https://agent.chubbtravelinsurance.com/us",
+            "text": "Login",
+            "matched": "login",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 62,
+    "name": "China Life Insurance (Group) Co.",
+    "pages": [
+      {
+        "url": "https://www.chinalife.com.cn",
+        "final_url": "https://www.chinalife.com.cn",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      },
+      {
+        "url": "https://www.e-chinalife.com",
+        "final_url": "https://www.e-chinalife.com",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 63,
+    "name": "Ping An Insurance (Group) Co. of China Ltd.",
+    "pages": [
+      {
+        "url": "https://www.pingan.com",
+        "final_url": "https://www.pingan.com",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "pacas-super.paic.com.cn",
+            "url": "https://pacas-super.paic.com.cn/cas/PA003/ICORE_OPENAPI_UI_DMZ/login",
+            "text": "产险好伙伴",
+            "matched": "address",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 64,
+    "name": "Life Insurance Corporation of India",
+    "pages": [
+      {
+        "url": "https://licindia.in",
+        "final_url": "https://licindia.in",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "ebiz.licindia.in",
+            "url": "https://ebiz.licindia.in/D2CPM/#Login",
+            "text": "Group Customer/Annuitant Login Group Customer/Annuitant Login",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "licindia.in",
+            "url": "https://licindia.in/web/guest/lic-portal",
+            "text": "LIC Portal LIC Portal",
+            "matched": "portal",
+            "same_host_as_page": true
+          },
+          {
+            "host": "licindia.in",
+            "url": "https://licindia.in/web/guest/unclaimed-amounts-of-policyholders3",
+            "text": "Unclaimed Amounts of Policyholders Unclaimed Amounts of Policyholders",
+            "matched": "policyholder",
+            "same_host_as_page": true
+          },
+          {
+            "host": "nriebiz.licindia.in",
+            "url": "https://nriebiz.licindia.in/D2CPM/#Login",
+            "text": "NRI Customer Portal NRI Customer Portal",
+            "matched": "customer portal",
+            "same_host_as_page": false
+          },
+          {
+            "host": "merchant.licindia.in",
+            "url": "https://merchant.licindia.in/merchant/?_ga=2.108944258.1272923387.1677050657-120722208.1677050657",
+            "text": "Merchant Portal Merchant Portal",
+            "matched": "portal",
+            "same_host_as_page": false
+          },
+          {
+            "host": "licindia.in",
+            "url": "https://licindia.in/employee-s-corner",
+            "text": "Employee Portal Employee Portal",
+            "matched": "portal",
+            "same_host_as_page": true
+          },
+          {
+            "host": "ebiz.licindia.in",
+            "url": "https://ebiz.licindia.in/OrgPortal/#Login",
+            "text": "Group MasterPolicyholder Portal Group MasterPolicyholder Portal",
+            "matched": "policyholder",
+            "same_host_as_page": false
+          },
+          {
+            "host": "rep.licindia.in",
+            "url": "https://rep.licindia.in/penport/login?_ga=2.131348047.1319024671.1679223847-1480379755.1666842318",
+            "text": "Retired Employees Portal Retired Employees Portal",
+            "matched": "portal",
+            "same_host_as_page": false
+          },
+          {
+            "host": "agencycareer.licindia.in",
+            "url": "https://agencycareer.licindia.in/Online_Exam/?_ga=2.114724871.1272923387.1677050657-120722208.1677050657%22",
+            "text": "Online Agent Mock Test Portal Online Agent Mock Test Portal",
+            "matched": "portal",
+            "same_host_as_page": false
+          },
+          {
+            "host": "nav-ananda.licindia.in",
+            "url": "https://nav-ananda.licindia.in",
+            "text": "ANANDA Portal NavAnanda",
+            "matched": "portal",
+            "same_host_as_page": false
+          },
+          {
+            "host": "merchant.licindia.in",
+            "url": "https://merchant.licindia.in/LICEPS/Login/begin.do?do",
+            "text": "Bill Pay Enquiry Bill Pay Enquiry",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "merchant.licindia.in",
+            "url": "https://merchant.licindia.in/LICMerchant/Login/begin.do?_ga=2.46151591.1272923387.1677050657-120722208.1677050657%22",
+            "text": "SSS PA Portal SSS PA Portal",
+            "matched": "portal",
+            "same_host_as_page": false
+          },
+          {
+            "host": "licindia.in",
+            "url": "https://licindia.in/lic-associate-companies",
+            "text": "1. Associate Companies",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "licindia.in",
+            "url": "https://licindia.in/web/guest/international-operations-associates",
+            "text": "International Operations International Operations",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "licindia.in",
+            "url": "https://licindia.in/web/guest/policy-for-protection-of-interests-of-policyholders",
+            "text": "Policy for protection of interests of policyholders Policy for protection of int",
+            "matched": "policyholder",
+            "same_host_as_page": true
+          },
+          {
+            "host": "licindia.in",
+            "url": "https://licindia.in/web/guest/retired-employees-portal1",
+            "text": "Retired Employees Portal Retired Employees Portal",
+            "matched": "portal",
+            "same_host_as_page": true
+          },
+          {
+            "host": "licindia.in",
+            "url": "https://licindia.in/web/guest/unclaimed-amounts-of-policyholders2",
+            "text": "Unclaimed Amounts of Policyholders Unclaimed Amounts of Policyholders",
+            "matched": "policyholder",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  }
+]
