@@ -4,7 +4,8 @@ name: batch
 #
 # GitHub may start scheduled runs hours late or drop them under load, so the schedule
 # ticks every four hours and a small "gate" job lets a tick through only if the last
-# successful batch started 10 or more hours ago. One dropped tick then costs a few
+# run whose batch job succeeded started 10 or more hours ago (runs where the gate skipped
+# the batch also end as "success" and are not counted). One dropped tick then costs a few
 # hours, not half a day. Manual runs always go through.
 # commit refreshed Markdown reports via a PR.
 #
@@ -38,9 +39,16 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           if [ "$EVENT" != "schedule" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          last=$(gh api "repos/$REPO/actions/workflows/batch.yml/runs?status=success&per_page=1" \
-                 --jq '.workflow_runs[0].run_started_at // empty')
-          if [ -z "$last" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # A run whose batch job was skipped by this gate also ends as "success", so the
+          # run status alone is not enough: find the latest run whose batch job succeeded.
+          last=""
+          for row in $(gh api "repos/$REPO/actions/workflows/batch.yml/runs?status=success&per_page=40" \
+                         --jq '.workflow_runs[] | "\(.id),\(.run_started_at)"'); do
+            id=${row%%,*}
+            done_=$(gh api "repos/$REPO/actions/runs/$id/jobs" --jq '[.jobs[] | select(.name == "batch" and .conclusion == "success")] | length')
+            if [ "$done_" -gt 0 ]; then last=${row#*,}; break; fi
+          done
+          if [ -z "$last" ]; then echo "No completed batch among the last 40 successful runs."; echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           age=$(( ( $(date -u +%s) - $(date -u -d "$last" +%s) ) / 3600 ))
           echo "Last successful batch started $last ($age h ago)."
           if [ "$age" -ge 10 ]; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
