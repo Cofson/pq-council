@@ -88,3 +88,65 @@ banks:
       - url: https://www.icbc.com.cn/icbc/en/newsupdates/icbc%20news/ICBCSucceedsinApplyingThousandkmlevelQuantumCommunicationTechnology.htm
         what: Quantum key distribution in production between Beijing and Shanghai since 2017, including internet-banking data transfers.
     notes: QKD, not post-quantum cryptography, so no points and no star; no published PQC plan found.
+
+  # --- Bucket 2, reviewed 18 December 2026. Method: one web search per bank in English (and in
+  # the bank's own language where it is not English); "none" with `searched` means nothing the bank
+  # itself published was found, not that nothing exists.
+
+  - name: Agricultural Bank of China
+    match: ["agricultural bank of china"]
+    reviewed: 2026-12-18
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.secrss.com/articles/89778
+        what: Article by a vice-president of the bank's Anhui branch on quantum risk and the bank's approach to post-quantum and QKD technology (republished from an industry journal).
+    notes: A staff article, not a bank plan, so discussion at most.
+
+  - name: Bank of China
+    match: ["^bank of china"]
+    reviewed: 2026-12-18
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Chinese on 18 December 2026; no publication by the bank on post-quantum migration found.
+
+  - name: Barclays
+    match: ["barclays"]
+    reviewed: 2026-12-18
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched on 18 December 2026; only an employee's personal post found, which does not count. City AM reported UK banks "reviewing" post-quantum programmes without naming them.
+
+  - name: China Construction Bank
+    match: ["china construction bank"]
+    reviewed: 2026-12-18
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Chinese on 18 December 2026; no publication by the bank on post-quantum migration found.
+
+  - name: Goldman Sachs
+    match: ["goldman sachs"]
+    reviewed: 2026-12-18
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched on 18 December 2026; only coverage of the bank's quantum-computing research, nothing on its own cryptographic migration.
+
+  - name: Crédit Agricole
+    match: ["crédit agricole", "credit agricole"]
+    reviewed: 2026-12-18
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and French on 18 December 2026; no publication by the group on its own post-quantum migration found.
+
+  - name: UBS
+    match: ["ubs"]
+    reviewed: 2026-12-18
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched on 18 December 2026; nothing published by the bank found. As a Swiss bank it falls under FINMA Guidance 05/2026, which expects a board-approved roadmap by mid-2027.
