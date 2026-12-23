@@ -1,0 +1,90 @@
+# Project profile for Provenance Blockchain (github.com/provenance-io/provenance),
+# a Cosmos SDK chain run by Figure Technology Solutions and the Provenance
+# Blockchain Foundation, which records tokenised loans and other registered assets.
+# Scanned at the latest release, v1.32.1 (14 December 2026), with the Cosmos SDK
+# fork and the CometBFT release its go.mod names (what mainnet runs), not at the
+# default branch. Inherits the cosmos-hub profile.
+# The plan of 9 December 2026 moves validator and account keys to ML-DSA by
+# upgrading to Cosmos SDK v0.55 / CometBFT v0.40 through governance (target: Q1
+# 2027); v1.32.1 still runs SDK v0.53 and CometBFT v0.38.26. Re-check when the
+# upgrade proposal is filed.
+
+extends: cosmos-hub
+project: Provenance Blockchain (provenance, Provenance's Cosmos SDK fork, CometBFT)
+chain: provenance
+repos:
+  provenance: https://github.com/provenance-io/provenance@bace73a35eb91c36b7cb46a30d3bda6fb1eb8cfa  # v1.32.1
+  # Pinned to what v1.32.1's go.mod requires: the SDK fork tag v0.53.9-pio-1 and CometBFT v0.38.26.
+  cosmos-sdk: https://github.com/provenance-io/cosmos-sdk@9668a2b74846e06a82135de30ed3994dab002e0d
+  cometbft: https://github.com/cometbft/cometbft@94d77f9f51a72e2b7d832798859f6222f08028f8
+detect:
+  - provenance/x/marker
+  - cosmos-sdk/x/auth
+
+components:
+  - id: account-signatures
+    name: Account signatures and ante handler (secp256k1)
+    globs: ["cosmos-sdk/x/auth/*", "cosmos-sdk/crypto/*", "cosmos-sdk/types/*", "cosmos-sdk/x/bank/*",
+            "provenance/app/*", "provenance/internal/antewrapper/*", "provenance/x/flatfees/*"]
+    impact: >-
+      Accounts sign with secp256k1; an account's public key is on-chain after
+      its first transaction. The SDK fork v1.32.1 runs has no post-quantum
+      account key type.
+    migration: >-
+      Figure and the Provenance Blockchain Foundation plan to upgrade to Cosmos
+      SDK v0.55 (ML-DSA accounts), make ML-DSA the default for new accounts and
+      offer existing accounts a migration path, from Q2 2027 (targets, set
+      through governance).
+    user_actions:
+      - Keep holdings in an account that has never sent a transaction until ML-DSA accounts are enabled, then move to one.
+
+  - id: registered-assets
+    name: Markers, metadata and registered assets (secp256k1 administrators)
+    layer: consensus
+    globs: ["provenance/x/marker/*", "provenance/x/metadata/*", "provenance/x/registry/*", "provenance/x/ledger/*",
+            "provenance/x/attribute/*", "provenance/x/name/*", "provenance/x/hold/*", "provenance/x/exchange/*",
+            "provenance/x/sanction/*", "provenance/x/quarantine/*"]
+    impact: >-
+      Tokenised loans and securities are markers whose issuers and
+      administrators act through ordinary secp256k1 accounts; a forged
+      administrator key could mint, transfer or freeze. Ownership of a
+      registered asset is also recorded off-chain, which the plan names as a
+      recovery backstop.
+    migration: Administrator accounts follow the account migration; the plan relies on the registered-asset model to restore ownership if a key is lost or forged.
+    user_actions: []
+
+  - id: consensus-keys
+    migration: >-
+      Phase one of the plan enables ML-DSA as a validator key type after the
+      SDK v0.55 / CometBFT v0.40 upgrade (target Q1 2027); validators rotate in
+      phase two (target Q2 2027). v1.32.1 runs CometBFT v0.38.26, which can only
+      verify ML-DSA-65 from other chains over IBC.
+
+  - id: ibc-light-clients
+    impact: >-
+      IBC light clients trust validator signatures. CometBFT v0.38.26 can
+      verify ML-DSA-65 signatures from counterparty chains that have rotated;
+      counterparties verifying Provenance still see Ed25519.
+
+  - id: crypto-libs
+    migration: ML-DSA is added alongside the classical types in CometBFT v0.40 and SDK v0.55, not in the versions Provenance runs (v0.38.26 only verifies ML-DSA-65 from other chains).
+
+  - id: smart-contracts
+    name: CosmWasm contracts and IBC hooks
+    layer: consensus
+    globs: ["provenance/x/wasm/*", "provenance/x/ibchooks/*", "provenance/x/ibcratelimit/*"]
+    impact: Contracts act on behalf of secp256k1 accounts and trust IBC packets signed by counterparties' validators.
+    migration: Follows the account and IBC migration.
+    user_actions: []
+
+migration_plan:
+  # Plan published by Figure and the Provenance Blockchain Foundation on 9 December 2026:
+  # three phases with targets (SDK v0.55 upgrade and ML-DSA validator keys from Q1 2027,
+  # validator rotation and ML-DSA default for new accounts from Q2 2027), each needing a
+  # governance vote. No upgrade proposal filed and no height set, so proposal, not scheduled.
+  status: proposal
+  url: https://www.globenewswire.com/news-release/2026/12/09/3418779/0/en/figure-provenance-blockchain-publish-post-quantum-migration-plan.html
+
+briefing:
+  headline: Provenance accounts and asset administrators sign with secp256k1 and its validators with Ed25519, on SDK and CometBFT versions without ML-DSA keys.
+  plan: Figure and the Provenance Blockchain Foundation published a three-phase plan on 9 December 2026 to adopt ML-DSA keys through Cosmos SDK v0.55, targeting Q1 2027 for the upgrade and Q2 2027 for validators and new accounts; no governance proposal has been filed yet.

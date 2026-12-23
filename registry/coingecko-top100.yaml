@@ -13,7 +13,7 @@ coins:
   - {rank: 5, symbol: BNB, id: binancecoin, name: BNB, kind: fork, profile: bsc, fork_of: go-ethereum}
   - {rank: 6, symbol: XRP, id: ripple, name: XRP, kind: client, profile: rippled}
   - {rank: 7, symbol: SOL, id: solana, name: Solana, kind: client, profiles: [agave, firedancer]}
-  - {rank: 8, symbol: FIGR_HELOC, id: figure-heloc, name: Figure Heloc, kind: rwa, hosts: [provenance], note: 'tokenised home-equity loans recorded on the Provenance blockchain (Cosmos SDK with CometBFT); Provenance is not profiled yet, so the asset has no score'}
+  - {rank: 8, symbol: FIGR_HELOC, id: figure-heloc, name: Figure Heloc, kind: rwa, hosts: [provenance], note: 'tokenised home-equity loans recorded on the Provenance blockchain (Cosmos SDK with CometBFT), profiled since M66'}
   - {rank: 9, symbol: TRX, id: tron, name: TRON, kind: client, profile: java-tron}
   - {rank: 10, symbol: HYPE, id: hyperliquid, name: Hyperliquid, kind: closed, note: node distributed as a signed binary; source not published}
   - {rank: 11, symbol: ZEC, id: zcash, name: Zcash, kind: client, profile: zebra, note: 'privacy: retroactive deanonymisation + proof-system soundness'}

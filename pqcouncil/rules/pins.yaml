@@ -124,3 +124,31 @@ pins:
     commit: 3632128f690aa8aaf1d23628adb54f4be60303f1
     reviewed: 2026-12-04
     check: head
+  # Provenance (M66): scanned at the v1.32.1 release (14 December 2026) and the SDK fork and
+  # CometBFT release its go.mod names.
+  - where: provenance
+    name: provenance
+    repo: https://github.com/provenance-io/provenance
+    commit: bace73a35eb91c36b7cb46a30d3bda6fb1eb8cfa
+    reviewed: 2026-12-23
+    check: head
+  - where: provenance
+    name: cosmos-sdk
+    repo: https://github.com/provenance-io/cosmos-sdk
+    commit: 9668a2b74846e06a82135de30ed3994dab002e0d
+    reviewed: 2026-12-23
+    check: gomod
+    parent: https://github.com/provenance-io/provenance
+    parent_ref: v1.32.1
+    file: go.mod
+    module: github.com/cosmos/cosmos-sdk
+  - where: provenance
+    name: cometbft
+    repo: https://github.com/cometbft/cometbft
+    commit: 94d77f9f51a72e2b7d832798859f6222f08028f8
+    reviewed: 2026-12-23
+    check: gomod
+    parent: https://github.com/provenance-io/provenance
+    parent_ref: v1.32.1
+    file: go.mod
+    module: github.com/cometbft/cometbft
