@@ -304,3 +304,150 @@ banks:
     live_beyond_tls: false
     evidence: []
     searched: Searched on 23 December 2026; only advice to commercial clients and job postings listing PQC as a skill, nothing on the bank's own migration.
+
+  # --- Largest banks outside the G-SIB list, first batch (ranks 10-42), reviewed 23 December 2026.
+  # Same method as the G-SIBs.
+
+  - name: Banco Bilbao Vizcaya Argentaria
+    match: ["banco bilbao vizcaya"]
+    reviewed: 2026-12-23
+    star: proposal
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.bbva.com/es/innovacion/bbva-se-adelanta-a-las-amenazas-cuanticas-con-un-plan-pionero-para-transformar-su-ciberseguridad/
+        what: The bank's own article (17 March 2025) on its Cryptography Transformation Journey, a strategic plan with a named Quantum Safe project lead, a cryptographic inventory, a crypto-agile architecture and a governance model, following NIST's PQC standards.
+      - url: https://bbva.com/en/innovation/bbva-joins-the-international-alliance-to-shield-financial-systems-against-quantum-cybercrime
+        what: The bank's own article on joining the Quantum Safe Financial Forum.
+    notes: A published plan with scope, so proposal; no target years for its phases, so not scheduled. A crypto-agile architecture is not a post-quantum deployment.
+
+  - name: Postal Savings Bank of China
+    match: ["postal savings bank of china"]
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.secrss.com/articles/83508
+        what: Article describing the bank's special working group, a work plan for quantum risk and a phased approach to PQC migration.
+    notes: An article in a trade publication, not a published plan by the bank; discussion (same reading as Agricultural Bank of China).
+
+  - name: Industrial Bank
+    match: ["industrial bank co"]
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.secrss.com/articles/96367
+        what: Article by the bank's fintech research institute describing a dedicated quantum team and migration pilots with partners.
+    notes: Research and pilots described in an article by bank staff, so discussion.
+
+  - name: Intesa Sanpaolo
+    match: ["intesa sanpaolo"]
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://group.intesasanpaolo.com/it/newsroom/tutte-le-news/news/2026/intesa-sanpaolo-quantum-rsa-go-beyond-award
+        what: The bank's own newsroom (26 February 2026) on a project by its cybersecurity architecture team to prepare for post-quantum security.
+    notes: Research by the security team, no published plan; discussion. Listed as a Quantum Safe Financial Forum member by Santander.
+
+  - name: Lloyds Banking Group
+    match: ["lloyds banking"]
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://finimize.com/content/lloyds-sees-no-immediate-encryption-break-from-ai
+        what: The CEO said banks may need to speed up quantum-safe upgrades (press, December 2026).
+      - url: https://ffnews.com/news/lloyds-banking-group-launches-new-no-ordinary-tech-podcast-series-exploring-the--f422edc7
+        what: The bank's podcast series features its Cryptography Lab on post-quantum security.
+    notes: Press statements and a podcast; discussion.
+
+  - name: Bank of Nova Scotia
+    match: ["bank of nova scotia"]
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://finextra.com/newsarticle/35257/scotiabank-gears-up-for-the-quantum-computing-age
+        what: The chief risk officer wrote that the bank is thinking about moving to quantum-safe encryption (press, citing the bank's blog).
+    notes: An older statement and participation in the Canadian quantum-readiness pilot (CFDIR); no published plan, so discussion.
+
+  - name: China Merchants Bank
+    match: ["china merchants bank"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Chinese on 23 December 2026; nothing published by the bank on its own PQC migration found.
+
+  - name: Japan Post Bank
+    match: ["japan post bank"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Japanese on 23 December 2026; no publication by the bank found.
+
+  - name: China Citic Bank
+    match: ["china citic bank"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Chinese on 23 December 2026; nothing published by the bank found.
+
+  - name: Crédit Mutuel
+    match: ["crédit mutuel", "credit mutuel"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and French on 23 December 2026; only quantum-computing exploration with IBM (2022), nothing on its own cryptographic migration.
+
+  - name: Shanghai Pudong Development Bank
+    match: ["shanghai pudong development"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Chinese on 23 December 2026; nothing published by the bank found.
+
+  - name: China Minsheng Banking
+    match: ["china minsheng"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Chinese on 23 December 2026; nothing published by the bank found.
+
+  - name: Bank of Montreal
+    match: ["bank of montreal"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched on 23 December 2026; only its quantum-computing work (machine learning on IBM hardware) and participation in the Canadian quantum-readiness pilot, nothing published on its own migration.
+
+  - name: China Everbright Bank
+    match: ["china everbright"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Chinese on 23 December 2026; nothing published by the bank found.
+
+  - name: UniCredit
+    match: ["unicredit"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Italian on 23 December 2026; nothing published by the bank found.
+
+  - name: NatWest Group
+    match: ["natwest"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched on 23 December 2026; nothing published by the bank found.
