@@ -363,3 +363,11 @@ def test_insurer_page_explains_a_missing_login():
     ctx = {"pages": set(), "snapshot_h": "", "built_h": "", "commit": "", "repo_url": "", "scanned_h": ""}
     html = render_institution_page(row, entry, {}, None, {}, ctx, "insurers")
     assert "scored on its homepage alone" in html and "Reinsurer; no client portal." in html and "number 7 on the list" in html
+
+
+def test_logo_and_favicon(tmp_path, monkeypatch):
+    out = _build(tmp_path, monkeypatch)
+    home = (out / "index.html").read_text()
+    assert '<link rel="icon" href="favicon.svg" type="image/svg+xml">' in home
+    assert 'class="logo"' in home.split('class="brand"')[1][:400]
+    assert (out / "favicon.svg").read_text().startswith("<svg") and "PQ Council" in (out / "logo.svg").read_text()
