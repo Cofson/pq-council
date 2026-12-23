@@ -1,7 +1,7 @@
 {
   "reviewed": "2026-12-23",
   "probe_date": "2026-12-23",
-  "published": false,
+  "published": true,
   "attribution": "Bank list, hosts and per-host results: PostQuantumSecurity.org bank adoption tracker",
   "tracker": "https://www.postquantumsecurity.org/trackers/bank-adoption.html",
   "banks": [
