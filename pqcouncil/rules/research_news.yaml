@@ -9,6 +9,27 @@
 # title matches the post-quantum keywords in pqcouncil/news.py (for general feeds).
 
 curated:
+  - date: 2026-11-30
+    who: Anthropic
+    topic: lattices
+    title: "Four papers on lattices, with a Lean 4 formalization (lead paper: Galactic quasi-polynomial quantum algorithms for integral and module lattices)"
+    url: https://github.com/anthropics/formal-math/tree/main/lattices
+    summary: >-
+      Primary source for the November lattice result: a quantum algorithm for some module-lattice
+      problems behind ML-KEM and ML-DSA that is asymptotically fast but, by the authors' own
+      account, impractical at standard parameters; three companion papers on hardness
+      reductions; results found by an internal Claude model and formalised by AI models.
+
+  - date: 2026-07-28
+    who: Anthropic Frontier Red Team
+    topic: cryptanalysis
+    title: Discovering cryptographic weaknesses with Claude
+    url: https://www.anthropic.com/research/discovering-cryptographic-weaknesses
+    summary: >-
+      A model halved the effective key size of HAWK, a post-quantum signature candidate, and found
+      faster attacks on reduced-round AES-128 and other ciphers. Anthropic says no deployed
+      standard (ML-KEM, ML-DSA, full AES) is affected and no production software needs to change.
+
   - date: 2026-12-16
     who: Justin Drake (Ethereum Foundation), reported by The Block
     topic: curves

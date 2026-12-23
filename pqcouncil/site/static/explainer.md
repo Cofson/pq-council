@@ -107,8 +107,8 @@ The review group's advice is the most useful part: keep migrating, because waiti
 PQ Council scans the code of the 35 top-100 chains whose source is public and scores each from 0 to 100: Shor-broken cryptography in the paths that decide ownership or consensus costs the most points, post-quantum code in production and an adopted migration plan earn them back ([method](https://cofson.github.io/pq-council/method.html)). As of mid-December 2026:
 
 - **3 chains score A**: Pearl (90), Algorand (85) and NEAR (80), each with post-quantum signatures already usable on mainnet.
-- **4 score B**: Bittensor (75), whose opt-in post-quantum accounts are live on mainnet, and the Cosmos Hub, Stellar and Sui (63 each).
-- **28 score C**, Bitcoin and Ethereum among them.
+- **5 score B**: Bittensor (75), whose opt-in post-quantum accounts are live on mainnet; BNB Smart Chain (68), whose released client ships post-quantum signature checks for smart accounts (on testnet since December 21); and the Cosmos Hub, Stellar and Sui (63 each).
+- **27 score C**, Bitcoin and Ethereum among them.
 - By plan: 4 have activated one, 17 have a written proposal, 8 are at discussion, 6 have nothing public. None has scheduled an activation; several now have target dates (below).
 
 The approaches worth copying, all with primary sources in the [migration playbook](https://github.com/Cofson/pq-council/blob/main/docs/playbook.md):
@@ -142,7 +142,7 @@ The chains answered within days:
 | Bitcoin | Nine developers, including Pieter Wuille and Matt Corallo, made post-quantum signatures their top priority; drafts for a scheme, Script support and a new output type by the end of January 2027 | Proposal (BIP-360, BIP-361), unchanged |
 | Ethereum | A draft moving validators to hash-based signatures (EIP-8530) on December 3; on December 8 the Foundation said it favours the Hegota fork on mainnet in Q1 2027, giving accounts hash-based signatures, with the consensus layer to follow ([Ethereum Foundation](https://blog.ethereum.org/2026/12/08/pqai-2)) | Proposal: a favoured target, no fork date yet |
 | Solana | Post-quantum protection for assets on mainnet targeted by March 31, 2027 through pre-registered recovery keys; post-quantum consensus by the end of 2027 ([Solana Foundation](https://solana.com/news/solana-is-going-post-quantum)) | Proposal: a target, not a scheduled activation |
-| BNB Chain | BEP-713: four phases, from verification tools on testnet around January 2027 to opt-in post-quantum keys that keep addresses ([BNB Chain](https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security)) | Proposal, was none (score 50 to 58) |
+| BNB Chain | BEP-713: four phases, from verification tools on testnet around January 2027 to opt-in post-quantum keys that keep addresses ([BNB Chain](https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security)) | Proposal, was none (score 50 to 58). Since December 17 the client ships ML-DSA and SLH-DSA verification for smart accounts (BEP-736, Hooke hard fork), live on testnet December 21, mainnet targeted for mid to late January 2027: 68 |
 | Zcash | "Bonsai", a hash-based SPHINCS variant for transparent payments, possibly before the end of 2026 ([Bonsai](https://bonsai.zakura.com/)) | Proposal, unchanged |
 | Polygon | Post-quantum signature verification on a devnet; roadmap due early 2027 | Discussion, was none (score 50 to 53) |
 | Arbitrum | Offchain Labs (December 4) has a post-quantum working group, names a hash-based SPHINCS-family scheme as the leading candidate and will publish a roadmap aligned with Ethereum's ([Offchain Labs](https://offchain.io/blog/news/Post-Quantum-Cryptography)) | Discussion, was none (score 45 to 48) |
@@ -245,6 +245,9 @@ Sources:
 - [Umezulike et al., private keys recovered from flawed signature nonces (arXiv 2612.18307)](https://arxiv.org/abs/2612.18307)
 - [The Block: Justin Drake on an unpublished Ethereum Foundation attack on elliptic curves (December 17, 2026)](https://www.theblock.co/news/ecosystems/2026-12-17-ethereum-foundation-researchers-found-a-much-more-devastating-attack-on-elliptic-curve-cryptography-justin-drake-says-455926)
 - [Kaiyi Zhang: Elliptic Curve Discrete Logarithms in L[1/2] Time (preprint)](https://github.com/kzoacn/math/releases)
+- [BNB Chain: Introducing the Hooke hardfork (December 17, 2026)](https://www.bnbchain.org/en/blog)
+- [Anthropic Frontier Red Team: Discovering cryptographic weaknesses with Claude (July 28, 2026)](https://www.anthropic.com/research/discovering-cryptographic-weaknesses)
+- [Anthropic: Four papers on lattices, a Lean 4 formalization (November 30, 2026)](https://github.com/anthropics/formal-math/tree/main/lattices)
 - [Riedinger, Thermodynamic limits of a quasi-polynomial quantum algorithm for module lattices (arXiv 2612.02416)](https://arxiv.org/abs/2612.02416)
 - [Jiang, Wang, Wang, Quantum Algorithms for Orthogonal Lattice Decomposition (IACR ePrint 2026/3129)](https://eprint.iacr.org/2026/3129)
 - [PQ Council source, reports and migration playbook](https://github.com/Cofson/pq-council)

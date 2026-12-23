@@ -22,9 +22,11 @@ components:
       bound by the Superchain roadmap.
 
   - id: fault-proofs
-    name: Proof system (OP fault-proof code in the repo; live chain uses OP Succinct validity proofs)
+    name: Proof system (live chain uses OP Succinct validity proofs)
     impact: >-
-      The fault-proof code here is hash-based. The live chain settles with
+      Mantle removed the unused Go fault-proof code (cannon, op-challenger,
+      op-program) from mantle-v2 on December 22, 2026 (PR #443), so the scan
+      no longer finds secp256k1 challenger accounts there. The live chain settles with
       OP Succinct validity proofs, whose on-chain verifier wraps the proof in
       a pairing-based SNARK over BN254; a quantum attacker could forge such a
       proof and withdraw from the bridge. That verifier is outside this scan.
