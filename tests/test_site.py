@@ -15,7 +15,7 @@ PROFILE = replace(load_profile_file(FIX / "minichain-profile.yaml"), id="minicha
                   migration_plan_status="proposal", migration_plan_url="https://example.invalid/plan")
 
 
-def _build(tmp_path, monkeypatch):
+def _build(tmp_path, monkeypatch, bank_lock=None):
     work = tmp_path / "work"
     work.mkdir()
     (work / "minichain").symlink_to(ROOT.resolve(), target_is_directory=True)
@@ -32,8 +32,12 @@ def _build(tmp_path, monkeypatch):
     }
     rows = runner.run(registry)
     batch_mod.write_index(rows, tmp_path / "reports", "2026-12-03")
-    reg = tmp_path / "registry.yaml"
+    (tmp_path / "registry").mkdir()
+    reg = tmp_path / "registry" / "registry.yaml"
     reg.write_text(yaml.safe_dump(registry))
+    if bank_lock is not None:
+        (tmp_path / "data").mkdir()
+        (tmp_path / "data" / "bank-score-lock.json").write_text(json.dumps(bank_lock))
     out = tmp_path / "site"
     build_site(tmp_path / "reports", reg, out, commit="abc1234def", profiles=[PROFILE])
     return out
@@ -230,3 +234,33 @@ def test_asset_page_name_for_non_ascii_symbol():
     assert b.slug == "asset-rank-7.html"
     c = Asset(rank=1, symbol="BTC", name="Bitcoin", kind="chain", coverage="client", stage="na", score=None, headline="", plan="")
     assert c.slug == "asset-btc.html"
+
+
+def _lock(published):
+    return {"reviewed": "2026-12-23", "probe_date": "2026-12-23", "published": published,
+            "attribution": "Bank list, hosts and per-host results: PostQuantumSecurity.org bank adoption tracker",
+            "tracker": "https://www.postquantumsecurity.org/trackers/bank-adoption.html",
+            "banks": [{"rank": 1, "name": "Example Bank <b>", "country": "X", "region": "Europe", "gsib_bucket": 2,
+                       "hosts": {"homepage": "hybrid", "login": "classical"}, "score": 45, "grade": "C",
+                       "star": "proposal", "star_url": "https://example.com/plan", "reviewed": "2026-12-23",
+                       "live_beyond_tls": False, "breakdown": []},
+                      {"rank": 2, "name": "Quiet Bank", "country": "Y", "region": "Asia", "gsib_bucket": None,
+                       "hosts": {}, "score": None, "grade": None, "star": None, "star_url": "", "reviewed": "",
+                       "live_beyond_tls": False, "breakdown": []}]}
+
+
+def test_bank_table_hidden_until_published(tmp_path, monkeypatch):
+    out = _build(tmp_path, monkeypatch, bank_lock=_lock(False))
+    inst = (out / "institutions.html").read_text()
+    assert "in preparation" in inst and 'id="banks"' not in inst
+    assert "No scores are published yet." in (out / "index.html").read_text()
+
+
+def test_bank_table_when_published(tmp_path, monkeypatch):
+    out = _build(tmp_path, monkeypatch, bank_lock=_lock(True))
+    inst = (out / "institutions.html").read_text()
+    assert 'id="banks"' in inst and "Institutions · banks" in inst
+    assert "Example Bank &lt;b&gt;" in inst and "<b>" not in inst.split('id="banks"')[1].split("</table>")[0]
+    assert '<a href="https://example.com/plan">★ proposal</a>' in inst and "bucket 2" in inst
+    assert "not yet reviewed" in inst and "CC BY 4.0" in inst
+    assert "Scores and published plans are on the Institutions page." in (out / "index.html").read_text()

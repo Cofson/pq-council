@@ -475,14 +475,72 @@ def render_home(assets: list[Asset], ctx: dict) -> str:
 <p class="small">{len(chains)} chains scanned from their source code, tokens through the chains they run on. {live} {"chain has" if live == 1 else "chains have"} post-quantum signatures live on mainnet; {planned} have a published plan or shipped code. Snapshot {_e(ctx["snapshot_h"])}.</p>
 <span class="small">Open the crypto overview →</span></a>
 <a class="card stack part" href="institutions.html">
-<p class="eyebrow">Institutions · in preparation</p>
+<p class="eyebrow">Institutions · {"banks" if (ctx.get("bank_lock") or {}).get("published") else "in preparation"}</p>
 <h2>The {n_banks} largest banks</h2>
-<p class="small">Next: banks, then insurers and payment networks. We start with what anyone can observe (their public TLS connections) and what they document themselves{f", with the {n_gsib} global systemically important banks in the list marked" if n_gsib else ""}. No scores are published yet.</p>
+<p class="small">Next: banks, then insurers and payment networks. We start with what anyone can observe (their public TLS connections) and what they document themselves{f", with the {n_gsib} global systemically important banks in the list marked" if n_gsib else ""}. {"Scores and published plans are on the Institutions page." if (ctx.get("bank_lock") or {}).get("published") else "No scores are published yet."}</p>
 <span class="small">See the plan →</span></a>
 </section>
 """
     script = """<script>if(location.hash&&location.hash.length>1)location.replace("crypto.html"+location.search+location.hash);</script>"""
     return page("Post-quantum readiness", "index.html", body, ctx, scripts=script)
+
+
+def render_bank_table(lock: dict, ctx: dict) -> tuple[str, str]:
+    """The Banks table (V2-M2). Rendered only when data/bank-score-lock.json says published: true."""
+    banks = lock.get("banks", [])
+    regions = sorted({b["region"] for b in banks if b.get("region")})
+    rows = []
+    for b in banks:
+        hosts = ", ".join(f"{k} {v}" for k, v in b["hosts"].items()) or "no answer"
+        score = f'{b["score"]} <span class="muted small">({_e(b["grade"])})</span>' if b["score"] is not None else '<span class="muted">-</span>'
+        star = (f'<a href="{_e(b["star_url"])}">★ {_e(b["star"])}</a>' if b["star"] and b["star_url"]
+                else (f"★ {_e(b['star'])}" if b["star"] else ("" if b["reviewed"] else '<span class="muted small">not yet reviewed</span>')))
+        gsib = f'bucket {b["gsib_bucket"]}' if b.get("gsib_bucket") else ""
+        rows.append(f'<tr data-rank="{b["rank"]}" data-name="{_e(b["name"].lower())}" data-region="{_e(b.get("region", ""))}" '
+                    f'data-gsib="{"y" if b.get("gsib_bucket") else "n"}" data-star="{_e(b["star"] or "")}" '
+                    f'data-score="{b["score"] if b["score"] is not None else -1}">'
+                    f'<td class="num">{b["rank"]}</td><td>{_e(b["name"])}<br><span class="muted small">{_e(b.get("country", ""))}</span></td>'
+                    f'<td>{_e(gsib)}</td><td class="small">{_e(hosts)}</td><td class="num">{score}</td><td>{star}</td></tr>')
+    reg_opts = '<option value="">All regions</option>' + "".join(f'<option value="{_e(r)}">{_e(r)}</option>' for r in regions)
+    attribution = _e(lock.get("attribution", ""))
+    tracker = _e(lock.get("tracker", ""))
+    html = f"""
+<section class="card stack" aria-labelledby="banks-h">
+<div class="row between">
+<div class="stack" style="gap:4px"><h2 id="banks-h">The 100 largest banks</h2>
+<p class="muted small">Probe of {_e(_fmt_date(lock.get("probe_date", "")))}, reviewed {_e(_fmt_date(lock.get("reviewed", "")))}. Select a column heading to sort. The star is the stage of a bank's published plans and adds no points.</p></div>
+<div class="row no-print" style="gap:8px">
+<select id="bank-region" aria-label="Filter by region">{reg_opts}</select>
+<select id="bank-gsib" aria-label="Filter by G-SIB status"><option value="">All banks</option><option value="y">G-SIBs only</option></select>
+<span class="muted small" id="bank-shown" aria-live="polite"></span></div>
+</div>
+<div class="table"><table class="min-1000" id="banks">
+<thead><tr><th scope="col" class="num"><button type="button" class="sort" data-sort="rank">#</button></th>
+<th scope="col"><button type="button" class="sort" data-sort="name">Bank</button></th><th scope="col">G-SIB</th>
+<th scope="col">Hosts (our probe)</th><th scope="col" class="num"><button type="button" class="sort" data-sort="score">Score</button></th>
+<th scope="col"><button type="button" class="sort" data-sort="star">Published plans</button></th></tr></thead>
+<tbody>{"".join(rows)}</tbody></table></div>
+<p class="muted small">Bank list and hosts: {attribution} (<a href="{tracker}">tracker</a>, CC BY 4.0). Scores cover public endpoints and what banks document; they cannot see interbank messaging, card authorisation, hardware security modules or internal systems.</p>
+</section>"""
+    script = """<script>
+(function(){
+  var t=document.getElementById('banks'); if(!t) return;
+  var tb=t.tBodies[0], rows=[].slice.call(tb.rows), reg=document.getElementById('bank-region'),
+      gs=document.getElementById('bank-gsib'), shown=document.getElementById('bank-shown'), k='rank', d=1;
+  var order={'scheduled':3,'proposal':2,'discussion':1,'':0};
+  function v(r){ if(k==='rank'||k==='score') return +r.dataset[k]; if(k==='star') return order[r.dataset.star]; return r.dataset.name; }
+  function apply(){
+    var n=0;
+    rows.forEach(function(r){ var ok=(!reg.value||r.dataset.region===reg.value)&&(!gs.value||r.dataset.gsib===gs.value); r.hidden=!ok; if(ok) n++; });
+    rows.slice().sort(function(a,b){ var x=v(a), y=v(b); return x<y?-d:x>y?d:(+a.dataset.rank)-(+b.dataset.rank); }).forEach(function(r){ tb.appendChild(r); });
+    shown.textContent=n+' of '+rows.length+' banks';
+  }
+  t.querySelectorAll('button.sort').forEach(function(b){ b.addEventListener('click', function(){
+    if(b.dataset.sort===k){ d=-d; } else { k=b.dataset.sort; d=(k==='score'||k==='star')?-1:1; } apply(); }); });
+  reg.addEventListener('change', apply); gs.addEventListener('change', apply); apply();
+})();
+</script>"""
+    return html, script
 
 
 def render_institutions(ctx: dict) -> str:
@@ -494,12 +552,15 @@ def render_institutions(ctx: dict) -> str:
     pop = (f"{len(blist)} banks are in the list, {n_gsib} of them on the FSB's 2026 list of global systemically important banks"
            + (f" ({_e(_join(outside))} is the only one outside the top 100 and will be added)" if outside else "") + "."
            if blist else "The list is being assembled.")
+    lock = ctx.get("bank_lock") or {}
+    published = bool(lock.get("published"))
+    table_html, table_script = render_bank_table(lock, ctx) if published else ("", "")
     body = f"""
 <section class="stack" style="max-width:900px">
-<p class="eyebrow">Institutions · in preparation</p>
+<p class="eyebrow">Institutions · {"banks" if published else "in preparation"}</p>
 <h1>Banks, insurers and payment networks</h1>
-<p class="lede">The same Shor-broken cryptography protects online banking, payment messaging and the data insurers keep for decades. This part of PQ Council will track how far the largest financial institutions have got with replacing it. It is being built; no results or scores are published yet.</p>
-</section>
+<p class="lede">The same Shor-broken cryptography protects online banking, payment messaging and the data insurers keep for decades. This part of PQ Council tracks how far the largest financial institutions have got with replacing it. {"Banks are scored below; insurers and payment networks follow." if published else "It is being built; no results or scores are published yet."}</p>
+</section>{table_html}
 <section class="grid wide">
 <div class="card stack"><h2>Who</h2>
 <p class="small">First the 100 largest banks in the world by total assets, as ranked by S&amp;P Global Market Intelligence (April 2026 edition). {pop} Insurers, card schemes, SWIFT and instant-payment systems follow.</p></div>
@@ -522,7 +583,7 @@ def render_institutions(ctx: dict) -> str:
 <section class="card stack" style="max-width:900px"><h2>Plan and progress</h2>
 <p class="small">The full plan, decisions and milestones are in <a href="{plan}">docs/institutions-plan.md</a>. The probe, the bank list and the cross-check are open source in the <a href="{_e(ctx["repo_url"])}">repository</a>.</p></section>
 """
-    return page("Institutions", "institutions.html", body, ctx)
+    return page("Institutions", "institutions.html", body, ctx, scripts=table_script)
 
 
 def render_learn(md: str, ctx: dict) -> str:
@@ -1323,6 +1384,7 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
     ctx["news"] = _read_json(reports / "news.json") or {}
     bank_reg = registry_path.parent / "largest-banks-2026.yaml"
     ctx["banks"] = yaml.safe_load(bank_reg.read_text(encoding="utf-8")) if bank_reg.exists() else {}
+    ctx["bank_lock"] = _read_json(registry_path.parent.parent / "data" / "bank-score-lock.json") or {}
     from pqcouncil.news import load_rules
     ctx["news_rules"] = load_rules()
     learn_md = Path(__file__).resolve().parents[2] / "docs" / "learn.md"
