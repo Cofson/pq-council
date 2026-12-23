@@ -1,3 +1,5 @@
+<img src="pqcouncil/site/static/logo.svg" alt="PQ Council logo: a magnifying glass whose lens is a lattice" width="72" align="right">
+
 # PQ Council
 
 [![ci](https://github.com/Cofson/pq-council/actions/workflows/ci.yml/badge.svg)](https://github.com/Cofson/pq-council/actions/workflows/ci.yml)

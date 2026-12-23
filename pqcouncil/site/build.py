@@ -221,9 +221,14 @@ def chip(stage: str, label: str | None = None) -> str:
     return f'<span class="chip s-{_e(stage)}">{_e(label)}</span>'
 
 
-LOGO = ('<svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" '
-        'rx="6" fill="none" stroke="#93C5FD" stroke-width="2"/><path d="M8 14h12M14 8v12" stroke="#93C5FD" '
-        'stroke-width="2"/></svg>')
+# Logo: a magnifying glass whose lens is a lattice (the maths behind ML-KEM and ML-DSA) and which also reads as
+# a Q, for "PQ" and for looking closely. Full version in static/logo.svg; the header uses a lighter one.
+LOGO = ('<svg width="28" height="28" viewBox="0 0 96 96" aria-hidden="true" class="logo">'
+        '<circle cx="44" cy="44" r="34" fill="none" stroke="#93C5FD" stroke-width="7"/>'
+        '<path d="M68 68 L88 88" stroke="#93C5FD" stroke-width="10" stroke-linecap="round"/>'
+        '<path d="M44 22 V66 M22 44 H66" stroke="#93C5FD" stroke-width="3" opacity=".55"/>'
+        '<g fill="#93C5FD"><circle cx="30" cy="30" r="5"/><circle cx="58" cy="30" r="5"/><circle cx="44" cy="44" r="7"/>'
+        '<circle cx="30" cy="58" r="5"/><circle cx="58" cy="58" r="5"/></g></svg>')
 
 
 # The site has three parts, plus the news. Each part's first page is where its tab in the header leads.
@@ -285,6 +290,7 @@ def _page_html(title: str, current: str, body: str, ctx: dict, *, scripts: str =
 <meta name="description" content="{_e(META_DESCRIPTION)}">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#060B16">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script>try{{if(localStorage.getItem("pq-theme")==="light")document.documentElement.dataset.theme="light"}}catch(e){{}}</script>
 </head>
@@ -1618,6 +1624,9 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
             w(a.slug, render_uncovered(a, ctx))
     css = resources.files("pqcouncil.site").joinpath("static/style.css").read_text(encoding="utf-8")
     (out / "style.css").write_text(css, encoding="utf-8")
+    for asset in ("favicon.svg", "logo.svg"):
+        (out / asset).write_text(resources.files("pqcouncil.site").joinpath(f"static/{asset}").read_text(encoding="utf-8"),
+                                 encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     data = {"snapshot": ctx["snapshot"], "built": now.isoformat(timespec="seconds"), "commit": commit,
             "scanned": ctx["run"].get("finished", ""), "stale": ctx["fresh"],
@@ -1630,7 +1639,7 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
                                            for e in x.estimates]}
                          for c, x in ctx["exposure"].items()}}
     (out / "data.json").write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
-    written += [out / "style.css", out / "data.json"]
+    written += [out / "style.css", out / "favicon.svg", out / "logo.svg", out / "data.json"]
     return written
 
 
