@@ -401,7 +401,6 @@
       "region": "China",
       "gsib_bucket": 1,
       "hosts": {
-        "homepage": "classical",
         "login": "classical"
       },
       "score": 40,
@@ -1155,7 +1154,8 @@
       "region": "China",
       "gsib_bucket": null,
       "hosts": {
-        "homepage": "classical"
+        "homepage": "classical",
+        "login": "classical"
       },
       "score": 40,
       "grade": "C",
@@ -2444,7 +2444,8 @@
       "region": "China",
       "gsib_bucket": null,
       "hosts": {
-        "homepage": "classical"
+        "homepage": "classical",
+        "login": "classical"
       },
       "score": 40,
       "grade": "C",
@@ -2559,7 +2560,6 @@
       "region": "Other Europe",
       "gsib_bucket": null,
       "hosts": {
-        "homepage": "classical",
         "login": "classical"
       },
       "score": 40,
@@ -2999,17 +2999,28 @@
       "country": "US",
       "region": "United States",
       "gsib_bucket": 1,
-      "hosts": {},
-      "score": null,
-      "grade": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
       "star": "discussion",
       "star_url": "https://www.dice.com/job-detail/757456bd-b5b0-44aa-bfdb-c45a02fd499b",
       "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
-          "not probed yet",
-          0
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
         ]
       ]
     }
