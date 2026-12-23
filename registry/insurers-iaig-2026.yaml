@@ -10,9 +10,9 @@ additional_source:
   url: https://www.businesswire.com/news/home/20260105520725/en
   note: 'AM Best, world''s largest insurers by non-banking assets (Best''s Review, January 2026): the three top-10 groups
     that are not IAIGs are added with iaig: false.'
-status: 'V2.1-M2 done (23 December 2026): homepage hosts for all 64 groups; login or portal hosts for 54 groups, each with
-  the page that links to it; the other 10 (reinsurers, holding companies, bancassurers and one site that blocked our browser)
-  carry a login_search record of the pages checked.'
+status: 'V2.1-M2 done (23 December 2026): homepage hosts for all 64 groups; login or portal hosts for 55 groups, each with
+  the page that links to it; the other 9 (reinsurers, holding companies and bancassurers) carry a login_search record of the
+  pages checked.'
 insurers:
 - number: 1
   name: QBE Insurance Group Ltd.
@@ -673,14 +673,15 @@ insurers:
   - https://www.oldmutual.co.za
   hosts:
     homepage: www.oldmutual.co.za
+    login: my.oldmutual.co.za
   host_sources:
     homepage: https://www.oldmutual.co.za
-  login_search:
-    date: '2026-12-23'
-    pages:
-    - https://www.oldmutual.co.za
-    - https://www.oldmutual.co.za/personal/
-    result: The site rendered no content to our browser (bot protection); to retry.
+    login:
+      page: https://www.oldmutual.co.za/personal/digital-solutions
+      link: https://my.oldmutual.co.za/
+      kind: customer
+      note: Old Mutual (South Africa), Login link on the digital-solutions page; read from the page's HTML because the site
+        renders nothing to our browser; found on 23 December 2026
 - number: 37
   name: Sanlam Limited
   iaig: true

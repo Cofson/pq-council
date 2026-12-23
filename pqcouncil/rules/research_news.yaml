@@ -17,8 +17,19 @@ curated:
     summary: >-
       A repository of rough notes shared as is, without blog post or peer review. Early notes cover
       post-quantum engineering (threshold ML-DSA designs, fast ML-KEM and ML-DSA code); others review
-      the proposed Bitcoin upgrade with SHRINCS and P-521, including a claimed bypass of its kill
-      switch, and ask whether Zcash could be rebuilt from post-quantum parts.
+      the December 7 Bitcoin design with SHRINCS and P-521 (a way around its Tripwire, which Waystone
+      had already dropped, and limits for shared coins), and ask whether Zcash could be rebuilt from
+      post-quantum parts.
+
+  - date: 2026-12-17
+    who: Pieter Wuille (Bitcoin Core), on Delving Bitcoin
+    topic: bitcoin
+    title: "Waystone: revised Bitcoin cryptography upgrade drops the Tripwire"
+    url: https://decrypt.co/385362/bitcoin-developers-drop-tripwire-in-revised-quantum-era-upgrade-plan-dubbed-waystone
+    summary: >-
+      After pushback on the December 7 design, the revision removes the rule that would have switched
+      off P-521 paths and makes the hash-based SHRINCS path optional. A new P2MR output can use P-521,
+      SHRINCS or both; standalone secp256k1 stays out. Still a draft with no activation date.
 
   - date: 2026-12-22
     who: Firedancer (Jump Crypto), seen in its repository
