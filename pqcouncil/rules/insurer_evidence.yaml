@@ -1,6 +1,679 @@
 # Institutions (V2.1, insurers): what insurance groups themselves document about post-quantum work.
 # Same rules and fields as rules/bank_evidence.yaml (only live deployments score; plans are a star;
 # QKD earns no points; press and conference talks are discussion at most). Groups without an entry
-# show as "not yet reviewed". Reviews start once two probe runs agree (docs/institutions-plan.md).
+# show as "not yet reviewed". Reviews started 23 December 2026, after two probe runs agreed (docs/institutions-plan.md).
 
-insurers: []
+insurers:
+  # --- M58: numbers 1-22 (Australia to France), reviewed 23 December 2026. Method: web searches
+  # for the group name with "post-quantum" and "quantum-safe" in English, often several groups per
+  # query, plus the group's own language where noted; Japanese and French groups also searched
+  # together in their languages. "none" with `searched` means nothing the group published was found,
+  # not that nothing is happening. KPMG Switzerland's Insurance Insights 2026 (October 2026), which
+  # reviews the sector, describes no named insurer with migration work.
+  - name: QBE Insurance Group Ltd.
+    match:
+    - ^qbe insurance group ltd.
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.
+
+  - name: Vienna Insurance Group AG Wiener Versicherung Gruppe
+    match:
+    - ^vienna insurance group ag wiener versicherung gruppe
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and German on 23 December 2026 (group name with post-quantum and quantum-safe);
+      no publication by the group on post-quantum migration found.
+
+  - name: Ageas SA/NV
+    match:
+    - ^ageas sa/nv
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe);
+      no publication by the group on post-quantum migration found.
+
+  - name: Aegon Ltd.
+    match:
+    - ^aegon ltd.
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.
+
+  - name: Arch Capital Group Ltd.
+    match:
+    - ^arch capital group ltd.
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.
+
+  - name: Athora Holding Ltd.
+    match:
+    - ^athora holding ltd.
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.
+
+  - name: RenaissanceRe Holdings Ltd
+    match:
+    - ^renaissancere holdings ltd
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.
+
+  - name: Canada Life insurance group
+    match:
+    - ^canada life insurance group
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.
+
+  - name: Intact Financial Corporation
+    match:
+    - ^intact financial corporation
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe);
+      no publication by the group on post-quantum migration found.
+
+  - name: Manulife Financial Corporation
+    match:
+    - ^manulife financial corporation
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.
+
+  - name: Sun Life Financial Inc.
+    match:
+    - ^sun life financial inc.
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.
+
+  - name: China Re Group
+    match:
+    - ^china re group
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe);
+      no publication by the group on post-quantum migration found.
+
+  - name: FWD Group Holdings Limited
+    match:
+    - ^fwd group holdings limited
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe);
+      no publication by the group on post-quantum migration found.
+
+  - name: Prudential Plc
+    match:
+    - ^prudential plc
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.
+
+  - name: AIA Group Limited
+    match:
+    - ^aia group limited
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.
+
+  - name: AXA
+    match:
+    - ^axa
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+    - url: https://assets.kpmg.com/content/dam/kpmgsites/ch/pdf/insurance-insights-2026-quantum-computing.pdf.coredownload.inline.pdf
+      what: In an interview in KPMG Switzerland's Insurance Insights 2026 (October 2026), AXA's quantum team mentions
+        ongoing work with its security teams to mitigate the quantum threat.
+    notes: An interview in a consultancy report counts as discussion at most; it names no inventory, programme or
+      dates. AXA Venture Partners' investment in PQShield is an investment, not migration work.
+
+  - name: BNP Paribas Cardif
+    match:
+    - ^bnp paribas cardif
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and French on 23 December 2026 (group name with post-quantum and quantum-safe);
+      no publication by the group on post-quantum migration found. BNP Paribas (the parent bank) is a member of Europol's
+      Quantum Safe Financial Forum; nothing published by Cardif itself.
+
+  - name: CNP Assurances
+    match:
+    - ^cnp assurances
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and French on 23 December 2026 (group name with post-quantum and quantum-safe);
+      no publication by the group on post-quantum migration found.
+
+  - name: COVEA
+    match:
+    - ^covea
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and French on 23 December 2026 (group name with post-quantum and quantum-safe);
+      no publication by the group on post-quantum migration found.
+
+  - name: Crédit Agricole Assurances
+    match:
+    - ^crédit agricole assurances
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and French on 23 December 2026 (group name with post-quantum and quantum-safe);
+      no publication by the group on post-quantum migration found.
+
+  - name: GROUPAMA
+    match:
+    - ^groupama
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and French on 23 December 2026 (group name with post-quantum and quantum-safe);
+      no publication by the group on post-quantum migration found.
+
+  - name: SCOR
+    match:
+    - ^scor
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and French on 23 December 2026 (group name with post-quantum and quantum-safe);
+      no publication by the group on post-quantum migration found.
+
+  # --- M59: numbers 23-43 (Germany to Switzerland), reviewed 23 December 2026.
+  - name: HDI Haftpflichtverband der Deutschen Industrie V.a.G.
+    match:
+    - ^hdi haftpflichtverband der deutschen industrie v.a.g.
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe);
+      no publication by the group on post-quantum migration found.
+
+  - name: Münchener Rückversicherungs-Gesellschaft Aktiengesellschaft in München
+    match:
+    - ^münchener rückversicherungs-gesellschaft aktiengesellschaft in münchen
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and German on 23 December 2026 (group name with post-quantum and quantum-safe);
+      no publication by the group on post-quantum migration found. KPMG's Insurance Insights 2026 mentions Munich
+      Re's QUTAC work on quantum computing services, which is not migration work.
+
+  - name: Allianz SE
+    match:
+    - ^allianz se
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+    - url: https://www.banque-france.fr/index.php/en/press-release/banque-de-france-announces-success-experiment-securing-central-bank-regulatory-files-transfers-post
+      what: Allianz France and the Banque de France tested hybrid post-quantum protection of Allianz's weekly regulatory
+        file transfers to the central bank (press release, 7 October 2025); an experiment, not a deployment.
+    - url: https://www.europol.europa.eu/about-europol/european-cybercrime-centre-ec3/qsff
+      what: Allianz is a member of Europol's Quantum Safe Financial Forum, and an Allianz representative sits on its
+        steering committee.
+    notes: A completed pilot and forum membership show the group treats post-quantum migration as its own task (discussion).
+      No group programme with scope or dates was found.
+
+  - name: Assicurazioni Generali S.p.A.
+    match:
+    - ^assicurazioni generali s.p.a.
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Italian on 23 December 2026 (group name with post-quantum and quantum-safe);
+      no publication by the group on post-quantum migration found.
+
+  - name: Daiichi Life Group, Inc.
+    match:
+    - ^daiichi life group, inc.
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Japanese on 23 December 2026 (group name with post-quantum and quantum-safe);
+      no publication by the group on post-quantum migration found. Daiichi Life's 2026 research with Fujitsu applies
+      quantum computing to asset management; that is not post-quantum migration.
+
+  - name: MS&AD Insurance Group Holdings, Inc.
+    match:
+    - ^ms&ad insurance group holdings, inc.
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Japanese on 23 December 2026 (group name with post-quantum and quantum-safe);
+      no publication by the group on post-quantum migration found.
+
+  - name: Sompo Holdings, Inc.
+    match:
+    - ^sompo holdings, inc.
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Japanese on 23 December 2026 (group name with post-quantum and quantum-safe);
+      no publication by the group on post-quantum migration found.
+
+  - name: Sumitomo Life Insurance Company
+    match:
+    - ^sumitomo life insurance company
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Japanese on 23 December 2026 (group name with post-quantum and quantum-safe);
+      no publication by the group on post-quantum migration found.
+
+  - name: Tokio Marine Holdings, Inc.
+    match:
+    - ^tokio marine holdings, inc.
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Japanese on 23 December 2026 (group name with post-quantum and quantum-safe);
+      no publication by the group on post-quantum migration found. A 2021 government working-group talk by a Tokio
+      Marine & Nichido speaker on quantum risks for insurance products; not the group's own migration work.
+
+  - name: Nippon Life Insurance Company
+    match:
+    - ^nippon life insurance company
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Japanese on 23 December 2026 (group name with post-quantum and quantum-safe);
+      no publication by the group on post-quantum migration found.
+
+  - name: Meiji Yasuda Life Insurance Company
+    match:
+    - ^meiji yasuda life insurance company
+    reviewed: 2026-12-23
+    star: proposal
+    live_beyond_tls: false
+    evidence:
+    - url: https://www.meijiyasuda.co.jp/profile/cybersecurity/cipher-policy/
+      what: 'Published policy on the use and management of safe cryptography (in force 1 March 2026): commits to migrate
+        cryptography that quantum computers could break to post-quantum cryptography, keep an inventory of where cryptography
+        is used, monitor algorithms, and push third parties to migrate.'
+    - url: https://www.meijiyasuda.co.jp/profile/news/release/2025/pdf/20260311_01.pdf
+      what: Press release of 11 March 2026 announcing the policy as the first of its kind in Japan.
+    notes: The insurer's own published policy with scope (inventory, monitoring, migration, suppliers) makes this
+      a proposal; it sets no dates.
+
+  - name: NN Group N.V.
+    match:
+    - ^nn group n.v.
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no
+      publication by the group on post-quantum migration found.
+
+  - name: Great Eastern Holdings Group
+    match:
+    - ^great eastern holdings group
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found. Nothing found for the insurer itself; the parent bank OCBC is
+      reviewed with the banks.
+
+  - name: Old Mutual Limited
+    match:
+    - ^old mutual limited
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found. The group's site rendered no content to our browser; checked through
+      search only.
+
+  - name: Sanlam Limited
+    match:
+    - ^sanlam limited
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.
+
+  - name: Grupo Mapfre
+    match:
+    - ^grupo mapfre
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe);
+      no publication by the group on post-quantum migration found.
+
+  - name: Nordea Liv Försäkringsgrupp
+    match:
+    - ^nordea liv försäkringsgrupp
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe);
+      no publication by the group on post-quantum migration found. Nothing found for the insurer itself; the parent
+      bank Nordea is reviewed with the banks.
+
+  - name: Helvetia Baloise Group
+    match:
+    - ^helvetia baloise group
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe);
+      no publication by the group on post-quantum migration found.
+
+  - name: Swiss Life Group
+    match:
+    - ^swiss life group
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe);
+      no publication by the group on post-quantum migration found.
+
+  - name: Swiss Re Group
+    match:
+    - ^swiss re group
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe);
+      no publication by the group on post-quantum migration found. KPMG's Insurance Insights 2026 notes Swiss Re assessed
+      quantum computing as a risk (SONAR 2022) and covers it in training; no migration work described.
+
+  - name: Zurich Insurance Group
+    match:
+    - ^zurich insurance group
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+    - url: https://www.cash.ch/news/zurich-ceo-sieht-riesige-nachfrage-nach-versicherung-gegen-cyberrisiken-992575
+      what: CEO Mario Greco confirmed in an interview with NZZ am Sonntag that Zurich has set up a task force working
+        on post-quantum cryptography (press, December 2026).
+    notes: 'A named task force, confirmed by the CEO in the press: discussion. Reports add that Zurich works with
+      partners and expects the same from suppliers; no programme document from the group was found.'
+
+  # --- M60: numbers 44-64 (United Kingdom to India), reviewed 23 December 2026.
+  - name: Aviva plc
+    match:
+    - ^aviva plc
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.
+
+  - name: British United Provident Association Limited (BUPA)
+    match:
+    - ^british united provident association limited (bupa)
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.
+
+  - name: Legal & General Group Plc
+    match:
+    - ^legal & general group plc
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.
+
+  - name: Prudential Group (M&G plc)
+    match:
+    - ^prudential group (m&g plc)
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.
+
+  - name: Standard Life plc
+    match:
+    - ^standard life plc
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.
+
+  - name: Fairfax Financial Holdings Limited
+    match:
+    - ^fairfax financial holdings limited
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.
+
+  - name: W. R. Berkley Corporation
+    match:
+    - ^w. r. berkley corporation
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.
+
+  - name: CNA Financial
+    match:
+    - ^cna financial
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.
+
+  - name: Markel Group
+    match:
+    - ^markel group
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.
+
+  - name: Athene Holding Company
+    match:
+    - ^athene holding company
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.
+
+  - name: Liberty Mutual Insurance Group
+    match:
+    - ^liberty mutual insurance group
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.
+
+  - name: Reinsurance Group of America, Incorporated
+    match:
+    - ^reinsurance group of america, incorporated
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.
+
+  - name: Pacific Life Insurance Company
+    match:
+    - ^pacific life insurance company
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.
+
+  - name: Berkshire Hathaway, Inc.
+    match:
+    - ^berkshire hathaway, inc.
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.
+
+  - name: Prudential Financial, Inc.
+    match:
+    - ^prudential financial, inc.
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.
+
+  - name: American International Group (AIG)
+    match:
+    - ^american international group (aig)
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.
+
+  - name: MetLife, Inc.
+    match:
+    - ^metlife, inc.
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.
+
+  - name: Chubb Group of Companies
+    match:
+    - ^chubb group of companies
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.
+
+  - name: China Life Insurance (Group) Co.
+    match:
+    - ^china life insurance (group) co.
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe);
+      no publication by the group on post-quantum migration found.
+
+  - name: Ping An Insurance (Group) Co. of China Ltd.
+    match:
+    - ^ping an insurance (group) co. of china ltd.
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Chinese on 23 December 2026 (group name with post-quantum and quantum-safe);
+      no publication by the group on post-quantum migration found.
+
+  - name: Life Insurance Corporation of India
+    match:
+    - ^life insurance corporation of india
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (group name with post-quantum and quantum-safe); no publication
+      by the group on post-quantum migration found.

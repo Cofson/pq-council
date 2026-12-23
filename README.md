@@ -11,7 +11,7 @@ PQ Council has three parts, each a section of the [dashboard](https://cofson.git
 |---|---|---|---|
 | **Learn** | What a quantum computer breaks and what it does not, the replacement schemes, timelines, and researchers' latest work | [Explainer](https://cofson.github.io/pq-council/explainer.html), [Learning path](https://cofson.github.io/pq-council/learn.html), [News](https://cofson.github.io/pq-council/news.html) | [`docs/learn.md`](docs/learn.md), [`docs/research.md`](docs/research.md) |
 | **Crypto** | The CoinGecko top 100: chains scanned from source, tokens through their host chains, issuer keys, scores and plans (the rest of this README) | [Crypto overview](https://cofson.github.io/pq-council/crypto.html), [Portfolio report](https://cofson.github.io/pq-council/portfolio.html), [Playbook](https://cofson.github.io/pq-council/playbook.html), [Method](https://cofson.github.io/pq-council/method.html) | `pqcouncil/`, `registry/coingecko-top100.yaml`, `reports/` |
-| **Institutions** (in preparation) | The 100 largest banks, then insurers and payment networks: public TLS and what they document; no scores published yet | [Institutions](https://cofson.github.io/pq-council/institutions.html) | [`docs/institutions-plan.md`](docs/institutions-plan.md), `registry/largest-banks-2026.yaml`, `tools/tlsprobe/` |
+| **Institutions** | The 100 largest banks and 64 internationally active insurance groups (payment networks next): public TLS and what they document, scored, with one page per institution | [Institutions](https://cofson.github.io/pq-council/institutions.html) | [`docs/institutions-plan.md`](docs/institutions-plan.md), `registry/largest-banks-2026.yaml`, `tools/tlsprobe/` |
 
 ## Crypto: the CoinGecko top 100
 
@@ -252,7 +252,7 @@ pqcouncil playbook                          # validate the playbook, regenerate 
 | `pins` step in `batch.yml` | with every batch | checks pinned sources against the chains' `go.mod` and default branches; drift is a workflow warning and a note on the site |
 | `tls-probe.yml` | by hand only | v2 (banks) passive TLS probe: for each host given, one handshake offering only X25519MLKEM768 and one classical handshake; results in the run summary and as an artifact; nothing published ([tools/tlsprobe](tools/tlsprobe)) |
 | `banks.yml` | by hand only | v2: rebuilds `registry/largest-banks-2026.yaml` from PostQuantumSecurity.org's bank tracker CSV (CC BY 4.0) and pushes a branch if it changed; probes every bank host with `tools/tlsprobe`; cross-check report (ours vs theirs, host by host) in the run summary and as an artifact; nothing published |
-| `insurers.yml` | by hand only | Institutions (insurers): collects login and portal links from each insurer's own pages as candidates for review, probes the reviewed hosts with a per-group summary, and pushes both to a dated work branch; nothing published |
+| `insurers.yml` | by hand only | Institutions (insurers): collects login and portal links from each insurer's own pages as candidates for review, probes the reviewed hosts, compares the run with the committed snapshot, and pushes the refreshed snapshot and lock to a dated branch for review |
 | `registry.yml` | weekly and on demand | refreshes ranks from CoinGecko and opens a PR; new assets arrive as `kind: unknown` for human review |
 
 ## Adding a chain

@@ -226,15 +226,16 @@ LOGO = ('<svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rec
         'stroke-width="2"/></svg>')
 
 
-# The site has three parts. Each part's first page is where its tab in the header leads.
+# The site has three parts, plus the news. Each part's first page is where its tab in the header leads.
 SECTIONS = [
-    ("learn", "Learn", [("explainer.html", "Explainer"), ("learn.html", "Learning path"), ("news.html", "News")]),
+    ("learn", "Learn", [("explainer.html", "Explainer"), ("learn.html", "Learning path")]),
     ("crypto", "Crypto", [("crypto.html", "Overview"), ("portfolio.html", "Portfolio report"),
                           ("playbook.html", "Playbook"), ("method.html", "Method")]),
     ("institutions", "Institutions", [("institutions.html", "Overview")]),
+    ("news", "News", [("news.html", "News")]),
 ]
 META_DESCRIPTION = ("Post-quantum readiness of crypto networks and financial institutions, in plain language: "
-                    "learn the basics, track the CoinGecko top 100, and follow the 100 largest banks.")
+                    "learn the basics, track the CoinGecko top 100, and follow the largest banks and insurers.")
 
 
 def _section_of(current: str) -> str | None:
@@ -470,18 +471,30 @@ def render_home(assets: list[Asset], ctx: dict) -> str:
     banks = ctx.get("banks") or {}
     n_banks = len(banks.get("banks", [])) or 100
     n_gsib = sum(1 for b in banks.get("banks", []) if b.get("gsib_bucket"))
-    curated = len((ctx.get("news_rules") or {}).get("curated", []))
+    curated_items = sorted((ctx.get("news_rules") or {}).get("curated", []), key=lambda c: str(c["date"]), reverse=True)
+    curated = len(curated_items)
+    bank_pub = bool((ctx.get("bank_lock") or {}).get("published"))
+    ins_pub = bool((ctx.get("insurer_lock") or {}).get("published"))
+    n_ins = len((ctx.get("insurer_lock") or {}).get("banks", [])) or 64
+    latest = "".join(f"""<article class="card stack news-item" style="gap:6px">
+<p class="small muted">{_e(_news_date(str(c["date"])))} · {_e(NEWS_TOPICS.get(c.get("topic", ""), c.get("topic", "")))}</p>
+<h3 style="margin:0;font-size:1.05rem"><a href="{_e(c["url"])}">{_e(c["title"])}</a></h3>
+<p class="small"><strong>{_e(c["who"])}</strong></p>
+</article>""" for c in curated_items[:4])
+    news_html = (f"""<section class="stack" aria-labelledby="home-news-h">
+<div class="row between"><h2 id="home-news-h">Latest news</h2><a class="small" href="news.html">All news and summaries →</a></div>
+<div class="grid">{latest}</div></section>""" if latest else "")
     body = f"""
 <section class="stack" style="max-width:900px">
 <p class="eyebrow">PQ Council</p>
 <h1>How ready are crypto networks and the financial system for quantum computers?</h1>
-<p class="lede">A quantum computer large enough to run Shor's algorithm would break the signatures and key exchange that blockchains and banks rely on today. PQ Council tracks who is replacing them, how far each has got, and where the claims come from. It has three parts.</p>
+<p class="lede">A quantum computer large enough to run Shor's algorithm would break the signatures and key exchange that blockchains, banks and insurers rely on today. PQ Council tracks who is replacing them, how far each has got, and where the claims come from. It has three parts, and the latest research news is below.</p>
 </section>
 <section class="grid" aria-label="Parts of PQ Council">
 <a class="card stack part" href="explainer.html">
 <p class="eyebrow">Learn</p>
 <h2>Start here</h2>
-<p class="small">What a quantum computer breaks and what it does not, the replacement schemes, and how far away it is. A plain-language explainer, a five-step learning path, and researchers' latest work{f" ({curated} summaries so far)" if curated else ""}.</p>
+<p class="small">What a quantum computer breaks and what it does not, the replacement schemes, and how far away it is. A plain-language explainer and a five-step learning path.</p>
 <span class="small">Read the explainer →</span></a>
 <a class="card stack part" href="crypto.html">
 <p class="eyebrow">Crypto</p>
@@ -489,11 +502,12 @@ def render_home(assets: list[Asset], ctx: dict) -> str:
 <p class="small">{len(chains)} chains scanned from their source code, tokens through the chains they run on. {live} {"chain has" if live == 1 else "chains have"} post-quantum signatures live on mainnet; {planned} have a published plan or shipped code. Snapshot {_e(ctx["snapshot_h"])}.</p>
 <span class="small">Open the crypto overview →</span></a>
 <a class="card stack part" href="institutions.html">
-<p class="eyebrow">Institutions · {"banks" if (ctx.get("bank_lock") or {}).get("published") else "in preparation"}</p>
-<h2>The {n_banks} largest banks</h2>
-<p class="small">Next: banks, then insurers and payment networks. We start with what anyone can observe (their public TLS connections) and what they document themselves{f", with the {n_gsib} global systemically important banks in the list marked" if n_gsib else ""}. {"Scores and published plans are on the Institutions page." if (ctx.get("bank_lock") or {}).get("published") else "No scores are published yet."}</p>
-<span class="small">See the plan →</span></a>
+<p class="eyebrow">Institutions · {"banks and insurers" if ins_pub else ("banks" if bank_pub else "in preparation")}</p>
+<h2>{"The largest banks and insurers" if ins_pub else f"The {n_banks} largest banks"}</h2>
+<p class="small">{f"The {n_banks} largest banks and {n_ins} internationally active insurance groups, scored on what anyone can observe (their public TLS connections) and what they document themselves. Payment networks follow." if ins_pub else f"We start with what anyone can observe (their public TLS connections) and what banks document themselves. " + ("Scores and published plans are on the Institutions page." if bank_pub else "No scores are published yet.")}</p>
+<span class="small">{"Open the institutions →" if bank_pub else "See the plan →"}</span></a>
 </section>
+{news_html}
 """
     script = """<script>if(location.hash&&location.hash.length>1)location.replace("crypto.html"+location.search+location.hash);</script>"""
     return page("Post-quantum readiness", "index.html", body, ctx, scripts=script)
@@ -571,7 +585,8 @@ negotiates hybrid key exchange (+5 for some); +25 for a production post-quantum 
         star = ev.get("star") if ev.get("star") not in (None, "none") else None
         items = "".join(f'<li><a href="{_e(x["url"])}">{_e(_host_of(x["url"]))}</a>: {_e(x.get("what", ""))}</li>'
                         for x in ev.get("evidence") or [])
-        searched = f'<p class="small muted">Searched: {_e(ev["searched"])}</p>' if ev.get("searched") else ""
+        searched = (f'<p class="small muted">{"" if str(ev["searched"]).lower().startswith("searched") else "Searched: "}'
+                    f'{_e(ev["searched"])}</p>') if ev.get("searched") else ""
         notes = f'<p class="small">{_e(ev["notes"])}</p>' if ev.get("notes") else ""
         plans_html = f"""<section class="card stack" aria-labelledby="plans-h"><h2 id="plans-h">Published plans</h2>
 <p>{f"<strong>★ {_e(star)}</strong>" if star else "No published plan found."}

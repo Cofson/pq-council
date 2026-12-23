@@ -1,7 +1,7 @@
 {
   "reviewed": "2026-12-23",
   "probe_date": "2026-12-23",
-  "published": false,
+  "published": true,
   "attribution": "",
   "tracker": "",
   "source_url": "https://www.iais.org/register-of-iaigs/",
@@ -20,7 +20,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -47,7 +47,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -78,7 +78,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -109,7 +109,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -139,7 +139,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -169,7 +169,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -195,7 +195,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -226,7 +226,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -257,7 +257,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -288,7 +288,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -319,7 +319,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -349,7 +349,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -376,7 +376,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -407,7 +407,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -438,7 +438,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -467,9 +467,9 @@
       },
       "score": 50,
       "grade": "C",
-      "star": null,
-      "star_url": "",
-      "reviewed": "",
+      "star": "discussion",
+      "star_url": "https://assets.kpmg.com/content/dam/kpmgsites/ch/pdf/insurance-insights-2026-quantum-computing.pdf.coredownload.inline.pdf",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -500,7 +500,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -530,7 +530,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -561,7 +561,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -591,7 +591,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -618,7 +618,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -644,7 +644,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -674,7 +674,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -701,7 +701,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -730,9 +730,9 @@
       },
       "score": 50,
       "grade": "C",
-      "star": null,
-      "star_url": "",
-      "reviewed": "",
+      "star": "discussion",
+      "star_url": "https://www.banque-france.fr/index.php/en/press-release/banque-de-france-announces-success-experiment-securing-central-bank-regulatory-files-transfers-post",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -763,7 +763,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -793,7 +793,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -819,7 +819,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -850,7 +850,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -877,7 +877,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -908,7 +908,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -939,7 +939,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -968,9 +968,9 @@
       },
       "score": 45,
       "grade": "C",
-      "star": null,
-      "star_url": "",
-      "reviewed": "",
+      "star": "proposal",
+      "star_url": "https://www.meijiyasuda.co.jp/profile/cybersecurity/cipher-policy/",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1001,7 +1001,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1032,7 +1032,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1062,7 +1062,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1093,7 +1093,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1124,7 +1124,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1155,7 +1155,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1186,7 +1186,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1217,7 +1217,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1248,7 +1248,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1277,9 +1277,9 @@
       },
       "score": 50,
       "grade": "C",
-      "star": null,
-      "star_url": "",
-      "reviewed": "",
+      "star": "discussion",
+      "star_url": "https://www.cash.ch/news/zurich-ceo-sieht-riesige-nachfrage-nach-versicherung-gegen-cyberrisiken-992575",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1310,7 +1310,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1341,7 +1341,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1372,7 +1372,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1403,7 +1403,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1434,7 +1434,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1464,7 +1464,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1494,7 +1494,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1525,7 +1525,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1556,7 +1556,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1587,7 +1587,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1618,7 +1618,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1649,7 +1649,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1680,7 +1680,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1711,7 +1711,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1742,7 +1742,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1769,7 +1769,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1800,7 +1800,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1831,7 +1831,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1862,7 +1862,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1888,7 +1888,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -1915,7 +1915,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
