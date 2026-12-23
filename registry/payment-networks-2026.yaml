@@ -9,8 +9,9 @@ source:
   retrieved: '2026-12-23'
   note: 'Selection: the global card schemes, SWIFT and CIPS, and the large-value and instant-payment systems of the US, euro
     area, UK, Brazil, India, Australia, Canada and Japan. Not a ranking; see the plan for the rule and what is missing.'
-status: 'V2-M3 step 1 (M67, 23 December 2026): homepage hosts for all 20 networks, checked by hand; login, member-portal and
-  developer-API hosts come from the first `payments` discovery run, reviewed by hand (M68).'
+status: 'V2-M3 step 2 (M68, 23 December 2026): candidates from the first `payments` run reviewed by hand, plus each network''s
+  own pages checked in a browser: 9 networks have a login or member-portal host, 4 a developer-API host; the other 11 carry
+  a login_search record of the pages checked. Hosts were taken only from links on the network''s own pages.'
 networks:
 - number: 1
   name: Visa
@@ -23,6 +24,14 @@ networks:
     homepage: www.visa.com
   host_sources:
     homepage: https://www.visa.com/en-us
+  login_search:
+    date: '2026-12-23'
+    pages:
+    - https://www.visa.com/en-us
+    - https://www.visa.com/en-us/business.html
+    - https://usa.visa.com/partner-with-us.html
+    result: The public pages link no client, member or developer login; Visa's client portals are reached from inside member
+      banks, not from visa.com.
 - number: 2
   name: Mastercard
   kind: card scheme
@@ -32,8 +41,15 @@ networks:
   - https://www.mastercard.com/global/en.html
   hosts:
     homepage: www.mastercard.com
+    api: developer.mastercard.com
   host_sources:
     homepage: https://www.mastercard.com/global/en.html
+    api: https://www.mastercard.com/global/en.html
+  login_search:
+    date: '2026-12-23'
+    pages:
+    - https://www.mastercard.com/global/en.html
+    result: The global page links the developer portal (scored as API) but no member login.
 - number: 3
   name: American Express
   kind: card scheme
@@ -43,8 +59,10 @@ networks:
   - https://www.americanexpress.com/
   hosts:
     homepage: www.americanexpress.com
+    login: www.americanexpress.com
   host_sources:
     homepage: https://www.americanexpress.com/
+    login: https://www.americanexpress.com/
 - number: 4
   name: UnionPay
   kind: card scheme
@@ -54,8 +72,10 @@ networks:
   - https://www.unionpayintl.com/en/
   hosts:
     homepage: www.unionpayintl.com
+    login: inst.unionpayintl.com
   host_sources:
     homepage: https://www.unionpayintl.com/en/
+    login: https://www.unionpayintl.com/en/
 - number: 5
   name: JCB
   kind: card scheme
@@ -67,6 +87,11 @@ networks:
     homepage: www.global.jcb
   host_sources:
     homepage: https://www.global.jcb/en/
+  login_search:
+    date: '2026-12-23'
+    pages:
+    - https://www.global.jcb/en/
+    result: The global site links no member, merchant or developer login.
 - number: 6
   name: Discover Global Network
   kind: card scheme
@@ -76,8 +101,10 @@ networks:
   - https://www.discoverglobalnetwork.com/
   hosts:
     homepage: www.discoverglobalnetwork.com
+    login: servicecenter.discovernetwork.com
   host_sources:
     homepage: https://www.discoverglobalnetwork.com/
+    login: https://www.discoverglobalnetwork.com/
 - number: 7
   name: NPCI (RuPay, UPI)
   kind: card scheme and instant payments
@@ -87,8 +114,15 @@ networks:
   - https://www.npci.org.in/
   hosts:
     homepage: www.npci.org.in
+    api: nfinite.in
   host_sources:
     homepage: https://www.npci.org.in/
+    api: https://www.npci.org.in/
+  login_search:
+    date: '2026-12-23'
+    pages:
+    - https://www.npci.org.in/
+    result: The homepage links the API development kit (scored as API) and a partner-programme page, but no member login.
 - number: 8
   name: SWIFT
   kind: messaging
@@ -98,8 +132,10 @@ networks:
   - https://www.swift.com/
   hosts:
     homepage: www.swift.com
+    login: www2.swift.com
   host_sources:
     homepage: https://www.swift.com/
+    login: https://www.swift.com/
 - number: 9
   name: CIPS
   kind: cross-border payments
@@ -109,8 +145,10 @@ networks:
   - https://www.cips.com.cn/en/index/index.html
   hosts:
     homepage: www.cips.com.cn
+    login: service.cips.com.cn
   host_sources:
     homepage: https://www.cips.com.cn/en/index/index.html
+    login: https://www.cips.com.cn/en/index/index.html
 - number: 10
   name: Fedwire and FedNow
   kind: RTGS and instant payments
@@ -120,8 +158,10 @@ networks:
   - https://www.frbservices.org/
   hosts:
     homepage: www.frbservices.org
+    login: www.federalreserve.org
   host_sources:
     homepage: https://www.frbservices.org/
+    login: https://www.frbservices.org/application-sign-in/access-fedline-web/
 - number: 11
   name: The Clearing House (CHIPS, RTP)
   kind: large-value and instant payments
@@ -131,8 +171,10 @@ networks:
   - https://www.theclearinghouse.org/
   hosts:
     homepage: www.theclearinghouse.org
+    login: www.theclearinghouse.org
   host_sources:
     homepage: https://www.theclearinghouse.org/
+    login: https://www.theclearinghouse.org/payments-services/my-account
 - number: 12
   name: TARGET Services (T2, TIPS)
   kind: RTGS and instant payments
@@ -144,6 +186,11 @@ networks:
     homepage: www.ecb.europa.eu
   host_sources:
     homepage: https://www.ecb.europa.eu/paym/target/html/index.en.html
+  login_search:
+    date: '2026-12-23'
+    pages:
+    - https://www.ecb.europa.eu/paym/target/html/index.en.html
+    result: T2 and TIPS are reached through ESMIG on private networks (SWIFT or SIA-Colt); the ECB pages link no public login.
 - number: 13
   name: EBA CLEARING (EURO1, STEP2, RT1)
   kind: large-value and instant payments
@@ -153,8 +200,10 @@ networks:
   - https://www.ebaclearing.eu/
   hosts:
     homepage: www.ebaclearing.eu
+    login: www.ebaportal.eu
   host_sources:
     homepage: https://www.ebaclearing.eu/
+    login: https://www.ebaclearing.eu/
 - number: 14
   name: Pay.UK (Faster Payments, Bacs)
   kind: instant and retail payments
@@ -166,17 +215,27 @@ networks:
     homepage: www.wearepay.uk
   host_sources:
     homepage: https://www.wearepay.uk/
+  login_search:
+    date: '2026-12-23'
+    pages:
+    - https://www.wearepay.uk/
+    result: The site links no participant login.
 - number: 15
   name: Bank of England RTGS and CHAPS
   kind: RTGS
   operator: Bank of England
   jurisdiction: United Kingdom
   sites:
-  - https://www.bankofengland.co.uk/payment-and-settlement
+  - https://www.bankofengland.co.uk/payments/payment-settlement
   hosts:
     homepage: www.bankofengland.co.uk
   host_sources:
-    homepage: https://www.bankofengland.co.uk/payment-and-settlement
+    homepage: https://www.bankofengland.co.uk/payments/payment-settlement
+  login_search:
+    date: '2026-12-23'
+    pages:
+    - https://www.bankofengland.co.uk/payments/payment-settlement
+    result: RTGS and CHAPS are reached over private networks; the public site links no participant login.
 - number: 16
   name: Pix
   kind: instant payments
@@ -188,6 +247,11 @@ networks:
     homepage: www.bcb.gov.br
   host_sources:
     homepage: https://www.bcb.gov.br/estabilidadefinanceira/pix
+  login_search:
+    date: '2026-12-23'
+    pages:
+    - https://www.bcb.gov.br/estabilidadefinanceira/pix
+    result: Pix runs on the central bank's private network (RSFN); the public page links no participant login.
 - number: 17
   name: Australian Payments Plus (NPP, eftpos)
   kind: instant payments and card scheme
@@ -197,8 +261,12 @@ networks:
   - https://www.auspayplus.com.au/
   hosts:
     homepage: www.auspayplus.com.au
+    login: members.auspayplus.com.au
+    api: www.developers.auspayplus.com.au
   host_sources:
     homepage: https://www.auspayplus.com.au/
+    login: https://www.auspayplus.com.au/
+    api: https://www.auspayplus.com.au/
 - number: 18
   name: Interac
   kind: debit and instant payments
@@ -208,8 +276,15 @@ networks:
   - https://www.interac.ca/en/
   hosts:
     homepage: www.interac.ca
+    api: innovation.interac.ca
   host_sources:
     homepage: https://www.interac.ca/en/
+    api: https://www.interac.ca/en/
+  login_search:
+    date: '2026-12-23'
+    pages:
+    - https://www.interac.ca/en/
+    result: The site links the developer hub (scored as API) but no participant login.
 - number: 19
   name: Payments Canada (Lynx, RTR)
   kind: RTGS and instant payments
@@ -221,6 +296,12 @@ networks:
     homepage: www.payments.ca
   host_sources:
     homepage: https://www.payments.ca/
+  login_search:
+    date: '2026-12-23'
+    pages:
+    - https://www.payments.ca/
+    - https://www.payments.ca/systems-services/payment-services/apis
+    result: The site and its API page link no participant login or separate developer portal.
 - number: 20
   name: Zengin-Net
   kind: interbank payments
@@ -232,3 +313,8 @@ networks:
     homepage: www.zengin-net.jp
   host_sources:
     homepage: https://www.zengin-net.jp/en/
+  login_search:
+    date: '2026-12-23'
+    pages:
+    - https://www.zengin-net.jp/en/
+    result: The site links no participant login; the Zengin System runs on a private network.
