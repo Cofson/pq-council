@@ -186,3 +186,22 @@ def discover_markdown(found: list[dict]) -> str:
                 lines.append(f"  - `{c['host']}` from \"{c['text'] or c['matched']}\" ({c['url'][:120]})")
         lines.append("")
     return "\n".join(lines)
+
+
+def compare_probes(old: list[dict], new: list[dict], hosts: list[str]) -> dict:
+    """Host-by-host comparison of two probe runs (V2.1: two runs must agree before publishing)."""
+    def state(p):
+        return "no answer" if not p or p.get("error") else ("hybrid" if p.get("hybrid") else "classical")
+    a, b = {p["host"]: p for p in old}, {p["host"]: p for p in new}
+    rows = [{"host": h, "old": state(a.get(h)), "new": state(b.get(h))} for h in hosts]
+    differ = [r for r in rows if r["old"] != r["new"]]
+    return {"hosts": len(rows), "agree": len(rows) - len(differ), "differ": differ}
+
+
+def compare_markdown(c: dict) -> str:
+    lines = ["# Insurer probe: comparison with the committed snapshot", "",
+             f"{c['agree']} of {c['hosts']} hosts agree; {len(c['differ'])} differ.", ""]
+    if c["differ"]:
+        lines += ["| Host | Snapshot | This run |", "|---|---|---|"]
+        lines += [f"| {r['host']} | {r['old']} | {r['new']} |" for r in c["differ"]]
+    return "\n".join(lines) + "\n"

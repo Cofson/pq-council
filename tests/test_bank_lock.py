@@ -42,3 +42,38 @@ def test_build_lock_shape():
     assert jpm["star_url"].startswith("https://")
     assert jpm["hosts"] == {"homepage": "hybrid", "login": "classical"}
     assert nobody["score"] is None and nobody["star"] is None and nobody["star_url"] == ""
+
+
+ILOCK = Path(bank_score.INSURER_LOCK_PATH)
+IPROBE = Path(bank_score.INSURER_PROBE_PATH)
+
+
+@pytest.mark.skipif(not ILOCK.exists(), reason="no insurer score lock committed yet")
+def test_insurer_lock_matches_probe_and_evidence():
+    assert IPROBE.exists(), "data/insurer-score-lock.json needs the probe snapshot data/insurers-probe.json"
+    lock = json.loads(ILOCK.read_text(encoding="utf-8"))
+    reg = yaml.safe_load(open("registry/insurers-iaig-2026.yaml", encoding="utf-8"))
+    rebuilt = bank_score.build_lock(reg, json.loads(IPROBE.read_text(encoding="utf-8")), key="insurers",
+                                    evidence=bank_score.load_evidence(bank_score.INSURER_EVIDENCE),
+                                    reviewed=lock["reviewed"], probe_date=lock["probe_date"])
+    for old, new in zip(lock["banks"], rebuilt["banks"], strict=True):
+        assert old == new, f"{new['name']}: insurer lock is out of date (run pqcouncil institutions lock)"
+
+
+def test_insurer_lock_uses_number_jurisdiction_and_line():
+    reg = {"source": {"url": "https://www.iais.org/register-of-iaigs/"},
+           "insurers": [{"number": 7, "name": "Example Re", "jurisdiction": "Bermuda", "line": "reinsurance",
+                         "hosts": {"homepage": "a.example"}}]}
+    lock = bank_score.build_lock(reg, [{"host": "a.example", "hybrid": True, "cert_public_key": "RSA-2048"}],
+                                 key="insurers", evidence={"insurers": []}, reviewed="2026-12-23", probe_date="2026-12-23")
+    row = lock["banks"][0]
+    assert (row["rank"], row["country"], row["region"], row["score"]) == (7, "Bermuda", "reinsurance", 50)
+    assert row["reviewed"] == "" and lock["source_url"].startswith("https://www.iais.org")
+
+
+def test_compare_probes():
+    from pqcouncil.institutions import compare_probes
+    c = compare_probes([{"host": "a", "hybrid": True}, {"host": "b", "error": "x"}],
+                       [{"host": "a", "hybrid": False}, {"host": "b", "hybrid": True}], ["a", "b", "c"])
+    assert c["hosts"] == 3 and c["agree"] == 1
+    assert [(r["host"], r["old"], r["new"]) for r in c["differ"]] == [("a", "hybrid", "classical"), ("b", "no answer", "hybrid")]

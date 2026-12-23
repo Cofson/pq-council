@@ -246,7 +246,19 @@ def _section_of(current: str) -> str | None:
     return "crypto"  # asset pages and the disclosure checklist
 
 
+_EXTERNAL_A = re.compile(r'<a (?![^>]*\btarget=)([^>]*\bhref="https?://)')
+
+
+def external_links_new_tab(html: str) -> str:
+    """Every link to another site opens in a new tab (rel="noopener noreferrer"); links between our pages do not."""
+    return _EXTERNAL_A.sub(r'<a target="_blank" rel="noopener noreferrer" \1', html)
+
+
 def page(title: str, current: str, body: str, ctx: dict, *, scripts: str = "") -> str:
+    return external_links_new_tab(_page_html(title, current, body, ctx, scripts=scripts))
+
+
+def _page_html(title: str, current: str, body: str, ctx: dict, *, scripts: str = "") -> str:
     cur = ' aria-current="page"'
     sec = _section_of(current)
     present = ctx.get("pages", set())
@@ -485,62 +497,92 @@ def render_home(assets: list[Asset], ctx: dict) -> str:
     return page("Post-quantum readiness", "index.html", body, ctx, scripts=script)
 
 
-def render_bank_table(lock: dict, ctx: dict) -> tuple[str, str]:
-    """The Banks table (V2-M2). Rendered only when data/bank-score-lock.json says published: true."""
-    banks = lock.get("banks", [])
-    regions = sorted({b["region"] for b in banks if b.get("region")})
+TABLE_KINDS = {
+    "banks": {"id": "banks", "title": "The 100 largest banks", "noun": "banks", "region": "All regions",
+              "flag_label": "G-SIB", "flag_all": "All banks", "flag_only": "G-SIBs only"},
+    "insurers": {"id": "insurers", "title": "Internationally active insurance groups", "noun": "groups",
+                 "region": "All lines", "flag_label": "Jurisdiction", "flag_all": "", "flag_only": ""},
+}
+
+
+def render_institution_table(lock: dict, ctx: dict, kind: str = "banks") -> tuple[str, str]:
+    """A published institution table (banks: V2-M2; insurers: V2.1-M4), only when its lock says published: true.
+
+    Banks: second column is the G-SIB bucket and the filters are region and G-SIB. Insurers: the lock's
+    `country` holds the jurisdiction and `region` the line of business (life, P&C, ...)."""
+    k = TABLE_KINDS[kind]
+    tid = k["id"]
+    rows_in = lock.get("banks", [])
+    regions = sorted({b["region"] for b in rows_in if b.get("region")})
     rows = []
-    for b in banks:
-        hosts = ", ".join(f"{k} {v}" for k, v in b["hosts"].items()) or "no answer"
+    for b in rows_in:
+        hosts = ", ".join(f"{h} {v}" for h, v in b["hosts"].items()) or "no answer"
         score = f'{b["score"]} <span class="muted small">({_e(b["grade"])})</span>' if b["score"] is not None else '<span class="muted">-</span>'
         star = (f'<a href="{_e(b["star_url"])}">★ {_e(b["star"])}</a>' if b["star"] and b["star_url"]
                 else (f"★ {_e(b['star'])}" if b["star"] else ("" if b["reviewed"] else '<span class="muted small">not yet reviewed</span>')))
-        gsib = f'bucket {b["gsib_bucket"]}' if b.get("gsib_bucket") else ""
+        if kind == "banks":
+            second = f'bucket {b["gsib_bucket"]}' if b.get("gsib_bucket") else ""
+            name_sub = b.get("country", "")
+        else:
+            second = b.get("country", "")
+            name_sub = b.get("region", "")
         rows.append(f'<tr data-rank="{b["rank"]}" data-name="{_e(b["name"].lower())}" data-region="{_e(b.get("region", ""))}" '
                     f'data-gsib="{"y" if b.get("gsib_bucket") else "n"}" data-star="{_e(b["star"] or "")}" '
                     f'data-score="{b["score"] if b["score"] is not None else -1}">'
-                    f'<td class="num">{b["rank"]}</td><td>{_e(b["name"])}<br><span class="muted small">{_e(b.get("country", ""))}</span></td>'
-                    f'<td>{_e(gsib)}</td><td class="small">{_e(hosts)}</td><td class="num">{score}</td><td>{star}</td></tr>')
-    reg_opts = '<option value="">All regions</option>' + "".join(f'<option value="{_e(r)}">{_e(r)}</option>' for r in regions)
-    attribution = _e(lock.get("attribution", ""))
-    tracker = _e(lock.get("tracker", ""))
+                    f'<td class="num">{b["rank"]}</td><td>{_e(b["name"])}<br><span class="muted small">{_e(name_sub)}</span></td>'
+                    f'<td>{_e(second)}</td><td class="small">{_e(hosts)}</td><td class="num">{score}</td><td>{star}</td></tr>')
+    reg_opts = f'<option value="">{k["region"]}</option>' + "".join(f'<option value="{_e(r)}">{_e(r)}</option>' for r in regions)
+    flag_sel = (f'<select id="{tid}-gsib" aria-label="Filter by {k["flag_label"]} status"><option value="">{k["flag_all"]}</option>'
+                f'<option value="y">{k["flag_only"]}</option></select>') if k["flag_only"] else ""
+    if kind == "banks":
+        footer = (f'Bank list and hosts: {_e(lock.get("attribution", ""))} (<a href="{_e(lock.get("tracker", ""))}">tracker</a>, CC BY 4.0). '
+                  "Scores cover public endpoints and what banks document; they cannot see interbank messaging, card authorisation, "
+                  "hardware security modules or internal systems.")
+    else:
+        footer = (f'Groups: the IAIS register of internationally active insurance groups (<a href="{_e(lock.get("source_url", ""))}">source</a>), '
+                  "plus three of AM Best's ten largest insurers that are not on it. Hosts were found on each group's own site and reviewed by hand. "
+                  "Scores cover public endpoints and what groups document; they cannot see internal systems or the data insurers keep.")
     html = f"""
-<section class="card stack" aria-labelledby="banks-h">
+<section class="card stack" aria-labelledby="{tid}-h">
 <div class="row between">
-<div class="stack" style="gap:4px"><h2 id="banks-h">The 100 largest banks</h2>
-<p class="muted small">Probe of {_e(_fmt_date(lock.get("probe_date", "")))}, reviewed {_e(_fmt_date(lock.get("reviewed", "")))}. Select a column heading to sort. The star is the stage of a bank's published plans and adds no points.</p></div>
+<div class="stack" style="gap:4px"><h2 id="{tid}-h">{k["title"]}</h2>
+<p class="muted small">Probe of {_e(_fmt_date(lock.get("probe_date", "")))}, reviewed {_e(_fmt_date(lock.get("reviewed", "")))}. Select a column heading to sort. The star is the stage of published plans and adds no points.</p></div>
 <div class="row no-print" style="gap:8px">
-<select id="bank-region" aria-label="Filter by region">{reg_opts}</select>
-<select id="bank-gsib" aria-label="Filter by G-SIB status"><option value="">All banks</option><option value="y">G-SIBs only</option></select>
-<span class="muted small" id="bank-shown" aria-live="polite"></span></div>
+<select id="{tid}-region" aria-label="Filter">{reg_opts}</select>
+{flag_sel}
+<span class="muted small" id="{tid}-shown" aria-live="polite"></span></div>
 </div>
-<div class="table"><table class="min-1000" id="banks">
+<div class="table"><table class="min-1000" id="{tid}">
 <thead><tr><th scope="col" class="num"><button type="button" class="sort" data-sort="rank">#</button></th>
-<th scope="col"><button type="button" class="sort" data-sort="name">Bank</button></th><th scope="col">G-SIB</th>
+<th scope="col"><button type="button" class="sort" data-sort="name">{"Bank" if kind == "banks" else "Group"}</button></th><th scope="col">{k["flag_label"]}</th>
 <th scope="col">Hosts (our probe)</th><th scope="col" class="num"><button type="button" class="sort" data-sort="score">Score</button></th>
 <th scope="col"><button type="button" class="sort" data-sort="star">Published plans</button></th></tr></thead>
 <tbody>{"".join(rows)}</tbody></table></div>
-<p class="muted small">Bank list and hosts: {attribution} (<a href="{tracker}">tracker</a>, CC BY 4.0). Scores cover public endpoints and what banks document; they cannot see interbank messaging, card authorisation, hardware security modules or internal systems.</p>
+<p class="muted small">{footer}</p>
 </section>"""
     script = """<script>
 (function(){
-  var t=document.getElementById('banks'); if(!t) return;
-  var tb=t.tBodies[0], rows=[].slice.call(tb.rows), reg=document.getElementById('bank-region'),
-      gs=document.getElementById('bank-gsib'), shown=document.getElementById('bank-shown'), k='rank', d=1;
+  var t=document.getElementById('TID'); if(!t) return;
+  var tb=t.tBodies[0], rows=[].slice.call(tb.rows), reg=document.getElementById('TID-region'),
+      gs=document.getElementById('TID-gsib'), shown=document.getElementById('TID-shown'), k='rank', d=1;
   var order={'scheduled':3,'proposal':2,'discussion':1,'':0};
   function v(r){ if(k==='rank'||k==='score') return +r.dataset[k]; if(k==='star') return order[r.dataset.star]; return r.dataset.name; }
   function apply(){
     var n=0;
-    rows.forEach(function(r){ var ok=(!reg.value||r.dataset.region===reg.value)&&(!gs.value||r.dataset.gsib===gs.value); r.hidden=!ok; if(ok) n++; });
+    rows.forEach(function(r){ var ok=(!reg.value||r.dataset.region===reg.value)&&(!gs||!gs.value||r.dataset.gsib===gs.value); r.hidden=!ok; if(ok) n++; });
     rows.slice().sort(function(a,b){ var x=v(a), y=v(b); return x<y?-d:x>y?d:(+a.dataset.rank)-(+b.dataset.rank); }).forEach(function(r){ tb.appendChild(r); });
-    shown.textContent=n+' of '+rows.length+' banks';
+    shown.textContent=n+' of '+rows.length+' NOUN';
   }
   t.querySelectorAll('button.sort').forEach(function(b){ b.addEventListener('click', function(){
     if(b.dataset.sort===k){ d=-d; } else { k=b.dataset.sort; d=(k==='score'||k==='star')?-1:1; } apply(); }); });
-  reg.addEventListener('change', apply); gs.addEventListener('change', apply); apply();
+  reg.addEventListener('change', apply); if(gs) gs.addEventListener('change', apply); apply();
 })();
-</script>"""
+</script>""".replace("TID", tid).replace("NOUN", k["noun"])
     return html, script
+
+
+def render_bank_table(lock: dict, ctx: dict) -> tuple[str, str]:
+    return render_institution_table(lock, ctx, "banks")
 
 
 def render_institutions(ctx: dict) -> str:
@@ -555,31 +597,37 @@ def render_institutions(ctx: dict) -> str:
     lock = ctx.get("bank_lock") or {}
     published = bool(lock.get("published"))
     table_html, table_script = render_bank_table(lock, ctx) if published else ("", "")
+    ilock = ctx.get("insurer_lock") or {}
+    if ilock.get("published"):
+        ih, iscript = render_institution_table(ilock, ctx, "insurers")
+        table_html += ih
+        table_script += iscript
     body = f"""
 <section class="stack" style="max-width:900px">
 <p class="eyebrow">Institutions · {"banks" if published else "in preparation"}</p>
 <h1>Banks, insurers and payment networks</h1>
-<p class="lede">The same Shor-broken cryptography protects online banking, payment messaging and the data insurers keep for decades. This part of PQ Council tracks how far the largest financial institutions have got with replacing it. {"Banks are scored below; insurers and payment networks follow." if published else "It is being built; no results or scores are published yet."}</p>
-</section>{table_html}
+<p class="lede">The same Shor-broken cryptography protects online banking, payment messaging and the data insurers keep for decades. This part of PQ Council tracks how far the largest financial institutions have got with replacing it. {("Banks and insurers are scored below; payment networks follow." if ilock.get("published") else "Banks are scored below; insurers and payment networks follow.") if published else "It is being built; no results or scores are published yet."}</p>
+</section>
 <section class="grid wide">
 <div class="card stack"><h2>Who</h2>
-<p class="small">First the 100 largest banks in the world by total assets, as ranked by S&amp;P Global Market Intelligence (April 2026 edition). {pop} Insurers, card schemes, SWIFT and instant-payment systems follow.</p></div>
+<p class="small">First the 100 largest banks in the world by total assets, as ranked by S&amp;P Global Market Intelligence (April 2026 edition). {pop} {"Insurers: the internationally active insurance groups on the IAIS register, plus three of AM Best's ten largest insurers that are not on it. Card schemes, SWIFT and instant-payment systems follow." if ilock.get("published") else "Insurers, card schemes, SWIFT and instant-payment systems follow."}</p></div>
 <div class="card stack"><h2>What we look at</h2><ul class="plain small">
 <li>Each bank's public homepage, online-banking login and, where one is published, customer-data API: does the connection use a hybrid post-quantum key exchange (X25519MLKEM768), and what certificate does it present?</li>
 <li>What the bank itself documents: post-quantum deployments beyond its public website, and its published migration plans.</li>
 <li>Only ordinary connections, the same a browser makes, and public documents. Nothing is tested inside a bank's systems.</li></ul></div>
 </section>
-<section class="card stack" style="max-width:900px"><h2>How banks will be scored</h2>
+<section class="card stack" style="max-width:900px"><h2>{"How banks are scored" if published else "How banks will be scored"}</h2>
 <p class="small">Only what is live counts. A bank starts at 100 and loses 60 while its public sites authenticate with classical certificates (today every bank, because no public certificate authority issues post-quantum certificates yet). It gains 10 when every observed host negotiates hybrid post-quantum key exchange (5 when some do), and 25 when it documents a production post-quantum deployment beyond its public website. Published plans earn a star, labelled discussion, proposal or scheduled and linked to the source, but no points until they are live: a bank's plan is a statement we cannot check against code.</p>
-<p class="small muted">The score will cover public endpoints and what banks document. It cannot see interbank messaging, card authorisation, hardware security modules or internal systems, and every bank page will say so.</p></section>
+<p class="small muted">{"The score covers" if published else "The score will cover"} public endpoints and what banks document. It cannot see interbank messaging, card authorisation, hardware security modules or internal systems.{" Insurers are scored the same way." if ilock.get("published") else ""}</p></section>
 <section class="grid wide">
 <div class="card stack"><h2>Why now</h2><ul class="plain small">
 <li>The G7 Cyber Expert Group published a roadmap for the financial sector's transition to post-quantum cryptography in January 2026.</li>
 <li>The EU's coordinated roadmap asks for national plans by the end of 2026 and for high-risk uses, finance included, to be migrated by the end of 2030.</li>
 <li>US and UK guidance targets 2030 to 2035 for retiring quantum-vulnerable algorithms.</li></ul></div>
 <div class="card stack"><h2>Others measuring this</h2>
-<p class="small"><a href="https://www.postquantumsecurity.org/trackers/bank-adoption.html">PostQuantumSecurity.org's bank adoption tracker</a> already scans the public TLS of the same 100 banks every few weeks. Our bank list and hosts come from its data (CC BY 4.0), and our own probe is checked against its results host by host before anything is published.</p></div>
+<p class="small"><a href="https://www.postquantumsecurity.org/trackers/bank-adoption.html">PostQuantumSecurity.org's bank adoption tracker</a> already scans the public TLS of the same 100 banks every few weeks. Our bank list and hosts come from its data (CC BY 4.0), and our own probe is checked against its results host by host{"." if published else " before anything is published."}</p></div>
 </section>
+{table_html}
 <section class="card stack" style="max-width:900px"><h2>Plan and progress</h2>
 <p class="small">The full plan, decisions and milestones are in <a href="{plan}">docs/institutions-plan.md</a>. The probe, the bank list and the cross-check are open source in the <a href="{_e(ctx["repo_url"])}">repository</a>.</p></section>
 """
@@ -1385,6 +1433,7 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
     bank_reg = registry_path.parent / "largest-banks-2026.yaml"
     ctx["banks"] = yaml.safe_load(bank_reg.read_text(encoding="utf-8")) if bank_reg.exists() else {}
     ctx["bank_lock"] = _read_json(registry_path.parent.parent / "data" / "bank-score-lock.json") or {}
+    ctx["insurer_lock"] = _read_json(registry_path.parent.parent / "data" / "insurer-score-lock.json") or {}
     from pqcouncil.news import load_rules
     ctx["news_rules"] = load_rules()
     learn_md = Path(__file__).resolve().parents[2] / "docs" / "learn.md"
