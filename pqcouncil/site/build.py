@@ -553,6 +553,14 @@ def institution_slug(name: str, kind: str = "banks") -> str:
 HOST_ROLES = {"homepage": "Homepage", "login": "Login or customer portal", "api": "API"}
 
 
+def correction_url(name: str, page: str, repo_url: str) -> str:
+    """Prefilled GitHub issue form for a correction to one bank's or insurer's page."""
+    from urllib.parse import urlencode
+    q = urlencode({"template": "institution-correction.yml", "title": f"[institution] {name}",
+                   "institution": name, "page": page})
+    return f"{repo_url.rstrip('/')}/issues/new?{q}"
+
+
 def render_institution_page(row: dict, entry: dict, probe_by_host: dict, ev: dict | None, lock: dict, ctx: dict,
                             kind: str = "banks") -> str:
     """One bank's (or insurer's) page: per-host probe results, score breakdown and the evidence behind the star."""
@@ -642,7 +650,8 @@ programme with scope), scheduled (a dated plan with milestones). Press interview
 <section class="grid wide">{score_html}{plans_html}</section>
 <section class="card stack"><h2>What this cannot see</h2>
 <p class="small">The score covers public endpoints and what the {noun} documents. It cannot see {"interbank messaging, card authorisation, hardware security modules" if bank else "policy administration systems, the data insurers keep"} or other internal systems, so a low score does not mean nothing is happening inside.</p>
-<p class="muted small">{source}</p></section>
+<p class="muted small">{source}</p>
+<p class="small no-print"><a href="{_e(correction_url(row["name"], institution_slug(row["name"], kind), ctx.get("repo_url") or REPO_URL))}">Report a correction</a>: a host, a plan or a deployment we missed or got wrong. We check every report against a public source.</p></section>
 """
     return page(row["name"], institution_slug(row["name"], kind), body, ctx)
 
@@ -767,6 +776,9 @@ def render_institutions(ctx: dict) -> str:
         ih, iscript = render_institution_table(ilock, ctx, "insurers")
         table_html += ih
         table_script += iscript
+    corrections_html = (f'''<p class="small no-print">Something wrong for a bank or insurer? Each one's page has a
+<em>Report a correction</em> link, or <a href="{_e((ctx.get("repo_url") or REPO_URL).rstrip("/"))}/issues/new?template=institution-correction.yml">open the correction form</a>.
+We check every report against a public source.</p>''' if published else "")
     body = f"""
 <section class="stack" style="max-width:900px">
 <p class="eyebrow">{"Banks &amp; insurers" if ilock.get("published") else ("Banks" if published else "Banks &amp; insurers · in preparation")}</p>
@@ -793,6 +805,7 @@ def render_institutions(ctx: dict) -> str:
 <p class="small"><a href="https://www.postquantumsecurity.org/trackers/bank-adoption.html">PostQuantumSecurity.org's bank adoption tracker</a> already scans the public TLS of the same 100 banks every few weeks. Our bank list and hosts come from its data (CC BY 4.0), and our own probe is checked against its results host by host{"." if published else " before anything is published."}</p></div>
 </section>
 {table_html}
+{corrections_html}
 <section class="card stack" style="max-width:900px"><h2>Plan and progress</h2>
 <p class="small">The full plan, decisions and milestones are in <a href="{plan}">docs/institutions-plan.md</a>. The probe, the bank list and the cross-check are open source in the <a href="{_e(ctx["repo_url"])}">repository</a>.</p></section>
 """

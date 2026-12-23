@@ -178,7 +178,7 @@ Every bank page says plainly what the score covers (public endpoints and what th
 
 - **V2-M1 (offline):** TLS probe (M33); bank registry built from the tracker CSV and a manual `banks` workflow that probes every host and compares the result with the tracker host by host (M34); then every disagreement explained (different host, date, group offered or IP), before anything is scored. Nothing published on the site yet.
 - **V2-M2:** published-plan review (stages) for all 100, starting with the 29 G-SIBs; score lock; institution pages; "Banks" table on the site with G-SIB, country and region filters.
-- **V2-M3:** disclosure questionnaire and correction channel; payment networks. Insurers have their own milestones (V2.1-M1 to M4, above).
+- **V2-M3:** disclosure questionnaire and correction channel; payment networks. Correction channel done (M65, 23 December 2026): every bank and insurer page links a prefilled issue form (`.github/ISSUE_TEMPLATE/institution-correction.yml`); reports are checked against a public source. State Street (the one G-SIB outside the top 100) is to be added with the next bank probe run, so its host is probed before it is scored. Insurers have their own milestones (V2.1-M1 to M4, above).
 - **V2-M4:** v1-vs-v2 comparison on the explainer ("your chain vs your bank").
 
 ## Decisions
