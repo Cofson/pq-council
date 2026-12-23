@@ -1,0 +1,39 @@
+name: keyholders
+# Reads issuer admin-key holders through public RPCs and prints them, so a PR that touches the
+# key-holder code or rules shows the current on-chain state. Read-only; a flaky RPC does not fail.
+# Split out of ci.yml in M48: it took about 7 minutes and ran on every PR, although only these
+# paths can change its output. The scheduled batch still reads key holders for the dashboard.
+on:
+  pull_request:
+    paths:
+      - "pqcouncil/onchain*.py"
+      - "pqcouncil/rules/key_holders*.yaml"
+      - ".github/workflows/keyholders.yml"
+  push:
+    branches: [main]
+    paths:
+      - "pqcouncil/onchain*.py"
+      - "pqcouncil/rules/key_holders*.yaml"
+      - ".github/workflows/keyholders.yml"
+  workflow_dispatch:
+
+jobs:
+  keyholders:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: pqcouncil keyholders --out-dir /tmp/kh
+        env:
+          # Optional: lets role registries be listed from event logs. Without it only getters are used.
+          ETHERSCAN_API_KEY: ${{ secrets.ETHERSCAN_API_KEY }}
+      - run: cat /tmp/kh/*.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: key-holders
+          path: /tmp/kh/
