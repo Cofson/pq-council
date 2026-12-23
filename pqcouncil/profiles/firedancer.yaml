@@ -4,7 +4,11 @@
 # readiness is the weaker of the two clients.
 
 project: Firedancer (Solana validator)
-repo: https://github.com/firedancer-io/firedancer
+# Pinned to the v26.12.1 release (22 December 2026), the version validators run. Main has since
+# added hybrid X25519MLKEM768 key exchange to the TLS/QUIC stack (src/waltz/tls, src/ballet/mlkem);
+# scanning main would credit +10 for code no released client ships. Move the pin when a release
+# includes it (M52).
+repo: https://github.com/firedancer-io/firedancer@ba6d899ed8c3a44c241da7b6edea33708d9123a1
 chain: solana
 detect:
   - src/ballet/ed25519

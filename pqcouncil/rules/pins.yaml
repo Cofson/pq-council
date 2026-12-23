@@ -102,6 +102,16 @@ pins:
     commit: 8f1cb1550562e2066276b9b815af025758e03926
     reviewed: 2026-12-15
     check: head
+  # Firedancer's main branch added hybrid X25519MLKEM768 key exchange to its TLS/QUIC stack
+  # (src/waltz/tls, src/ballet/mlkem, vendored mlkem-native), which the scan counts as post-quantum
+  # primitives in production code (+10, 51 -> 61). The latest release, v26.12.1 (22 Dec 2026), does
+  # not contain it, so the chain is scanned at that release until a release ships the code (M52).
+  - where: firedancer
+    name: firedancer
+    repo: https://github.com/firedancer-io/firedancer
+    commit: ba6d899ed8c3a44c241da7b6edea33708d9123a1
+    reviewed: 2026-12-23
+    check: head
   - where: canton
     name: splice
     repo: https://github.com/hyperledger-labs/splice
