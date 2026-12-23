@@ -451,3 +451,484 @@ banks:
     live_beyond_tls: false
     evidence: []
     searched: Searched on 23 December 2026; nothing published by the bank found.
+
+  # --- Remaining banks (ranks 43-100), reviewed 23 December 2026. Same method. Korean, Brazilian
+  # and some Asian entries rest on national press, which counts as discussion at most.
+
+  - name: 'ANZ Group'
+    match: ['anz group']
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.rnz.co.nz/news/top/540465/how-secure-is-new-zealand-against-quantum-computing
+        what: 'The bank told RNZ it is implementing a post-quantum encryption programme (press, January 2025).'
+    notes: 'A statement to the press, no published plan; discussion.'
+
+  - name: 'Westpac'
+    match: ['westpac']
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.itnews.com.au/news/westpac-factors-post-quantum-cryptography-prep-into-secure-router-rollout-621708
+        what: 'A Westpac network executive said post-quantum preparation shaped its branch router rollout (press, conference talk).'
+    notes: 'A conference statement; discussion.'
+
+  - name: 'Oversea-Chinese Banking Corp'
+    match: ['oversea-chinese']
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://technode.global/2026/11/20/st-engineering-ocbc-test-quantum-safe-cybersecurity-for-financial-services/
+        what: 'Pilot with ST Engineering (November 2026) to assess its exposure and develop a prioritised roadmap to quantum-safe algorithms (press).'
+    notes: 'A pilot to build a roadmap, not a published one; discussion. Also took part in the MAS QKD sandbox (QKD earns nothing).'
+
+  - name: 'ABN AMRO'
+    match: ['abn amro']
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://pkic.org/events/2025/pqc-conference-austin-us/WED_BREAKOUT_1130_Alessandro-Amadori_Migrating-and-benchmarking-a-banking-application.pdf
+        what: 'Conference talk (January 2025) on migrating one of the bank''s applications to ML-DSA, SLH-DSA, FN-DSA and ML-KEM in a benchmark project with TNO.'
+    notes: 'A research migration in a test project, presented at a conference; discussion.'
+
+  - name: 'CaixaBank'
+    match: ['caixabank']
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.caixabank.com/es/actualidad/noticias/caixabank-participa-en-un-programa-piloto-europeo-de-proteccion-de-los-datos-en-la-era-postcuantica
+        what: 'The bank''s own news (27 December 2024): it leads the mobile-banking use case of a European post-quantum pilot, testing PQC between customers'' phones and its systems.'
+    notes: 'A pilot, no published migration plan; discussion.'
+
+  - name: 'Capital One'
+    match: ['capital one']
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://aws.amazon.com/solutions/case-studies/capitalone-kms/
+        what: 'Vendor case study on how the bank advanced its post-quantum readiness and crypto-agility on AWS.'
+    notes: 'A third-party case study and a general explainer on the bank''s blog; discussion.'
+
+  - name: 'Bank of Jiangsu'
+    match: ['bank of jiangsu']
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.secrss.com/articles/95266
+        what: 'Article by the bank''s CIO: PQC migration as a strategic task, a hybrid architecture, and an online-banking PQC validation project since 2024 within two national research projects.'
+    notes: 'An executive''s article describing pilots; discussion (same reading as other Chinese banks).'
+
+  - name: 'Bank of Nanjing'
+    match: ['bank of nanjing']
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.cnfin.com/yw-lb/detail/20261103/4490394_1.html
+        what: 'Xinhua Finance (November 2026) reports the bank issued a tender for a PQC service project.'
+    notes: 'Procurement reported by the press; discussion.'
+
+  - name: 'KB Financial Group'
+    match: ['kb financial']
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.hankyung.com/amp/202606059296P
+        what: 'Press release by the group (June 2026) on an MoU to verify PQC-based authentication in KB Star Banking; a proof of concept was completed in November 2026 (press).'
+    notes: 'Verification and pilots, no target date (Korean press notes none of the five big banks has one); discussion.'
+
+  - name: 'Shinhan Financial Group'
+    match: ['shinhan']
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://news.bizwatch.co.kr/article/finance/2026/12/10/0011
+        what: 'Korean press (December 2026): Shinhan Bank completed technical verification and is preparing a pilot.'
+    notes: 'Press reports; discussion.'
+
+  - name: 'Hana Financial Group'
+    match: ['hana financial']
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://news.bizwatch.co.kr/article/finance/2026/12/10/0011
+        what: 'Korean press (December 2026): Hana Bank put PQC in next year''s business plan, starting with internal authentication.'
+    notes: 'Press reports; discussion.'
+
+  - name: 'Woori Financial Group'
+    match: ['woori']
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://news.bizwatch.co.kr/article/finance/2026/12/10/0011
+        what: 'Korean press (December 2026): Woori Bank plans verification and a pilot next year.'
+    notes: 'Press reports; discussion.'
+
+  - name: 'NongHyup Financial Group'
+    match: ['nonghyup']
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://news.bizwatch.co.kr/article/finance/2026/12/10/0011
+        what: 'Korean press (December 2026): NH NongHyup Bank plans a pilot in the first half of next year.'
+    notes: 'Press reports; discussion.'
+
+  - name: 'Banco Bradesco'
+    match: ['banco bradesco']
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://convergenciadigital.com.br/inovacao/bradesco-e-usp-desenvolvem-solucao-de-criptografia-pos-quantica/
+        what: 'Brazilian press (December 2026): a hybrid PQC solution built with USP under the bank''s Quantum Safe programme, first for its business-clients platform; earlier a cryptographic inventory with IBM.'
+    notes: 'A named programme described in the press, not a plan the bank published; discussion. Recheck when the business-platform deployment is documented by the bank.'
+
+  - name: 'Erste Group'
+    match: ['erste group']
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.erstegroup.com/en/news-media/press-releases/2026/02/23/erste-group-sets-new-standards-in-quantum-encryption
+        what: 'The bank''s press release (23 February 2026) on an entanglement-based QKD pilot in Vienna; its COO said the bank is preparing for post-quantum encryption.'
+    notes: 'QKD earns no points; the statement on post-quantum encryption makes it discussion.'
+
+  - name: 'Commonwealth Bank of Australia'
+    match: ['commonwealth bank of australia']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched on 23 December 2026; nothing published by the bank on its own migration (its API host negotiating hybrid key exchange is measured by the probe, not a plan).'
+
+  - name: 'State Bank of India'
+    match: ['state bank of india']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched on 23 December 2026; only government and RBI guidance to Indian banks, nothing published by the bank.'
+
+  - name: 'Sberbank'
+    match: ['sberbank']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched in English and Russian on 23 December 2026; only research co-authored by its blockchain centre on lattice signatures, nothing on its own migration.'
+
+  - name: 'La Banque Postale'
+    match: ['la banque postale']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched in English and French on 23 December 2026; nothing published by the bank found.'
+
+  - name: 'Ping An Bank'
+    match: ['ping an bank']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched in English and Chinese on 23 December 2026; nothing published by the bank found.'
+
+  - name: 'Canadian Imperial Bank of Commerce'
+    match: ['canadian imperial']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched on 23 December 2026; only a listing among participants in the Canadian CFDIR quantum-readiness pilot (third party).'
+
+  - name: 'DZ Bank'
+    match: ['dz bank']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched in English and German on 23 December 2026; nothing published by the bank found.'
+
+  - name: 'Nordea'
+    match: ['nordea']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched on 23 December 2026; only a mention among contributors to Finans Norge''s sector roadmap (third party).'
+
+  - name: 'Rabobank'
+    match: ['rabobank']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched on 23 December 2026; only listed by Santander as a Quantum Safe Financial Forum member (third party).'
+
+  - name: 'National Australia Bank'
+    match: ['national australia bank']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched on 23 December 2026; nothing published by the bank found.'
+
+  - name: 'DBS Group'
+    match: ['dbs group']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched on 23 December 2026; only the MAS QKD sandbox (QKD earns no points), nothing on its own PQC migration.'
+
+  - name: 'Commerzbank'
+    match: ['commerzbank']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched in English and German on 23 December 2026; nothing published by the bank found.'
+
+  - name: 'U.S. Bancorp'
+    match: ['u.s. bancorp']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched on 23 December 2026; nothing published by the bank found.'
+
+  - name: 'Bank of Beijing'
+    match: ['bank of beijing']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched in English and Chinese on 23 December 2026; nothing published by the bank found.'
+
+  - name: 'Hua Xia Bank'
+    match: ['hua xia']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched in English and Chinese on 23 December 2026; nothing published by the bank found.'
+
+  - name: 'PNC Financial Services'
+    match: ['pnc financial']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched on 23 December 2026; nothing published by the bank found.'
+
+  - name: 'Danske Bank'
+    match: ['danske bank']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched on 23 December 2026; nothing published by the bank found.'
+
+  - name: 'Itaú Unibanco'
+    match: ['itaú']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched in English and Portuguese on 23 December 2026; nothing published by the bank found.'
+
+  - name: 'Truist Financial'
+    match: ['truist']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched on 23 December 2026; nothing published by the bank found.'
+
+  - name: 'Norinchukin Bank'
+    match: ['norinchukin']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched in English and Japanese on 23 December 2026; nothing published by the bank found.'
+
+  - name: 'Sumitomo Mitsui Trust Group'
+    match: ['sumitomo mitsui trust']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched in English and Japanese on 23 December 2026; nothing published by the group found.'
+
+  - name: 'Bank of Ningbo'
+    match: ['bank of ningbo']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched in English and Chinese on 23 December 2026; nothing published by the bank found.'
+
+  - name: 'China Guangfa Bank'
+    match: ['china guangfa']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched in English and Chinese on 23 December 2026; nothing published by the bank found.'
+
+  - name: 'HDFC Bank'
+    match: ['hdfc bank']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched on 23 December 2026; nothing published by the bank (third-party scans note hybrid TLS, which the probe measures).'
+
+  - name: 'Nationwide Building Society'
+    match: ['nationwide building']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched on 23 December 2026; nothing published by the society found.'
+
+  - name: 'China Zheshang Bank'
+    match: ['china zheshang']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched in English and Chinese on 23 December 2026; nothing published by the bank found.'
+
+  - name: 'Resona Holdings'
+    match: ['resona']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched in English and Japanese on 23 December 2026; nothing published by the group found.'
+
+  - name: 'Charles Schwab'
+    match: ['charles schwab']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched on 23 December 2026; nothing published by the company found.'
+
+  - name: 'Bank of Shanghai'
+    match: ['bank of shanghai']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched in English and Chinese on 23 December 2026; nothing published by the bank found.'
+
+  - name: 'KBC Group'
+    match: ['kbc group']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched on 23 December 2026; only listed as a contributor to a Europol QSFF report (third party).'
+
+  - name: 'VTB Bank'
+    match: ['vtb bank']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched in English and Russian on 23 December 2026; nothing published by the bank found.'
+
+  - name: 'National Bank of Canada'
+    match: ['national bank of canada']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched on 23 December 2026; only a listing in the Canadian CFDIR quantum-readiness pilot (third party).'
+
+  - name: 'Banco do Brasil'
+    match: ['banco do brasil']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched in English and Portuguese on 23 December 2026; nothing published by the bank found.'
+
+  - name: 'United Overseas Bank'
+    match: ['united overseas bank']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched on 23 December 2026; only the MAS QKD sandbox (QKD earns no points) and a panel remark, nothing on its own PQC migration.'
+
+  - name: 'Landesbank Baden-Württemberg'
+    match: ['landesbank baden']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched in English and German on 23 December 2026; nothing published by the bank found.'
+
+  - name: 'Raiffeisen Switzerland'
+    match: ['raiffeisen gruppe']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched in English and German on 23 December 2026; nothing published found. Swiss banks fall under FINMA Guidance 05/2026 (roadmap by mid-2027).'
+
+  - name: 'Caixa Econômica Federal'
+    match: ['caixa econ']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched in English and Portuguese on 23 December 2026; nothing published by the bank found.'
+
+  - name: 'SEB'
+    match: ['skandinaviska enskilda']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched on 23 December 2026; nothing published by the bank found.'
+
+  - name: 'Nomura Holdings'
+    match: ['nomura holdings']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched in English and Japanese on 23 December 2026; only QKD verification with NICT (QKD earns no points), nothing on PQC migration.'
+
+  - name: 'First Abu Dhabi Bank'
+    match: ['first abu dhabi']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched on 23 December 2026; only the UAE central bank''s sector initiative (December 2026), nothing published by the bank.'
+
+  - name: 'Qatar National Bank'
+    match: ['qatar national bank']
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: 'Searched on 23 December 2026; nothing published by the bank found.'
