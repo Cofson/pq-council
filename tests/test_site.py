@@ -219,3 +219,14 @@ def test_three_parts_home_nav_and_institutions(tmp_path, monkeypatch):
     assert "in preparation" in inst and "no results or scores are published yet" in inst
     assert "docs/institutions-plan.md" in inst and "postquantumsecurity.org/trackers/bank-adoption.html" in inst
     assert '<nav aria-label="Institutions">' not in inst  # one page, no sub-navigation
+
+
+def test_asset_page_name_for_non_ascii_symbol():
+    from pqcouncil.site.build import Asset
+    a = Asset(rank=95, symbol="币安人生", name="币安人生 (BinanceLife)", kind="token", coverage="token",
+              stage="na", score=None, headline="", plan="", cg_id="bianrensheng")
+    assert a.slug == "asset-bianrensheng.html"
+    b = Asset(rank=7, symbol="币", name="x", kind="token", coverage="none", stage="na", score=None, headline="", plan="")
+    assert b.slug == "asset-rank-7.html"
+    c = Asset(rank=1, symbol="BTC", name="Bitcoin", kind="chain", coverage="client", stage="na", score=None, headline="", plan="")
+    assert c.slug == "asset-btc.html"

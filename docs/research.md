@@ -65,6 +65,17 @@ From <https://a16zfrontier.com/posts/focus-areas/research/>; the four post-quant
 | 2026-12-05 | [Patch the planet](https://a16zfrontier.com/posts/article/patch-the-planet-ai-cryptography/) (Hackett, Thaler) | After the AI disclosures and the NSA advisory: inventory, prioritise by risk, test upgrades; the same workflow PQ Council supports |
 | 2026-12-09 | [AI is telling us the truth about cryptography](https://a16zfrontier.com/posts/article/ai-is-telling-us-the-truth-about-cryptography/) (Kominers, Thaler, Roughgarden) | Case for crypto-agility as AI speeds up cryptanalysis |
 
+## Anthropic research
+
+Anthropic publishes cryptanalysis results found with its models. Both items below are primary sources; neither affects deployed standards, by the authors' own account and that of outside reviewers.
+
+| Date | Item | What it shows |
+|---|---|---|
+| 2026-11-30 | [Four papers on lattices: a Lean 4 formalization](https://github.com/anthropics/formal-math/tree/main/lattices) (lead paper: "Galactic quasi-polynomial quantum algorithms for integral and module lattices") | A quantum algorithm for some module-lattice problems behind ML-KEM and ML-DSA, asymptotically fast but impractical at standard parameters; three companion papers on hardness reductions; results found by an internal Claude model, formalised by AI models. Covered in the [explainer](https://cofson.github.io/pq-council/explainer.html). |
+| 2026-07-28 | [Discovering cryptographic weaknesses with Claude](https://www.anthropic.com/research/discovering-cryptographic-weaknesses) (Frontier Red Team) | A model halved HAWK's effective key size (a post-quantum signature candidate, not a standard) and found faster attacks on reduced-round AES-128 and other ciphers; no production software needs to change. |
+
+Anthropic's research page (https://www.anthropic.com/research) has no RSS feed, so these are added to the News page by hand.
+
 ## University research groups (Ivy League)
 
 Groups whose work bears directly on PQ Council's questions: how strong post-quantum assumptions are, and how soon a quantum computer can run Shor.

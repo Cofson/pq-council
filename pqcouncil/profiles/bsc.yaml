@@ -45,10 +45,15 @@ migration_plan:
   # BEP-713 (Dec 3, 2026): four phases (PQ smart-account verification tools, network
   # communication, opt-in PQ keys that keep account addresses, consensus). Testnet tools
   # around January 2027; no mainnet date; schemes specified in BEP-736 (M19).
+  # M46: bsc v1.8.3 (17 Dec 2026, tag = commit 51bc0a1) ships the BEP-736 precompiles
+  # (ML-DSA-65 at 0x71, SLH-DSA-SHA2-128s at 0x72) behind the Hooke hard fork. Hooke
+  # activated on the Chapel testnet on 21 Dec 2026; mainnet is only targeted for mid to late
+  # January 2027, with no activation time set, so the stage stays "proposal" (a target is not
+  # a schedule). The released code earns "post-quantum primitives present in production code".
   status: proposal
   url: https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security
 
 # Plain-language summary for the dashboard (business readers).
 briefing:
   headline: BNB Smart Chain inherits Ethereum-style account keys and adds validator sealing keys and BLS fast-finality votes.
-  plan: BEP-713 (December 2026) proposes four phases, from post-quantum smart-account verification on testnet around January 2027 to opt-in post-quantum keys that keep addresses and, later, a consensus upgrade; no mainnet date.
+  plan: BEP-713 (December 2026) proposes four phases, from post-quantum smart-account verification to opt-in post-quantum keys that keep addresses and, later, a consensus upgrade. The first step, ML-DSA and SLH-DSA verification for smart accounts (BEP-736, Hooke hard fork), shipped in bsc v1.8.3 and went live on testnet on December 21, 2026; mainnet is targeted for mid to late January 2027 without a set date.

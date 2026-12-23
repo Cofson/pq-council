@@ -92,10 +92,14 @@ class Asset:
     risks: list[Risk] = field(default_factory=list)
     planned_profile: str = ""
     host_infos: list[HostInfo] = field(default_factory=list)
+    cg_id: str = ""  # CoinGecko id, used for the page name when the symbol has no ASCII letters
 
     @property
     def slug(self) -> str:
-        return "asset-" + re.sub(r"[^a-z0-9]+", "-", self.symbol.lower()).strip("-") + ".html"
+        base = re.sub(r"[^a-z0-9]+", "-", self.symbol.lower()).strip("-")
+        if not base:  # e.g. 币安人生: fall back to the CoinGecko id, then to the rank
+            base = re.sub(r"[^a-z0-9]+", "-", self.cg_id.lower()).strip("-") or f"rank-{self.rank}"
+        return "asset-" + base + ".html"
 
     @property
     def stage_label(self) -> str:
@@ -142,7 +146,7 @@ def load_assets(reports: Path, registry: dict, profiles: list[Profile] | None = 
         kind = coin.get("kind", "unknown")
         a = Asset(rank=coin["rank"], symbol=sym, name=coin["name"], kind=kind, coverage=row.get("coverage", "none"),
                   stage="na", score=row.get("score"), headline="", plan="", note=coin.get("note", ""),
-                  hosts=list(coin.get("hosts") or []), issuer=row.get("issuer"))
+                  hosts=list(coin.get("hosts") or []), issuer=row.get("issuer"), cg_id=coin.get("id", ""))
         pids = coin.get("profiles") or ([coin["profile"]] if coin.get("profile") else [])
         if a.coverage == "client":
             a.profiles = [by_id[p] for p in pids if p in by_id]
@@ -375,15 +379,15 @@ data-exposure="{_e(exposure.lower())}" data-plan="{_e(plan.lower())}">
         '</tr>')
     body = f"""
 <section class="stack">
-<p class="eyebrow">Crypto · CoinGecko top 100 ({len(assets)} tracked) · snapshot {_e(ctx["snapshot_h"])}</p>
+<p class="eyebrow">Crypto · CoinGecko top 100 ({len(assets)} listed, {sum(1 for a in assets if a.coverage != "none")} covered) · snapshot {_e(ctx["snapshot_h"])}</p>
 <h1>Every major chain still authorises spending with cryptography a quantum computer could break. What differs is how far each has got with replacing it.</h1>
 </section>{render_freshness(ctx)}
 <section class="grid" aria-label="Key figures">
-<div class="card kpi"><span class="muted small">Assets covered</span><span class="v">{len(covered)} <small>of {len(assets)}</small></span>
+<div class="card kpi"><span class="muted small">Assets covered</span> <span class="v">{len(covered)} <small>of {len(assets)}</small></span>
 <span class="muted small">{len(chains)} chains scanned from source, {len(covered) - len(chains)} tokens through their chain</span></div>
-<div class="card kpi"><span class="muted small">Post-quantum signatures live on mainnet</span><span class="v">{count["live"]} <small>chains</small></span>
+<div class="card kpi"><span class="muted small">Post-quantum signatures live on mainnet</span> <span class="v">{count["live"]} <small>chains</small></span>
 <span class="muted small">{_e(live_names)}</span></div>
-<div class="card kpi"><span class="muted small">With a published plan or shipped code</span><span class="v">{with_plan} <small>chains</small></span>
+<div class="card kpi"><span class="muted small">With a published plan or shipped code</span> <span class="v">{with_plan} <small>chains</small></span>
 <span class="muted small">{count["discussion"]} more only discussing it, {count["none"]} with nothing public</span></div>
 </section>
 <section class="card stack" aria-labelledby="all-h">
@@ -397,7 +401,7 @@ data-exposure="{_e(exposure.lower())}" data-plan="{_e(plan.lower())}">
 <div class="table"><table class="min-1000" id="all">
 <thead><tr>{heads}</tr>{filt}</thead>
 <tbody>{"".join(rows)}</tbody></table></div>
-<p class="muted small">Progress is a 0 to 100 heuristic for comparing migration progress (<a href="method.html">how it is built</a>). {_e(DISCLAIMER.split(". ")[1])}. Tokens take the stage and progress of their least prepared host chain; issuer keys are reviewed separately on each token's page.</p>
+<p class="muted small">Progress is a 0 to 100 heuristic for comparing migration progress (<a href="method.html">how it is built</a>). {_e(DISCLAIMER.split(". ")[1].rstrip("."))}. Tokens take the stage and progress of their least prepared host chain; issuer keys are reviewed separately on each token's page.</p>
 </section>
 """
     script = """<script>
@@ -1249,7 +1253,7 @@ def render_explainer(ctx: dict) -> str:
     return page("Post-quantum, explained", "explainer.html", html, ctx)
 
 
-NEWS_TOPICS = {"curves": "Elliptic curves", "implementation": "Implementation flaws", "bitcoin": "Bitcoin", "ethereum": "Ethereum", "solana": "Solana", "polkadot": "Polkadot",
+NEWS_TOPICS = {"cryptanalysis": "Cryptanalysis", "lattices": "Lattices", "curves": "Elliptic curves", "implementation": "Implementation flaws", "bitcoin": "Bitcoin", "ethereum": "Ethereum", "solana": "Solana", "polkadot": "Polkadot",
                "schemes": "Schemes", "timelines": "Quantum timelines", "engineering": "Engineering"}
 
 

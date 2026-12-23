@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-16",
+  "reviewed": "2026-12-23",
   "chains": {
     "agave": {
       "score": 51,
@@ -117,8 +117,8 @@
       "note": ""
     },
     "bsc": {
-      "score": 58,
-      "grade": "C",
+      "score": 68,
+      "grade": "B",
       "breakdown": [
         [
           "baseline",
@@ -127,6 +127,10 @@
         [
           "Shor-broken crypto authorises spends or consensus",
           -60
+        ],
+        [
+          "post-quantum primitives present in production code",
+          10
         ],
         [
           "mitigation: An EOA that has never sent a transaction exposes only the Keccak hash of its key",
@@ -141,7 +145,7 @@
           8
         ]
       ],
-      "note": "M19 (Dec 2026): BEP-713 four-phase roadmap counts as a proposal (50 -> 58)."
+      "note": "M46 (Dec 2026): bsc v1.8.3 (17 Dec) ships BEP-736 ML-DSA-65 and SLH-DSA precompiles behind the Hooke fork (testnet 21 Dec, mainnet only targeted for January 2027): +10 for released PQ code (58 -> 68); stage stays proposal."
     },
     "canton": {
       "score": 58,
@@ -489,7 +493,7 @@
       "note": ""
     },
     "mantle": {
-      "score": 40,
+      "score": 45,
       "grade": "C",
       "breakdown": [
         [
@@ -501,15 +505,11 @@
           -60
         ],
         [
-          "Shor-broken crypto in node-integrity",
-          -5
-        ],
-        [
           "mitigation: An EOA that has never sent a transaction exposes only the Keccak hash of its key",
           5
         ]
       ],
-      "note": ""
+      "note": "M46 (Dec 2026): Mantle removed its unused Go fault-proof code (PR #443, 22 Dec), so node-integrity no longer has Shor-broken code (40 -> 45). The live OP Succinct verifier (BN254) is outside the scan and still Shor-broken."
     },
     "memecore": {
       "score": 50,
