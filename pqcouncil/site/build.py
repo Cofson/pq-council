@@ -17,6 +17,7 @@ from pqcouncil.exposure import load_exposure
 from pqcouncil.playbook import STATUS_LABELS, advice, chain_problems, load_playbook
 
 REPO_URL = "https://github.com/Cofson/pq-council"
+X_URL = "https://x.com/pqcouncil"
 
 # Migration stage shown to readers, from the profile's migration_plan.status.
 STAGES = {
@@ -306,7 +307,7 @@ def _page_html(title: str, current: str, body: str, ctx: dict, *, scripts: str =
 </main>
 <footer><div class="wrap">
 <p>Data snapshot {_e(ctx["snapshot_h"])}, built {_e(ctx["built_h"])}{commit_html}. Open source:
-<a href="{_e(ctx["repo_url"])}">{_e(ctx["repo_url"].removeprefix("https://"))}</a> (Apache-2.0).</p>
+<a href="{_e(ctx["repo_url"])}">{_e(ctx["repo_url"].removeprefix("https://"))}</a> (Apache-2.0). Follow updates on X: <a href="{X_URL}">@pqcouncil</a>.</p>
 <p>{_e(DISCLAIMER)}</p>
 </div></footer>
 <script>(function(){{var b=document.getElementById("theme-toggle"),r=document.documentElement;
