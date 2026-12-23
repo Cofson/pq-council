@@ -23,8 +23,8 @@ def grade(score: int) -> str:
     return "A" if score >= 80 else "B" if score >= 60 else "C" if score >= 40 else "D"
 
 
-def load_evidence() -> dict:
-    return yaml.safe_load(resources.files("pqcouncil.rules").joinpath("bank_evidence.yaml").read_text())
+def load_evidence(name: str = "bank_evidence.yaml") -> dict:
+    return yaml.safe_load(resources.files("pqcouncil.rules").joinpath(name).read_text())
 
 
 def _match(name: str, patterns: list[str]) -> bool:
@@ -33,7 +33,8 @@ def _match(name: str, patterns: list[str]) -> bool:
 
 
 def evidence_for(name: str, evidence: dict) -> dict | None:
-    return next((e for e in evidence["banks"] if _match(name, e["match"])), None)
+    entries = evidence.get("banks") or evidence.get("insurers") or []
+    return next((e for e in entries if _match(name, e["match"])), None)
 
 
 def score_bank(bank: dict, probe_by_host: dict, ev: dict | None) -> dict:
@@ -43,7 +44,7 @@ def score_bank(bank: dict, probe_by_host: dict, ev: dict | None) -> dict:
         p = probe_by_host.get(h) if h else None
         if p and not p.get("error"):
             observed[k] = p
-    out = {"rank": bank["rank"], "name": bank["name"], "gsib_bucket": bank.get("gsib_bucket"),
+    out = {"rank": bank.get("rank", bank.get("number")), "name": bank["name"], "gsib_bucket": bank.get("gsib_bucket"),
            "hosts": {k: ("hybrid" if p.get("hybrid") else "classical") for k, p in observed.items()},
            "reviewed": bool(ev), "star": (ev or {}).get("star") if ev and ev.get("star") != "none" else None,
            "live_beyond_tls": bool(ev and ev.get("live_beyond_tls"))}
@@ -96,28 +97,35 @@ def scores_markdown(rows: list[dict]) -> str:
 
 BANK_LOCK_PATH = "data/bank-score-lock.json"
 BANK_PROBE_PATH = "data/banks-probe.json"
+# Insurers (V2.1) use the same scoring and lock format with their own evidence file.
+INSURER_LOCK_PATH = "data/insurer-score-lock.json"
+INSURER_PROBE_PATH = "data/insurers-probe.json"
+INSURER_EVIDENCE = "insurer_evidence.yaml"
 
 
 def _lock_row(bank: dict, row: dict, ev: dict | None) -> dict:
     star_url = (ev or {}).get("evidence", [{}])[0].get("url", "") if ev and ev.get("evidence") else ""
-    return {"rank": bank["rank"], "name": bank["name"], "country": bank.get("country", ""),
-            "region": bank.get("region", ""), "gsib_bucket": bank.get("gsib_bucket"),
+    return {"rank": bank.get("rank", bank.get("number")), "name": bank["name"],
+            "country": bank.get("country", bank.get("jurisdiction", "")),
+            "region": bank.get("region", bank.get("line", "")), "gsib_bucket": bank.get("gsib_bucket"),
             "hosts": row["hosts"], "score": row["score"], "grade": row["grade"], "star": row["star"],
             "star_url": star_url if row["star"] else "", "reviewed": (ev or {}).get("reviewed", "") and str(ev["reviewed"]),
             "live_beyond_tls": row["live_beyond_tls"], "breakdown": row["breakdown"]}
 
 
 def build_lock(registry: dict, probe: list[dict], *, reviewed: str, probe_date: str,
-               published: bool = False, evidence: dict | None = None) -> dict:
+               published: bool = False, evidence: dict | None = None, key: str = "banks") -> dict:
+    """Lock for banks (key "banks") or insurers (key "insurers"); rows keep the "banks" field name."""
     evidence = evidence or load_evidence()
     by = {p["host"]: p for p in probe}
     banks = []
-    for b in registry["banks"]:
+    for b in registry[key]:
         ev = evidence_for(b["name"], evidence)
         banks.append(_lock_row(b, score_bank(b, by, ev), ev))
     return {"reviewed": reviewed, "probe_date": probe_date, "published": published,
             "attribution": (registry.get("source") or {}).get("attribution", ""),
-            "tracker": (registry.get("source") or {}).get("tracker", ""), "banks": banks}
+            "tracker": (registry.get("source") or {}).get("tracker", ""),
+            "source_url": (registry.get("source") or {}).get("url", ""), "banks": banks}
 
 
 def lock_view(lock: dict) -> list[dict]:

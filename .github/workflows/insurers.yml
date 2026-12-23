@@ -44,6 +44,18 @@ jobs:
           /tmp/tlsprobe -f /tmp/insurer-hosts.txt -parallel 8 -timeout 10s > reports/institutions/insurer-probe.json
           pqcouncil institutions summary registry/insurers-iaig-2026.yaml --probe reports/institutions/insurer-probe.json \
             --out reports/institutions/insurer-probe.md
+      - name: Compare with the committed snapshot, then refresh snapshot and lock
+        run: |
+          if [ -f data/insurers-probe.json ]; then
+            pqcouncil institutions compare registry/insurers-iaig-2026.yaml \
+              --old data/insurers-probe.json --new reports/institutions/insurer-probe.json \
+              --out reports/institutions/insurer-probe-compare.md > /dev/null
+          else
+            echo "No committed insurer snapshot yet; this run becomes the first one." > reports/institutions/insurer-probe-compare.md
+          fi
+          cp reports/institutions/insurer-probe.json data/insurers-probe.json
+          pqcouncil institutions lock registry/insurers-iaig-2026.yaml --probe data/insurers-probe.json \
+            --out data/insurer-score-lock.json
       - name: Push the report branch
         run: |
           branch="chore/insurer-host-discovery-$(date -u +%Y-%m-%d)"
@@ -52,6 +64,7 @@ jobs:
           git switch -c "$branch"
           # *.json is ignored repo-wide; these work files are added on purpose.
           git add -f reports/institutions
+          git add data/insurers-probe.json data/insurer-score-lock.json
           git commit -m "Insurer host discovery and probe ($(date -u +%Y-%m-%d)), for review"
           git push --force origin "$branch"
           {
@@ -60,6 +73,8 @@ jobs:
             echo "Report branch: https://github.com/${GITHUB_REPOSITORY}/tree/${branch}/reports/institutions"
             echo
             cat reports/institutions/insurer-probe.md
+            echo
+            cat reports/institutions/insurer-probe-compare.md
             echo
             head -c 40000 reports/institutions/insurer-host-discovery.md
           } >> "$GITHUB_STEP_SUMMARY"

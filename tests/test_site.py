@@ -15,7 +15,7 @@ PROFILE = replace(load_profile_file(FIX / "minichain-profile.yaml"), id="minicha
                   migration_plan_status="proposal", migration_plan_url="https://example.invalid/plan")
 
 
-def _build(tmp_path, monkeypatch, bank_lock=None):
+def _build(tmp_path, monkeypatch, bank_lock=None, insurer_lock=None):
     work = tmp_path / "work"
     work.mkdir()
     (work / "minichain").symlink_to(ROOT.resolve(), target_is_directory=True)
@@ -35,9 +35,12 @@ def _build(tmp_path, monkeypatch, bank_lock=None):
     (tmp_path / "registry").mkdir()
     reg = tmp_path / "registry" / "registry.yaml"
     reg.write_text(yaml.safe_dump(registry))
-    if bank_lock is not None:
+    if bank_lock is not None or insurer_lock is not None:
         (tmp_path / "data").mkdir()
+    if bank_lock is not None:
         (tmp_path / "data" / "bank-score-lock.json").write_text(json.dumps(bank_lock))
+    if insurer_lock is not None:
+        (tmp_path / "data" / "insurer-score-lock.json").write_text(json.dumps(insurer_lock))
     out = tmp_path / "site"
     build_site(tmp_path / "reports", reg, out, commit="abc1234def", profiles=[PROFILE])
     return out
@@ -264,3 +267,19 @@ def test_bank_table_when_published(tmp_path, monkeypatch):
     assert '<a href="https://example.com/plan">★ proposal</a>' in inst and "bucket 2" in inst
     assert "not yet reviewed" in inst and "CC BY 4.0" in inst
     assert "Scores and published plans are on the Institutions page." in (out / "index.html").read_text()
+
+
+def test_insurer_table_only_when_published(tmp_path, monkeypatch):
+    ins = {"reviewed": "2026-12-23", "probe_date": "2026-12-23", "published": False,
+           "source_url": "https://www.iais.org/register-of-iaigs/",
+           "banks": [{"rank": 1, "name": "Example Re", "country": "Bermuda", "region": "reinsurance", "gsib_bucket": None,
+                      "hosts": {"homepage": "hybrid"}, "score": 50, "grade": "C", "star": None, "star_url": "",
+                      "reviewed": "", "live_beyond_tls": False, "breakdown": []}]}
+    (tmp_path / "a").mkdir(); (tmp_path / "b").mkdir()
+    out = _build(tmp_path / "a", monkeypatch, bank_lock=_lock(True), insurer_lock=ins)
+    assert 'id="insurers"' not in (out / "institutions.html").read_text()
+    ins["published"] = True
+    out = _build(tmp_path / "b", monkeypatch, bank_lock=_lock(True), insurer_lock=ins)
+    inst = (out / "institutions.html").read_text()
+    assert 'id="insurers"' in inst and 'id="banks"' in inst and "Banks and insurers are scored below" in inst
+    assert "Example Re" in inst and "Bermuda" in inst and "iais.org/register-of-iaigs" in inst
