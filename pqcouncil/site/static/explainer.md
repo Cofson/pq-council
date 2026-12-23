@@ -170,6 +170,8 @@ Two kinds of news this week are easy to confuse with the quantum threat. Neither
 
 If any of them holds up, the risk would no longer wait for a quantum computer: every exposed elliptic-curve key would be in scope, and the migrations tracked here would become urgent rather than early. PQ Council keeps its scores on the quantum threat until a classical break is confirmed, and will say so here when that changes.
 
+**December 22: notes on the Bitcoin design.** Anthropic published [crypto-notes](https://github.com/anthropics/crypto-notes), 222 working notes shared without peer review. One reviews the December 7 Bitcoin design and reports a way around its switch-off mechanism for the P-521 path; another asks whether Zcash could be rebuilt from post-quantum parts. Until the Bitcoin developers respond, read these as review comments on a draft, not as a break. Bitcoin's stage does not change.
+
 ## The part nobody talks about: who holds the master keys
 
 A chain can migrate every user and still be exposed through its tokens. Stablecoins and tokenised assets have admin keys that can mint, freeze, seize or upgrade the contract. Those are ordinary keys too, and a quantum attacker who recovers one can act in that role.

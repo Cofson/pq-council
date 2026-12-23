@@ -9,6 +9,61 @@
 # title matches the post-quantum keywords in pqcouncil/news.py (for general feeds).
 
 curated:
+  - date: 2026-12-22
+    who: Anthropic
+    topic: bitcoin
+    title: "crypto-notes: 222 research notes on cryptography, with Lean proofs and code"
+    url: https://github.com/anthropics/crypto-notes
+    summary: >-
+      A repository of rough notes shared as is, without blog post or peer review. Early notes cover
+      post-quantum engineering (threshold ML-DSA designs, fast ML-KEM and ML-DSA code); others review
+      the proposed Bitcoin upgrade with SHRINCS and P-521, including a claimed bypass of its kill
+      switch, and ask whether Zcash could be rebuilt from post-quantum parts.
+
+  - date: 2026-12-22
+    who: Firedancer (Jump Crypto), seen in its repository
+    topic: solana
+    title: Hybrid X25519MLKEM768 key exchange added to Firedancer's TLS/QUIC stack
+    url: https://github.com/firedancer-io/firedancer/tree/main/src/ballet/mlkem
+    summary: >-
+      Firedancer's main branch now negotiates hybrid post-quantum key exchange between peers,
+      using a vendored mlkem-native. It protects node-to-node traffic, not transaction signatures;
+      release v26.12.1 does not ship it yet, so PQ Council scans that release.
+
+  - date: 2026-12-21
+    who: BNB Chain
+    topic: schemes
+    title: Hooke upgrade on the Chapel testnet with ML-DSA-65 and SLH-DSA precompiles (BEP-736)
+    url: https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security
+    summary: >-
+      Post-quantum signature verification is live on BSC's testnet through two precompiles, one
+      lattice-based (ML-DSA-65) and one hash-based (SLH-DSA). Mainnet is targeted for mid to late
+      January 2027 without a fixed block yet; offering a hash-based option alongside ML-DSA is the
+      hedge the lattice review group recommends.
+
+  - date: 2026-12-05
+    who: Anthropic and OpenAI
+    topic: cryptanalysis
+    title: Joint statement on recent advances in cryptography
+    url: https://www.anthropic.com/news/joint-statement-cryptography
+    summary: >-
+      Unreleased models at both labs found weaknesses in some internet cryptography; details are
+      withheld. The weaknesses do not
+      affect the NIST post-quantum standards and are unrelated to the lattice papers; both labs moved
+      their own migration to the first half of 2027. The algorithms are not named, so chains still
+      signing with classical curves have one more reason not to wait.
+
+  - date: 2026-11-30
+    who: Cryptography Incident Review Group (21 cryptographers)
+    topic: lattices
+    title: Initial assessment of Anthropic's findings on lattice cryptography
+    url: https://cirg.org/statements/1/
+    summary: >-
+      The independent review group finds the quantum attack costlier than known attacks at standard
+      ML-KEM and ML-DSA parameters and advises to keep migrating, combine different math and stay
+      crypto-agile. secp256k1 and Ed25519 are not touched; chains choosing lattice signatures should
+      keep a hash-based fallback.
+
   - date: 2026-11-30
     who: Anthropic
     topic: lattices
