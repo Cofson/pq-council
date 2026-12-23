@@ -67,6 +67,12 @@ Insurers hold some of the longest-lived sensitive data in finance: life and pens
 - `pqcouncil institutions discover` fetches those pages (one ordinary request each) and lists every link that looks like a customer, policyholder, client or broker login or portal, with the page it was found on. The manual `insurers` workflow runs it, probes the site hosts, and pushes the report to a dated work branch for review.
 - A person reviews the candidates; accepted hosts go into `hosts`, with the linking page in `host_sources`. Pages that build their links with JavaScript yield no candidates; those hosts are found by hand and sourced the same way.
 
+### Manual pass (23 December 2026)
+
+- The 27 groups without a login host after the discovery run were checked by hand in a browser, so pages that build their links with JavaScript count too. 17 got a login or portal host with the page that links to it: 13 customer logins, 2 corporate-customer portals (Meiji Yasuda, China Life), Swiss Re's client portal, and HDI's partner portal (hdi.de links no customer login).
+- 10 have none, recorded as `login_search` with the pages checked and why: reinsurers (Arch, RenaissanceRe, China Re, SCOR), holding companies (Athora, Fairfax, W. R. Berkley), bancassurers whose policies are serviced in partner-bank portals (CNP, Crédit Agricole Assurances), and Old Mutual, whose site rendered nothing to our browser (to retry).
+- Result: login or portal hosts for 54 of 64 groups. Groups without one are scored on their homepage alone, and the insurer page says so.
+
 ### First discovery run (17 December 2026)
 
 - 97 pages of 64 groups fetched: 77 answered, 20 failed (mostly HTTP 403 from bot protection, e.g. Allianz, Sun Life, Swiss Life, Sompo, Old Mutual; one refused connection, HDI's group site; ERGO answered 503). 40 groups had at least one candidate link.
@@ -92,7 +98,7 @@ Same rules as banks (only live counts; plans are a star). Insurers get their own
 ### Insurer milestones
 
 - **V2.1-M1** (this plan, 17 December 2026): population registry from the IAIS register; plan section.
-- **V2.1-M2:** hosts for all 61 groups with sources; reinsurers' portals marked; decision on adding non-IAIG giants.
+- **V2.1-M2 (done 23 December 2026):** homepage hosts for all 64 groups, login or portal hosts for 54 with sources, a recorded search for the other 10; reinsurers' portals marked; non-IAIG giants added.
 - **V2.1-M3:** generalise `pqcouncil banks` to institutions (one registry format, one probe run, a cross-check only where a partner tracker exists); two probe runs; manual review of every host.
 - **M54 (machinery for V2.1-M3/M4, built, switched off):** one lock format for banks and insurers; `pqcouncil institutions lock` and `compare`; the `insurers` workflow compares every run with the committed snapshot (`data/insurers-probe.json`) and refreshes the snapshot and lock on its report branch. Merging that branch makes the run the new snapshot; the next run's comparison is the second-run check. The insurer table appears on the Institutions page only with `published: true` in `data/insurer-score-lock.json`.
 - **V2.1-M4:** published plans reviewed (stars), scores and the insurer table on the site, together with or after banks (V2-M2).

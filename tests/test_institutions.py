@@ -65,3 +65,15 @@ def test_insurer_registry_hosts_are_sourced():
             src = i["host_sources"]["login"]
             assert src["page"].startswith("https://") and src["link"].startswith("https://") and src["kind"]
             assert i["hosts"]["login"] in src["link"], i["name"]
+
+
+def test_every_insurer_has_a_login_host_or_a_recorded_search():
+    import yaml
+    from pathlib import Path
+    reg = yaml.safe_load((Path(__file__).parents[1] / "registry" / "insurers-iaig-2026.yaml").read_text())
+    for i in reg["insurers"]:
+        if "login" in i["hosts"]:
+            assert "login_search" not in i, i["name"]
+            continue
+        s = i.get("login_search")
+        assert s and s["pages"] and all(p.startswith("https://") for p in s["pages"]) and s["result"], i["name"]
