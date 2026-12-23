@@ -81,8 +81,8 @@ coins:
   - {rank: 73, symbol: ETC, id: ethereum-classic, name: Ethereum Classic, kind: fork, profile: core-geth, fork_of: go-ethereum}
   - {rank: 74, symbol: USTB, id: superstate-short-duration-us-government-securities-fund-ustb, name: Invesco Short Duration US Government Securities Fund, kind: rwa, hosts: [ethereum, solana], note: Superstate; also Plume}
   - {rank: 75, symbol: GT, id: gatechain-token, name: Gate, kind: custodial, hosts: [gatelayer, ethereum], note: 'gas token of GateChain (L1) and Gate Layer (OP Stack L2 settling on GateChain), also an ERC-20 on Ethereum; both Gate chains publish node binaries only, so Gate Layer is read as the upstream OP Stack (a best case) and GateChain through the disclosure questions in docs/disclosures/gate.md'}
-  - {rank: 76, symbol: EURCV, id: societe-generale-forge-eurcv, name: EUR CoinVertible, kind: unknown, verify: true}
-  - {rank: 77, symbol: SOFID, id: sofiusd, name: SoFiUSD, kind: unknown, verify: true}
+  - {rank: 76, symbol: EURCV, id: societe-generale-forge-eurcv, name: EUR CoinVertible, kind: token, hosts: [ethereum, stellar, xrpl, solana], note: 'MiCA e-money token issued by Societe Generale-FORGE (a Societe Generale subsidiary); Ethereum contract 0x5F7827FDeb7c20b443265Fc2F40845B715385Ff2'}
+  - {rank: 77, symbol: SOFID, id: sofiusd, name: SoFiUSD, kind: token, hosts: [solana, ethereum], note: 'issued by SoFi Bank, N.A.; most supply on Solana (Token-2022), ERC-20 0x0cb6d03b0ac88a463f67b7ad99f9f3ec4678092e'}
   - {rank: 78, symbol: GHO, id: gho, name: GHO, kind: token, hosts: [ethereum], contracts: {repo: 'https://github.com/aave/gho-core', include: [src/contracts/gho/*.sol]}}
   - {rank: 79, symbol: NIGHT, id: midnight-3, name: Midnight, kind: client, profile: midnight, note: 'Cardano partner chain, ZK-heavy'}
   - {rank: 80, symbol: JUP, id: jupiter-exchange-solana, name: Jupiter, kind: token, hosts: [solana]}
