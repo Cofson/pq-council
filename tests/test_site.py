@@ -346,3 +346,14 @@ def test_real_lock_gives_one_page_per_bank_with_evidence(tmp_path):
     assert len(pages) == len(ctx["bank_lock"]["banks"]) == 100
     jpm = next(v for k, v in pages.items() if "jpmorgan" in k)
     assert "★ proposal" in jpm and "jpmorganchase.com" in jpm and "TLS 1.3" in jpm
+
+
+def test_insurer_page_explains_a_missing_login():
+    from pqcouncil.site.build import render_institution_page
+    row = {"rank": 7, "name": "Example Re", "country": "Bermuda", "region": "reinsurance", "hosts": {"homepage": "classical"},
+           "score": 40, "grade": "C", "star": None, "breakdown": [["baseline", 100]]}
+    entry = {"hosts": {"homepage": "www.example.re"},
+             "login_search": {"date": "2026-12-23", "pages": ["https://www.example.re"], "result": "Reinsurer; no client portal."}}
+    ctx = {"pages": set(), "snapshot_h": "", "built_h": "", "commit": "", "repo_url": "", "scanned_h": ""}
+    html = render_institution_page(row, entry, {}, None, {}, ctx, "insurers")
+    assert "scored on its homepage alone" in html and "Reinsurer; no client portal." in html and "number 7 on the list" in html

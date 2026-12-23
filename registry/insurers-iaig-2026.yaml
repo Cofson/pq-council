@@ -10,8 +10,9 @@ additional_source:
   url: https://www.businesswire.com/news/home/20260105520725/en
   note: 'AM Best, world''s largest insurers by non-banking assets (Best''s Review, January 2026): the three top-10 groups
     that are not IAIGs are added with iaig: false.'
-status: 'V2.1-M2: homepage hosts for all 64 groups; login or portal hosts for 37 groups, each with the page that links to
-  it (discovery run of 17 December 2026, reviewed by hand). The rest are found by hand next (see docs/institutions-plan.md).'
+status: 'V2.1-M2 done (23 December 2026): homepage hosts for all 64 groups; login or portal hosts for 54 groups, each with
+  the page that links to it; the other 10 (reinsurers, holding companies, bancassurers and one site that blocked our browser)
+  carry a login_search record of the pages checked.'
 insurers:
 - number: 1
   name: QBE Insurance Group Ltd.
@@ -43,8 +44,14 @@ insurers:
   - https://www.wienerstaedtische.at
   hosts:
     homepage: group.vig
+    login: losleben.wienerstaedtische.at
   host_sources:
     homepage: https://www.vig.com
+    login:
+      page: https://www.wienerstaedtische.at
+      link: https://losleben.wienerstaedtische.at/
+      kind: customer
+      note: Wiener Städtische (Austria), customer platform losleben; found by hand on 23 December 2026
 - number: 3
   name: Ageas SA/NV
   iaig: true
@@ -56,8 +63,15 @@ insurers:
   - https://www.aginsurance.be
   hosts:
     homepage: www.ageas.com
+    login: secure.myag.aginsurance.be
   host_sources:
     homepage: https://www.ageas.com
+    login:
+      page: https://ag.be/particulieren/nl
+      link: https://secure.myag.aginsurance.be/VIICMYAG/
+      kind: customer
+      note: AG Insurance (Belgium), My AG customer zone; www.aginsurance.be now redirects to ag.be; found by hand on 23 December
+        2026
 - number: 4
   name: Aegon Ltd.
   iaig: true
@@ -88,6 +102,11 @@ insurers:
     homepage: www.archgroup.com
   host_sources:
     homepage: https://www.archgroup.com
+  login_search:
+    date: '2026-12-23'
+    pages:
+    - https://www.archgroup.com
+    result: Specialty insurer and reinsurer; the group site links no customer or broker login.
 - number: 6
   name: Athora Holding Ltd.
   iaig: true
@@ -100,6 +119,11 @@ insurers:
     homepage: www.athora.com
   host_sources:
     homepage: https://www.athora.com
+  login_search:
+    date: '2026-12-23'
+    pages:
+    - https://www.athora.com
+    result: Holding company; the group site links neither a login nor its local insurers' sites.
 - number: 7
   name: RenaissanceRe Holdings Ltd
   iaig: true
@@ -112,6 +136,11 @@ insurers:
     homepage: www.renre.com
   host_sources:
     homepage: https://www.renre.com
+  login_search:
+    date: '2026-12-23'
+    pages:
+    - https://www.renre.com
+    result: Reinsurer; the group site links no client portal.
 - number: 8
   name: Canada Life insurance group
   iaig: true
@@ -122,8 +151,14 @@ insurers:
   - https://www.canadalife.com
   hosts:
     homepage: www.canadalife.com
+    login: my.canadalife.com
   host_sources:
     homepage: https://www.canadalife.com
+    login:
+      page: https://www.canadalife.com
+      link: https://my.canadalife.com/sign-in
+      kind: customer
+      note: My Canada Life at Work sign-in; found by hand on 23 December 2026
 - number: 9
   name: Intact Financial Corporation
   iaig: true
@@ -135,8 +170,14 @@ insurers:
   - https://www.intact.ca
   hosts:
     homepage: www.intactfc.com
+    login: apps.intactinsurance.com
   host_sources:
     homepage: https://www.intactfc.com
+    login:
+      page: https://www.intact.ca/en/personal-insurance
+      link: https://apps.intactinsurance.com/cc/
+      kind: customer
+      note: Intact Insurance (Canada), client centre login; found by hand on 23 December 2026
 - number: 10
   name: Manulife Financial Corporation
   iaig: true
@@ -148,8 +189,14 @@ insurers:
   - https://www.manulife.ca
   hosts:
     homepage: www.manulife.com
+    login: id.manulife.ca
   host_sources:
     homepage: https://www.manulife.com
+    login:
+      page: https://www.manulife.com/ca/en/personal
+      link: https://id.manulife.ca/
+      kind: customer
+      note: Manulife Canada sign-in; www.manulife.ca redirects to manulife.com/ca; found by hand on 23 December 2026
 - number: 11
   name: Sun Life Financial Inc.
   iaig: true
@@ -161,8 +208,14 @@ insurers:
   - https://www.sunlife.ca
   hosts:
     homepage: www.sunlife.com
+    login: www.sunnet.sunlife.com
   host_sources:
     homepage: https://www.sunlife.com
+    login:
+      page: https://www.sunlife.ca/en/
+      link: https://www.sunnet.sunlife.com/signin/mysunlife/home.wca
+      kind: customer
+      note: Sun Life Canada, my Sun Life sign-in; found by hand on 23 December 2026
 - number: 12
   name: China Re Group
   iaig: true
@@ -175,6 +228,11 @@ insurers:
     homepage: www.chinare.com.cn
   host_sources:
     homepage: https://www.chinare.com.cn
+  login_search:
+    date: '2026-12-23'
+    pages:
+    - https://www.chinare.com.cn
+    result: Reinsurer; the group site links no client or partner system.
 - number: 13
   name: FWD Group Holdings Limited
   iaig: true
@@ -186,8 +244,14 @@ insurers:
   - https://www.fwd.com.hk
   hosts:
     homepage: www.fwd.com
+    login: eservices.fwd.com.hk
   host_sources:
     homepage: https://www.fwd.com
+    login:
+      page: https://www.fwd.com.hk/en/
+      link: https://eservices.fwd.com.hk/
+      kind: customer
+      note: FWD Hong Kong, individual and group member e-services; found by hand on 23 December 2026
 - number: 14
   name: Prudential Plc
   iaig: true
@@ -276,6 +340,12 @@ insurers:
     homepage: www.cnp.fr
   host_sources:
     homepage: https://www.cnp.fr
+  login_search:
+    date: '2026-12-23'
+    pages:
+    - https://www.cnp.fr
+    - https://www.cnp.fr/particuliers/contact/deja-assure
+    result: Policies are sold and serviced through partner banks; cnp.fr links no customer login of its own.
 - number: 19
   name: COVEA
   iaig: true
@@ -287,8 +357,14 @@ insurers:
   - https://www.mma.fr
   hosts:
     homepage: www.covea.com
+    login: espace-client.mma.fr
   host_sources:
     homepage: https://www.covea.com
+    login:
+      page: https://www.mma.fr
+      link: https://espace-client.mma.fr/
+      kind: customer
+      note: MMA (France), espace client; found by hand on 23 December 2026
 - number: 20
   name: Crédit Agricole Assurances
   iaig: true
@@ -301,6 +377,11 @@ insurers:
     homepage: www.ca-assurances.com
   host_sources:
     homepage: https://www.ca-assurances.com
+  login_search:
+    date: '2026-12-23'
+    pages:
+    - https://www.ca-assurances.com
+    result: Policies are serviced through the Crédit Agricole and LCL bank portals; the insurer has no login of its own.
 - number: 21
   name: GROUPAMA
   iaig: true
@@ -332,6 +413,11 @@ insurers:
     homepage: www.scor.com
   host_sources:
     homepage: https://www.scor.com
+  login_search:
+    date: '2026-12-23'
+    pages:
+    - https://www.scor.com
+    result: Reinsurer; the group site links no client portal.
 - number: 23
   name: HDI Haftpflichtverband der Deutschen Industrie V.a.G.
   iaig: true
@@ -343,8 +429,15 @@ insurers:
   - https://www.hdi.de
   hosts:
     homepage: www.hdi.group
+    login: partner.hdi.de
   host_sources:
     homepage: https://www.hdi.group
+    login:
+      page: https://www.hdi.de
+      link: https://partner.hdi.de/
+      kind: partner
+      note: 'HDI Germany: hdi.de links no customer login, only the HDI Partnerwelt for intermediaries; found by hand on 23
+        December 2026'
 - number: 24
   name: Münchener Rückversicherungs-Gesellschaft Aktiengesellschaft in München
   iaig: true
@@ -356,8 +449,14 @@ insurers:
   - https://www.ergo.de
   hosts:
     homepage: www.munichre.com
+    login: kunde-s.ergo.de
   host_sources:
     homepage: https://www.munichre.com
+    login:
+      page: https://www.ergo.de
+      link: https://kunde-s.ergo.de/meineversicherungen/lz/start.aspx
+      kind: customer
+      note: ERGO (Germany), ERGO Kundenportal; found by hand on 23 December 2026
 - number: 25
   name: Allianz SE
   iaig: true
@@ -445,8 +544,14 @@ insurers:
   - https://www.sompo-japan.co.jp
   hosts:
     homepage: www.sompo-hd.com
+    login: ebz04.sompo-japan.co.jp
   host_sources:
     homepage: https://www.sompo-hd.com
+    login:
+      page: https://www.sompo-japan.co.jp/mypage/
+      link: https://ebz04.sompo-japan.co.jp/B50A/XMP/
+      kind: customer
+      note: Sompo Japan, policyholder My Page login; found by hand on 23 December 2026
 - number: 30
   name: Sumitomo Life Insurance Company
   iaig: true
@@ -512,8 +617,15 @@ insurers:
   - https://www.meijiyasuda.co.jp
   hosts:
     homepage: www.meijiyasuda.co.jp
+    login: bs3.meijiyasuda.co.jp
   host_sources:
     homepage: https://www.meijiyasuda.co.jp
+    login:
+      page: https://www.meijiyasuda.co.jp
+      link: https://bs3.meijiyasuda.co.jp/
+      kind: corporate customer
+      note: Meiji Yasuda, MY corporate portal login; the individual policyholder login is not linked from the homepage; found
+        by hand on 23 December 2026
 - number: 34
   name: NN Group N.V.
   iaig: true
@@ -563,6 +675,12 @@ insurers:
     homepage: www.oldmutual.co.za
   host_sources:
     homepage: https://www.oldmutual.co.za
+  login_search:
+    date: '2026-12-23'
+    pages:
+    - https://www.oldmutual.co.za
+    - https://www.oldmutual.co.za/personal/
+    result: The site rendered no content to our browser (bot protection); to retry.
 - number: 37
   name: Sanlam Limited
   iaig: true
@@ -573,8 +691,15 @@ insurers:
   - https://www.sanlam.co.za
   hosts:
     homepage: www.sanlamonline.co.za
+    login: login.sanlamonline.co.za
   host_sources:
     homepage: https://www.sanlam.co.za
+    login:
+      page: https://www.sanlamonline.co.za/
+      link: https://login.sanlamonline.co.za/
+      kind: customer
+      note: Sanlam (South Africa), Log in button on the personal site; www.sanlam.co.za redirects to sanlamonline.co.za; found
+        by hand on 23 December 2026
 - number: 38
   name: Grupo Mapfre
   iaig: true
@@ -643,8 +768,14 @@ insurers:
   - https://www.swisslife.ch
   hosts:
     homepage: www.swisslife.com
+    login: login.portals.swisslife.ch
   host_sources:
     homepage: https://www.swisslife.com
+    login:
+      page: https://www.swisslife.ch/en/customer-portals/customer-portal-referral.html
+      link: https://login.portals.swisslife.ch/
+      kind: customer
+      note: Swiss Life (Switzerland), customer portal; found by hand on 23 December 2026
 - number: 42
   name: Swiss Re Group
   iaig: true
@@ -655,8 +786,14 @@ insurers:
   - https://www.swissre.com
   hosts:
     homepage: www.swissre.com
+    login: corporatesolutions.portal.swissre.com
   host_sources:
     homepage: https://www.swissre.com
+    login:
+      page: https://www.swissre.com/reinsurance/client-tools-services.html
+      link: https://corporatesolutions.portal.swissre.com/
+      kind: client portal
+      note: Swiss Re Corporate Solutions client portal (reinsurer, no retail login); found by hand on 23 December 2026
 - number: 43
   name: Zurich Insurance Group
   iaig: true
@@ -706,8 +843,14 @@ insurers:
   - https://www.bupa.co.uk
   hosts:
     homepage: www.bupa.com
+    login: www.bupa.co.uk
   host_sources:
     homepage: https://www.bupa.com
+    login:
+      page: https://www.bupa.co.uk
+      link: https://www.bupa.co.uk/mybupa/dashboard
+      kind: customer
+      note: Bupa UK, My Bupa sign-in on the same host as the UK site; found by hand on 23 December 2026
 - number: 46
   name: Legal & General Group Plc
   iaig: true
@@ -775,6 +918,11 @@ insurers:
     homepage: www.fairfax.ca
   host_sources:
     homepage: https://www.fairfax.ca
+  login_search:
+    date: '2026-12-23'
+    pages:
+    - https://www.fairfax.ca
+    result: Holding company; insurance is written by subsidiaries with their own sites, none linked for login.
 - number: 50
   name: W. R. Berkley Corporation
   iaig: true
@@ -787,6 +935,11 @@ insurers:
     homepage: www.berkley.com
   host_sources:
     homepage: https://www.berkley.com
+  login_search:
+    date: '2026-12-23'
+    pages:
+    - https://www.berkley.com
+    result: Holding company of about 60 operating units; the group site links no login.
 - number: 51
   name: CNA Financial
   iaig: true
@@ -997,8 +1150,15 @@ insurers:
   - https://www.e-chinalife.com
   hosts:
     homepage: www.chinalife.com.cn
+    login: groupservice.e-chinalife.com
   host_sources:
     homepage: https://www.chinalife.com.cn
+    login:
+      page: https://www.e-chinalife.com
+      link: https://groupservice.e-chinalife.com/gcss/web/PreservationService/
+      kind: corporate customer
+      note: China Life, group customer service system; the individual login is not linked from the homepage; found by hand
+        on 23 December 2026
   added_because: AM Best top 10 by non-banking assets (January 2026), rank 3; not on the IAIS register
 - number: 63
   name: Ping An Insurance (Group) Co. of China Ltd.

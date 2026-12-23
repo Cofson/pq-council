@@ -546,6 +546,10 @@ def render_institution_page(row: dict, entry: dict, probe_by_host: dict, ev: dic
             cells = (f'<td>{_e(pr.get("tls_version", ""))}</td><td>{kex}</td><td>{_e(pr.get("cert_public_key", ""))}</td>'
                      f'<td class="small">{_e(pr.get("cert_issuer", ""))}</td><td class="small">{_e(pr.get("cert_not_after", ""))}</td>')
         host_rows.append(f'<tr><td>{_e(HOST_ROLES.get(role, role))}<br><span class="muted small mono">{_e(host)}</span></td>{cells}</tr>')
+    ls = entry.get("login_search")
+    no_login = (f'<p class="small">No customer login found, so this {noun} is scored on its homepage alone: {_e(ls.get("result", ""))} '
+                f'<span class="muted">Checked {_e(_fmt_date(str(ls.get("date", ""))))}: '
+                + ", ".join(f'<a href="{_e(u)}">{_e(_host_of(u))}</a>' for u in ls.get("pages", [])) + ".</span></p>") if ls else ""
     probed = sorted({(probe_by_host.get(h) or {}).get("probed_at", "")[:10] for h in (entry.get("hosts") or {}).values() if h} - {""})
     hosts_html = f"""<section class="card stack" aria-labelledby="hosts-h"><h2 id="hosts-h">Public connections (our probe)</h2>
 <p class="muted small">We opened a TLS connection to each host and offered the hybrid post-quantum key exchange X25519MLKEM768.
@@ -553,7 +557,7 @@ Hybrid key exchange protects traffic recorded today against later decryption; th
 quantum computer could forge. Probed {_e(", ".join(_fmt_date(d) for d in probed) or "–")}.</p>
 <div class="table"><table class="min-1000"><thead><tr><th scope="col">Host</th><th scope="col">TLS</th><th scope="col">Key exchange</th>
 <th scope="col">Certificate key</th><th scope="col">Issuer</th><th scope="col">Valid until</th></tr></thead>
-<tbody>{"".join(host_rows) or '<tr><td colspan="6" class="muted">No hosts on file.</td></tr>'}</tbody></table></div></section>"""
+<tbody>{"".join(host_rows) or '<tr><td colspan="6" class="muted">No hosts on file.</td></tr>'}</tbody></table></div>{no_login}</section>"""
 
     bd = "".join(f'<tr><td>{_e(label)}</td><td class="num">{"+" if pts > 0 and label != "baseline" else ""}{pts}</td></tr>'
                  for label, pts in row.get("breakdown", []))
