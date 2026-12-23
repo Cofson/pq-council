@@ -383,3 +383,20 @@ def test_home_news_mixes_curated_and_feed_items_newest_first():
     got = home_news(ctx, 3)
     assert [i["title"] for i in got] == ["B", "A", "Old"]
     assert got[0]["curated"] is False and got[1]["curated"] is True
+
+
+def test_correction_link_is_prefilled_and_form_exists():
+    from pathlib import Path
+    from urllib.parse import parse_qs, urlparse
+
+    import yaml
+
+    from pqcouncil.site.build import correction_url
+    url = correction_url("AXA", "insurer-axa.html", "https://github.com/Cofson/pq-council")
+    q = parse_qs(urlparse(url).query)
+    assert url.startswith("https://github.com/Cofson/pq-council/issues/new?")
+    assert q["template"] == ["institution-correction.yml"] and q["institution"] == ["AXA"]
+    assert q["page"] == ["insurer-axa.html"] and q["title"] == ["[institution] AXA"]
+    form = yaml.safe_load((Path(__file__).resolve().parents[1] / ".github/ISSUE_TEMPLATE/institution-correction.yml").read_text())
+    ids = {b.get("id") for b in form["body"]}
+    assert {"institution", "page", "kind", "wrong", "source"} <= ids

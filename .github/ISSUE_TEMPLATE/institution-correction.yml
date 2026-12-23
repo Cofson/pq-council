@@ -1,0 +1,54 @@
+name: Bank or insurer correction
+description: Something on a bank's or insurer's page is wrong or out of date (a host, a published plan, a deployment, the name or the list).
+title: "[institution] "
+labels: ["institution", "data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. We correct errors as soon as we can check them against a public source. Please do not send anything confidential: we only use what anyone can read or observe.
+  - type: input
+    id: institution
+    attributes:
+      label: Bank or insurance group
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: For example bank-jpmorgan-chase-co.html or insurer-axa.html.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it about?
+      options:
+        - A host (homepage, login or API) is wrong, retired or missing
+        - A published post-quantum plan or programme we missed or misread
+        - A post-quantum deployment beyond public TLS
+        - Name, country, rank or list membership
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong and what it should be
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Public source
+      description: A page, press release, report or document that shows it. Plans count only when the institution publishes them itself.
+    validations:
+      required: true
+  - type: dropdown
+    id: affiliation
+    attributes:
+      label: Are you writing for the institution?
+      description: Optional. It does not change how we check the source.
+      options:
+        - "No"
+        - Yes, I work there
+        - Prefer not to say
