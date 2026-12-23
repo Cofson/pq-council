@@ -1,0 +1,2996 @@
+{
+  "reviewed": "2026-12-23",
+  "probe_date": "2026-12-23",
+  "published": true,
+  "attribution": "Bank list, hosts and per-host results: PostQuantumSecurity.org bank adoption tracker",
+  "tracker": "https://www.postquantumsecurity.org/trackers/bank-adoption.html",
+  "banks": [
+    {
+      "rank": 1,
+      "name": "Industrial and Commercial Bank of China Ltd.",
+      "country": "Mainland China",
+      "region": "China",
+      "gsib_bucket": 3,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "2026-12-18",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Agricultural Bank of China Ltd.",
+      "country": "Mainland China",
+      "region": "China",
+      "gsib_bucket": 2,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": "discussion",
+      "star_url": "https://www.secrss.com/articles/89778",
+      "reviewed": "2026-12-18",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "China Construction Bank Corp.",
+      "country": "Mainland China",
+      "region": "China",
+      "gsib_bucket": 2,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "2026-12-18",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "Bank of China Ltd.",
+      "country": "Mainland China",
+      "region": "China",
+      "gsib_bucket": 2,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "2026-12-18",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "JPMorgan Chase & Co.",
+      "country": "US",
+      "region": "United States",
+      "gsib_bucket": 4,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid",
+        "api": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": "proposal",
+      "star_url": "https://www.jpmorganchase.com/content/dam/jpmorganchase/documents/supplier-post-quantum-cryptography-practices.pdf",
+      "reviewed": "2026-12-18",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Bank of America Corp.",
+      "country": "US",
+      "region": "United States",
+      "gsib_bucket": 3,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": "discussion",
+      "star_url": "https://www.americanbanker.com/news/big-banks-rush-to-replace-encryption-with-no-deadline-set",
+      "reviewed": "2026-12-18",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "BNP Paribas SA",
+      "country": "France",
+      "region": "Eurozone",
+      "gsib_bucket": 3,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid",
+        "api": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": "discussion",
+      "star_url": "https://www.enisa.europa.eu/media/56881",
+      "reviewed": "2026-12-18",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "HSBC Holdings PLC",
+      "country": "UK",
+      "region": "United Kingdom",
+      "gsib_bucket": 3,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid",
+        "api": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": "discussion",
+      "star_url": "https://www.hsbc.com/news-and-views/views/hsbc-views/increasing-focus-on-quantum-timelines-demands-a-disciplined-response",
+      "reviewed": "2026-12-18",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "Crédit Agricole Group",
+      "country": "France",
+      "region": "Eurozone",
+      "gsib_bucket": 2,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "2026-12-18",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 10,
+      "name": "Postal Savings Bank of China Co. Ltd.",
+      "country": "Mainland China",
+      "region": "China",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 11,
+      "name": "Mitsubishi UFJ Financial Group Inc.",
+      "country": "Japan",
+      "region": "Japan",
+      "gsib_bucket": 1,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "2026-12-23",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 12,
+      "name": "Citigroup Inc.",
+      "country": "US",
+      "region": "United States",
+      "gsib_bucket": 3,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "classical",
+        "api": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": "discussion",
+      "star_url": "https://jobs.citi.com/job/jacksonville/senior-program-manager-cybersecurity-and-technology-risk/287/102910128144",
+      "reviewed": "2026-12-18",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 13,
+      "name": "Banco Santander SA",
+      "country": "Spain",
+      "region": "Eurozone",
+      "gsib_bucket": 1,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid",
+        "api": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": "proposal",
+      "star_url": "https://www.santander.com/en/stories/the-future-for-customer-data-security-post-quantum-cryptography",
+      "reviewed": "2026-12-23",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 14,
+      "name": "Bank of Communications Co. Ltd.",
+      "country": "Mainland China",
+      "region": "China",
+      "gsib_bucket": 1,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": "discussion",
+      "star_url": "https://www.secrss.com/articles/88655",
+      "reviewed": "2026-12-23",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 15,
+      "name": "Wells Fargo & Co.",
+      "country": "US",
+      "region": "United States",
+      "gsib_bucket": 1,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid",
+        "api": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": "discussion",
+      "star_url": "https://www.rsaconference.com/Library/presentation/USA/2022/Wells%20Fargo%20PQC%20Program%20The%20Five%20Ws",
+      "reviewed": "2026-12-23",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 16,
+      "name": "Barclays PLC",
+      "country": "UK",
+      "region": "United Kingdom",
+      "gsib_bucket": 2,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid",
+        "api": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "2026-12-18",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 17,
+      "name": "Sumitomo Mitsui Financial Group Inc.",
+      "country": "Japan",
+      "region": "Japan",
+      "gsib_bucket": 1,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "2026-12-23",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 18,
+      "name": "Groupe BPCE",
+      "country": "France",
+      "region": "Eurozone",
+      "gsib_bucket": 1,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid",
+        "api": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "2026-12-23",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 19,
+      "name": "Mizuho Financial Group Inc.",
+      "country": "Japan",
+      "region": "Japan",
+      "gsib_bucket": 1,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": "discussion",
+      "star_url": "https://www.mizuhobank.co.jp/corporate/tech/report/technical-report-2025-001/mhrt004_02.pdf",
+      "reviewed": "2026-12-23",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 20,
+      "name": "China Merchants Bank Co. Ltd.",
+      "country": "Mainland China",
+      "region": "China",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 21,
+      "name": "Société Générale SA",
+      "country": "France",
+      "region": "Eurozone",
+      "gsib_bucket": 1,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "classical",
+        "api": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": "discussion",
+      "star_url": "https://www.risk.net/node/7934641",
+      "reviewed": "2026-12-23",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 22,
+      "name": "Goldman Sachs Group Inc.",
+      "country": "US",
+      "region": "United States",
+      "gsib_bucket": 2,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "2026-12-18",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 23,
+      "name": "Royal Bank of Canada",
+      "country": "Canada",
+      "region": "Canada",
+      "gsib_bucket": 1,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": "proposal",
+      "star_url": "https://www.cantechletter.com/newswires/rbc-advances-quantum-technologies-strategy-with-new-appointment-and-two-academic-partnerships/",
+      "reviewed": "2026-12-23",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 24,
+      "name": "Deutsche Bank AG",
+      "country": "Germany",
+      "region": "Eurozone",
+      "gsib_bucket": 1,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "2026-12-23",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 25,
+      "name": "UBS Group AG",
+      "country": "Switzerland",
+      "region": "Other Europe",
+      "gsib_bucket": 2,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "2026-12-18",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 26,
+      "name": "Industrial Bank Co. Ltd.",
+      "country": "Mainland China",
+      "region": "China",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 27,
+      "name": "Toronto-Dominion Bank",
+      "country": "Canada",
+      "region": "Canada",
+      "gsib_bucket": 1,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "2026-12-23",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 28,
+      "name": "Japan Post Bank Co. Ltd.",
+      "country": "Japan",
+      "region": "Japan",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 29,
+      "name": "China Citic Bank Corp. Ltd.",
+      "country": "Mainland China",
+      "region": "China",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 30,
+      "name": "Crédit Mutuel Group",
+      "country": "France",
+      "region": "Eurozone",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical",
+        "api": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 31,
+      "name": "Shanghai Pudong Development Bank Co. Ltd.",
+      "country": "Mainland China",
+      "region": "China",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 32,
+      "name": "Morgan Stanley",
+      "country": "US",
+      "region": "United States",
+      "gsib_bucket": 1,
+      "hosts": {
+        "homepage": "classical",
+        "login": "hybrid"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "2026-12-23",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 33,
+      "name": "Lloyds Banking Group PLC",
+      "country": "UK",
+      "region": "United Kingdom",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid",
+        "api": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 34,
+      "name": "ING Groep NV",
+      "country": "Netherlands",
+      "region": "Eurozone",
+      "gsib_bucket": 1,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid",
+        "api": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": "discussion",
+      "star_url": "https://www.infosecurity-magazine.com/interviews/ing-ciso-tech-regulations/",
+      "reviewed": "2026-12-23",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 35,
+      "name": "Intesa Sanpaolo SpA",
+      "country": "Italy",
+      "region": "Eurozone",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 36,
+      "name": "China Minsheng Banking Corp. Ltd.",
+      "country": "Mainland China",
+      "region": "China",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 37,
+      "name": "Bank of Nova Scotia",
+      "country": "Canada",
+      "region": "Canada",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 38,
+      "name": "Bank of Montreal",
+      "country": "Canada",
+      "region": "Canada",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 39,
+      "name": "China Everbright Bank Co. Ltd.",
+      "country": "Mainland China",
+      "region": "China",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 40,
+      "name": "UniCredit SpA",
+      "country": "Italy",
+      "region": "Eurozone",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid",
+        "api": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 41,
+      "name": "Banco Bilbao Vizcaya Argentaria SA",
+      "country": "Spain",
+      "region": "Eurozone",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 42,
+      "name": "NatWest Group PLC",
+      "country": "UK",
+      "region": "United Kingdom",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid",
+        "api": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 43,
+      "name": "Commonwealth Bank of Australia",
+      "country": "Australia",
+      "region": "Asia-Pacific (other)",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 44,
+      "name": "Standard Chartered PLC",
+      "country": "UK",
+      "region": "United Kingdom",
+      "gsib_bucket": 1,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "2026-12-23",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 45,
+      "name": "State Bank of India",
+      "country": "India",
+      "region": "Asia-Pacific (other)",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 46,
+      "name": "Sberbank of Russia",
+      "country": "Russia",
+      "region": "Other Europe",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 47,
+      "name": "ANZ Group Holdings Ltd.",
+      "country": "Australia",
+      "region": "Asia-Pacific (other)",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 48,
+      "name": "La Banque Postale SA",
+      "country": "France",
+      "region": "Eurozone",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 49,
+      "name": "Ping An Bank Co. Ltd.",
+      "country": "Mainland China",
+      "region": "China",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 50,
+      "name": "Canadian Imperial Bank of Commerce",
+      "country": "Canada",
+      "region": "Canada",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 51,
+      "name": "CaixaBank SA",
+      "country": "Spain",
+      "region": "Eurozone",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 52,
+      "name": "DZ Bank AG",
+      "country": "Germany",
+      "region": "Eurozone",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 53,
+      "name": "Nordea Bank Abp",
+      "country": "Finland",
+      "region": "Eurozone",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid",
+        "api": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 54,
+      "name": "Rabobank",
+      "country": "Netherlands",
+      "region": "Eurozone",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid",
+        "api": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 55,
+      "name": "Westpac Banking Corp.",
+      "country": "Australia",
+      "region": "Asia-Pacific (other)",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 56,
+      "name": "National Australia Bank Ltd.",
+      "country": "Australia",
+      "region": "Asia-Pacific (other)",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid",
+        "api": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 57,
+      "name": "DBS Group Holdings Ltd.",
+      "country": "Singapore",
+      "region": "Asia-Pacific (other)",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 58,
+      "name": "Commerzbank AG",
+      "country": "Germany",
+      "region": "Eurozone",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical",
+        "api": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 59,
+      "name": "U.S. Bancorp",
+      "country": "US",
+      "region": "United States",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid",
+        "api": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 60,
+      "name": "Bank of Jiangsu Co. Ltd.",
+      "country": "Mainland China",
+      "region": "China",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 61,
+      "name": "Bank of Beijing Co. Ltd.",
+      "country": "Mainland China",
+      "region": "China",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 62,
+      "name": "Hua Xia Bank Co. Ltd.",
+      "country": "Mainland China",
+      "region": "China",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 63,
+      "name": "Capital One Financial Corp.",
+      "country": "US",
+      "region": "United States",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid",
+        "api": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 64,
+      "name": "PNC Financial Services Group Inc.",
+      "country": "US",
+      "region": "United States",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 65,
+      "name": "Danske Bank A/S",
+      "country": "Denmark",
+      "region": "Other Europe",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid",
+        "api": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 66,
+      "name": "Itaú Unibanco Holding SA",
+      "country": "Brazil",
+      "region": "Latin America",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 67,
+      "name": "KB Financial Group Inc.",
+      "country": "South Korea",
+      "region": "Asia-Pacific (other)",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 68,
+      "name": "Truist Financial Corp.",
+      "country": "US",
+      "region": "United States",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid",
+        "api": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 69,
+      "name": "Shinhan Financial Group Co. Ltd.",
+      "country": "South Korea",
+      "region": "Asia-Pacific (other)",
+      "gsib_bucket": null,
+      "hosts": {
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 70,
+      "name": "Norinchukin Bank",
+      "country": "Japan",
+      "region": "Japan",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 71,
+      "name": "Oversea-Chinese Banking Corp. Ltd.",
+      "country": "Singapore",
+      "region": "Asia-Pacific (other)",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 72,
+      "name": "Sumitomo Mitsui Trust Group Inc.",
+      "country": "Japan",
+      "region": "Japan",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 73,
+      "name": "Bank of Ningbo Co. Ltd.",
+      "country": "Mainland China",
+      "region": "China",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 74,
+      "name": "Erste Group Bank AG",
+      "country": "Austria",
+      "region": "Eurozone",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "classical",
+        "api": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 75,
+      "name": "China Guangfa Bank Co. Ltd.",
+      "country": "Mainland China",
+      "region": "China",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 76,
+      "name": "HDFC Bank Ltd.",
+      "country": "India",
+      "region": "Asia-Pacific (other)",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 77,
+      "name": "ABN AMRO Bank NV",
+      "country": "Netherlands",
+      "region": "Eurozone",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid",
+        "api": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 78,
+      "name": "Nationwide Building Society",
+      "country": "UK",
+      "region": "United Kingdom",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 79,
+      "name": "China Zheshang Bank Co. Ltd.",
+      "country": "Mainland China",
+      "region": "China",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 80,
+      "name": "Resona Holdings Inc.",
+      "country": "Japan",
+      "region": "Japan",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 81,
+      "name": "Charles Schwab Corp.",
+      "country": "US",
+      "region": "United States",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 82,
+      "name": "Bank of Shanghai Co. Ltd.",
+      "country": "Mainland China",
+      "region": "China",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 83,
+      "name": "Bank of New York Mellon Corp.",
+      "country": "US",
+      "region": "United States",
+      "gsib_bucket": 1,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": "discussion",
+      "star_url": "https://www.career.com/job/bny-external-career-site/post-quantum-cryptography-engineer/j202603162147524115054",
+      "reviewed": "2026-12-23",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 84,
+      "name": "KBC Group NV",
+      "country": "Belgium",
+      "region": "Eurozone",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid",
+        "api": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 85,
+      "name": "Hana Financial Group Inc.",
+      "country": "South Korea",
+      "region": "Asia-Pacific (other)",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 86,
+      "name": "VTB Bank PJSC",
+      "country": "Russia",
+      "region": "Other Europe",
+      "gsib_bucket": null,
+      "hosts": {
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 87,
+      "name": "National Bank of Canada",
+      "country": "Canada",
+      "region": "Canada",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 88,
+      "name": "Banco do Brasil SA",
+      "country": "Brazil",
+      "region": "Latin America",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 89,
+      "name": "United Overseas Bank Ltd.",
+      "country": "Singapore",
+      "region": "Asia-Pacific (other)",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 90,
+      "name": "Bank of Nanjing Co. Ltd.",
+      "country": "Mainland China",
+      "region": "China",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 91,
+      "name": "Banco Bradesco SA",
+      "country": "Brazil",
+      "region": "Latin America",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 92,
+      "name": "NongHyup Financial Group Inc.",
+      "country": "South Korea",
+      "region": "Asia-Pacific (other)",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 93,
+      "name": "Woori Financial Group Inc.",
+      "country": "South Korea",
+      "region": "Asia-Pacific (other)",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 94,
+      "name": "Landesbank Baden-Württemberg",
+      "country": "Germany",
+      "region": "Eurozone",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 95,
+      "name": "Raiffeisen Gruppe Switzerland",
+      "country": "Switzerland",
+      "region": "Other Europe",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 96,
+      "name": "Caixa Econômica Federal",
+      "country": "Brazil",
+      "region": "Latin America",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 97,
+      "name": "Skandinaviska Enskilda Banken AB (publ)",
+      "country": "Sweden",
+      "region": "Other Europe",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 98,
+      "name": "Nomura Holdings Inc.",
+      "country": "Japan",
+      "region": "Japan",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 99,
+      "name": "First Abu Dhabi Bank PJSC",
+      "country": "UAE",
+      "region": "Middle East",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 100,
+      "name": "Qatar National Bank (QPSC)",
+      "country": "Qatar",
+      "region": "Middle East",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    }
+  ]
+}
