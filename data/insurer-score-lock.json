@@ -1,0 +1,1930 @@
+{
+  "reviewed": "2026-12-23",
+  "probe_date": "2026-12-23",
+  "published": false,
+  "attribution": "",
+  "tracker": "",
+  "source_url": "https://www.iais.org/register-of-iaigs/",
+  "banks": [
+    {
+      "rank": 1,
+      "name": "QBE Insurance Group Ltd.",
+      "country": "Australia",
+      "region": "P&C",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Vienna Insurance Group AG Wiener Versicherung Gruppe",
+      "country": "Austria",
+      "region": "composite",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Ageas SA/NV",
+      "country": "Belgium",
+      "region": "composite",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "Aegon Ltd.",
+      "country": "Bermuda",
+      "region": "life",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "Arch Capital Group Ltd.",
+      "country": "Bermuda",
+      "region": "P&C and reinsurance",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Athora Holding Ltd.",
+      "country": "Bermuda",
+      "region": "life",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "RenaissanceRe Holdings Ltd",
+      "country": "Bermuda",
+      "region": "reinsurance",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "Canada Life insurance group",
+      "country": "Canada",
+      "region": "life",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "Intact Financial Corporation",
+      "country": "Canada",
+      "region": "P&C",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 10,
+      "name": "Manulife Financial Corporation",
+      "country": "Canada",
+      "region": "life",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 11,
+      "name": "Sun Life Financial Inc.",
+      "country": "Canada",
+      "region": "life",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 12,
+      "name": "China Re Group",
+      "country": "China",
+      "region": "reinsurance",
+      "gsib_bucket": null,
+      "hosts": {},
+      "score": null,
+      "grade": null,
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "no observed host answered",
+          0
+        ]
+      ]
+    },
+    {
+      "rank": 13,
+      "name": "FWD Group Holdings Limited",
+      "country": "China, Hong Kong",
+      "region": "life",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 14,
+      "name": "Prudential Plc",
+      "country": "China, Hong Kong",
+      "region": "life",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 15,
+      "name": "AIA Group Limited",
+      "country": "China, Hong Kong",
+      "region": "life",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 16,
+      "name": "AXA",
+      "country": "France",
+      "region": "composite",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 17,
+      "name": "BNP Paribas Cardif",
+      "country": "France",
+      "region": "composite",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 18,
+      "name": "CNP Assurances",
+      "country": "France",
+      "region": "life",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 19,
+      "name": "COVEA",
+      "country": "France",
+      "region": "composite",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 20,
+      "name": "Crédit Agricole Assurances",
+      "country": "France",
+      "region": "composite",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 21,
+      "name": "GROUPAMA",
+      "country": "France",
+      "region": "composite",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 22,
+      "name": "SCOR",
+      "country": "France",
+      "region": "reinsurance",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 23,
+      "name": "HDI Haftpflichtverband der Deutschen Industrie V.a.G.",
+      "country": "Germany",
+      "region": "composite",
+      "gsib_bucket": null,
+      "hosts": {
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 24,
+      "name": "Münchener Rückversicherungs-Gesellschaft Aktiengesellschaft in München",
+      "country": "Germany",
+      "region": "reinsurance and primary",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 25,
+      "name": "Allianz SE",
+      "country": "Germany",
+      "region": "composite",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 26,
+      "name": "Assicurazioni Generali S.p.A.",
+      "country": "Italy",
+      "region": "composite",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 27,
+      "name": "Daiichi Life Group, Inc.",
+      "country": "Japan",
+      "region": "life",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 28,
+      "name": "MS&AD Insurance Group Holdings, Inc.",
+      "country": "Japan",
+      "region": "P&C",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 29,
+      "name": "Sompo Holdings, Inc.",
+      "country": "Japan",
+      "region": "P&C",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 30,
+      "name": "Sumitomo Life Insurance Company",
+      "country": "Japan",
+      "region": "life",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 31,
+      "name": "Tokio Marine Holdings, Inc.",
+      "country": "Japan",
+      "region": "P&C",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 32,
+      "name": "Nippon Life Insurance Company",
+      "country": "Japan",
+      "region": "life",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 33,
+      "name": "Meiji Yasuda Life Insurance Company",
+      "country": "Japan",
+      "region": "life",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 34,
+      "name": "NN Group N.V.",
+      "country": "Netherlands",
+      "region": "composite",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 35,
+      "name": "Great Eastern Holdings Group",
+      "country": "Singapore",
+      "region": "life",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 36,
+      "name": "Old Mutual Limited",
+      "country": "South Africa",
+      "region": "composite",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 37,
+      "name": "Sanlam Limited",
+      "country": "South Africa",
+      "region": "composite",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 38,
+      "name": "Grupo Mapfre",
+      "country": "Spain",
+      "region": "composite",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 39,
+      "name": "Nordea Liv Försäkringsgrupp",
+      "country": "Sweden",
+      "region": "life",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 40,
+      "name": "Helvetia Baloise Group",
+      "country": "Switzerland",
+      "region": "composite",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 41,
+      "name": "Swiss Life Group",
+      "country": "Switzerland",
+      "region": "life",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 42,
+      "name": "Swiss Re Group",
+      "country": "Switzerland",
+      "region": "reinsurance",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 43,
+      "name": "Zurich Insurance Group",
+      "country": "Switzerland",
+      "region": "composite",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 44,
+      "name": "Aviva plc",
+      "country": "United Kingdom",
+      "region": "composite",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 45,
+      "name": "British United Provident Association Limited (BUPA)",
+      "country": "United Kingdom",
+      "region": "health",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 46,
+      "name": "Legal & General Group Plc",
+      "country": "United Kingdom",
+      "region": "life",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 47,
+      "name": "Prudential Group (M&G plc)",
+      "country": "United Kingdom",
+      "region": "life",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 48,
+      "name": "Standard Life plc",
+      "country": "United Kingdom",
+      "region": "life",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 49,
+      "name": "Fairfax Financial Holdings Limited",
+      "country": "United States",
+      "region": "P&C and reinsurance",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 50,
+      "name": "W. R. Berkley Corporation",
+      "country": "United States",
+      "region": "P&C",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 51,
+      "name": "CNA Financial",
+      "country": "United States",
+      "region": "P&C",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 52,
+      "name": "Markel Group",
+      "country": "United States",
+      "region": "P&C",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 53,
+      "name": "Athene Holding Company",
+      "country": "United States",
+      "region": "life",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 54,
+      "name": "Liberty Mutual Insurance Group",
+      "country": "United States",
+      "region": "P&C",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 55,
+      "name": "Reinsurance Group of America, Incorporated",
+      "country": "United States",
+      "region": "reinsurance",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 56,
+      "name": "Pacific Life Insurance Company",
+      "country": "United States",
+      "region": "life",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 57,
+      "name": "Berkshire Hathaway, Inc.",
+      "country": "United States",
+      "region": "P&C and reinsurance",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 58,
+      "name": "Prudential Financial, Inc.",
+      "country": "United States",
+      "region": "life",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 59,
+      "name": "American International Group (AIG)",
+      "country": "United States",
+      "region": "P&C",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 60,
+      "name": "MetLife, Inc.",
+      "country": "United States",
+      "region": "life",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 61,
+      "name": "Chubb Group of Companies",
+      "country": "United States",
+      "region": "P&C",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 62,
+      "name": "China Life Insurance (Group) Co.",
+      "country": "China",
+      "region": "life",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 63,
+      "name": "Ping An Insurance (Group) Co. of China Ltd.",
+      "country": "China",
+      "region": "composite",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 64,
+      "name": "Life Insurance Corporation of India",
+      "country": "India",
+      "region": "life",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    }
+  ]
+}
