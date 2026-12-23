@@ -4,6 +4,7 @@
   "published": true,
   "attribution": "Bank list, hosts and per-host results: PostQuantumSecurity.org bank adoption tracker",
   "tracker": "https://www.postquantumsecurity.org/trackers/bank-adoption.html",
+  "source_url": "https://www.postquantumsecurity.org/trackers/data/bank-adoption.csv",
   "banks": [
     {
       "rank": 1,
@@ -1154,8 +1155,7 @@
       "region": "China",
       "gsib_bucket": null,
       "hosts": {
-        "homepage": "classical",
-        "login": "classical"
+        "homepage": "classical"
       },
       "score": 40,
       "grade": "C",
@@ -2559,6 +2559,7 @@
       "region": "Other Europe",
       "gsib_bucket": null,
       "hosts": {
+        "homepage": "classical",
         "login": "classical"
       },
       "score": 40,

@@ -2,7 +2,7 @@
   {
     "host": "www.icbc.com.cn",
     "addr": "www.icbc.com.cn:443",
-    "probed_at": "2026-12-23T03:10:13Z",
+    "probed_at": "2026-12-23T04:18:40Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -14,7 +14,7 @@
   {
     "host": "mybank.icbc.com.cn",
     "addr": "mybank.icbc.com.cn:443",
-    "probed_at": "2026-12-23T03:10:13Z",
+    "probed_at": "2026-12-23T04:18:40Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -26,7 +26,7 @@
   {
     "host": "www.abchina.com",
     "addr": "www.abchina.com:443",
-    "probed_at": "2026-12-23T03:10:13Z",
+    "probed_at": "2026-12-23T04:18:40Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -38,7 +38,7 @@
   {
     "host": "perbank.abchina.com.cn",
     "addr": "perbank.abchina.com.cn:443",
-    "probed_at": "2026-12-23T03:10:13Z",
+    "probed_at": "2026-12-23T04:18:40Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -50,7 +50,7 @@
   {
     "host": "www.ccb.com",
     "addr": "www.ccb.com:443",
-    "probed_at": "2026-12-23T03:10:13Z",
+    "probed_at": "2026-12-23T04:18:40Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -62,7 +62,7 @@
   {
     "host": "ibsbjstar.ccb.com.cn",
     "addr": "ibsbjstar.ccb.com.cn:443",
-    "probed_at": "2026-12-23T03:10:13Z",
+    "probed_at": "2026-12-23T04:18:40Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: protocol version not supported",
     "tls_version": "TLS 1.2",
@@ -74,7 +74,7 @@
   {
     "host": "www.boc.cn",
     "addr": "www.boc.cn:443",
-    "probed_at": "2026-12-23T03:10:13Z",
+    "probed_at": "2026-12-23T04:18:40Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: protocol version not supported",
     "tls_version": "TLS 1.2",
@@ -86,7 +86,7 @@
   {
     "host": "ebsnew.boc.cn",
     "addr": "ebsnew.boc.cn:443",
-    "probed_at": "2026-12-23T03:10:13Z",
+    "probed_at": "2026-12-23T04:18:40Z",
     "hybrid": false,
     "hybrid_error": "EOF",
     "tls_version": "TLS 1.2",
@@ -98,7 +98,7 @@
   {
     "host": "www.jpmorganchase.com",
     "addr": "www.jpmorganchase.com:443",
-    "probed_at": "2026-12-23T03:10:13Z",
+    "probed_at": "2026-12-23T04:18:41Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -110,7 +110,7 @@
   {
     "host": "secure.chase.com",
     "addr": "secure.chase.com:443",
-    "probed_at": "2026-12-23T03:10:13Z",
+    "probed_at": "2026-12-23T04:18:41Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -122,7 +122,7 @@
   {
     "host": "api.payments.jpmorgan.com",
     "addr": "api.payments.jpmorgan.com:443",
-    "probed_at": "2026-12-23T03:10:13Z",
+    "probed_at": "2026-12-23T04:18:41Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -135,7 +135,7 @@
   {
     "host": "www.bankofamerica.com",
     "addr": "www.bankofamerica.com:443",
-    "probed_at": "2026-12-23T03:10:13Z",
+    "probed_at": "2026-12-23T04:18:41Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -147,7 +147,7 @@
   {
     "host": "secure.bankofamerica.com",
     "addr": "secure.bankofamerica.com:443",
-    "probed_at": "2026-12-23T03:10:13Z",
+    "probed_at": "2026-12-23T04:18:42Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -159,7 +159,7 @@
   {
     "host": "group.bnpparibas",
     "addr": "group.bnpparibas:443",
-    "probed_at": "2026-12-23T03:10:14Z",
+    "probed_at": "2026-12-23T04:18:42Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -171,7 +171,7 @@
   {
     "host": "mabanque.bnpparibas",
     "addr": "mabanque.bnpparibas:443",
-    "probed_at": "2026-12-23T03:10:14Z",
+    "probed_at": "2026-12-23T04:18:42Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -183,7 +183,7 @@
   {
     "host": "regulatory.api.hellobank.be",
     "addr": "regulatory.api.hellobank.be:443",
-    "probed_at": "2026-12-23T03:10:14Z",
+    "probed_at": "2026-12-23T04:18:42Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -196,7 +196,7 @@
   {
     "host": "www.hsbc.com",
     "addr": "www.hsbc.com:443",
-    "probed_at": "2026-12-23T03:10:14Z",
+    "probed_at": "2026-12-23T04:18:42Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -208,7 +208,7 @@
   {
     "host": "www.hsbc.co.uk",
     "addr": "www.hsbc.co.uk:443",
-    "probed_at": "2026-12-23T03:10:14Z",
+    "probed_at": "2026-12-23T04:18:42Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -220,7 +220,7 @@
   {
     "host": "api.ob.hsbc.co.uk",
     "addr": "api.ob.hsbc.co.uk:443",
-    "probed_at": "2026-12-23T03:10:14Z",
+    "probed_at": "2026-12-23T04:18:42Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -233,7 +233,7 @@
   {
     "host": "www.credit-agricole.com",
     "addr": "www.credit-agricole.com:443",
-    "probed_at": "2026-12-23T03:10:14Z",
+    "probed_at": "2026-12-23T04:18:43Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -245,7 +245,7 @@
   {
     "host": "www.credit-agricole.fr",
     "addr": "www.credit-agricole.fr:443",
-    "probed_at": "2026-12-23T03:10:14Z",
+    "probed_at": "2026-12-23T04:18:43Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: protocol version not supported",
     "tls_version": "TLS 1.2",
@@ -257,7 +257,7 @@
   {
     "host": "openbanking.credit-agricole.it",
     "addr": "openbanking.credit-agricole.it:443",
-    "probed_at": "2026-12-23T03:10:14Z",
+    "probed_at": "2026-12-23T04:18:43Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "client_cert_requested": true,
@@ -266,7 +266,7 @@
   {
     "host": "www.psbc.com",
     "addr": "www.psbc.com:443",
-    "probed_at": "2026-12-23T03:10:14Z",
+    "probed_at": "2026-12-23T04:18:43Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: protocol version not supported",
     "tls_version": "TLS 1.2",
@@ -278,7 +278,7 @@
   {
     "host": "pbank.psbc.com",
     "addr": "pbank.psbc.com:443",
-    "probed_at": "2026-12-23T03:10:14Z",
+    "probed_at": "2026-12-23T04:18:43Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -290,7 +290,7 @@
   {
     "host": "www.mufg.jp",
     "addr": "www.mufg.jp:443",
-    "probed_at": "2026-12-23T03:10:15Z",
+    "probed_at": "2026-12-23T04:18:43Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -302,7 +302,7 @@
   {
     "host": "directg.s.bk.mufg.jp",
     "addr": "directg.s.bk.mufg.jp:443",
-    "probed_at": "2026-12-23T03:10:15Z",
+    "probed_at": "2026-12-23T04:18:43Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -314,7 +314,7 @@
   {
     "host": "www.citigroup.com",
     "addr": "www.citigroup.com:443",
-    "probed_at": "2026-12-23T03:10:15Z",
+    "probed_at": "2026-12-23T04:18:43Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -326,7 +326,7 @@
   {
     "host": "www.citi.com",
     "addr": "www.citi.com:443",
-    "probed_at": "2026-12-23T03:10:15Z",
+    "probed_at": "2026-12-23T04:18:43Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: protocol version not supported",
     "tls_version": "TLS 1.2",
@@ -338,7 +338,7 @@
   {
     "host": "tts.apib2b.citi.com",
     "addr": "tts.apib2b.citi.com:443",
-    "probed_at": "2026-12-23T03:10:15Z",
+    "probed_at": "2026-12-23T04:18:43Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: protocol version not supported",
     "tls_version": "TLS 1.2",
@@ -351,7 +351,7 @@
   {
     "host": "www.santander.com",
     "addr": "www.santander.com:443",
-    "probed_at": "2026-12-23T03:10:15Z",
+    "probed_at": "2026-12-23T04:18:43Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -363,7 +363,7 @@
   {
     "host": "particulares.bancosantander.es",
     "addr": "particulares.bancosantander.es:443",
-    "probed_at": "2026-12-23T03:10:15Z",
+    "probed_at": "2026-12-23T04:18:43Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -375,7 +375,7 @@
   {
     "host": "personal-api-ob.omni.slz.santander.co.uk",
     "addr": "personal-api-ob.omni.slz.santander.co.uk:443",
-    "probed_at": "2026-12-23T03:10:15Z",
+    "probed_at": "2026-12-23T04:18:44Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -389,7 +389,7 @@
   {
     "host": "www.bankcomm.com",
     "addr": "www.bankcomm.com:443",
-    "probed_at": "2026-12-23T03:10:15Z",
+    "probed_at": "2026-12-23T04:18:44Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -401,7 +401,7 @@
   {
     "host": "pbank.95559.com.cn",
     "addr": "pbank.95559.com.cn:443",
-    "probed_at": "2026-12-23T03:10:15Z",
+    "probed_at": "2026-12-23T04:18:44Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -413,7 +413,7 @@
   {
     "host": "www.wellsfargo.com",
     "addr": "www.wellsfargo.com:443",
-    "probed_at": "2026-12-23T03:10:15Z",
+    "probed_at": "2026-12-23T04:18:44Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -425,7 +425,7 @@
   {
     "host": "connect.secure.wellsfargo.com",
     "addr": "connect.secure.wellsfargo.com:443",
-    "probed_at": "2026-12-23T03:10:15Z",
+    "probed_at": "2026-12-23T04:18:44Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -437,7 +437,7 @@
   {
     "host": "api.wellsfargo.com",
     "addr": "api.wellsfargo.com:443",
-    "probed_at": "2026-12-23T03:10:16Z",
+    "probed_at": "2026-12-23T04:18:44Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -450,7 +450,7 @@
   {
     "host": "home.barclays",
     "addr": "home.barclays:443",
-    "probed_at": "2026-12-23T03:10:16Z",
+    "probed_at": "2026-12-23T04:18:44Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -462,7 +462,7 @@
   {
     "host": "bank.barclays.co.uk",
     "addr": "bank.barclays.co.uk:443",
-    "probed_at": "2026-12-23T03:10:16Z",
+    "probed_at": "2026-12-23T04:18:44Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -474,7 +474,7 @@
   {
     "host": "telesto.api.barclays",
     "addr": "telesto.api.barclays:443",
-    "probed_at": "2026-12-23T03:10:16Z",
+    "probed_at": "2026-12-23T04:18:44Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -487,7 +487,7 @@
   {
     "host": "www.smfg.co.jp",
     "addr": "www.smfg.co.jp:443",
-    "probed_at": "2026-12-23T03:10:16Z",
+    "probed_at": "2026-12-23T04:18:44Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -499,7 +499,7 @@
   {
     "host": "direct.smbc.co.jp",
     "addr": "direct.smbc.co.jp:443",
-    "probed_at": "2026-12-23T03:10:16Z",
+    "probed_at": "2026-12-23T04:18:44Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: protocol version not supported",
     "tls_version": "TLS 1.2",
@@ -511,7 +511,7 @@
   {
     "host": "www.groupebpce.com",
     "addr": "www.groupebpce.com:443",
-    "probed_at": "2026-12-23T03:10:16Z",
+    "probed_at": "2026-12-23T04:18:44Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -523,7 +523,7 @@
   {
     "host": "www.caisse-epargne.fr",
     "addr": "www.caisse-epargne.fr:443",
-    "probed_at": "2026-12-23T03:10:16Z",
+    "probed_at": "2026-12-23T04:18:44Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -535,7 +535,7 @@
   {
     "host": "www.17515.oba-bad-me-live-api.89c3.com",
     "addr": "www.17515.oba-bad-me-live-api.89c3.com:443",
-    "probed_at": "2026-12-23T03:10:16Z",
+    "probed_at": "2026-12-23T04:18:44Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -547,7 +547,7 @@
   {
     "host": "www.mizuhogroup.com",
     "addr": "www.mizuhogroup.com:443",
-    "probed_at": "2026-12-23T03:10:16Z",
+    "probed_at": "2026-12-23T04:18:44Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -559,7 +559,7 @@
   {
     "host": "web.ib.mizuhobank.co.jp",
     "addr": "web.ib.mizuhobank.co.jp:443",
-    "probed_at": "2026-12-23T03:10:17Z",
+    "probed_at": "2026-12-23T04:18:45Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -571,7 +571,7 @@
   {
     "host": "www.cmbchina.com",
     "addr": "www.cmbchina.com:443",
-    "probed_at": "2026-12-23T03:10:17Z",
+    "probed_at": "2026-12-23T04:18:45Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -583,7 +583,7 @@
   {
     "host": "pbsz.ebank.cmbchina.com",
     "addr": "pbsz.ebank.cmbchina.com:443",
-    "probed_at": "2026-12-23T03:10:17Z",
+    "probed_at": "2026-12-23T04:18:45Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -595,7 +595,7 @@
   {
     "host": "www.societegenerale.com",
     "addr": "www.societegenerale.com:443",
-    "probed_at": "2026-12-23T03:10:17Z",
+    "probed_at": "2026-12-23T04:18:45Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -607,7 +607,7 @@
   {
     "host": "particuliers.sg.fr",
     "addr": "particuliers.sg.fr:443",
-    "probed_at": "2026-12-23T03:10:17Z",
+    "probed_at": "2026-12-23T04:18:45Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -619,7 +619,7 @@
   {
     "host": "mtls.api.societegenerale.fr",
     "addr": "mtls.api.societegenerale.fr:443",
-    "probed_at": "2026-12-23T03:10:17Z",
+    "probed_at": "2026-12-23T04:18:45Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -632,7 +632,7 @@
   {
     "host": "www.goldmansachs.com",
     "addr": "www.goldmansachs.com:443",
-    "probed_at": "2026-12-23T03:10:17Z",
+    "probed_at": "2026-12-23T04:18:45Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -644,7 +644,7 @@
   {
     "host": "www.marcus.com",
     "addr": "www.marcus.com:443",
-    "probed_at": "2026-12-23T03:10:17Z",
+    "probed_at": "2026-12-23T04:18:45Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -656,7 +656,7 @@
   {
     "host": "www.rbc.com",
     "addr": "www.rbc.com:443",
-    "probed_at": "2026-12-23T03:10:17Z",
+    "probed_at": "2026-12-23T04:18:45Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -668,7 +668,7 @@
   {
     "host": "secure.royalbank.com",
     "addr": "secure.royalbank.com:443",
-    "probed_at": "2026-12-23T03:10:17Z",
+    "probed_at": "2026-12-23T04:18:45Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -680,7 +680,7 @@
   {
     "host": "www.db.com",
     "addr": "www.db.com:443",
-    "probed_at": "2026-12-23T03:10:17Z",
+    "probed_at": "2026-12-23T04:18:45Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -692,7 +692,7 @@
   {
     "host": "meine.deutsche-bank.de",
     "addr": "meine.deutsche-bank.de:443",
-    "probed_at": "2026-12-23T03:10:17Z",
+    "probed_at": "2026-12-23T04:18:45Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -704,7 +704,7 @@
   {
     "host": "www.ubs.com",
     "addr": "www.ubs.com:443",
-    "probed_at": "2026-12-23T03:10:17Z",
+    "probed_at": "2026-12-23T04:18:46Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -716,7 +716,7 @@
   {
     "host": "ebanking-ch.ubs.com",
     "addr": "ebanking-ch.ubs.com:443",
-    "probed_at": "2026-12-23T03:10:18Z",
+    "probed_at": "2026-12-23T04:18:46Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: protocol version not supported",
     "tls_version": "TLS 1.2",
@@ -728,7 +728,7 @@
   {
     "host": "www.cib.com.cn",
     "addr": "www.cib.com.cn:443",
-    "probed_at": "2026-12-23T03:10:18Z",
+    "probed_at": "2026-12-23T04:18:46Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -740,7 +740,7 @@
   {
     "host": "personalbank.cib.com.cn",
     "addr": "personalbank.cib.com.cn:443",
-    "probed_at": "2026-12-23T03:10:18Z",
+    "probed_at": "2026-12-23T04:18:46Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -752,7 +752,7 @@
   {
     "host": "www.td.com",
     "addr": "www.td.com:443",
-    "probed_at": "2026-12-23T03:10:18Z",
+    "probed_at": "2026-12-23T04:18:46Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -764,7 +764,7 @@
   {
     "host": "easyweb.td.com",
     "addr": "easyweb.td.com:443",
-    "probed_at": "2026-12-23T03:10:18Z",
+    "probed_at": "2026-12-23T04:18:46Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -776,7 +776,7 @@
   {
     "host": "www.jp-bank.japanpost.jp",
     "addr": "www.jp-bank.japanpost.jp:443",
-    "probed_at": "2026-12-23T03:10:18Z",
+    "probed_at": "2026-12-23T04:18:46Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -788,7 +788,7 @@
   {
     "host": "direct1.jp-bank.japanpost.jp",
     "addr": "direct1.jp-bank.japanpost.jp:443",
-    "probed_at": "2026-12-23T03:10:18Z",
+    "probed_at": "2026-12-23T04:18:46Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -800,7 +800,7 @@
   {
     "host": "www.citicbank.com",
     "addr": "www.citicbank.com:443",
-    "probed_at": "2026-12-23T03:10:18Z",
+    "probed_at": "2026-12-23T04:18:46Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -812,7 +812,7 @@
   {
     "host": "i.bank.ecitic.com",
     "addr": "i.bank.ecitic.com:443",
-    "probed_at": "2026-12-23T03:10:18Z",
+    "probed_at": "2026-12-23T04:18:46Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -824,7 +824,7 @@
   {
     "host": "www.creditmutuel.fr",
     "addr": "www.creditmutuel.fr:443",
-    "probed_at": "2026-12-23T03:10:18Z",
+    "probed_at": "2026-12-23T04:18:46Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -836,7 +836,7 @@
   {
     "host": "oauth2-apisi.e-i.com",
     "addr": "oauth2-apisi.e-i.com:443",
-    "probed_at": "2026-12-23T03:10:18Z",
+    "probed_at": "2026-12-23T04:18:46Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -848,7 +848,7 @@
   {
     "host": "www.spdb.com.cn",
     "addr": "www.spdb.com.cn:443",
-    "probed_at": "2026-12-23T03:10:18Z",
+    "probed_at": "2026-12-23T04:18:46Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -860,7 +860,7 @@
   {
     "host": "ebank.spdb.com.cn",
     "addr": "ebank.spdb.com.cn:443",
-    "probed_at": "2026-12-23T03:10:19Z",
+    "probed_at": "2026-12-23T04:18:47Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -872,7 +872,7 @@
   {
     "host": "www.morganstanley.com",
     "addr": "www.morganstanley.com:443",
-    "probed_at": "2026-12-23T03:10:19Z",
+    "probed_at": "2026-12-23T04:18:47Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: protocol version not supported",
     "tls_version": "TLS 1.2",
@@ -884,7 +884,7 @@
   {
     "host": "login.morganstanleyclientserv.com",
     "addr": "login.morganstanleyclientserv.com:443",
-    "probed_at": "2026-12-23T03:10:19Z",
+    "probed_at": "2026-12-23T04:18:47Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -896,7 +896,7 @@
   {
     "host": "www.lloydsbankinggroup.com",
     "addr": "www.lloydsbankinggroup.com:443",
-    "probed_at": "2026-12-23T03:10:19Z",
+    "probed_at": "2026-12-23T04:18:47Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -908,7 +908,7 @@
   {
     "host": "online.lloydsbank.co.uk",
     "addr": "online.lloydsbank.co.uk:443",
-    "probed_at": "2026-12-23T03:10:19Z",
+    "probed_at": "2026-12-23T04:18:47Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -920,7 +920,7 @@
   {
     "host": "secure-api.lloydsbank.com",
     "addr": "secure-api.lloydsbank.com:443",
-    "probed_at": "2026-12-23T03:10:19Z",
+    "probed_at": "2026-12-23T04:18:47Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: protocol version not supported",
     "tls_version": "TLS 1.2",
@@ -934,7 +934,7 @@
   {
     "host": "www.ing.com",
     "addr": "www.ing.com:443",
-    "probed_at": "2026-12-23T03:10:20Z",
+    "probed_at": "2026-12-23T04:18:47Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -946,7 +946,7 @@
   {
     "host": "mijn.ing.nl",
     "addr": "mijn.ing.nl:443",
-    "probed_at": "2026-12-23T03:10:20Z",
+    "probed_at": "2026-12-23T04:18:48Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -958,7 +958,7 @@
   {
     "host": "api.ing.com",
     "addr": "api.ing.com:443",
-    "probed_at": "2026-12-23T03:10:20Z",
+    "probed_at": "2026-12-23T04:18:48Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -971,7 +971,7 @@
   {
     "host": "group.intesasanpaolo.com",
     "addr": "group.intesasanpaolo.com:443",
-    "probed_at": "2026-12-23T03:10:20Z",
+    "probed_at": "2026-12-23T04:18:48Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -983,7 +983,7 @@
   {
     "host": "www.intesasanpaolo.com",
     "addr": "www.intesasanpaolo.com:443",
-    "probed_at": "2026-12-23T03:10:20Z",
+    "probed_at": "2026-12-23T04:18:48Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -995,7 +995,7 @@
   {
     "host": "tppinterface.intesasanpaolo.com",
     "addr": "tppinterface.intesasanpaolo.com:443",
-    "probed_at": "2026-12-23T03:10:20Z",
+    "probed_at": "2026-12-23T04:18:48Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "client_cert_requested": true,
@@ -1004,7 +1004,7 @@
   {
     "host": "www.cmbc.com.cn",
     "addr": "www.cmbc.com.cn:443",
-    "probed_at": "2026-12-23T03:10:20Z",
+    "probed_at": "2026-12-23T04:18:49Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -1016,7 +1016,7 @@
   {
     "host": "nper.cmbc.com.cn",
     "addr": "nper.cmbc.com.cn:443",
-    "probed_at": "2026-12-23T03:10:20Z",
+    "probed_at": "2026-12-23T04:18:49Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -1028,7 +1028,7 @@
   {
     "host": "www.scotiabank.com",
     "addr": "www.scotiabank.com:443",
-    "probed_at": "2026-12-23T03:10:20Z",
+    "probed_at": "2026-12-23T04:18:49Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1040,7 +1040,7 @@
   {
     "host": "auth.scotiaonline.scotiabank.com",
     "addr": "auth.scotiaonline.scotiabank.com:443",
-    "probed_at": "2026-12-23T03:10:20Z",
+    "probed_at": "2026-12-23T04:18:49Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1052,7 +1052,7 @@
   {
     "host": "www.bmo.com",
     "addr": "www.bmo.com:443",
-    "probed_at": "2026-12-23T03:10:20Z",
+    "probed_at": "2026-12-23T04:18:49Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1064,7 +1064,7 @@
   {
     "host": "www1.bmo.com",
     "addr": "www1.bmo.com:443",
-    "probed_at": "2026-12-23T03:10:20Z",
+    "probed_at": "2026-12-23T04:18:49Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1076,7 +1076,7 @@
   {
     "host": "www.cebbank.com",
     "addr": "www.cebbank.com:443",
-    "probed_at": "2026-12-23T03:10:20Z",
+    "probed_at": "2026-12-23T04:18:49Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -1088,19 +1088,15 @@
   {
     "host": "e.cebbank.com",
     "addr": "e.cebbank.com:443",
-    "probed_at": "2026-12-23T03:10:20Z",
+    "probed_at": "2026-12-23T04:18:49Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
-    "tls_version": "TLS 1.2",
-    "cert_signature_algorithm": "SHA256-RSA",
-    "cert_public_key": "RSA-2048",
-    "cert_issuer": "CFCA EV RSA OCA G2",
-    "cert_not_after": "2027-05-29"
+    "error": "remote error: tls: handshake failure"
   },
   {
     "host": "www.unicreditgroup.eu",
     "addr": "www.unicreditgroup.eu:443",
-    "probed_at": "2026-12-23T03:10:20Z",
+    "probed_at": "2026-12-23T04:18:49Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1112,7 +1108,7 @@
   {
     "host": "www.unicredit.it",
     "addr": "www.unicredit.it:443",
-    "probed_at": "2026-12-23T03:10:20Z",
+    "probed_at": "2026-12-23T04:18:49Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1124,7 +1120,7 @@
   {
     "host": "api.bankaustria.at",
     "addr": "api.bankaustria.at:443",
-    "probed_at": "2026-12-23T03:10:21Z",
+    "probed_at": "2026-12-23T04:18:49Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -1137,7 +1133,7 @@
   {
     "host": "www.bbva.com",
     "addr": "www.bbva.com:443",
-    "probed_at": "2026-12-23T03:10:21Z",
+    "probed_at": "2026-12-23T04:18:50Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1149,7 +1145,7 @@
   {
     "host": "web.bbva.es",
     "addr": "web.bbva.es:443",
-    "probed_at": "2026-12-23T03:10:21Z",
+    "probed_at": "2026-12-23T04:18:50Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1161,7 +1157,7 @@
   {
     "host": "www.natwestgroup.com",
     "addr": "www.natwestgroup.com:443",
-    "probed_at": "2026-12-23T03:10:21Z",
+    "probed_at": "2026-12-23T04:18:50Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1173,7 +1169,7 @@
   {
     "host": "www.onlinebanking.natwest.com",
     "addr": "www.onlinebanking.natwest.com:443",
-    "probed_at": "2026-12-23T03:10:21Z",
+    "probed_at": "2026-12-23T04:18:50Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1185,7 +1181,7 @@
   {
     "host": "api.natwest.com",
     "addr": "api.natwest.com:443",
-    "probed_at": "2026-12-23T03:10:21Z",
+    "probed_at": "2026-12-23T04:18:50Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -1198,7 +1194,7 @@
   {
     "host": "www.commbank.com.au",
     "addr": "www.commbank.com.au:443",
-    "probed_at": "2026-12-23T03:10:21Z",
+    "probed_at": "2026-12-23T04:18:50Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1211,7 +1207,7 @@
   {
     "host": "www.my.commbank.com.au",
     "addr": "www.my.commbank.com.au:443",
-    "probed_at": "2026-12-23T03:10:21Z",
+    "probed_at": "2026-12-23T04:18:50Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1223,7 +1219,7 @@
   {
     "host": "www.sc.com",
     "addr": "www.sc.com:443",
-    "probed_at": "2026-12-23T03:10:21Z",
+    "probed_at": "2026-12-23T04:18:50Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1235,7 +1231,7 @@
   {
     "host": "retail.sc.com",
     "addr": "retail.sc.com:443",
-    "probed_at": "2026-12-23T03:10:21Z",
+    "probed_at": "2026-12-23T04:18:50Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1247,7 +1243,7 @@
   {
     "host": "sbi.co.in",
     "addr": "sbi.co.in:443",
-    "probed_at": "2026-12-23T03:10:21Z",
+    "probed_at": "2026-12-23T04:18:50Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -1259,7 +1255,7 @@
   {
     "host": "retail.onlinesbi.sbi",
     "addr": "retail.onlinesbi.sbi:443",
-    "probed_at": "2026-12-23T03:10:21Z",
+    "probed_at": "2026-12-23T04:18:50Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -1271,7 +1267,7 @@
   {
     "host": "www.sberbank.com",
     "addr": "www.sberbank.com:443",
-    "probed_at": "2026-12-23T03:10:21Z",
+    "probed_at": "2026-12-23T04:18:50Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -1284,7 +1280,7 @@
   {
     "host": "online.sberbank.ru",
     "addr": "online.sberbank.ru:443",
-    "probed_at": "2026-12-23T03:10:21Z",
+    "probed_at": "2026-12-23T04:18:50Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -1297,7 +1293,7 @@
   {
     "host": "www.anz.com",
     "addr": "www.anz.com:443",
-    "probed_at": "2026-12-23T03:10:22Z",
+    "probed_at": "2026-12-23T04:18:50Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1309,7 +1305,7 @@
   {
     "host": "login.anz.com",
     "addr": "login.anz.com:443",
-    "probed_at": "2026-12-23T03:10:22Z",
+    "probed_at": "2026-12-23T04:18:50Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1321,7 +1317,7 @@
   {
     "host": "www.labanquepostale.fr",
     "addr": "www.labanquepostale.fr:443",
-    "probed_at": "2026-12-23T03:10:22Z",
+    "probed_at": "2026-12-23T04:18:50Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1333,7 +1329,7 @@
   {
     "host": "voscomptesenligne.labanquepostale.fr",
     "addr": "voscomptesenligne.labanquepostale.fr:443",
-    "probed_at": "2026-12-23T03:10:22Z",
+    "probed_at": "2026-12-23T04:18:51Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -1345,7 +1341,7 @@
   {
     "host": "bank.pingan.com",
     "addr": "bank.pingan.com:443",
-    "probed_at": "2026-12-23T03:10:22Z",
+    "probed_at": "2026-12-23T04:18:51Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -1357,7 +1353,7 @@
   {
     "host": "ebank.pingan.com.cn",
     "addr": "ebank.pingan.com.cn:443",
-    "probed_at": "2026-12-23T03:10:22Z",
+    "probed_at": "2026-12-23T04:18:51Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: protocol version not supported",
     "tls_version": "TLS 1.2",
@@ -1369,7 +1365,7 @@
   {
     "host": "www.cibc.com",
     "addr": "www.cibc.com:443",
-    "probed_at": "2026-12-23T03:10:22Z",
+    "probed_at": "2026-12-23T04:18:51Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1381,7 +1377,7 @@
   {
     "host": "www.cibconline.cibc.com",
     "addr": "www.cibconline.cibc.com:443",
-    "probed_at": "2026-12-23T03:10:23Z",
+    "probed_at": "2026-12-23T04:18:51Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1393,7 +1389,7 @@
   {
     "host": "www.caixabank.com",
     "addr": "www.caixabank.com:443",
-    "probed_at": "2026-12-23T03:10:23Z",
+    "probed_at": "2026-12-23T04:18:51Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1405,7 +1401,7 @@
   {
     "host": "loc6.caixabank.es",
     "addr": "loc6.caixabank.es:443",
-    "probed_at": "2026-12-23T03:10:23Z",
+    "probed_at": "2026-12-23T04:18:51Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: protocol version not supported",
     "tls_version": "TLS 1.2",
@@ -1417,7 +1413,7 @@
   {
     "host": "www.dzbank.de",
     "addr": "www.dzbank.de:443",
-    "probed_at": "2026-12-23T03:10:23Z",
+    "probed_at": "2026-12-23T04:18:51Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1429,7 +1425,7 @@
   {
     "host": "www.nordea.com",
     "addr": "www.nordea.com:443",
-    "probed_at": "2026-12-23T03:10:23Z",
+    "probed_at": "2026-12-23T04:18:52Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1441,7 +1437,7 @@
   {
     "host": "netbank.nordea.fi",
     "addr": "netbank.nordea.fi:443",
-    "probed_at": "2026-12-23T03:10:23Z",
+    "probed_at": "2026-12-23T04:18:52Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1453,7 +1449,7 @@
   {
     "host": "open.nordea.com",
     "addr": "open.nordea.com:443",
-    "probed_at": "2026-12-23T03:10:23Z",
+    "probed_at": "2026-12-23T04:18:52Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -1465,7 +1461,7 @@
   {
     "host": "www.rabobank.com",
     "addr": "www.rabobank.com:443",
-    "probed_at": "2026-12-23T03:10:23Z",
+    "probed_at": "2026-12-23T04:18:53Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1477,7 +1473,7 @@
   {
     "host": "bankieren.rabobank.nl",
     "addr": "bankieren.rabobank.nl:443",
-    "probed_at": "2026-12-23T03:10:23Z",
+    "probed_at": "2026-12-23T04:18:53Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1489,7 +1485,7 @@
   {
     "host": "api.rabobank.nl",
     "addr": "api.rabobank.nl:443",
-    "probed_at": "2026-12-23T03:10:23Z",
+    "probed_at": "2026-12-23T04:18:53Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1502,7 +1498,7 @@
   {
     "host": "www.westpac.com.au",
     "addr": "www.westpac.com.au:443",
-    "probed_at": "2026-12-23T03:10:24Z",
+    "probed_at": "2026-12-23T04:18:53Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1514,7 +1510,7 @@
   {
     "host": "banking.westpac.com.au",
     "addr": "banking.westpac.com.au:443",
-    "probed_at": "2026-12-23T03:10:24Z",
+    "probed_at": "2026-12-23T04:18:53Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1526,7 +1522,7 @@
   {
     "host": "www.nab.com.au",
     "addr": "www.nab.com.au:443",
-    "probed_at": "2026-12-23T03:10:24Z",
+    "probed_at": "2026-12-23T04:18:53Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1538,7 +1534,7 @@
   {
     "host": "ib.nab.com.au",
     "addr": "ib.nab.com.au:443",
-    "probed_at": "2026-12-23T03:10:24Z",
+    "probed_at": "2026-12-23T04:18:53Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1550,7 +1546,7 @@
   {
     "host": "openbank.api.nab.com.au",
     "addr": "openbank.api.nab.com.au:443",
-    "probed_at": "2026-12-23T03:10:24Z",
+    "probed_at": "2026-12-23T04:18:53Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1562,7 +1558,7 @@
   {
     "host": "www.dbs.com",
     "addr": "www.dbs.com:443",
-    "probed_at": "2026-12-23T03:10:24Z",
+    "probed_at": "2026-12-23T04:18:53Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1574,7 +1570,7 @@
   {
     "host": "internet-banking.dbs.com.sg",
     "addr": "internet-banking.dbs.com.sg:443",
-    "probed_at": "2026-12-23T03:10:24Z",
+    "probed_at": "2026-12-23T04:18:53Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1586,7 +1582,7 @@
   {
     "host": "www.commerzbank.de",
     "addr": "www.commerzbank.de:443",
-    "probed_at": "2026-12-23T03:10:24Z",
+    "probed_at": "2026-12-23T04:18:53Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -1598,7 +1594,7 @@
   {
     "host": "kunden.commerzbank.de",
     "addr": "kunden.commerzbank.de:443",
-    "probed_at": "2026-12-23T03:10:24Z",
+    "probed_at": "2026-12-23T04:18:53Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -1610,7 +1606,7 @@
   {
     "host": "xs2a.api.commerzbank.com",
     "addr": "xs2a.api.commerzbank.com:443",
-    "probed_at": "2026-12-23T03:10:24Z",
+    "probed_at": "2026-12-23T04:18:53Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -1623,7 +1619,7 @@
   {
     "host": "www.usbank.com",
     "addr": "www.usbank.com:443",
-    "probed_at": "2026-12-23T03:10:24Z",
+    "probed_at": "2026-12-23T04:18:53Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1635,7 +1631,7 @@
   {
     "host": "onlinebanking.usbank.com",
     "addr": "onlinebanking.usbank.com:443",
-    "probed_at": "2026-12-23T03:10:24Z",
+    "probed_at": "2026-12-23T04:18:53Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1647,7 +1643,7 @@
   {
     "host": "api2.usbank.com",
     "addr": "api2.usbank.com:443",
-    "probed_at": "2026-12-23T03:10:24Z",
+    "probed_at": "2026-12-23T04:18:53Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1660,7 +1656,7 @@
   {
     "host": "www.jsbchina.cn",
     "addr": "www.jsbchina.cn:443",
-    "probed_at": "2026-12-23T03:10:24Z",
+    "probed_at": "2026-12-23T04:18:53Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -1672,10 +1668,10 @@
   {
     "host": "ebank.jsbchina.cn",
     "addr": "ebank.jsbchina.cn:443",
-    "probed_at": "2026-12-23T03:10:24Z",
+    "probed_at": "2026-12-23T04:18:54Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
-    "tls_version": "TLS 1.2",
+    "tls_version": "TLS 1.3",
     "cert_signature_algorithm": "SHA256-RSA",
     "cert_public_key": "RSA-2048",
     "cert_issuer": "DigiCert Basic OV G2 TLS CN RSA4096 SHA256 2022 CA1",
@@ -1684,7 +1680,7 @@
   {
     "host": "www.bankofbeijing.com.cn",
     "addr": "www.bankofbeijing.com.cn:443",
-    "probed_at": "2026-12-23T03:10:25Z",
+    "probed_at": "2026-12-23T04:18:54Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -1696,7 +1692,7 @@
   {
     "host": "ebank.bankofbeijing.com.cn",
     "addr": "ebank.bankofbeijing.com.cn:443",
-    "probed_at": "2026-12-23T03:10:25Z",
+    "probed_at": "2026-12-23T04:18:54Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -1708,7 +1704,7 @@
   {
     "host": "www.hxb.com.cn",
     "addr": "www.hxb.com.cn:443",
-    "probed_at": "2026-12-23T03:10:25Z",
+    "probed_at": "2026-12-23T04:18:54Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -1720,7 +1716,7 @@
   {
     "host": "psbank.hxb.com.cn",
     "addr": "psbank.hxb.com.cn:443",
-    "probed_at": "2026-12-23T03:10:25Z",
+    "probed_at": "2026-12-23T04:18:55Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -1732,7 +1728,7 @@
   {
     "host": "www.capitalone.com",
     "addr": "www.capitalone.com:443",
-    "probed_at": "2026-12-23T03:10:25Z",
+    "probed_at": "2026-12-23T04:18:55Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1744,7 +1740,7 @@
   {
     "host": "verified.capitalone.com",
     "addr": "verified.capitalone.com:443",
-    "probed_at": "2026-12-23T03:10:25Z",
+    "probed_at": "2026-12-23T04:18:55Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1756,7 +1752,7 @@
   {
     "host": "integrations.capitalone.co.uk",
     "addr": "integrations.capitalone.co.uk:443",
-    "probed_at": "2026-12-23T03:10:25Z",
+    "probed_at": "2026-12-23T04:18:55Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1768,7 +1764,7 @@
   {
     "host": "www.pnc.com",
     "addr": "www.pnc.com:443",
-    "probed_at": "2026-12-23T03:10:25Z",
+    "probed_at": "2026-12-23T04:18:55Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1780,7 +1776,7 @@
   {
     "host": "www.onlinebanking.pnc.com",
     "addr": "www.onlinebanking.pnc.com:443",
-    "probed_at": "2026-12-23T03:10:25Z",
+    "probed_at": "2026-12-23T04:18:55Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1792,7 +1788,7 @@
   {
     "host": "danskebank.com",
     "addr": "danskebank.com:443",
-    "probed_at": "2026-12-23T03:10:25Z",
+    "probed_at": "2026-12-23T04:18:55Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1804,7 +1800,7 @@
   {
     "host": "netbank.danskebank.dk",
     "addr": "netbank.danskebank.dk:443",
-    "probed_at": "2026-12-23T03:10:26Z",
+    "probed_at": "2026-12-23T04:18:55Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1816,7 +1812,7 @@
   {
     "host": "psd2-api.danskebank.com",
     "addr": "psd2-api.danskebank.com:443",
-    "probed_at": "2026-12-23T03:10:26Z",
+    "probed_at": "2026-12-23T04:18:55Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1829,7 +1825,7 @@
   {
     "host": "www.itau.com.br",
     "addr": "www.itau.com.br:443",
-    "probed_at": "2026-12-23T03:10:26Z",
+    "probed_at": "2026-12-23T04:18:56Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1841,7 +1837,7 @@
   {
     "host": "www.kbfg.com",
     "addr": "www.kbfg.com:443",
-    "probed_at": "2026-12-23T03:10:26Z",
+    "probed_at": "2026-12-23T04:18:56Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -1853,7 +1849,7 @@
   {
     "host": "obank.kbstar.com",
     "addr": "obank.kbstar.com:443",
-    "probed_at": "2026-12-23T03:10:26Z",
+    "probed_at": "2026-12-23T04:18:56Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -1865,7 +1861,7 @@
   {
     "host": "www.truist.com",
     "addr": "www.truist.com:443",
-    "probed_at": "2026-12-23T03:10:26Z",
+    "probed_at": "2026-12-23T04:18:56Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1877,7 +1873,7 @@
   {
     "host": "dias.bank.truist.com",
     "addr": "dias.bank.truist.com:443",
-    "probed_at": "2026-12-23T03:10:26Z",
+    "probed_at": "2026-12-23T04:18:56Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1889,7 +1885,7 @@
   {
     "host": "api.truist.com",
     "addr": "api.truist.com:443",
-    "probed_at": "2026-12-23T03:10:26Z",
+    "probed_at": "2026-12-23T04:18:56Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1901,7 +1897,7 @@
   {
     "host": "www.shinhangroup.com",
     "addr": "www.shinhangroup.com:443",
-    "probed_at": "2026-12-23T03:10:26Z",
+    "probed_at": "2026-12-23T04:18:56Z",
     "hybrid": false,
     "hybrid_error": "dial tcp 106.249.55.48:443: i/o timeout",
     "error": "dial tcp 106.249.55.48:443: i/o timeout"
@@ -1909,7 +1905,7 @@
   {
     "host": "bank.shinhan.com",
     "addr": "bank.shinhan.com:443",
-    "probed_at": "2026-12-23T03:10:26Z",
+    "probed_at": "2026-12-23T04:18:56Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -1921,7 +1917,7 @@
   {
     "host": "www.nochubank.or.jp",
     "addr": "www.nochubank.or.jp:443",
-    "probed_at": "2026-12-23T03:10:27Z",
+    "probed_at": "2026-12-23T04:18:56Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1933,7 +1929,7 @@
   {
     "host": "www.ocbc.com",
     "addr": "www.ocbc.com:443",
-    "probed_at": "2026-12-23T03:10:27Z",
+    "probed_at": "2026-12-23T04:18:56Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1945,7 +1941,7 @@
   {
     "host": "internet.ocbc.com",
     "addr": "internet.ocbc.com:443",
-    "probed_at": "2026-12-23T03:10:27Z",
+    "probed_at": "2026-12-23T04:18:56Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: protocol version not supported",
     "tls_version": "TLS 1.2",
@@ -1957,7 +1953,7 @@
   {
     "host": "www.smtg.jp",
     "addr": "www.smtg.jp:443",
-    "probed_at": "2026-12-23T03:10:27Z",
+    "probed_at": "2026-12-23T04:18:57Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1969,7 +1965,7 @@
   {
     "host": "direct.smtb.jp",
     "addr": "direct.smtb.jp:443",
-    "probed_at": "2026-12-23T03:10:27Z",
+    "probed_at": "2026-12-23T04:18:57Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1981,7 +1977,7 @@
   {
     "host": "www.nbcb.com.cn",
     "addr": "www.nbcb.com.cn:443",
-    "probed_at": "2026-12-23T03:10:27Z",
+    "probed_at": "2026-12-23T04:18:57Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -1993,7 +1989,7 @@
   {
     "host": "e.nbcb.com.cn",
     "addr": "e.nbcb.com.cn:443",
-    "probed_at": "2026-12-23T03:10:27Z",
+    "probed_at": "2026-12-23T04:18:57Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: protocol version not supported",
     "tls_version": "TLS 1.2",
@@ -2005,7 +2001,7 @@
   {
     "host": "www.erstegroup.com",
     "addr": "www.erstegroup.com:443",
-    "probed_at": "2026-12-23T03:10:27Z",
+    "probed_at": "2026-12-23T04:18:57Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2017,7 +2013,7 @@
   {
     "host": "george.sparkasse.at",
     "addr": "george.sparkasse.at:443",
-    "probed_at": "2026-12-23T03:10:27Z",
+    "probed_at": "2026-12-23T04:18:57Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -2029,7 +2025,7 @@
   {
     "host": "webapi.developers.erstegroup.com",
     "addr": "webapi.developers.erstegroup.com:443",
-    "probed_at": "2026-12-23T03:10:27Z",
+    "probed_at": "2026-12-23T04:18:57Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -2041,7 +2037,7 @@
   {
     "host": "www.cgbchina.com.cn",
     "addr": "www.cgbchina.com.cn:443",
-    "probed_at": "2026-12-23T03:10:28Z",
+    "probed_at": "2026-12-23T04:18:57Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -2053,7 +2049,7 @@
   {
     "host": "ebanks.cgbchina.com.cn",
     "addr": "ebanks.cgbchina.com.cn:443",
-    "probed_at": "2026-12-23T03:10:28Z",
+    "probed_at": "2026-12-23T04:18:58Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -2065,7 +2061,7 @@
   {
     "host": "www.hdfcbank.com",
     "addr": "www.hdfcbank.com:443",
-    "probed_at": "2026-12-23T03:10:28Z",
+    "probed_at": "2026-12-23T04:18:58Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2077,7 +2073,7 @@
   {
     "host": "netbanking.hdfcbank.com",
     "addr": "netbanking.hdfcbank.com:443",
-    "probed_at": "2026-12-23T03:10:28Z",
+    "probed_at": "2026-12-23T04:18:58Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2089,7 +2085,7 @@
   {
     "host": "www.abnamro.com",
     "addr": "www.abnamro.com:443",
-    "probed_at": "2026-12-23T03:10:28Z",
+    "probed_at": "2026-12-23T04:18:58Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2101,7 +2097,7 @@
   {
     "host": "www.abnamro.nl",
     "addr": "www.abnamro.nl:443",
-    "probed_at": "2026-12-23T03:10:28Z",
+    "probed_at": "2026-12-23T04:18:58Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2113,7 +2109,7 @@
   {
     "host": "api.abnamro.com",
     "addr": "api.abnamro.com:443",
-    "probed_at": "2026-12-23T03:10:28Z",
+    "probed_at": "2026-12-23T04:18:58Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2125,7 +2121,7 @@
   {
     "host": "www.nationwide.co.uk",
     "addr": "www.nationwide.co.uk:443",
-    "probed_at": "2026-12-23T03:10:29Z",
+    "probed_at": "2026-12-23T04:18:58Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2137,7 +2133,7 @@
   {
     "host": "onlinebanking.nationwide.co.uk",
     "addr": "onlinebanking.nationwide.co.uk:443",
-    "probed_at": "2026-12-23T03:10:29Z",
+    "probed_at": "2026-12-23T04:18:59Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2149,7 +2145,7 @@
   {
     "host": "www.czbank.com",
     "addr": "www.czbank.com:443",
-    "probed_at": "2026-12-23T03:10:29Z",
+    "probed_at": "2026-12-23T04:18:59Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -2161,7 +2157,7 @@
   {
     "host": "perbank.czbank.com",
     "addr": "perbank.czbank.com:443",
-    "probed_at": "2026-12-23T03:10:29Z",
+    "probed_at": "2026-12-23T04:18:59Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -2173,7 +2169,7 @@
   {
     "host": "www.resona-gr.co.jp",
     "addr": "www.resona-gr.co.jp:443",
-    "probed_at": "2026-12-23T03:10:29Z",
+    "probed_at": "2026-12-23T04:18:59Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2185,7 +2181,7 @@
   {
     "host": "ib.resonabank.co.jp",
     "addr": "ib.resonabank.co.jp:443",
-    "probed_at": "2026-12-23T03:10:29Z",
+    "probed_at": "2026-12-23T04:18:59Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2197,7 +2193,7 @@
   {
     "host": "www.schwab.com",
     "addr": "www.schwab.com:443",
-    "probed_at": "2026-12-23T03:10:29Z",
+    "probed_at": "2026-12-23T04:18:59Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2209,7 +2205,7 @@
   {
     "host": "client.schwab.com",
     "addr": "client.schwab.com:443",
-    "probed_at": "2026-12-23T03:10:29Z",
+    "probed_at": "2026-12-23T04:18:59Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2221,7 +2217,7 @@
   {
     "host": "www.bosc.cn",
     "addr": "www.bosc.cn:443",
-    "probed_at": "2026-12-23T03:10:29Z",
+    "probed_at": "2026-12-23T04:18:59Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -2233,15 +2229,15 @@
   {
     "host": "ebanks.bankofshanghai.com",
     "addr": "ebanks.bankofshanghai.com:443",
-    "probed_at": "2026-12-23T03:10:29Z",
+    "probed_at": "2026-12-23T04:18:59Z",
     "hybrid": false,
-    "hybrid_error": "context deadline exceeded",
+    "hybrid_error": "remote error: tls: handshake failure",
     "error": "context deadline exceeded"
   },
   {
     "host": "www.bny.com",
     "addr": "www.bny.com:443",
-    "probed_at": "2026-12-23T03:10:29Z",
+    "probed_at": "2026-12-23T04:18:59Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2253,7 +2249,7 @@
   {
     "host": "www.kbc.com",
     "addr": "www.kbc.com:443",
-    "probed_at": "2026-12-23T03:10:29Z",
+    "probed_at": "2026-12-23T04:18:59Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2265,7 +2261,7 @@
   {
     "host": "www.kbc.be",
     "addr": "www.kbc.be:443",
-    "probed_at": "2026-12-23T03:10:30Z",
+    "probed_at": "2026-12-23T04:19:00Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2277,7 +2273,7 @@
   {
     "host": "psd2.api.kbc.be",
     "addr": "psd2.api.kbc.be:443",
-    "probed_at": "2026-12-23T03:10:30Z",
+    "probed_at": "2026-12-23T04:19:00Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2290,7 +2286,7 @@
   {
     "host": "www.hanafn.com",
     "addr": "www.hanafn.com:443",
-    "probed_at": "2026-12-23T03:10:30Z",
+    "probed_at": "2026-12-23T04:19:00Z",
     "hybrid": false,
     "hybrid_error": "EOF",
     "tls_version": "TLS 1.3",
@@ -2302,9 +2298,9 @@
   {
     "host": "www.kebhana.com",
     "addr": "www.kebhana.com:443",
-    "probed_at": "2026-12-23T03:10:30Z",
+    "probed_at": "2026-12-23T04:19:01Z",
     "hybrid": false,
-    "hybrid_error": "read tcp 10.1.0.137:52898-\u003e59.11.68.10:443: read: connection reset by peer",
+    "hybrid_error": "read tcp 10.1.0.25:34206-\u003e59.11.68.10:443: read: connection reset by peer",
     "tls_version": "TLS 1.2",
     "cert_signature_algorithm": "SHA256-RSA",
     "cert_public_key": "RSA-2048",
@@ -2314,16 +2310,20 @@
   {
     "host": "www.vtb.ru",
     "addr": "www.vtb.ru:443",
-    "probed_at": "2026-12-23T03:10:31Z",
+    "probed_at": "2026-12-23T04:19:01Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
-    "cert_error": "tls: failed to verify certificate: x509: certificate signed by unknown authority",
-    "error": "dial tcp 195.242.82.13:443: i/o timeout"
+    "tls_version": "TLS 1.3",
+    "cert_signature_algorithm": "SHA256-RSA",
+    "cert_public_key": "RSA-2048",
+    "cert_issuer": "Russian Trusted Sub CA",
+    "cert_not_after": "2027-06-25",
+    "cert_error": "tls: failed to verify certificate: x509: certificate signed by unknown authority"
   },
   {
     "host": "online.vtb.ru",
     "addr": "online.vtb.ru:443",
-    "probed_at": "2026-12-23T03:10:31Z",
+    "probed_at": "2026-12-23T04:19:02Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -2336,7 +2336,7 @@
   {
     "host": "www.nbc.ca",
     "addr": "www.nbc.ca:443",
-    "probed_at": "2026-12-23T03:10:32Z",
+    "probed_at": "2026-12-23T04:19:02Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2348,7 +2348,7 @@
   {
     "host": "app.bnc.ca",
     "addr": "app.bnc.ca:443",
-    "probed_at": "2026-12-23T03:10:32Z",
+    "probed_at": "2026-12-23T04:19:03Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2360,7 +2360,7 @@
   {
     "host": "www.bb.com.br",
     "addr": "www.bb.com.br:443",
-    "probed_at": "2026-12-23T03:10:32Z",
+    "probed_at": "2026-12-23T04:19:03Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2372,7 +2372,7 @@
   {
     "host": "autoatendimento.bb.com.br",
     "addr": "autoatendimento.bb.com.br:443",
-    "probed_at": "2026-12-23T03:10:32Z",
+    "probed_at": "2026-12-23T04:19:03Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2384,7 +2384,7 @@
   {
     "host": "www.uobgroup.com",
     "addr": "www.uobgroup.com:443",
-    "probed_at": "2026-12-23T03:10:33Z",
+    "probed_at": "2026-12-23T04:19:03Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -2396,7 +2396,7 @@
   {
     "host": "pib.uob.com.sg",
     "addr": "pib.uob.com.sg:443",
-    "probed_at": "2026-12-23T03:10:33Z",
+    "probed_at": "2026-12-23T04:19:03Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -2408,7 +2408,7 @@
   {
     "host": "www.njcb.com.cn",
     "addr": "www.njcb.com.cn:443",
-    "probed_at": "2026-12-23T03:10:33Z",
+    "probed_at": "2026-12-23T04:19:04Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -2420,7 +2420,7 @@
   {
     "host": "ebank.njcb.com.cn",
     "addr": "ebank.njcb.com.cn:443",
-    "probed_at": "2026-12-23T03:10:34Z",
+    "probed_at": "2026-12-23T04:19:06Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -2432,7 +2432,7 @@
   {
     "host": "banco.bradesco",
     "addr": "banco.bradesco:443",
-    "probed_at": "2026-12-23T03:10:37Z",
+    "probed_at": "2026-12-23T04:19:07Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2444,7 +2444,7 @@
   {
     "host": "www.nonghyup.com",
     "addr": "www.nonghyup.com:443",
-    "probed_at": "2026-12-23T03:10:37Z",
+    "probed_at": "2026-12-23T04:19:07Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -2456,7 +2456,7 @@
   {
     "host": "banking.nonghyup.com",
     "addr": "banking.nonghyup.com:443",
-    "probed_at": "2026-12-23T03:10:37Z",
+    "probed_at": "2026-12-23T04:19:07Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -2468,7 +2468,7 @@
   {
     "host": "www.woorifg.com",
     "addr": "www.woorifg.com:443",
-    "probed_at": "2026-12-23T03:10:37Z",
+    "probed_at": "2026-12-23T04:19:08Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2480,7 +2480,7 @@
   {
     "host": "spib.wooribank.com",
     "addr": "spib.wooribank.com:443",
-    "probed_at": "2026-12-23T03:10:38Z",
+    "probed_at": "2026-12-23T04:19:08Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -2492,7 +2492,7 @@
   {
     "host": "www.lbbw.de",
     "addr": "www.lbbw.de:443",
-    "probed_at": "2026-12-23T03:10:39Z",
+    "probed_at": "2026-12-23T04:19:09Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -2504,7 +2504,7 @@
   {
     "host": "www.bw-bank.de",
     "addr": "www.bw-bank.de:443",
-    "probed_at": "2026-12-23T03:10:39Z",
+    "probed_at": "2026-12-23T04:19:10Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -2516,7 +2516,7 @@
   {
     "host": "www.raiffeisen.ch",
     "addr": "www.raiffeisen.ch:443",
-    "probed_at": "2026-12-23T03:10:40Z",
+    "probed_at": "2026-12-23T04:19:10Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2528,7 +2528,7 @@
   {
     "host": "ebanking.raiffeisen.ch",
     "addr": "ebanking.raiffeisen.ch:443",
-    "probed_at": "2026-12-23T03:10:40Z",
+    "probed_at": "2026-12-23T04:19:10Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2540,7 +2540,7 @@
   {
     "host": "www.caixa.gov.br",
     "addr": "www.caixa.gov.br:443",
-    "probed_at": "2026-12-23T03:10:40Z",
+    "probed_at": "2026-12-23T04:19:11Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2552,7 +2552,7 @@
   {
     "host": "internetbanking.caixa.gov.br",
     "addr": "internetbanking.caixa.gov.br:443",
-    "probed_at": "2026-12-23T03:10:40Z",
+    "probed_at": "2026-12-23T04:19:11Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2564,7 +2564,7 @@
   {
     "host": "sebgroup.com",
     "addr": "sebgroup.com:443",
-    "probed_at": "2026-12-23T03:10:40Z",
+    "probed_at": "2026-12-23T04:19:11Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2576,7 +2576,7 @@
   {
     "host": "id.seb.se",
     "addr": "id.seb.se:443",
-    "probed_at": "2026-12-23T03:10:40Z",
+    "probed_at": "2026-12-23T04:19:11Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2588,7 +2588,7 @@
   {
     "host": "www.nomuraholdings.com",
     "addr": "www.nomuraholdings.com:443",
-    "probed_at": "2026-12-23T03:10:41Z",
+    "probed_at": "2026-12-23T04:19:11Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2600,7 +2600,7 @@
   {
     "host": "hometrade.nomura.co.jp",
     "addr": "hometrade.nomura.co.jp:443",
-    "probed_at": "2026-12-23T03:10:41Z",
+    "probed_at": "2026-12-23T04:19:11Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -2612,7 +2612,7 @@
   {
     "host": "www.bankfab.com",
     "addr": "www.bankfab.com:443",
-    "probed_at": "2026-12-23T03:10:41Z",
+    "probed_at": "2026-12-23T04:19:11Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -2624,7 +2624,7 @@
   {
     "host": "online.bankfab.com",
     "addr": "online.bankfab.com:443",
-    "probed_at": "2026-12-23T03:10:41Z",
+    "probed_at": "2026-12-23T04:19:12Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -2636,7 +2636,7 @@
   {
     "host": "www.qnb.com",
     "addr": "www.qnb.com:443",
-    "probed_at": "2026-12-23T03:10:41Z",
+    "probed_at": "2026-12-23T04:19:12Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -2648,7 +2648,7 @@
   {
     "host": "ib.qnb.com",
     "addr": "ib.qnb.com:443",
-    "probed_at": "2026-12-23T03:10:41Z",
+    "probed_at": "2026-12-23T04:19:12Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
