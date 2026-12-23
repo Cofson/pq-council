@@ -104,7 +104,7 @@ The review group's advice is the most useful part: keep migrating, because waiti
 
 ## What the chains are doing
 
-PQ Council scans the code of the 35 top-100 chains whose source is public and scores each from 0 to 100: Shor-broken cryptography in the paths that decide ownership or consensus costs the most points, post-quantum code in production and an adopted migration plan earn them back ([method](https://cofson.github.io/pq-council/method.html)). As of mid-December 2026:
+PQ Council scans the code of the 35 top-100 chains whose source is public and scores each from 0 to 100: Shor-broken cryptography in the paths that decide ownership or consensus costs the most points, post-quantum code in production and an adopted migration plan earn them back ([method](https://pqcouncil.com/method.html)). As of mid-December 2026:
 
 - **3 chains score A**: Pearl (90), Algorand (85) and NEAR (80), each with post-quantum signatures already usable on mainnet.
 - **5 score B**: Bittensor (75), whose opt-in post-quantum accounts are live on mainnet; BNB Smart Chain (68), whose released client ships post-quantum signature checks for smart accounts (on testnet since December 21); and the Cosmos Hub, Stellar and Sui (63 each).
@@ -193,7 +193,7 @@ PQ Council reads who holds those roles straight from chain state, on Ethereum, B
 
 Three things to read from this. A multisig of ECDSA keys is not post-quantum: it raises the bar from one key to several, and each one falls the same way. A key held in an HSM or by MPC custody is still one key on-chain. And a timelock does not remove the exposure; it gives holders a day or two to react.
 
-The full tables, with addresses and block numbers, are on each token's page on the [PQ Council dashboard](https://cofson.github.io/pq-council/).
+The full tables, with addresses and block numbers, are on each token's page on the [PQ Council dashboard](https://pqcouncil.com/).
 
 ## What to do now
 
@@ -219,7 +219,7 @@ The common thread is the one the review group named on November 30: crypto agili
 
 ## Learn more
 
-What researchers are publishing is collected on the [News page](https://cofson.github.io/pq-council/news.html). New to this? The [learning path](https://github.com/Cofson/pq-council/blob/main/docs/learn.md) goes from what Shor's algorithm breaks to reading Bitcoin and Ethereum proposals in five steps, and the [reading list](https://github.com/Cofson/pq-council/blob/main/docs/research.md) names the researchers worth following.
+What researchers are publishing is collected on the [News page](https://pqcouncil.com/news.html). New to this? The [learning path](https://github.com/Cofson/pq-council/blob/main/docs/learn.md) goes from what Shor's algorithm breaks to reading Bitcoin and Ethereum proposals in five steps, and the [reading list](https://github.com/Cofson/pq-council/blob/main/docs/research.md) names the researchers worth following.
 
 ## Method, limits and sources
 

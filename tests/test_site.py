@@ -136,7 +136,7 @@ def test_plain_words():
 def test_explainer_markdown():
     from pqcouncil.site.build import markdown_to_html
     title, html = markdown_to_html(
-        "# T\n\nA **b** and *c* with [link](https://cofson.github.io/pq-council/method.html) at 2^256.\n\n"
+        "# T\n\nA **b** and *c* with [link](https://pqcouncil.com/method.html) at 2^256.\n\n"
         "## Head one\n\n| A | B |\n| --- | --- |\n| x | [y](https://example.org/a_b) |\n\n- one\n- two\n\n1. first\n")
     assert title == "T"
     assert '<b>b</b>' in html and '<em>c</em>' in html and '<sup>256</sup>' in html

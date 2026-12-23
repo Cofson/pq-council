@@ -1492,7 +1492,7 @@ _MD_LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 _MD_BOLD = re.compile(r"\*\*(.+?)\*\*")
 _MD_EM = re.compile(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])")
 _MD_SUP = re.compile(r"\^(\d+)")
-SITE_ROOT = "https://cofson.github.io/pq-council/"
+SITE_ROOT = "https://pqcouncil.com/"
 
 
 def _md_inline(text: str) -> str:

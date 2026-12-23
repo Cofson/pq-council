@@ -71,7 +71,7 @@ Anthropic publishes cryptanalysis results found with its models. Both items belo
 
 | Date | Item | What it shows |
 |---|---|---|
-| 2026-11-30 | [Four papers on lattices: a Lean 4 formalization](https://github.com/anthropics/formal-math/tree/main/lattices) (lead paper: "Galactic quasi-polynomial quantum algorithms for integral and module lattices") | A quantum algorithm for some module-lattice problems behind ML-KEM and ML-DSA, asymptotically fast but impractical at standard parameters; three companion papers on hardness reductions; results found by an internal Claude model, formalised by AI models. Covered in the [explainer](https://cofson.github.io/pq-council/explainer.html). |
+| 2026-11-30 | [Four papers on lattices: a Lean 4 formalization](https://github.com/anthropics/formal-math/tree/main/lattices) (lead paper: "Galactic quasi-polynomial quantum algorithms for integral and module lattices") | A quantum algorithm for some module-lattice problems behind ML-KEM and ML-DSA, asymptotically fast but impractical at standard parameters; three companion papers on hardness reductions; results found by an internal Claude model, formalised by AI models. Covered in the [explainer](https://pqcouncil.com/explainer.html). |
 | 2026-07-28 | [Discovering cryptographic weaknesses with Claude](https://www.anthropic.com/research/discovering-cryptographic-weaknesses) (Frontier Red Team) | A model halved HAWK's effective key size (a post-quantum signature candidate, not a standard) and found faster attacks on reduced-round AES-128 and other ciphers; no production software needs to change. |
 
 Anthropic's research page (https://www.anthropic.com/research) has no RSS feed, so these are added to the News page by hand.
@@ -137,7 +137,7 @@ People whose work is cited by the projects PQ Council scores, grouped by the que
 | Matthew Green | [A Few Thoughts on Cryptographic Engineering](https://blog.cryptographyengineering.com) | Plain-language analysis of new results as they land |
 | Cloudflare research (Bas Westerbaan and colleagues) | [Post-quantum cryptography is still safe (December 2026)](https://blog.cloudflare.com/pq-is-still-safe/) | What the November and December announcements mean for deployed systems |
 
-Their latest posts are summarised in one place on the dashboard's [News page](https://cofson.github.io/pq-council/news.html) (a hand-written digest plus titles from their feeds, refreshed weekly). For a structured way into all of this, see the [learning path](learn.md).
+Their latest posts are summarised in one place on the dashboard's [News page](https://pqcouncil.com/news.html) (a hand-written digest plus titles from their feeds, refreshed weekly). For a structured way into all of this, see the [learning path](learn.md).
 
 ## Surveys
 

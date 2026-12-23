@@ -1,6 +1,6 @@
 # Institutions plan (v2): beyond blockchains
 
-PQ Council has three parts: Learn, Crypto (v1, the CoinGecko top 100) and Institutions (v2, this plan). On the dashboard this part is [Institutions](https://cofson.github.io/pq-council/institutions.html), shown as "in preparation" until V2-M2.
+PQ Council has three parts: Learn, Crypto (v1, the CoinGecko top 100) and Institutions (v2, this plan). On the dashboard this part is [Institutions](https://pqcouncil.com/institutions.html), shown as "in preparation" until V2-M2.
 
 Status: V2-M1 in progress (TLS probe in M33, bank registry and cross-check in M34); nothing published on the site yet. v1 (the CoinGecko top 100) stays the priority. Decided 15 December 2026: v2 starts directly with the 100 largest banks by total assets (V2-M1 below), so its numbers can be compared one-to-one with the existing public scans; only live deployments count toward the score, plans are shown as a star; v2 lives in this repository; PostQuantumSecurity.org is cited, and we ask them about working together.
 
