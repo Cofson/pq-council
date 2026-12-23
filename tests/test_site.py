@@ -136,7 +136,7 @@ def test_plain_words():
 def test_explainer_markdown():
     from pqcouncil.site.build import markdown_to_html
     title, html = markdown_to_html(
-        "# T\n\nA **b** and *c* with [link](https://cofson.github.io/pq-council/method.html) at 2^256.\n\n"
+        "# T\n\nA **b** and *c* with [link](https://pqcouncil.com/method.html) at 2^256.\n\n"
         "## Head one\n\n| A | B |\n| --- | --- |\n| x | [y](https://example.org/a_b) |\n\n- one\n- two\n\n1. first\n")
     assert title == "T"
     assert '<b>b</b>' in html and '<em>c</em>' in html and '<sup>256</sup>' in html
@@ -219,7 +219,7 @@ def test_three_parts_home_nav_and_institutions(tmp_path, monkeypatch):
         assert f'class="card stack part" href="{href}"' in home, href
     assert "<table" not in home and 'location.replace("crypto.html"' in home
     main_nav = re.search(r'<nav aria-label="Main">(.*?)</nav>', home).group(1)
-    assert [t for t in re.findall(r">([^<]+)</a>", main_nav)] == ["Learn", "Crypto", "Banks &amp; insurers", "News"]
+    assert [t for t in re.findall(r">([^<]+)</a>", main_nav)] == ["Learn", "Crypto", "Financial system", "News"]
     # News: its own tab, the latest curated items on the home page.
     assert 'id="home-news-h"' in home and 'href="news.html">All news →' in home
     assert len(re.findall(r'class="card stack news-item"', home)) == 4

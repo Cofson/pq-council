@@ -9,7 +9,7 @@ This is background reading, not a scoring input. For the people behind the work,
 Shor's algorithm breaks the maths behind every signature in use on blockchains today (elliptic curves, RSA, pairings). Grover's algorithm only weakens hashes and symmetric keys, and not by enough to matter in practice.
 
 - Easy: Scott Aaronson, [Shor, I'll do it](https://scottaaronson.blog/?p=208). Shor's algorithm explained with nothing beyond arithmetic.
-- Easy: PQ Council's [explainer](https://cofson.github.io/pq-council/explainer.html), sections "What a quantum computer actually breaks" and "How far away it is".
+- Easy: PQ Council's [explainer](https://pqcouncil.com/explainer.html), sections "What a quantum computer actually breaks" and "How far away it is".
 - Deeper: Craig Gidney, [How to factor 2048 bit RSA integers with less than a million noisy qubits](https://arxiv.org/abs/2505.15917) (arXiv 2505.15917). How resource estimates are made, and why they keep falling.
 - Deeper: Filippo Valsorda, [A Cryptography Engineer's Perspective on Quantum Computing Timelines](https://words.filippo.io/crqc-timeline/). Why the deadline moved to around 2029.
 
@@ -50,7 +50,7 @@ You are done when you can explain what a hybrid signature is and why it costs mo
 
 Each chain combines the pieces above differently: new output types, account abstraction, keys added to existing accounts, or emergency recovery.
 
-- Easy: PQ Council's [dashboard](https://cofson.github.io/pq-council/) and the explainer section "What the chains are doing", for where each chain stands.
+- Easy: PQ Council's [dashboard](https://pqcouncil.com/) and the explainer section "What the chains are doing", for where each chain stands.
 - Bitcoin: [Design for a Bitcoin Cryptography Upgrade](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338) (Delving Bitcoin, 2026-12-07), then [BIP-360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki) and [BIP-361](https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki).
 - Ethereum: [lean Ethereum](https://blog.ethereum.org/2025/07/31/lean-ethereum), the roadmap at [pq.ethereum.org](https://pq.ethereum.org/), and Vitalik Buterin's [quantum emergency hard fork](https://ethresear.ch/t/how-to-hard-fork-to-save-most-users-funds-in-a-quantum-emergency/18901).
 - Chains already live: [NEAR's ML-DSA access keys (NEP-645)](https://github.com/near/neps/pull/645) and [Algorand's Falcon specification](https://specs.algorand.co/crypto/crypto-falcon).

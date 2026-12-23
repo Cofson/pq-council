@@ -17,9 +17,9 @@ A reviewer is listed only with their permission. A review can be anonymous; it i
 
 ## What to read
 
-1. The [Method page](https://cofson.github.io/pq-council/method.html) and the README sections *How it works*, *Quantum status* and *Readiness score* (about 15 minutes).
-2. One chain you know well: its page on the [dashboard](https://cofson.github.io/pq-council/), its report under `reports/chains/`, and its profile under `pqcouncil/profiles/`.
-3. The [explainer](https://cofson.github.io/pq-council/explainer.html), if you review the public-facing claims.
+1. The [Method page](https://pqcouncil.com/method.html) and the README sections *How it works*, *Quantum status* and *Readiness score* (about 15 minutes).
+2. One chain you know well: its page on the [dashboard](https://pqcouncil.com/), its report under `reports/chains/`, and its profile under `pqcouncil/profiles/`.
+3. The [explainer](https://pqcouncil.com/explainer.html), if you review the public-facing claims.
 
 ## What we ask
 

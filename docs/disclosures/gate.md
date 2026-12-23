@@ -39,4 +39,4 @@ How PQ Council scores GT today: on the weakest of its readable hosts, the upstre
 
 ## How to send
 
-Through Gate's official developer or security contact (see gatechain.io), with a link to this page and to the [method](https://cofson.github.io/pq-council/method.html). Record the date sent and any reply in the status line above.
+Through Gate's official developer or security contact (see gatechain.io), with a link to this page and to the [method](https://pqcouncil.com/method.html). Record the date sent and any reply in the status line above.

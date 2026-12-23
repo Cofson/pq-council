@@ -1,6 +1,6 @@
 # Institutions plan (v2): beyond blockchains
 
-PQ Council has three parts: Learn, Crypto (v1, the CoinGecko top 100) and Institutions (v2, this plan). On the dashboard this part is [Institutions](https://cofson.github.io/pq-council/institutions.html), shown as "in preparation" until V2-M2.
+PQ Council has three parts: Learn, Crypto (v1, the CoinGecko top 100) and Institutions (v2, this plan). On the dashboard this part is [Institutions](https://pqcouncil.com/institutions.html), shown as "in preparation" until V2-M2.
 
 Status: V2-M1 in progress (TLS probe in M33, bank registry and cross-check in M34); nothing published on the site yet. v1 (the CoinGecko top 100) stays the priority. Decided 15 December 2026: v2 starts directly with the 100 largest banks by total assets (V2-M1 below), so its numbers can be compared one-to-one with the existing public scans; only live deployments count toward the score, plans are shown as a star; v2 lives in this repository; PostQuantumSecurity.org is cited, and we ask them about working together.
 
@@ -146,7 +146,7 @@ The Bank of England source page moved, so the registry now points to `/payments/
 
 - **M67 (done):** registry with 20 networks and homepage hosts; `institutions lock` and `compare` take `--key networks`; `payments.yml`; empty evidence file; tests.
 - **M68 (done):** first `payments` run; login, member-portal and API hosts reviewed by hand (31 hosts).
-- **M69 (done, 23 December 2026):** the run on the 31 reviewed hosts was committed and a second run agreed on all 31; evidence reviewed for all 20 networks; table on the Banks & insurers page and one page per network published.
+- **M69 (done, 23 December 2026):** the run on the 31 reviewed hosts was committed and a second run agreed on all 31; evidence reviewed for all 20 networks; table on the Financial system page (renamed from Banks & insurers) and one page per network published.
 
 ### Evidence review and first scores (23 December 2026, M69)
 
