@@ -132,10 +132,21 @@ Each network has its homepage host, checked by hand. Login, member-portal and de
 
 Scoring, stars and evidence rules are the banks' (`rules/network_evidence.yaml`). Nothing is published before two probe runs agree and every network's published plans are reviewed.
 
+### First run and host review (23 December 2026, M68)
+
+The first `payments` run fetched each network's page: 16 of 20 homepages negotiate the hybrid key exchange; UnionPay, CIPS, EBA CLEARING and Zengin-Net do not. Discovery found login links for only 5 networks (several pages answer bots with 403 or build their menus in JavaScript), so each network's own pages were then checked in a browser. Hosts were taken only from links on those pages:
+
+- Login or member portal (9): American Express, UnionPay (`inst.unionpayintl.com`), Discover (`servicecenter.discovernetwork.com`), SWIFT (`www2.swift.com`, MySwift), CIPS (`service.cips.com.cn`), Federal Reserve (`www.federalreserve.org`, FedLine), The Clearing House (sign-in on its own site), EBA CLEARING (`www.ebaportal.eu`), Australian Payments Plus (`members.auspayplus.com.au`).
+- Developer API (4): Mastercard (`developer.mastercard.com`), NPCI (`nfinite.in`), Australian Payments Plus (`www.developers.auspayplus.com.au`), Interac (`innovation.interac.ca`).
+- The other 11 carry a `login_search` record. Most settlement systems (T2 and TIPS, RTGS and CHAPS, Pix, Zengin) are reached only over private networks, so there is no public login to find. Visa's public pages link no client or developer login.
+
+The Bank of England source page moved, so the registry now points to `/payments/payment-settlement`.
+
 ### Payment-network milestones
 
 - **M67 (done):** registry with 20 networks and homepage hosts; `institutions lock` and `compare` take `--key networks`; `payments.yml`; empty evidence file; tests.
-- **M68:** first `payments` run; login, member-portal and API hosts reviewed by hand; second run and comparison; evidence review (SWIFT, Mastercard and Visa have published post-quantum material).
+- **M68 (done):** first `payments` run; login, member-portal and API hosts reviewed by hand (31 hosts).
+- **Next:** run `payments` with the reviewed hosts, commit that snapshot, run again and compare; evidence review (SWIFT, Mastercard and Visa have published post-quantum material).
 - **M69:** publish: table on the Banks & insurers page (renamed if needed), one page per network.
 
 ## Signals and how each is observed

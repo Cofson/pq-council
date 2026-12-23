@@ -501,7 +501,7 @@ def institutions_summary(registry, probe, key, out):
     s = institutions.probe_summary(yaml.safe_load(registry.read_text(encoding="utf-8")),
                                    json.loads(probe.read_text(encoding="utf-8")), key=key)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(institutions.probe_summary_markdown(s), encoding="utf-8")
+    out.write_text(institutions.probe_summary_markdown(s, key=key), encoding="utf-8")
     c = s["counts"]
     click.echo(f"{c['all_hybrid']} all hybrid, {c['some_hybrid']} some, {c['none_hybrid']} none, {c['no_answer']} no answer", err=True)
 

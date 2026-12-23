@@ -156,16 +156,23 @@ def probe_summary(registry: dict, probe: list[dict], key: str = "insurers") -> d
     return {"counts": counts, "rows": rows}
 
 
-def probe_summary_markdown(s: dict) -> str:
+SUMMARY_LABELS = {"insurers": ("Insurer", "groups", "Group"), "networks": ("Payment-network", "networks", "Network")}
+
+
+def probe_summary_markdown(s: dict, key: str = "insurers") -> str:
     c = s["counts"]
-    lines = ["# Insurer TLS probe (work file, not published)", "",
-             f"{c['all_hybrid']} groups hybrid on every observed host, {c['some_hybrid']} on some, "
+    title, plural, col = SUMMARY_LABELS.get(key, ("Institution", "institutions", "Institution"))
+    api = any("api" in r["hosts"] for r in s["rows"])
+    lines = [f"# {title} TLS probe (work file, not published)", "",
+             f"{c['all_hybrid']} {plural} hybrid on every observed host, {c['some_hybrid']} on some, "
              f"{c['none_hybrid']} on none, {c['no_answer']} with no answer.", "",
-             "| # | Group | Homepage | Login or portal |", "|---|---|---|---|"]
+             f"| # | {col} | Homepage | Login or portal |" + (" API |" if api else ""),
+             "|---|---|---|---|" + ("---|" if api else "")]
     for r in s["rows"]:
         h, res = r["hosts"], r["result"]
         cell = lambda k: f"`{h[k]}` {res[k]}" if k in h else "-"
-        lines.append(f"| {r['number']} | {r['name']} | {cell('homepage')} | {cell('login')} |")
+        lines.append(f"| {r['number']} | {r['name']} | {cell('homepage')} | {cell('login')} |"
+                     + (f" {cell('api')} |" if api else ""))
     return "\n".join(lines) + "\n"
 
 
