@@ -6,6 +6,6 @@ build/
 dist/
 *.json
 !tests/fixtures/**/*.json
-site/
+/site/
 !explorer-sources/**/*.json
 !data/*.json
