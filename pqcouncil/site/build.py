@@ -246,7 +246,7 @@ META_DESCRIPTION = ("Post-quantum readiness of crypto networks and financial ins
 def _section_of(current: str) -> str | None:
     if current == "index.html":
         return None
-    if current.startswith(("bank-", "insurer-")):
+    if current.startswith(("bank-", "insurer-", "network-")):
         return "institutions"
     for key, _, pages in SECTIONS:
         if any(h == current for h, _ in pages):
@@ -502,7 +502,12 @@ def render_home(assets: list[Asset], ctx: dict) -> str:
     news_html = (f"""<section class="stack" aria-labelledby="home-news-h">
 <div class="row between"><h2 id="home-news-h">Latest news</h2><a class="small" href="news.html">All news →</a></div>
 <div class="grid">{latest}</div></section>""" if latest else "")
-    if ins_pub:
+    net_pub = bool((ctx.get("network_lock") or {}).get("published"))
+    n_net = len((ctx.get("network_lock") or {}).get("banks", [])) or 20
+    if ins_pub and net_pub:
+        inst_title, inst_text = "The largest in the world", (f"The {n_banks} largest banks, {n_ins} global insurance groups and {n_net} payment "
+                                                             "networks: public connections and published plans.")
+    elif ins_pub:
         inst_title, inst_text = "The largest in the world", f"The {n_banks} largest banks and {n_ins} global insurance groups: public connections and published plans."
     elif bank_pub:
         inst_title, inst_text = f"The {n_banks} largest banks", "Public connections and published plans."
@@ -541,13 +546,26 @@ TABLE_KINDS = {
               "flag_label": "G-SIB", "flag_all": "All banks", "flag_only": "G-SIBs only"},
     "insurers": {"id": "insurers", "title": "Internationally active insurance groups", "noun": "groups",
                  "region": "All lines", "flag_label": "Jurisdiction", "flag_all": "", "flag_only": ""},
+    "networks": {"id": "networks", "title": "Payment networks", "noun": "networks",
+                 "region": "All kinds", "flag_label": "Jurisdiction", "flag_all": "", "flag_only": ""},
+}
+
+# Where each institution kind lives in the build context: lock, registry (and its list key), probe,
+# page-name prefix and the noun used in the text.
+INSTITUTION_KINDS = {
+    "banks": {"lock": "bank_lock", "reg": "banks", "list": "banks", "probe": "bank_probe", "prefix": "bank-", "noun": "bank",
+              "col": "Bank"},
+    "insurers": {"lock": "insurer_lock", "reg": "insurers", "list": "insurers", "probe": "insurer_probe", "prefix": "insurer-",
+                 "noun": "group", "col": "Group"},
+    "networks": {"lock": "network_lock", "reg": "networks", "list": "networks", "probe": "network_probe", "prefix": "network-",
+                 "noun": "network", "col": "Network"},
 }
 
 
 
 def institution_slug(name: str, kind: str = "banks") -> str:
-    """Page name of one bank or insurer, e.g. bank-jpmorgan-chase-co.html."""
-    return ("bank-" if kind == "banks" else "insurer-") + (_slug(name) or "unnamed") + ".html"
+    """Page name of one bank, insurer or payment network, e.g. bank-jpmorgan-chase-co.html."""
+    return INSTITUTION_KINDS[kind]["prefix"] + (_slug(name) or "unnamed") + ".html"
 
 
 HOST_ROLES = {"homepage": "Homepage", "login": "Login or customer portal", "api": "API"}
@@ -565,11 +583,14 @@ def render_institution_page(row: dict, entry: dict, probe_by_host: dict, ev: dic
                             kind: str = "banks") -> str:
     """One bank's (or insurer's) page: per-host probe results, score breakdown and the evidence behind the star."""
     bank = kind == "banks"
-    noun = "bank" if bank else "group"
+    net = kind == "networks"
+    noun = INSTITUTION_KINDS[kind]["noun"]
     back = '<a href="institutions.html" class="no-print small">← All institutions</a>'
     if bank:
         meta = [row.get("country", ""), f'G-SIB bucket {row["gsib_bucket"]}' if row.get("gsib_bucket") else "not a G-SIB",
                 f'rank {row["rank"]} by assets']
+    elif net:
+        meta = [entry.get("operator", ""), row.get("country", ""), row.get("region", "")]
     else:
         meta = [row.get("country", ""), row.get("region", ""), f'number {row["rank"]} on the list']
     meta_html = " · ".join(_e(m) for m in meta if m)
@@ -592,7 +613,8 @@ def render_institution_page(row: dict, entry: dict, probe_by_host: dict, ev: dic
                      f'<td class="small">{_e(pr.get("cert_issuer", ""))}</td><td class="small">{_e(pr.get("cert_not_after", ""))}</td>')
         host_rows.append(f'<tr><td>{_e(HOST_ROLES.get(role, role))}<br><span class="muted small mono">{_e(host)}</span></td>{cells}</tr>')
     ls = entry.get("login_search")
-    no_login = (f'<p class="small">No customer login found, so this {noun} is scored on its homepage alone: {_e(ls.get("result", ""))} '
+    alone = "public sites" if net and "api" in (entry.get("hosts") or {}) else "homepage"
+    no_login = (f'<p class="small">No {"participant" if net else "customer"} login found, so this {noun} is scored on its {alone} alone: {_e(ls.get("result", ""))} '
                 f'<span class="muted">Checked {_e(_fmt_date(str(ls.get("date", ""))))}: '
                 + ", ".join(f'<a href="{_e(u)}">{_e(_host_of(u))}</a>' for u in ls.get("pages", [])) + ".</span></p>") if ls else ""
     probed = sorted({(probe_by_host.get(h) or {}).get("probed_at", "")[:10] for h in (entry.get("hosts") or {}).values() if h} - {""})
@@ -629,7 +651,11 @@ programme with scope), scheduled (a dated plan with milestones). Press interview
         plans_html = f"""<section class="card stack" aria-labelledby="plans-h"><h2 id="plans-h">Published plans</h2>
 <p class="muted">Not yet reviewed.</p></section>"""
 
-    if bank:
+    if net:
+        source = ("Network list: our own selection of the largest card schemes, financial messaging and payment systems "
+                  f'(<a href="{_e(lock.get("source_url", ""))}">how it was chosen</a>). '
+                  "Hosts were taken from links on the network's own pages and reviewed by hand.")
+    elif bank:
         source = (f'{_e(lock.get("attribution", ""))} '
                   f'(<a href="{_e(lock.get("tracker", ""))}">tracker</a>, CC BY 4.0); our own probe re-checks every host.')
     else:
@@ -649,7 +675,7 @@ programme with scope), scheduled (a dated plan with milestones). Press interview
 {hosts_html}
 <section class="grid wide">{score_html}{plans_html}</section>
 <section class="card stack"><h2>What this cannot see</h2>
-<p class="small">The score covers public endpoints and what the {noun} documents. It cannot see {"interbank messaging, card authorisation, hardware security modules" if bank else "policy administration systems, the data insurers keep"} or other internal systems, so a low score does not mean nothing is happening inside.</p>
+<p class="small">The score covers public endpoints and what the {noun} documents. It cannot see {"interbank messaging, card authorisation, hardware security modules" if bank else ("the settlement network itself, member links over private networks, card authorisation keys" if net else "policy administration systems, the data insurers keep")} or other internal systems, so a low score does not mean nothing is happening inside.</p>
 <p class="muted small">{source}</p>
 <p class="small no-print"><a href="{_e(correction_url(row["name"], institution_slug(row["name"], kind), ctx.get("repo_url") or REPO_URL))}">Report a correction</a>: a host, a plan or a deployment we missed or got wrong. We check every report against a public source.</p></section>
 """
@@ -663,15 +689,16 @@ def _host_of(url: str) -> str:
 
 def institution_pages(ctx: dict, kind: str = "banks") -> dict[str, str]:
     """All pages for a published lock: {file name: html}. Empty while the lock is not published."""
-    from pqcouncil.bank_score import INSURER_EVIDENCE, evidence_for, load_evidence
+    from pqcouncil.bank_score import EVIDENCE_FILES, evidence_for, load_evidence
 
-    lock = ctx.get("bank_lock" if kind == "banks" else "insurer_lock") or {}
+    k = INSTITUTION_KINDS[kind]
+    lock = ctx.get(k["lock"]) or {}
     if not lock.get("published"):
         return {}
-    reg = ctx.get("banks" if kind == "banks" else "insurers") or {}
-    entries = {e["name"]: e for e in reg.get("banks" if kind == "banks" else "insurers", [])}
-    probe = {p["host"]: p for p in ctx.get("bank_probe" if kind == "banks" else "insurer_probe") or []}
-    evidence = load_evidence() if kind == "banks" else load_evidence(INSURER_EVIDENCE)
+    reg = ctx.get(k["reg"]) or {}
+    entries = {e["name"]: e for e in reg.get(k["list"], [])}
+    probe = {p["host"]: p for p in ctx.get(k["probe"]) or []}
+    evidence = load_evidence() if kind == "banks" else load_evidence(EVIDENCE_FILES[kind])
     out = {}
     for row in lock.get("banks", []):
         out[institution_slug(row["name"], kind)] = render_institution_page(
@@ -712,6 +739,11 @@ def render_institution_table(lock: dict, ctx: dict, kind: str = "banks") -> tupl
         footer = (f'Bank list and hosts: {_e(lock.get("attribution", ""))} (<a href="{_e(lock.get("tracker", ""))}">tracker</a>, CC BY 4.0). '
                   "Scores cover public endpoints and what banks document; they cannot see interbank messaging, card authorisation, "
                   "hardware security modules or internal systems.")
+    elif kind == "networks":
+        footer = ("Networks: our own selection of card schemes, financial messaging and payment systems "
+                  f'(<a href="{_e(lock.get("source_url", ""))}">how it was chosen</a>). Hosts come from links on each network\'s own pages. '
+                  "Where a central bank runs the system, the settlement network is not on the public internet, so the score covers only "
+                  "the operator's public sites and portals and what it documents.")
     else:
         footer = (f'Groups: the IAIS register of internationally active insurance groups (<a href="{_e(lock.get("source_url", ""))}">source</a>), '
                   "plus three of AM Best's ten largest insurers that are not on it. Hosts were found on each group's own site and reviewed by hand. "
@@ -728,7 +760,7 @@ def render_institution_table(lock: dict, ctx: dict, kind: str = "banks") -> tupl
 </div>
 <div class="table"><table class="min-1000" id="{tid}">
 <thead><tr><th scope="col" class="num"><button type="button" class="sort" data-sort="rank">#</button></th>
-<th scope="col"><button type="button" class="sort" data-sort="name">{"Bank" if kind == "banks" else "Group"}</button></th><th scope="col">{k["flag_label"]}</th>
+<th scope="col"><button type="button" class="sort" data-sort="name">{INSTITUTION_KINDS[kind]["col"]}</button></th><th scope="col">{k["flag_label"]}</th>
 <th scope="col">Hosts (our probe)</th><th scope="col" class="num"><button type="button" class="sort" data-sort="score">Score</button></th>
 <th scope="col"><button type="button" class="sort" data-sort="star">Published plans</button></th></tr></thead>
 <tbody>{"".join(rows)}</tbody></table></div>
@@ -776,18 +808,24 @@ def render_institutions(ctx: dict) -> str:
         ih, iscript = render_institution_table(ilock, ctx, "insurers")
         table_html += ih
         table_script += iscript
-    corrections_html = (f'''<p class="small no-print">Something wrong for a bank or insurer? Each one's page has a
+    nlock = ctx.get("network_lock") or {}
+    net_pub = bool(nlock.get("published"))
+    if net_pub:
+        nh, nscript = render_institution_table(nlock, ctx, "networks")
+        table_html += nh
+        table_script += nscript
+    corrections_html = (f'''<p class="small no-print">Something wrong for a bank, insurer or payment network? Each one's page has a
 <em>Report a correction</em> link, or <a href="{_e((ctx.get("repo_url") or REPO_URL).rstrip("/"))}/issues/new?template=institution-correction.yml">open the correction form</a>.
 We check every report against a public source.</p>''' if published else "")
     body = f"""
 <section class="stack" style="max-width:900px">
 <p class="eyebrow">{"Banks &amp; insurers" if ilock.get("published") else ("Banks" if published else "Banks &amp; insurers · in preparation")}</p>
-<h1>{"How ready are the largest banks and insurers?" if ilock.get("published") else "Banks, insurers and payment networks"}</h1>
-<p class="lede">The same Shor-broken cryptography protects online banking, payment messaging and the data insurers keep for decades. This part of PQ Council tracks how far the largest financial institutions have got with replacing it. {("Banks and insurers are scored below; payment networks follow." if ilock.get("published") else "Banks are scored below; insurers and payment networks follow.") if published else "It is being built; no results or scores are published yet."}</p>
+<h1>{"How ready are the largest banks, insurers and payment networks?" if net_pub else ("How ready are the largest banks and insurers?" if ilock.get("published") else "Banks, insurers and payment networks")}</h1>
+<p class="lede">The same Shor-broken cryptography protects online banking, payment messaging and the data insurers keep for decades. This part of PQ Council tracks how far the largest financial institutions have got with replacing it. {("Banks, insurers and payment networks are scored below." if net_pub else ("Banks and insurers are scored below; payment networks follow." if ilock.get("published") else "Banks are scored below; insurers and payment networks follow.")) if published else "It is being built; no results or scores are published yet."}</p>
 </section>
 <section class="grid wide">
 <div class="card stack"><h2>Who</h2>
-<p class="small">First the 100 largest banks in the world by total assets, as ranked by S&amp;P Global Market Intelligence (April 2026 edition). {pop} {"Insurers: the internationally active insurance groups on the IAIS register, plus three of AM Best's ten largest insurers that are not on it. Card schemes, SWIFT and instant-payment systems follow." if ilock.get("published") else "Insurers, card schemes, SWIFT and instant-payment systems follow."}</p></div>
+<p class="small">First the 100 largest banks in the world by total assets, as ranked by S&amp;P Global Market Intelligence (April 2026 edition). {pop} {"Insurers: the internationally active insurance groups on the IAIS register, plus three of AM Best's ten largest insurers that are not on it." if ilock.get("published") else "Insurers, card schemes, SWIFT and instant-payment systems follow."} {f"Payment networks: {len(nlock.get('banks', []))} card schemes, messaging networks and payment systems, chosen by us." if net_pub else ("Card schemes, SWIFT and instant-payment systems follow." if ilock.get("published") else "")}</p></div>
 <div class="card stack"><h2>What we look at</h2><ul class="plain small">
 <li>Each bank's public homepage, online-banking login and, where one is published, customer-data API: does the connection use a hybrid post-quantum key exchange (X25519MLKEM768), and what certificate does it present?</li>
 <li>What the bank itself documents: post-quantum deployments beyond its public website, and its published migration plans.</li>
@@ -795,7 +833,7 @@ We check every report against a public source.</p>''' if published else "")
 </section>
 <section class="card stack" style="max-width:900px"><h2>{"How banks are scored" if published else "How banks will be scored"}</h2>
 <p class="small">Only what is live counts. A bank starts at 100 and loses 60 while its public sites authenticate with classical certificates (today every bank, because no public certificate authority issues post-quantum certificates yet). It gains 10 when every observed host negotiates hybrid post-quantum key exchange (5 when some do), and 25 when it documents a production post-quantum deployment beyond its public website. Published plans earn a star, labelled discussion, proposal or scheduled and linked to the source, but no points until they are live: a bank's plan is a statement we cannot check against code.</p>
-<p class="small muted">{"The score covers" if published else "The score will cover"} public endpoints and what banks document. It cannot see interbank messaging, card authorisation, hardware security modules or internal systems.{" Insurers are scored the same way." if ilock.get("published") else ""}</p></section>
+<p class="small muted">{"The score covers" if published else "The score will cover"} public endpoints and what banks document. It cannot see interbank messaging, card authorisation, hardware security modules or internal systems.{(" Insurers and payment networks are scored the same way." if net_pub else " Insurers are scored the same way.") if ilock.get("published") else ""}</p></section>
 <section class="grid wide">
 <div class="card stack"><h2>Why now</h2><ul class="plain small">
 <li>The G7 Cyber Expert Group published a roadmap for the financial sector's transition to post-quantum cryptography in January 2026.</li>
@@ -1616,6 +1654,10 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
     ctx["insurers"] = yaml.safe_load(ins_reg.read_text(encoding="utf-8")) if ins_reg.exists() else {}
     ctx["bank_probe"] = _read_json(registry_path.parent.parent / "data" / "banks-probe.json") or []
     ctx["insurer_probe"] = _read_json(registry_path.parent.parent / "data" / "insurers-probe.json") or []
+    ctx["network_lock"] = _read_json(registry_path.parent.parent / "data" / "network-score-lock.json") or {}
+    net_reg = registry_path.parent / "payment-networks-2026.yaml"
+    ctx["networks"] = yaml.safe_load(net_reg.read_text(encoding="utf-8")) if net_reg.exists() else {}
+    ctx["network_probe"] = _read_json(registry_path.parent.parent / "data" / "networks-probe.json") or []
     from pqcouncil.news import load_rules
     ctx["news_rules"] = load_rules()
     learn_md = Path(__file__).resolve().parents[2] / "docs" / "learn.md"
@@ -1642,7 +1684,7 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
     w("playbook.html", render_playbook(ctx))
     w("disclosure.html", render_disclosure_page(ctx))
     w("portfolio.html", render_portfolio(assets, ctx))
-    for kind in ("banks", "insurers"):
+    for kind in ("banks", "insurers", "networks"):
         for name, html in institution_pages(ctx, kind).items():
             w(name, html)
     for a in assets:

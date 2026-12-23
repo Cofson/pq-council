@@ -463,7 +463,8 @@ def institutions_lock(registry, probe, out, reviewed, key):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(lock, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     scored = sum(1 for b in lock["banks"] if b["score"] is not None)
-    click.echo(f"{out}: {scored} of {len(lock['banks'])} groups scored, published={lock['published']}", err=True)
+    noun = {"insurers": "groups", "networks": "networks"}.get(key, "institutions")
+    click.echo(f"{out}: {scored} of {len(lock['banks'])} {noun} scored, published={lock['published']}", err=True)
 
 
 @institutions_group.command("compare")
@@ -481,7 +482,7 @@ def institutions_compare(registry, old_probe, new_probe, out, key):
     reg = yaml.safe_load(registry.read_text(encoding="utf-8"))
     c = compare_probes(json.loads(old_probe.read_text(encoding="utf-8")),
                        json.loads(new_probe.read_text(encoding="utf-8")), registry_hosts(reg, key=key))
-    md = compare_markdown(c)
+    md = compare_markdown(c, key=key)
     if out:
         out.write_text(md, encoding="utf-8")
     click.echo(md)

@@ -1,7 +1,7 @@
 {
   "reviewed": "2026-12-23",
   "probe_date": "2026-12-23",
-  "published": false,
+  "published": true,
   "attribution": "",
   "tracker": "",
   "source_url": "https://github.com/Cofson/pq-council/blob/main/docs/institutions-plan.md#payment-networks-v2-m3",
@@ -17,9 +17,9 @@
       },
       "score": 50,
       "grade": "C",
-      "star": null,
-      "star_url": "",
-      "reviewed": "",
+      "star": "proposal",
+      "star_url": "https://corporate.visa.com/en/sites/visa-perspectives/security-trust/post-quantum-cryptography-payment-security.html",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -48,9 +48,9 @@
       },
       "score": 45,
       "grade": "C",
-      "star": null,
-      "star_url": "",
-      "reviewed": "",
+      "star": "discussion",
+      "star_url": "https://www.mastercard.com/news/perspectives/2024/quantum-cyber-threats-are-likely-years-away-why-and-how-we-re-working-today-to-stop-them",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -81,7 +81,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -112,7 +112,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -138,7 +138,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -169,7 +169,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -200,7 +200,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -229,9 +229,9 @@
       },
       "score": 50,
       "grade": "C",
-      "star": null,
-      "star_url": "",
-      "reviewed": "",
+      "star": "proposal",
+      "star_url": "https://www.swift.com/insights/perspectives/securing-trust-quantum-era-why-financial-industry-must-prepare-together",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -262,7 +262,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -289,7 +289,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -320,7 +320,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -348,9 +348,9 @@
       },
       "score": 50,
       "grade": "C",
-      "star": null,
-      "star_url": "",
-      "reviewed": "",
+      "star": "discussion",
+      "star_url": "https://www.bis.org/publ/othp107.pdf",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -381,7 +381,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -407,7 +407,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -437,7 +437,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -465,9 +465,9 @@
       },
       "score": 50,
       "grade": "C",
-      "star": null,
-      "star_url": "",
-      "reviewed": "",
+      "star": "discussion",
+      "star_url": "https://news.microsoft.com/pt-br/com-apoio-da-fenasbac-banco-central-brazil-quantum-e-microsoft-exploram-o-uso-de-criptografia-pos-quantica-para-melhorar-seguranca-do-sistema-pix/",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -499,7 +499,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -530,7 +530,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -560,7 +560,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -590,7 +590,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [

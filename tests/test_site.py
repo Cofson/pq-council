@@ -15,7 +15,8 @@ PROFILE = replace(load_profile_file(FIX / "minichain-profile.yaml"), id="minicha
                   migration_plan_status="proposal", migration_plan_url="https://example.invalid/plan")
 
 
-def _build(tmp_path, monkeypatch, bank_lock=None, insurer_lock=None, bank_registry=None, bank_probe=None):
+def _build(tmp_path, monkeypatch, bank_lock=None, insurer_lock=None, bank_registry=None, bank_probe=None,
+           network_lock=None, network_registry=None):
     work = tmp_path / "work"
     work.mkdir()
     (work / "minichain").symlink_to(ROOT.resolve(), target_is_directory=True)
@@ -37,8 +38,12 @@ def _build(tmp_path, monkeypatch, bank_lock=None, insurer_lock=None, bank_regist
     reg.write_text(yaml.safe_dump(registry))
     if bank_registry is not None:
         (tmp_path / "registry" / "largest-banks-2026.yaml").write_text(yaml.safe_dump(bank_registry))
-    if bank_lock is not None or insurer_lock is not None or bank_probe is not None:
+    if network_registry is not None:
+        (tmp_path / "registry" / "payment-networks-2026.yaml").write_text(yaml.safe_dump(network_registry))
+    if bank_lock is not None or insurer_lock is not None or bank_probe is not None or network_lock is not None:
         (tmp_path / "data").mkdir()
+    if network_lock is not None:
+        (tmp_path / "data" / "network-score-lock.json").write_text(json.dumps(network_lock))
     if bank_probe is not None:
         (tmp_path / "data" / "banks-probe.json").write_text(json.dumps(bank_probe))
     if bank_lock is not None:
@@ -293,6 +298,27 @@ def test_insurer_table_only_when_published(tmp_path, monkeypatch):
     inst = (out / "institutions.html").read_text()
     assert 'id="insurers"' in inst and 'id="banks"' in inst and "Banks and insurers are scored below" in inst
     assert "Example Re" in inst and "Bermuda" in inst and "iais.org/register-of-iaigs" in inst
+
+
+def test_network_table_and_pages_when_published(tmp_path, monkeypatch):
+    ins = {"reviewed": "2026-12-23", "probe_date": "2026-12-23", "published": True, "source_url": "https://example.invalid/iais",
+           "banks": [{"rank": 1, "name": "Example Re", "country": "Bermuda", "region": "reinsurance", "gsib_bucket": None,
+                      "hosts": {"homepage": "hybrid"}, "score": 50, "grade": "C", "star": None, "star_url": "",
+                      "reviewed": "", "live_beyond_tls": False, "breakdown": []}]}
+    net = {"reviewed": "2026-12-23", "probe_date": "2026-12-23", "published": True, "source_url": "https://example.invalid/plan",
+           "banks": [{"rank": 8, "name": "SWIFT", "country": "Belgium", "region": "messaging", "gsib_bucket": None,
+                      "hosts": {"homepage": "hybrid"}, "score": 50, "grade": "C", "star": "proposal",
+                      "star_url": "https://www.swift.com/x", "reviewed": "2026-12-23", "live_beyond_tls": False,
+                      "breakdown": [["baseline", 100]]}]}
+    nreg = {"networks": [{"number": 8, "name": "SWIFT", "operator": "S.W.I.F.T. SC", "jurisdiction": "Belgium",
+                          "kind": "messaging", "hosts": {"homepage": "www.swift.com"}}]}
+    out = _build(tmp_path, monkeypatch, bank_lock=_lock(True), insurer_lock=ins, network_lock=net, network_registry=nreg)
+    inst = (out / "institutions.html").read_text()
+    assert 'id="networks"' in inst and "Banks, insurers and payment networks are scored below." in inst
+    assert "How ready are the largest banks, insurers and payment networks?" in inst and "network-swift.html" in inst
+    page = (out / "network-swift.html").read_text()
+    assert "S.W.I.F.T. SC" in page and "★ proposal" in page and "settlement network itself" in page
+    assert "payment networks" in (out / "index.html").read_text()
 
 
 def test_external_links_open_in_new_tab_and_explanation_comes_first(tmp_path, monkeypatch):
