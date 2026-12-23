@@ -246,7 +246,19 @@ def _section_of(current: str) -> str | None:
     return "crypto"  # asset pages and the disclosure checklist
 
 
+_EXTERNAL_A = re.compile(r'<a (?![^>]*\btarget=)([^>]*\bhref="https?://)')
+
+
+def external_links_new_tab(html: str) -> str:
+    """Every link to another site opens in a new tab (rel="noopener noreferrer"); links between our pages do not."""
+    return _EXTERNAL_A.sub(r'<a target="_blank" rel="noopener noreferrer" \1', html)
+
+
 def page(title: str, current: str, body: str, ctx: dict, *, scripts: str = "") -> str:
+    return external_links_new_tab(_page_html(title, current, body, ctx, scripts=scripts))
+
+
+def _page_html(title: str, current: str, body: str, ctx: dict, *, scripts: str = "") -> str:
     cur = ' aria-current="page"'
     sec = _section_of(current)
     present = ctx.get("pages", set())
@@ -595,26 +607,27 @@ def render_institutions(ctx: dict) -> str:
 <p class="eyebrow">Institutions · {"banks" if published else "in preparation"}</p>
 <h1>Banks, insurers and payment networks</h1>
 <p class="lede">The same Shor-broken cryptography protects online banking, payment messaging and the data insurers keep for decades. This part of PQ Council tracks how far the largest financial institutions have got with replacing it. {("Banks and insurers are scored below; payment networks follow." if ilock.get("published") else "Banks are scored below; insurers and payment networks follow.") if published else "It is being built; no results or scores are published yet."}</p>
-</section>{table_html}
+</section>
 <section class="grid wide">
 <div class="card stack"><h2>Who</h2>
-<p class="small">First the 100 largest banks in the world by total assets, as ranked by S&amp;P Global Market Intelligence (April 2026 edition). {pop} Insurers, card schemes, SWIFT and instant-payment systems follow.</p></div>
+<p class="small">First the 100 largest banks in the world by total assets, as ranked by S&amp;P Global Market Intelligence (April 2026 edition). {pop} {"Insurers: the internationally active insurance groups on the IAIS register, plus three of AM Best's ten largest insurers that are not on it. Card schemes, SWIFT and instant-payment systems follow." if ilock.get("published") else "Insurers, card schemes, SWIFT and instant-payment systems follow."}</p></div>
 <div class="card stack"><h2>What we look at</h2><ul class="plain small">
 <li>Each bank's public homepage, online-banking login and, where one is published, customer-data API: does the connection use a hybrid post-quantum key exchange (X25519MLKEM768), and what certificate does it present?</li>
 <li>What the bank itself documents: post-quantum deployments beyond its public website, and its published migration plans.</li>
 <li>Only ordinary connections, the same a browser makes, and public documents. Nothing is tested inside a bank's systems.</li></ul></div>
 </section>
-<section class="card stack" style="max-width:900px"><h2>How banks will be scored</h2>
+<section class="card stack" style="max-width:900px"><h2>{"How banks are scored" if published else "How banks will be scored"}</h2>
 <p class="small">Only what is live counts. A bank starts at 100 and loses 60 while its public sites authenticate with classical certificates (today every bank, because no public certificate authority issues post-quantum certificates yet). It gains 10 when every observed host negotiates hybrid post-quantum key exchange (5 when some do), and 25 when it documents a production post-quantum deployment beyond its public website. Published plans earn a star, labelled discussion, proposal or scheduled and linked to the source, but no points until they are live: a bank's plan is a statement we cannot check against code.</p>
-<p class="small muted">The score will cover public endpoints and what banks document. It cannot see interbank messaging, card authorisation, hardware security modules or internal systems, and every bank page will say so.</p></section>
+<p class="small muted">{"The score covers" if published else "The score will cover"} public endpoints and what banks document. It cannot see interbank messaging, card authorisation, hardware security modules or internal systems.{" Insurers are scored the same way." if ilock.get("published") else ""}</p></section>
 <section class="grid wide">
 <div class="card stack"><h2>Why now</h2><ul class="plain small">
 <li>The G7 Cyber Expert Group published a roadmap for the financial sector's transition to post-quantum cryptography in January 2026.</li>
 <li>The EU's coordinated roadmap asks for national plans by the end of 2026 and for high-risk uses, finance included, to be migrated by the end of 2030.</li>
 <li>US and UK guidance targets 2030 to 2035 for retiring quantum-vulnerable algorithms.</li></ul></div>
 <div class="card stack"><h2>Others measuring this</h2>
-<p class="small"><a href="https://www.postquantumsecurity.org/trackers/bank-adoption.html">PostQuantumSecurity.org's bank adoption tracker</a> already scans the public TLS of the same 100 banks every few weeks. Our bank list and hosts come from its data (CC BY 4.0), and our own probe is checked against its results host by host before anything is published.</p></div>
+<p class="small"><a href="https://www.postquantumsecurity.org/trackers/bank-adoption.html">PostQuantumSecurity.org's bank adoption tracker</a> already scans the public TLS of the same 100 banks every few weeks. Our bank list and hosts come from its data (CC BY 4.0), and our own probe is checked against its results host by host{"." if published else " before anything is published."}</p></div>
 </section>
+{table_html}
 <section class="card stack" style="max-width:900px"><h2>Plan and progress</h2>
 <p class="small">The full plan, decisions and milestones are in <a href="{plan}">docs/institutions-plan.md</a>. The probe, the bank list and the cross-check are open source in the <a href="{_e(ctx["repo_url"])}">repository</a>.</p></section>
 """

@@ -264,7 +264,7 @@ def test_bank_table_when_published(tmp_path, monkeypatch):
     inst = (out / "institutions.html").read_text()
     assert 'id="banks"' in inst and "Institutions · banks" in inst
     assert "Example Bank &lt;b&gt;" in inst and "<b>" not in inst.split('id="banks"')[1].split("</table>")[0]
-    assert '<a href="https://example.com/plan">★ proposal</a>' in inst and "bucket 2" in inst
+    assert '<a target="_blank" rel="noopener noreferrer" href="https://example.com/plan">★ proposal</a>' in inst and "bucket 2" in inst
     assert "not yet reviewed" in inst and "CC BY 4.0" in inst
     assert "Scores and published plans are on the Institutions page." in (out / "index.html").read_text()
 
@@ -283,3 +283,21 @@ def test_insurer_table_only_when_published(tmp_path, monkeypatch):
     inst = (out / "institutions.html").read_text()
     assert 'id="insurers"' in inst and 'id="banks"' in inst and "Banks and insurers are scored below" in inst
     assert "Example Re" in inst and "Bermuda" in inst and "iais.org/register-of-iaigs" in inst
+
+
+def test_external_links_open_in_new_tab_and_explanation_comes_first(tmp_path, monkeypatch):
+    import re
+    from pqcouncil.site.build import external_links_new_tab
+    html = '<a href="crypto.html">x</a> <a class="c" href="https://e.org/a">y</a> <a target="_self" href="https://e.org/b">z</a>'
+    out = external_links_new_tab(html)
+    assert '<a href="crypto.html">' in out
+    assert '<a target="_blank" rel="noopener noreferrer" class="c" href="https://e.org/a">' in out
+    assert out.count('target=') == 2  # an existing target is left alone
+    site = _build(tmp_path, monkeypatch, bank_lock=_lock(True))
+    for f in site.glob("*.html"):
+        for tag in re.findall(r'<a [^>]*href="https?://[^"]*"[^>]*>', f.read_text()):
+            assert 'target="_blank"' in tag and "noopener" in tag, (f.name, tag)
+        for tag in re.findall(r'<a [^>]*href="(?!https?://)[^"]*"[^>]*>', f.read_text()):
+            assert 'target="_blank"' not in tag, (f.name, tag)
+    inst = (site / "institutions.html").read_text()
+    assert inst.index("How banks are scored") < inst.index('id="banks"') < inst.index("Plan and progress")
