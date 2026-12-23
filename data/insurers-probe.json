@@ -2,7 +2,7 @@
   {
     "host": "www.qbe.com",
     "addr": "www.qbe.com:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:19Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: protocol version not supported",
     "tls_version": "TLS 1.2",
@@ -14,7 +14,7 @@
   {
     "host": "group.vig",
     "addr": "group.vig:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -26,7 +26,7 @@
   {
     "host": "losleben.wienerstaedtische.at",
     "addr": "losleben.wienerstaedtische.at:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:19Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -38,7 +38,7 @@
   {
     "host": "www.ageas.com",
     "addr": "www.ageas.com:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -50,7 +50,7 @@
   {
     "host": "secure.myag.aginsurance.be",
     "addr": "secure.myag.aginsurance.be:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:19Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -62,7 +62,7 @@
   {
     "host": "www.aegon.com",
     "addr": "www.aegon.com:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -74,7 +74,7 @@
   {
     "host": "www.aegon.co.uk",
     "addr": "www.aegon.co.uk:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -86,7 +86,7 @@
   {
     "host": "www.archgroup.com",
     "addr": "www.archgroup.com:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -98,7 +98,7 @@
   {
     "host": "www.athora.com",
     "addr": "www.athora.com:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:19Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -110,7 +110,7 @@
   {
     "host": "www.renre.com",
     "addr": "www.renre.com:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -122,7 +122,7 @@
   {
     "host": "www.canadalife.com",
     "addr": "www.canadalife.com:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -134,7 +134,7 @@
   {
     "host": "my.canadalife.com",
     "addr": "my.canadalife.com:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -146,7 +146,7 @@
   {
     "host": "www.intactfc.com",
     "addr": "www.intactfc.com:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -158,7 +158,7 @@
   {
     "host": "apps.intactinsurance.com",
     "addr": "apps.intactinsurance.com:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:19Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -170,7 +170,7 @@
   {
     "host": "www.manulife.com",
     "addr": "www.manulife.com:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -182,7 +182,7 @@
   {
     "host": "id.manulife.ca",
     "addr": "id.manulife.ca:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -194,7 +194,7 @@
   {
     "host": "www.sunlife.com",
     "addr": "www.sunlife.com:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -206,7 +206,7 @@
   {
     "host": "www.sunnet.sunlife.com",
     "addr": "www.sunnet.sunlife.com:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -218,15 +218,19 @@
   {
     "host": "www.chinare.com.cn",
     "addr": "www.chinare.com.cn:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:19Z",
     "hybrid": false,
-    "hybrid_error": "read tcp 10.1.1.31:58380-\u003e223.71.228.70:443: read: connection reset by peer",
-    "error": "read tcp 10.1.1.31:58396-\u003e223.71.228.70:443: read: connection reset by peer"
+    "hybrid_error": "remote error: tls: handshake failure",
+    "tls_version": "TLS 1.3",
+    "cert_signature_algorithm": "SHA256-RSA",
+    "cert_public_key": "RSA-2048",
+    "cert_issuer": "DigiCert Secure Site OV G5 TLS CN RSA4096 SHA384 2022 CA1",
+    "cert_not_after": "2027-05-09"
   },
   {
     "host": "www.fwd.com",
     "addr": "www.fwd.com:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -238,7 +242,7 @@
   {
     "host": "eservices.fwd.com.hk",
     "addr": "eservices.fwd.com.hk:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:19Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -250,7 +254,7 @@
   {
     "host": "www.prudentialplc.com",
     "addr": "www.prudentialplc.com:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -262,7 +266,7 @@
   {
     "host": "www.prudential.com.hk",
     "addr": "www.prudential.com.hk:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -274,7 +278,7 @@
   {
     "host": "www.aia.com",
     "addr": "www.aia.com:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -286,7 +290,7 @@
   {
     "host": "www.aia.com.hk",
     "addr": "www.aia.com.hk:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -298,7 +302,7 @@
   {
     "host": "www.axa.com",
     "addr": "www.axa.com:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -310,7 +314,7 @@
   {
     "host": "www.axa.fr",
     "addr": "www.axa.fr:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -322,7 +326,7 @@
   {
     "host": "www.bnpparibascardif.com",
     "addr": "www.bnpparibascardif.com:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:20Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -334,7 +338,7 @@
   {
     "host": "www.cardif.fr",
     "addr": "www.cardif.fr:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:20Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -346,7 +350,7 @@
   {
     "host": "www.cnp.fr",
     "addr": "www.cnp.fr:443",
-    "probed_at": "2026-12-23T04:20:18Z",
+    "probed_at": "2026-12-23T04:27:20Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -358,7 +362,7 @@
   {
     "host": "www.covea.com",
     "addr": "www.covea.com:443",
-    "probed_at": "2026-12-23T04:20:19Z",
+    "probed_at": "2026-12-23T04:27:20Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -370,7 +374,7 @@
   {
     "host": "espace-client.mma.fr",
     "addr": "espace-client.mma.fr:443",
-    "probed_at": "2026-12-23T04:20:19Z",
+    "probed_at": "2026-12-23T04:27:20Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: protocol version not supported",
     "tls_version": "TLS 1.2",
@@ -382,7 +386,7 @@
   {
     "host": "www.ca-assurances.com",
     "addr": "www.ca-assurances.com:443",
-    "probed_at": "2026-12-23T04:20:19Z",
+    "probed_at": "2026-12-23T04:27:20Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: protocol version not supported",
     "tls_version": "TLS 1.2",
@@ -394,7 +398,7 @@
   {
     "host": "www.groupama.com",
     "addr": "www.groupama.com:443",
-    "probed_at": "2026-12-23T04:20:19Z",
+    "probed_at": "2026-12-23T04:27:20Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -406,7 +410,7 @@
   {
     "host": "espaceclient.groupama.fr",
     "addr": "espaceclient.groupama.fr:443",
-    "probed_at": "2026-12-23T04:20:19Z",
+    "probed_at": "2026-12-23T04:27:20Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -418,7 +422,7 @@
   {
     "host": "www.scor.com",
     "addr": "www.scor.com:443",
-    "probed_at": "2026-12-23T04:20:19Z",
+    "probed_at": "2026-12-23T04:27:20Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -430,7 +434,7 @@
   {
     "host": "www.hdi.group",
     "addr": "www.hdi.group:443",
-    "probed_at": "2026-12-23T04:20:19Z",
+    "probed_at": "2026-12-23T04:27:20Z",
     "hybrid": false,
     "hybrid_error": "dial tcp 185.158.192.53:443: connect: connection refused",
     "error": "dial tcp 185.158.192.53:443: connect: connection refused"
@@ -438,7 +442,7 @@
   {
     "host": "partner.hdi.de",
     "addr": "partner.hdi.de:443",
-    "probed_at": "2026-12-23T04:20:19Z",
+    "probed_at": "2026-12-23T04:27:20Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -450,7 +454,7 @@
   {
     "host": "www.munichre.com",
     "addr": "www.munichre.com:443",
-    "probed_at": "2026-12-23T04:20:19Z",
+    "probed_at": "2026-12-23T04:27:20Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -462,7 +466,7 @@
   {
     "host": "kunde-s.ergo.de",
     "addr": "kunde-s.ergo.de:443",
-    "probed_at": "2026-12-23T04:20:19Z",
+    "probed_at": "2026-12-23T04:27:20Z",
     "hybrid": false,
     "hybrid_error": "EOF",
     "tls_version": "TLS 1.2",
@@ -474,7 +478,7 @@
   {
     "host": "www.allianz.com",
     "addr": "www.allianz.com:443",
-    "probed_at": "2026-12-23T04:20:19Z",
+    "probed_at": "2026-12-23T04:27:20Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -486,7 +490,7 @@
   {
     "host": "cim.allianz.de",
     "addr": "cim.allianz.de:443",
-    "probed_at": "2026-12-23T04:20:19Z",
+    "probed_at": "2026-12-23T04:27:20Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -498,7 +502,7 @@
   {
     "host": "www.generali.com",
     "addr": "www.generali.com:443",
-    "probed_at": "2026-12-23T04:20:19Z",
+    "probed_at": "2026-12-23T04:27:20Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -510,7 +514,7 @@
   {
     "host": "www.generali.it",
     "addr": "www.generali.it:443",
-    "probed_at": "2026-12-23T04:20:19Z",
+    "probed_at": "2026-12-23T04:27:20Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -522,7 +526,7 @@
   {
     "host": "www.daiichilife-group.com",
     "addr": "www.daiichilife-group.com:443",
-    "probed_at": "2026-12-23T04:20:19Z",
+    "probed_at": "2026-12-23T04:27:21Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -534,7 +538,7 @@
   {
     "host": "www.wise.dai-ichi-life.co.jp",
     "addr": "www.wise.dai-ichi-life.co.jp:443",
-    "probed_at": "2026-12-23T04:20:19Z",
+    "probed_at": "2026-12-23T04:27:21Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "error": "remote error: tls: handshake failure"
@@ -542,7 +546,7 @@
   {
     "host": "www.ms-ad-hd.com",
     "addr": "www.ms-ad-hd.com:443",
-    "probed_at": "2026-12-23T04:20:20Z",
+    "probed_at": "2026-12-23T04:27:21Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -554,7 +558,7 @@
   {
     "host": "oph.ms-ins.com",
     "addr": "oph.ms-ins.com:443",
-    "probed_at": "2026-12-23T04:20:20Z",
+    "probed_at": "2026-12-23T04:27:21Z",
     "hybrid": false,
     "hybrid_error": "dial tcp 210.148.198.245:443: i/o timeout",
     "error": "dial tcp 210.148.198.245:443: i/o timeout"
@@ -562,7 +566,7 @@
   {
     "host": "www.sompo-hd.com",
     "addr": "www.sompo-hd.com:443",
-    "probed_at": "2026-12-23T04:20:20Z",
+    "probed_at": "2026-12-23T04:27:21Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: protocol version not supported",
     "tls_version": "TLS 1.2",
@@ -574,7 +578,7 @@
   {
     "host": "ebz04.sompo-japan.co.jp",
     "addr": "ebz04.sompo-japan.co.jp:443",
-    "probed_at": "2026-12-23T04:20:20Z",
+    "probed_at": "2026-12-23T04:27:21Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: protocol version not supported",
     "tls_version": "TLS 1.2",
@@ -586,7 +590,7 @@
   {
     "host": "www.sumitomolife.co.jp",
     "addr": "www.sumitomolife.co.jp:443",
-    "probed_at": "2026-12-23T04:20:20Z",
+    "probed_at": "2026-12-23T04:27:21Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -598,7 +602,7 @@
   {
     "host": "www.tokiomarinehd.com",
     "addr": "www.tokiomarinehd.com:443",
-    "probed_at": "2026-12-23T04:20:20Z",
+    "probed_at": "2026-12-23T04:27:21Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -610,7 +614,7 @@
   {
     "host": "wcs.tokiomarine-nichido.co.jp",
     "addr": "wcs.tokiomarine-nichido.co.jp:443",
-    "probed_at": "2026-12-23T04:20:20Z",
+    "probed_at": "2026-12-23T04:27:21Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -622,7 +626,7 @@
   {
     "host": "www.nissay.co.jp",
     "addr": "www.nissay.co.jp:443",
-    "probed_at": "2026-12-23T04:20:20Z",
+    "probed_at": "2026-12-23T04:27:21Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -634,7 +638,7 @@
   {
     "host": "www.meijiyasuda.co.jp",
     "addr": "www.meijiyasuda.co.jp:443",
-    "probed_at": "2026-12-23T04:20:20Z",
+    "probed_at": "2026-12-23T04:27:21Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -646,7 +650,7 @@
   {
     "host": "bs3.meijiyasuda.co.jp",
     "addr": "bs3.meijiyasuda.co.jp:443",
-    "probed_at": "2026-12-23T04:20:20Z",
+    "probed_at": "2026-12-23T04:27:21Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -658,7 +662,7 @@
   {
     "host": "www.nn-group.com",
     "addr": "www.nn-group.com:443",
-    "probed_at": "2026-12-23T04:20:20Z",
+    "probed_at": "2026-12-23T04:27:21Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -670,7 +674,7 @@
   {
     "host": "www.nn.nl",
     "addr": "www.nn.nl:443",
-    "probed_at": "2026-12-23T04:20:20Z",
+    "probed_at": "2026-12-23T04:27:21Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -682,7 +686,7 @@
   {
     "host": "www.greateasternlife.com",
     "addr": "www.greateasternlife.com:443",
-    "probed_at": "2026-12-23T04:20:20Z",
+    "probed_at": "2026-12-23T04:27:21Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -694,7 +698,7 @@
   {
     "host": "uip.greateasternlife.com",
     "addr": "uip.greateasternlife.com:443",
-    "probed_at": "2026-12-23T04:20:20Z",
+    "probed_at": "2026-12-23T04:27:21Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -706,7 +710,7 @@
   {
     "host": "www.oldmutual.co.za",
     "addr": "www.oldmutual.co.za:443",
-    "probed_at": "2026-12-23T04:20:21Z",
+    "probed_at": "2026-12-23T04:27:22Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -718,7 +722,7 @@
   {
     "host": "www.sanlamonline.co.za",
     "addr": "www.sanlamonline.co.za:443",
-    "probed_at": "2026-12-23T04:20:21Z",
+    "probed_at": "2026-12-23T04:27:22Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -730,7 +734,7 @@
   {
     "host": "login.sanlamonline.co.za",
     "addr": "login.sanlamonline.co.za:443",
-    "probed_at": "2026-12-23T04:20:21Z",
+    "probed_at": "2026-12-23T04:27:22Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -742,7 +746,7 @@
   {
     "host": "www.mapfre.com",
     "addr": "www.mapfre.com:443",
-    "probed_at": "2026-12-23T04:20:21Z",
+    "probed_at": "2026-12-23T04:27:22Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -754,7 +758,7 @@
   {
     "host": "areadeclientes.mapfre.es",
     "addr": "areadeclientes.mapfre.es:443",
-    "probed_at": "2026-12-23T04:20:21Z",
+    "probed_at": "2026-12-23T04:27:22Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -766,7 +770,7 @@
   {
     "host": "www.nordea.com",
     "addr": "www.nordea.com:443",
-    "probed_at": "2026-12-23T04:20:21Z",
+    "probed_at": "2026-12-23T04:27:22Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -778,7 +782,7 @@
   {
     "host": "netbank.nordea.se",
     "addr": "netbank.nordea.se:443",
-    "probed_at": "2026-12-23T04:20:21Z",
+    "probed_at": "2026-12-23T04:27:22Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -790,7 +794,7 @@
   {
     "host": "www.helvetia-baloise.com",
     "addr": "www.helvetia-baloise.com:443",
-    "probed_at": "2026-12-23T04:20:21Z",
+    "probed_at": "2026-12-23T04:27:22Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -802,7 +806,7 @@
   {
     "host": "www.helvetia.com",
     "addr": "www.helvetia.com:443",
-    "probed_at": "2026-12-23T04:20:21Z",
+    "probed_at": "2026-12-23T04:27:22Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -814,7 +818,7 @@
   {
     "host": "www.swisslife.com",
     "addr": "www.swisslife.com:443",
-    "probed_at": "2026-12-23T04:20:21Z",
+    "probed_at": "2026-12-23T04:27:22Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -826,7 +830,7 @@
   {
     "host": "login.portals.swisslife.ch",
     "addr": "login.portals.swisslife.ch:443",
-    "probed_at": "2026-12-23T04:20:21Z",
+    "probed_at": "2026-12-23T04:27:22Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -838,7 +842,7 @@
   {
     "host": "www.swissre.com",
     "addr": "www.swissre.com:443",
-    "probed_at": "2026-12-23T04:20:21Z",
+    "probed_at": "2026-12-23T04:27:22Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -850,7 +854,7 @@
   {
     "host": "corporatesolutions.portal.swissre.com",
     "addr": "corporatesolutions.portal.swissre.com:443",
-    "probed_at": "2026-12-23T04:20:21Z",
+    "probed_at": "2026-12-23T04:27:22Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -862,7 +866,7 @@
   {
     "host": "www.zurich.com",
     "addr": "www.zurich.com:443",
-    "probed_at": "2026-12-23T04:20:21Z",
+    "probed_at": "2026-12-23T04:27:22Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -874,7 +878,7 @@
   {
     "host": "www.zurich.ch",
     "addr": "www.zurich.ch:443",
-    "probed_at": "2026-12-23T04:20:21Z",
+    "probed_at": "2026-12-23T04:27:22Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -886,7 +890,7 @@
   {
     "host": "www.aviva.com",
     "addr": "www.aviva.com:443",
-    "probed_at": "2026-12-23T04:20:21Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -898,7 +902,7 @@
   {
     "host": "www.direct.aviva.co.uk",
     "addr": "www.direct.aviva.co.uk:443",
-    "probed_at": "2026-12-23T04:20:21Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -910,7 +914,7 @@
   {
     "host": "www.bupa.com",
     "addr": "www.bupa.com:443",
-    "probed_at": "2026-12-23T04:20:21Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -922,7 +926,7 @@
   {
     "host": "www.bupa.co.uk",
     "addr": "www.bupa.co.uk:443",
-    "probed_at": "2026-12-23T04:20:21Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -934,7 +938,7 @@
   {
     "host": "group.legalandgeneral.com",
     "addr": "group.legalandgeneral.com:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -946,7 +950,7 @@
   {
     "host": "myaccount.landg.com",
     "addr": "myaccount.landg.com:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -958,7 +962,7 @@
   {
     "host": "www.mandg.com",
     "addr": "www.mandg.com:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -970,7 +974,7 @@
   {
     "host": "login.mandg.com",
     "addr": "login.mandg.com:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -982,7 +986,7 @@
   {
     "host": "www.standardlife.co.uk",
     "addr": "www.standardlife.co.uk:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -994,7 +998,7 @@
   {
     "host": "online.standardlife.com",
     "addr": "online.standardlife.com:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -1006,7 +1010,7 @@
   {
     "host": "www.fairfax.ca",
     "addr": "www.fairfax.ca:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1018,7 +1022,7 @@
   {
     "host": "www.berkley.com",
     "addr": "www.berkley.com:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1030,7 +1034,7 @@
   {
     "host": "www.cna.com",
     "addr": "www.cna.com:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1042,7 +1046,7 @@
   {
     "host": "www.markel.com",
     "addr": "www.markel.com:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1054,7 +1058,7 @@
   {
     "host": "account.markel.com",
     "addr": "account.markel.com:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: protocol version not supported",
     "tls_version": "TLS 1.2",
@@ -1066,7 +1070,7 @@
   {
     "host": "www.athene.com",
     "addr": "www.athene.com:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1078,7 +1082,7 @@
   {
     "host": "www.libertymutual.com",
     "addr": "www.libertymutual.com:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1090,7 +1094,7 @@
   {
     "host": "eservice.libertymutual.com",
     "addr": "eservice.libertymutual.com:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1102,7 +1106,7 @@
   {
     "host": "www.rgare.com",
     "addr": "www.rgare.com:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1114,7 +1118,7 @@
   {
     "host": "gatewayus.rgare.com",
     "addr": "gatewayus.rgare.com:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -1126,7 +1130,7 @@
   {
     "host": "www.pacificlife.com",
     "addr": "www.pacificlife.com:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1138,7 +1142,7 @@
   {
     "host": "life.myaccount.pacificlife.com",
     "addr": "life.myaccount.pacificlife.com:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1150,7 +1154,7 @@
   {
     "host": "www.berkshirehathaway.com",
     "addr": "www.berkshirehathaway.com:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1162,7 +1166,7 @@
   {
     "host": "www.geico.com",
     "addr": "www.geico.com:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1174,7 +1178,7 @@
   {
     "host": "www.prudential.com",
     "addr": "www.prudential.com:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -1186,7 +1190,7 @@
   {
     "host": "www.aig.com",
     "addr": "www.aig.com:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1198,7 +1202,7 @@
   {
     "host": "www-1.aig.com",
     "addr": "www-1.aig.com:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1210,7 +1214,7 @@
   {
     "host": "www.metlife.com",
     "addr": "www.metlife.com:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1222,7 +1226,7 @@
   {
     "host": "identity.metlife.com",
     "addr": "identity.metlife.com:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1234,7 +1238,7 @@
   {
     "host": "www.chubb.com",
     "addr": "www.chubb.com:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:23Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1246,7 +1250,7 @@
   {
     "host": "prsclientview.chubb.com",
     "addr": "prsclientview.chubb.com:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:24Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1258,7 +1262,7 @@
   {
     "host": "www.chinalife.com.cn",
     "addr": "www.chinalife.com.cn:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:24Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -1270,7 +1274,7 @@
   {
     "host": "groupservice.e-chinalife.com",
     "addr": "groupservice.e-chinalife.com:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:24Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -1282,7 +1286,7 @@
   {
     "host": "www.pingan.com",
     "addr": "www.pingan.com:443",
-    "probed_at": "2026-12-23T04:20:22Z",
+    "probed_at": "2026-12-23T04:27:24Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -1294,7 +1298,7 @@
   {
     "host": "pacas-super.paic.com.cn",
     "addr": "pacas-super.paic.com.cn:443",
-    "probed_at": "2026-12-23T04:20:23Z",
+    "probed_at": "2026-12-23T04:27:24Z",
     "hybrid": false,
     "hybrid_error": "dial tcp: lookup pacas-super.paic.com.cn on 127.0.0.53:53: no such host",
     "error": "dial tcp: lookup pacas-super.paic.com.cn on 127.0.0.53:53: no such host"
@@ -1302,7 +1306,7 @@
   {
     "host": "licindia.in",
     "addr": "licindia.in:443",
-    "probed_at": "2026-12-23T04:20:23Z",
+    "probed_at": "2026-12-23T04:27:24Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -1314,7 +1318,7 @@
   {
     "host": "ebiz.licindia.in",
     "addr": "ebiz.licindia.in:443",
-    "probed_at": "2026-12-23T04:20:23Z",
+    "probed_at": "2026-12-23T04:27:24Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",

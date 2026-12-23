@@ -1,6 +1,6 @@
 # Insurer TLS probe (work file, not published)
 
-43 groups hybrid on every observed host, 10 on some, 10 on none, 1 with no answer.
+43 groups hybrid on every observed host, 10 on some, 11 on none, 0 with no answer.
 
 | # | Group | Homepage | Login or portal |
 |---|---|---|---|
@@ -15,7 +15,7 @@
 | 9 | Intact Financial Corporation | `www.intactfc.com` hybrid | `apps.intactinsurance.com` classical |
 | 10 | Manulife Financial Corporation | `www.manulife.com` hybrid | `id.manulife.ca` hybrid |
 | 11 | Sun Life Financial Inc. | `www.sunlife.com` hybrid | `www.sunnet.sunlife.com` hybrid |
-| 12 | China Re Group | `www.chinare.com.cn` error | - |
+| 12 | China Re Group | `www.chinare.com.cn` classical | - |
 | 13 | FWD Group Holdings Limited | `www.fwd.com` hybrid | `eservices.fwd.com.hk` classical |
 | 14 | Prudential Plc | `www.prudentialplc.com` hybrid | `www.prudential.com.hk` hybrid |
 | 15 | AIA Group Limited | `www.aia.com` hybrid | `www.aia.com.hk` hybrid |
