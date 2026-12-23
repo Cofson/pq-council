@@ -214,7 +214,7 @@ def test_three_parts_home_nav_and_institutions(tmp_path, monkeypatch):
         assert f'class="card stack part" href="{href}"' in home, href
     assert "<table" not in home and 'location.replace("crypto.html"' in home
     main_nav = re.search(r'<nav aria-label="Main">(.*?)</nav>', home).group(1)
-    assert [t for t in re.findall(r">([^<]+)</a>", main_nav)] == ["Learn", "Crypto", "Institutions", "News"]
+    assert [t for t in re.findall(r">([^<]+)</a>", main_nav)] == ["Learn", "Crypto", "Banks &amp; insurers", "News"]
     # News: its own tab, the latest curated items on the home page.
     assert 'id="home-news-h"' in home and 'href="news.html">All news →' in home
     assert len(re.findall(r'class="card stack news-item"', home)) == 4
@@ -235,7 +235,7 @@ def test_three_parts_home_nav_and_institutions(tmp_path, monkeypatch):
     inst = (out / "institutions.html").read_text()
     assert "in preparation" in inst and "no results or scores are published yet" in inst
     assert "docs/institutions-plan.md" in inst and "postquantumsecurity.org/trackers/bank-adoption.html" in inst
-    assert '<nav aria-label="Institutions">' not in inst  # one page, no sub-navigation
+    assert '<nav aria-label="Banks' not in inst  # one page, no sub-navigation
 
 
 def test_asset_page_name_for_non_ascii_symbol():
@@ -272,7 +272,7 @@ def test_bank_table_hidden_until_published(tmp_path, monkeypatch):
 def test_bank_table_when_published(tmp_path, monkeypatch):
     out = _build(tmp_path, monkeypatch, bank_lock=_lock(True))
     inst = (out / "institutions.html").read_text()
-    assert 'id="banks"' in inst and "Institutions · banks" in inst
+    assert 'id="banks"' in inst and '<p class="eyebrow">Banks</p>' in inst
     assert "Example Bank &lt;b&gt;" in inst and "<b>" not in inst.split('id="banks"')[1].split("</table>")[0]
     assert '<a target="_blank" rel="noopener noreferrer" href="https://example.com/plan">★ proposal</a>' in inst and "bucket 2" in inst
     assert "not yet reviewed" in inst and "CC BY 4.0" in inst

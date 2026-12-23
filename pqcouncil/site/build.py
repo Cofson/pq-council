@@ -236,7 +236,7 @@ SECTIONS = [
     ("learn", "Learn", [("explainer.html", "Explainer"), ("learn.html", "Learning path")]),
     ("crypto", "Crypto", [("crypto.html", "Overview"), ("portfolio.html", "Portfolio report"),
                           ("playbook.html", "Playbook"), ("method.html", "Method")]),
-    ("institutions", "Institutions", [("institutions.html", "Overview")]),
+    ("institutions", "Banks &amp; insurers", [("institutions.html", "Overview")]),
     ("news", "News", [("news.html", "News")]),
 ]
 META_DESCRIPTION = ("Post-quantum readiness of crypto networks and financial institutions, in plain language: "
@@ -503,7 +503,7 @@ def render_home(assets: list[Asset], ctx: dict) -> str:
 <div class="row between"><h2 id="home-news-h">Latest news</h2><a class="small" href="news.html">All news →</a></div>
 <div class="grid">{latest}</div></section>""" if latest else "")
     if ins_pub:
-        inst_title, inst_text = "Banks and insurers", f"The {n_banks} largest banks and {n_ins} global insurance groups: public connections and published plans."
+        inst_title, inst_text = "The largest in the world", f"The {n_banks} largest banks and {n_ins} global insurance groups: public connections and published plans."
     elif bank_pub:
         inst_title, inst_text = f"The {n_banks} largest banks", "Public connections and published plans."
     else:
@@ -525,7 +525,7 @@ def render_home(assets: list[Asset], ctx: dict) -> str:
 <p class="small">{len(chains)} chains scanned from source: {live} live on mainnet, {planned} with a plan or code.</p>
 <span class="small">Open the overview →</span></a>
 <a class="card stack part" href="institutions.html">
-<p class="eyebrow">Institutions</p>
+<p class="eyebrow">Banks &amp; insurers</p>
 <h2>{inst_title}</h2>
 <p class="small">{inst_text}</p>
 <span class="small">{"Open the scores →" if bank_pub else "See the plan →"}</span></a>
@@ -769,8 +769,8 @@ def render_institutions(ctx: dict) -> str:
         table_script += iscript
     body = f"""
 <section class="stack" style="max-width:900px">
-<p class="eyebrow">Institutions · {"banks" if published else "in preparation"}</p>
-<h1>Banks, insurers and payment networks</h1>
+<p class="eyebrow">{"Banks &amp; insurers" if ilock.get("published") else ("Banks" if published else "Banks &amp; insurers · in preparation")}</p>
+<h1>{"How ready are the largest banks and insurers?" if ilock.get("published") else "Banks, insurers and payment networks"}</h1>
 <p class="lede">The same Shor-broken cryptography protects online banking, payment messaging and the data insurers keep for decades. This part of PQ Council tracks how far the largest financial institutions have got with replacing it. {("Banks and insurers are scored below; payment networks follow." if ilock.get("published") else "Banks are scored below; insurers and payment networks follow.") if published else "It is being built; no results or scores are published yet."}</p>
 </section>
 <section class="grid wide">
@@ -796,7 +796,7 @@ def render_institutions(ctx: dict) -> str:
 <section class="card stack" style="max-width:900px"><h2>Plan and progress</h2>
 <p class="small">The full plan, decisions and milestones are in <a href="{plan}">docs/institutions-plan.md</a>. The probe, the bank list and the cross-check are open source in the <a href="{_e(ctx["repo_url"])}">repository</a>.</p></section>
 """
-    return page("Institutions", "institutions.html", body, ctx, scripts=table_script)
+    return page("Banks and insurers", "institutions.html", body, ctx, scripts=table_script)
 
 
 def render_learn(md: str, ctx: dict) -> str:
