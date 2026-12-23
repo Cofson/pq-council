@@ -214,16 +214,22 @@ def test_three_parts_home_nav_and_institutions(tmp_path, monkeypatch):
         assert f'class="card stack part" href="{href}"' in home, href
     assert "<table" not in home and 'location.replace("crypto.html"' in home
     main_nav = re.search(r'<nav aria-label="Main">(.*?)</nav>', home).group(1)
-    assert [t for t in re.findall(r">([^<]+)</a>", main_nav)] == ["Learn", "Crypto", "Institutions"]
+    assert [t for t in re.findall(r">([^<]+)</a>", main_nav)] == ["Learn", "Crypto", "Institutions", "News"]
+    # News: its own tab, the latest curated items on the home page.
+    assert 'id="home-news-h"' in home and 'href="news.html">All news and summaries' in home
+    assert len(re.findall(r'class="card stack news-item"', home)) == 4
+    news = (out / "news.html").read_text()
+    assert '<a href="news.html" aria-current="page">News</a>' in news and '<nav aria-label="Learn">' not in news
     # Crypto pages: Crypto tab current, section sub-navigation with the overview first.
     crypto = (out / "crypto.html").read_text()
     assert re.search(r'<a href="crypto.html" aria-current="page">Crypto</a>', crypto)
     assert '<nav aria-label="Crypto"><a href="crypto.html" aria-current="page">Overview</a>' in crypto
     asset = (out / "asset-mini.html").read_text()
     assert '<a href="crypto.html" aria-current="page">Crypto</a>' in asset and "← All chains" in asset
-    # Learn: explainer, learning path (rendered from docs/learn.md), news.
+    # Learn: explainer and learning path (rendered from docs/learn.md); news is its own tab.
     learn = (out / "learn.html").read_text()
     assert '<nav aria-label="Learn">' in learn and "Learning path" in learn and "Hash-based signatures" in learn
+    assert "news.html" not in re.search(r'<nav aria-label="Learn">(.*?)</nav>', learn).group(1)
     assert "github.com/Cofson/pq-council/blob/main/docs/research.md" in learn  # relative .md links point to GitHub
     # Institutions: in preparation, no results, links the plan and the tracker it cross-checks with.
     inst = (out / "institutions.html").read_text()

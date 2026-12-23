@@ -108,7 +108,7 @@ Same rules as banks (only live counts; plans are a star). Insurers get their own
 - **V2.1-M2 (done 23 December 2026):** homepage hosts for all 64 groups, login or portal hosts for 54 with sources, a recorded search for the other 10; reinsurers' portals marked; non-IAIG giants added.
 - **V2.1-M3:** generalise `pqcouncil banks` to institutions (one registry format, one probe run, a cross-check only where a partner tracker exists); two probe runs; manual review of every host.
 - **M54 (machinery for V2.1-M3/M4, built, switched off):** one lock format for banks and insurers; `pqcouncil institutions lock` and `compare`; the `insurers` workflow compares every run with the committed snapshot (`data/insurers-probe.json`) and refreshes the snapshot and lock on its report branch. Merging that branch makes the run the new snapshot; the next run's comparison is the second-run check. The insurer table appears on the Institutions page only with `published: true` in `data/insurer-score-lock.json`.
-- **V2.1-M4:** published plans reviewed (stars), scores and the insurer table on the site, together with or after banks (V2-M2).
+- **V2.1-M4 (done 23 December 2026, M58-M61):** published plans reviewed (stars) for all 64 groups; scores, the insurer table and one page per group on the site (`published: true`).
 
 ## Signals and how each is observed
 
