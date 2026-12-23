@@ -233,6 +233,10 @@ curated:
       only encryption, has to ship now with ML-KEM and ML-DSA.
 
 feeds:
+  - name: Bitcoin Optech
+    url: https://bitcoinops.org/feed.xml
+    topic: bitcoin
+    filter: true
   - name: Delving Bitcoin
     url: https://delvingbitcoin.org/latest.rss
     topic: bitcoin
