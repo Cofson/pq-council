@@ -7,12 +7,12 @@
 
 **Post-quantum readiness of crypto networks and financial institutions: who is replacing the cryptography a quantum computer would break, how far each has got, and where every claim comes from.**
 
-PQ Council has three parts, each a section of the [dashboard](https://cofson.github.io/pq-council/):
+PQ Council has three parts, each a section of the [dashboard](https://pqcouncil.com/):
 
 | Part | What it covers | On the dashboard | In this repository |
 |---|---|---|---|
-| **Learn** | What a quantum computer breaks and what it does not, the replacement schemes, timelines, and researchers' latest work | [Explainer](https://cofson.github.io/pq-council/explainer.html), [Learning path](https://cofson.github.io/pq-council/learn.html), [News](https://cofson.github.io/pq-council/news.html) | [`docs/learn.md`](docs/learn.md), [`docs/research.md`](docs/research.md) |
-| **Crypto** | The CoinGecko top 100: chains scanned from source, tokens through their host chains, issuer keys, scores and plans (the rest of this README) | [Crypto overview](https://cofson.github.io/pq-council/crypto.html), [Portfolio report](https://cofson.github.io/pq-council/portfolio.html), [Playbook](https://cofson.github.io/pq-council/playbook.html), [Method](https://cofson.github.io/pq-council/method.html) | `pqcouncil/`, `registry/coingecko-top100.yaml`, `reports/` |
+| **Learn** | What a quantum computer breaks and what it does not, the replacement schemes, timelines, and researchers' latest work | [Explainer](https://pqcouncil.com/explainer.html), [Learning path](https://pqcouncil.com/learn.html), [News](https://pqcouncil.com/news.html) | [`docs/learn.md`](docs/learn.md), [`docs/research.md`](docs/research.md) |
+| **Crypto** | The CoinGecko top 100: chains scanned from source, tokens through their host chains, issuer keys, scores and plans (the rest of this README) | [Crypto overview](https://pqcouncil.com/crypto.html), [Portfolio report](https://pqcouncil.com/portfolio.html), [Playbook](https://pqcouncil.com/playbook.html), [Method](https://pqcouncil.com/method.html) | `pqcouncil/`, `registry/coingecko-top100.yaml`, `reports/` |
 | **Institutions** | The 100 largest banks, 64 internationally active insurance groups and 20 payment networks: public TLS and what they document, scored, with one page per institution | [Institutions](https://pqcouncil.com/institutions.html) | [`docs/institutions-plan.md`](docs/institutions-plan.md), `registry/largest-banks-2026.yaml`, `registry/payment-networks-2026.yaml`, `tools/tlsprobe/` |
 
 ## Crypto: the CoinGecko top 100
