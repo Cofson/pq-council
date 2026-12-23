@@ -42,15 +42,43 @@ def test_hosts_summary_and_lock_work_for_networks(tmp_path):
     assert lock["published"] is False and len(lock["banks"]) == 20
     swift = next(b for b in lock["banks"] if b["name"] == "SWIFT")
     assert swift["country"] == "Belgium" and swift["region"] == "messaging" and swift["score"] is not None
-    assert swift["reviewed"] == "" and swift["star"] is None  # no evidence reviewed yet
+    assert swift["reviewed"] == "2026-12-23" and swift["star"] == "proposal"
     r = CliRunner().invoke(main, ["institutions", "compare", str(REG), "--key", "networks",
                                   "--old", str(pf), "--new", str(pf)])
     assert r.exit_code == 0 and f"{len(hosts)} of {len(hosts)} hosts agree" in r.output
 
 
-def test_network_evidence_file_loads_empty():
+def test_every_network_is_reviewed_and_stars_are_sourced():
     ev = bank_score.load_evidence(bank_score.EVIDENCE_FILES["networks"])
-    assert ev == {"networks": []} and bank_score.evidence_for("SWIFT", ev) is None
+    for n in _reg()["networks"]:
+        e = bank_score.evidence_for(n["name"], ev)
+        assert e and e["name"] == n["name"] and str(e["reviewed"]) == "2026-12-23", n["name"]
+        assert e["live_beyond_tls"] is False, n["name"]
+        if e["star"] == "none":
+            assert e["searched"] and not e["evidence"], n["name"]
+        else:
+            assert e["star"] in ("discussion", "proposal", "scheduled") and e["evidence"], n["name"]
+            assert all(x["url"].startswith("https://") and x["what"] for x in e["evidence"]), n["name"]
+
+
+def test_network_lock_matches_probe_and_evidence_and_is_published():
+    lock = json.loads((ROOT / "data" / "network-score-lock.json").read_text(encoding="utf-8"))
+    probe = json.loads((ROOT / "data" / "networks-probe.json").read_text(encoding="utf-8"))
+    rebuilt = bank_score.build_lock(_reg(), probe, key="networks",
+                                    evidence=bank_score.load_evidence(bank_score.EVIDENCE_FILES["networks"]),
+                                    reviewed=lock["reviewed"], probe_date=lock["probe_date"])
+    for old, new in zip(lock["banks"], rebuilt["banks"], strict=True):
+        assert old == new, f"{new['name']}: network lock is out of date (run pqcouncil institutions lock --key networks)"
+    assert lock["published"] is True
+
+
+def test_network_table_and_pages_render():
+    from pqcouncil.site.build import render_institution_table
+    lock = json.loads((ROOT / "data" / "network-score-lock.json").read_text(encoding="utf-8"))
+    ctx = {"network_lock": lock, "networks": _reg(), "repo_url": "https://github.com/Cofson/pq-council",
+           "network_probe": json.loads((ROOT / "data" / "networks-probe.json").read_text(encoding="utf-8"))}
+    html, _ = render_institution_table(lock, ctx, "networks")
+    assert 'id="networks"' in html and ">Network</button>" in html and "network-swift.html" in html
 
 
 def test_every_network_has_a_login_or_a_login_search_and_sourced_hosts():

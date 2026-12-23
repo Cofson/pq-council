@@ -1,7 +1,203 @@
 # Institutions (V2-M3, payment networks): what card schemes, messaging networks and payment-system
 # operators themselves document about post-quantum work. Same rules and fields as
 # rules/bank_evidence.yaml (only live deployments score; plans are a star; QKD earns no points;
-# press and conference talks are discussion at most). Networks without an entry show as "not yet
-# reviewed". Reviews start once two probe runs agree (docs/institutions-plan.md).
+# press and conference talks are discussion at most). Reviewed 23 December 2026, after two probe
+# runs agreed host by host (31 of 31).
+#
+# Method: web searches for the network or operator with "post-quantum" and "quantum-safe" in English,
+# plus Chinese for UnionPay and CIPS, Japanese for JCB and Zengin-Net, and Portuguese for Pix. "none"
+# with `searched` means nothing the network or its operator published was found, not that nothing is
+# happening. Regulators' letters to a network (India, Canada) and vendors' case studies are not the
+# network's own words and are recorded in notes only.
 
-networks: []
+networks:
+  - name: Visa
+    match: ["^visa"]
+    reviewed: 2026-12-23
+    star: proposal
+    live_beyond_tls: false
+    evidence:
+      - url: https://corporate.visa.com/en/sites/visa-perspectives/security-trust/post-quantum-cryptography-payment-security.html
+        what: Article by Visa's President of Technology and its CISO (4 December 2026) describing a dedicated post-quantum team, a migration roadmap under way for over five years, and a phased move to TLS 1.3 to bring quantum-resistant algorithms to infrastructure and client connections.
+    notes: >-
+      A programme with named scope (team, roadmap, TLS 1.3 to client connections), so proposal. No dates,
+      and no named production deployment of a post-quantum algorithm, so no points. Visa says its core
+      processing and tokenisation run on symmetric cryptography.
+
+  - name: Mastercard
+    match: ["^mastercard"]
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.mastercard.com/news/perspectives/2024/quantum-cyber-threats-are-likely-years-away-why-and-how-we-re-working-today-to-stop-them
+        what: Mastercard's own account of future-proofing its network against quantum threats, including tests of post-quantum algorithms and a QKD pilot.
+      - url: https://www.mastercard.com/content/dam/mccom/shared/news-and-trends/stories/2025/quantum-explainer-and-white-paper/Migration-to-post-quantum-cryptography-WhitePaper_2025.pdf
+        what: Mastercard R&D white paper on post-quantum migration for the payments industry (October 2025); guidance for the sector, not Mastercard's own dated plan.
+    notes: >-
+      Names quantum-proofing its own network as a task and has run tests, so discussion. The November 2026
+      Quantum Advisory Practice sells advice to customers and is not a plan for Mastercard's own network.
+      QKD earns no points.
+
+  - name: American Express
+    match: ["^american express"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (network name with post-quantum and quantum-safe); no publication by American Express on post-quantum migration found.
+
+  - name: UnionPay
+    match: ["^unionpay"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Chinese on 23 December 2026; no publication by UnionPay on post-quantum migration found.
+
+  - name: JCB
+    match: ["^jcb"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Japanese on 23 December 2026; no publication by JCB on post-quantum migration found.
+
+  - name: Discover Global Network
+    match: ["^discover global network"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026; no publication by Discover on post-quantum migration found.
+
+  - name: NPCI (RuPay, UPI)
+    match: ["^npci"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026; no publication by NPCI on post-quantum migration found.
+    notes: >-
+      Indian press reported on 4 December 2026 that the government asked NPCI and UIDAI to raise their
+      encryption standards; that is a request to NPCI, not NPCI's own plan.
+
+  - name: SWIFT
+    match: ["^swift"]
+    reviewed: 2026-12-23
+    star: proposal
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.swift.com/insights/perspectives/securing-trust-quantum-era-why-financial-industry-must-prepare-together
+        what: Article by Swift's CIO (24 November 2026) calling post-quantum readiness a strategic priority, with initial implementation under way on its core services and delivery of post-quantum capabilities to ramp up over the coming months.
+      - url: https://www.bis.org/publ/othp107.pdf
+        what: BIS Project Leap Phase 2 report; Swift was a partner in testing post-quantum signatures on liquidity transfers in TARGET2 (a test, not production).
+    notes: >-
+      A programme with scope (core services, customer interoperability), so proposal. No dates or named
+      production deployment, so no points.
+
+  - name: CIPS
+    match: ["^cips"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Chinese on 23 December 2026; no publication by CIPS on post-quantum migration found.
+
+  - name: Fedwire and FedNow
+    match: ["^fedwire"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026 (Federal Reserve Financial Services, FedLine, with post-quantum); no publication by the Reserve Banks on post-quantum migration of their payment services found.
+
+  - name: The Clearing House (CHIPS, RTP)
+    match: ["^the clearing house"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026; no publication by The Clearing House on post-quantum migration found.
+
+  - name: TARGET Services (T2, TIPS)
+    match: ["^target services"]
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.bis.org/publ/othp107.pdf
+        what: BIS Project Leap Phase 2 with the Banca d'Italia, Banque de France and Deutsche Bundesbank (who run T2) tested post-quantum signatures on liquidity transfers in TARGET2; a test, not production.
+    notes: >-
+      The Eurosystem central banks that operate T2 ran a post-quantum test on it, so discussion. No
+      published migration plan for T2 or TIPS was found.
+
+  - name: EBA CLEARING (EURO1, STEP2, RT1)
+    match: ["^eba clearing"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026; no publication by EBA CLEARING on post-quantum migration found (results were about the European Banking Authority, a different body).
+
+  - name: Pay.UK (Faster Payments, Bacs)
+    match: ["^pay.uk"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026; no publication by Pay.UK on post-quantum migration found.
+    notes: A vendor case study (Entrust) mentions preparing Pay.UK's PKI for post-quantum cryptography; that is the vendor's words, not Pay.UK's.
+
+  - name: Bank of England RTGS and CHAPS
+    match: ["^bank of england"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026; no published post-quantum plan for RTGS or CHAPS found.
+    notes: The RTGS and CHAPS annual update 2026 says the Bank will keep managing risks from quantum computing, without naming post-quantum migration; not enough for discussion.
+
+  - name: Pix
+    match: ["^pix"]
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://news.microsoft.com/pt-br/com-apoio-da-fenasbac-banco-central-brazil-quantum-e-microsoft-exploram-o-uso-de-criptografia-pos-quantica-para-melhorar-seguranca-do-sistema-pix/
+        what: Banco Central do Brasil study (with Brazil Quantum and Microsoft, through its LIFT lab, 2022) on the feasibility of post-quantum signatures in Pix; research, not a plan.
+    notes: The central bank has studied post-quantum cryptography for Pix itself, so discussion. No migration plan found.
+
+  - name: Australian Payments Plus (NPP, eftpos)
+    match: ["^australian payments plus"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026; no publication by AP+ on post-quantum migration found.
+    notes: A CSIRO workshop report (September 2026) includes a cryptographic discovery case study on NPP with industry stakeholders; it is CSIRO's report, not AP+'s plan.
+
+  - name: Interac
+    match: ["^interac"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026; no publication by Interac on post-quantum migration found.
+
+  - name: Payments Canada (Lynx, RTR)
+    match: ["^payments canada"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 23 December 2026; no publication by Payments Canada on post-quantum migration found.
+    notes: The Bank of Canada wrote to payment service providers in December 2026 asking for migration of high-priority systems by 2031; that is the supervisor's expectation, not Payments Canada's plan.
+
+  - name: Zengin-Net
+    match: ["^zengin-net"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Japanese on 23 December 2026; no publication by Zengin-Net on post-quantum migration found.

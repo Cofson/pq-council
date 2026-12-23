@@ -205,8 +205,9 @@ def compare_probes(old: list[dict], new: list[dict], hosts: list[str]) -> dict:
     return {"hosts": len(rows), "agree": len(rows) - len(differ), "differ": differ}
 
 
-def compare_markdown(c: dict) -> str:
-    lines = ["# Insurer probe: comparison with the committed snapshot", "",
+def compare_markdown(c: dict, key: str = "insurers") -> str:
+    title = SUMMARY_LABELS.get(key, ("Institution",))[0]
+    lines = [f"# {title} probe: comparison with the committed snapshot", "",
              f"{c['agree']} of {c['hosts']} hosts agree; {len(c['differ'])} differ.", ""]
     if c["differ"]:
         lines += ["| Host | Snapshot | This run |", "|---|---|---|"]

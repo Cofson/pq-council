@@ -7,13 +7,13 @@
 
 **Post-quantum readiness of crypto networks and financial institutions: who is replacing the cryptography a quantum computer would break, how far each has got, and where every claim comes from.**
 
-PQ Council has three parts, each a section of the [dashboard](https://cofson.github.io/pq-council/):
+PQ Council has three parts, each a section of the [dashboard](https://pqcouncil.com/):
 
 | Part | What it covers | On the dashboard | In this repository |
 |---|---|---|---|
-| **Learn** | What a quantum computer breaks and what it does not, the replacement schemes, timelines, and researchers' latest work | [Explainer](https://cofson.github.io/pq-council/explainer.html), [Learning path](https://cofson.github.io/pq-council/learn.html), [News](https://cofson.github.io/pq-council/news.html) | [`docs/learn.md`](docs/learn.md), [`docs/research.md`](docs/research.md) |
-| **Crypto** | The CoinGecko top 100: chains scanned from source, tokens through their host chains, issuer keys, scores and plans (the rest of this README) | [Crypto overview](https://cofson.github.io/pq-council/crypto.html), [Portfolio report](https://cofson.github.io/pq-council/portfolio.html), [Playbook](https://cofson.github.io/pq-council/playbook.html), [Method](https://cofson.github.io/pq-council/method.html) | `pqcouncil/`, `registry/coingecko-top100.yaml`, `reports/` |
-| **Institutions** | The 100 largest banks and 64 internationally active insurance groups (payment networks next): public TLS and what they document, scored, with one page per institution | [Institutions](https://cofson.github.io/pq-council/institutions.html) | [`docs/institutions-plan.md`](docs/institutions-plan.md), `registry/largest-banks-2026.yaml`, `tools/tlsprobe/` |
+| **Learn** | What a quantum computer breaks and what it does not, the replacement schemes, timelines, and researchers' latest work | [Explainer](https://pqcouncil.com/explainer.html), [Learning path](https://pqcouncil.com/learn.html), [News](https://pqcouncil.com/news.html) | [`docs/learn.md`](docs/learn.md), [`docs/research.md`](docs/research.md) |
+| **Crypto** | The CoinGecko top 100: chains scanned from source, tokens through their host chains, issuer keys, scores and plans (the rest of this README) | [Crypto overview](https://pqcouncil.com/crypto.html), [Portfolio report](https://pqcouncil.com/portfolio.html), [Playbook](https://pqcouncil.com/playbook.html), [Method](https://pqcouncil.com/method.html) | `pqcouncil/`, `registry/coingecko-top100.yaml`, `reports/` |
+| **Institutions** | The 100 largest banks, 64 internationally active insurance groups and 20 payment networks: public TLS and what they document, scored, with one page per institution | [Institutions](https://pqcouncil.com/institutions.html) | [`docs/institutions-plan.md`](docs/institutions-plan.md), `registry/largest-banks-2026.yaml`, `registry/payment-networks-2026.yaml`, `tools/tlsprobe/` |
 
 ## Crypto: the CoinGecko top 100
 
@@ -255,7 +255,7 @@ pqcouncil playbook                          # validate the playbook, regenerate 
 | `tls-probe.yml` | by hand only | v2 (banks) passive TLS probe: for each host given, one handshake offering only X25519MLKEM768 and one classical handshake; results in the run summary and as an artifact; nothing published ([tools/tlsprobe](tools/tlsprobe)) |
 | `banks.yml` | by hand only | v2: rebuilds `registry/largest-banks-2026.yaml` from PostQuantumSecurity.org's bank tracker CSV (CC BY 4.0) and pushes a branch if it changed; probes every bank host with `tools/tlsprobe`; cross-check report (ours vs theirs, host by host) in the run summary and as an artifact; nothing published |
 | `insurers.yml` | by hand only | Institutions (insurers): collects login and portal links from each insurer's own pages as candidates for review, probes the reviewed hosts, compares the run with the committed snapshot, and pushes the refreshed snapshot and lock to a dated branch for review |
-| `payments.yml` | by hand only | Institutions (payment networks): the same steps as `insurers.yml` for the 20 networks in `registry/payment-networks-2026.yaml` (`--key networks`); nothing published yet |
+| `payments.yml` | by hand only | Institutions (payment networks): the same steps as `insurers.yml` for the 20 networks in `registry/payment-networks-2026.yaml` (`--key networks`); the snapshot and lock it pushes go through review before they replace the published ones |
 | `registry.yml` | weekly and on demand | refreshes ranks from CoinGecko and opens a PR; new assets arrive as `kind: unknown` for human review |
 
 ## Adding a chain
@@ -343,7 +343,9 @@ Coverage milestones are listed in [`docs/top100-plan.md`](docs/top100-plan.md):
 | M54-M61 | Insurers (v2.1): 64 groups (IAIS register plus three AM Best non-IAIGs), hosts found by hand (55 with a login or portal), two probe runs that agree (111 of 112 hosts), evidence review (Meiji Yasuda proposal; Allianz, AXA, Zurich discussion), published on 23 December 2026; one page per bank and insurer | ✅ |
 | M62-M64 | Logo and favicon; News as its own tab, on the home page and fed by a daily news task; Waystone and crypto-notes in the explainer; shorter home page; "Banks & insurers" section | ✅ |
 | M65 | Correction channel for banks and insurers (prefilled issue form from every page); roadmap refresh | ✅ |
-| v2 · Payment networks | Card schemes (Visa, Mastercard, ...), SWIFT and the large instant-payment systems, the same way as banks and insurers: registry, two probe runs, evidence, publish. Then V2-M4 (your chain vs your bank) and V2.2 (CSDs, CCPs, exchanges, neobanks, custodians). Plan: [docs/institutions-plan.md](docs/institutions-plan.md) | next |
+| M66 | Provenance profile: Figure's HELOC token scored through its chain | ✅ |
+| M67–M69 | Payment networks (V2-M3): 20 card schemes, messaging networks and payment systems; hosts reviewed by hand, two probe runs agree (31 of 31 hosts), evidence reviewed, table and one page per network published | ✅ |
+| Next | V2-M4 (your chain vs your bank) and V2.2 (CSDs, CCPs, exchanges, neobanks, custodians). Plan: [docs/institutions-plan.md](docs/institutions-plan.md) | next |
 
 Agents beyond the inventory:
 

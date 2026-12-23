@@ -146,8 +146,17 @@ The Bank of England source page moved, so the registry now points to `/payments/
 
 - **M67 (done):** registry with 20 networks and homepage hosts; `institutions lock` and `compare` take `--key networks`; `payments.yml`; empty evidence file; tests.
 - **M68 (done):** first `payments` run; login, member-portal and API hosts reviewed by hand (31 hosts).
-- **Next:** run `payments` with the reviewed hosts, commit that snapshot, run again and compare; evidence review (SWIFT, Mastercard and Visa have published post-quantum material).
-- **M69:** publish: table on the Banks & insurers page (renamed if needed), one page per network.
+- **M69 (done, 23 December 2026):** the run on the 31 reviewed hosts was committed and a second run agreed on all 31; evidence reviewed for all 20 networks; table on the Banks & insurers page and one page per network published.
+
+### Evidence review and first scores (23 December 2026, M69)
+
+No network documents a production post-quantum deployment beyond public TLS, so no network earns the +25. Stars:
+
+- **Proposal:** Visa (dedicated team, a roadmap under way for over five years, a phased move to TLS 1.3 for client connections) and SWIFT (implementation started on core services; partner in BIS Project Leap Phase 2).
+- **Discussion:** Mastercard (its own network tests and a QKD pilot; its white papers advise the sector), TARGET Services (the Eurosystem central banks that run T2 tested post-quantum signatures on it in Project Leap Phase 2) and Pix (the central bank's 2022 feasibility study).
+- **None** for the other 15, each with a record of what was searched. Requests from governments or supervisors (India's to NPCI, the Bank of Canada's letter to payment providers) and vendors' case studies (Entrust on Pay.UK) are noted but are not the network's own plan.
+
+Scores: 14 networks score 50 (C, every observed host hybrid); Mastercard (developer portal classical) and the Federal Reserve (FedLine host classical) 45; UnionPay, CIPS, EBA CLEARING and Zengin-Net 40 (no host hybrid).
 
 ## Signals and how each is observed
 
