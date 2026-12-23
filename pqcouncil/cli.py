@@ -361,6 +361,33 @@ def banks_score(registry, probe, out, json_out):
     click.echo(f"{len(scored)} of {len(rows)} banks scored, {sum(r['reviewed'] for r in rows)} reviewed", err=True)
 
 
+@banks_group.command("lock")
+@click.argument("registry", type=click.Path(exists=True, dir_okay=False, path_type=Path))
+@click.option("--probe", type=click.Path(exists=True, dir_okay=False, path_type=Path), required=True,
+              help="JSON output of tools/tlsprobe (the committed snapshot is data/banks-probe.json).")
+@click.option("--out", type=click.Path(dir_okay=False, path_type=Path), default=Path("data/bank-score-lock.json"),
+              show_default=True, help="Where to write the lock.")
+@click.option("--reviewed", default=None, help="Review date (YYYY-MM-DD); default today (UTC).")
+def banks_lock(registry, probe, out, reviewed):
+    """Write the bank score lock the site reads. Keeps the existing `published` switch."""
+    import datetime as dt
+
+    import yaml
+
+    from pqcouncil import bank_score
+
+    rows = json.loads(probe.read_text(encoding="utf-8"))
+    dates = sorted(r.get("probed_at", "")[:10] for r in rows if r.get("probed_at"))
+    old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
+    lock = bank_score.build_lock(yaml.safe_load(registry.read_text(encoding="utf-8")), rows,
+                                 reviewed=reviewed or dt.datetime.now(dt.timezone.utc).date().isoformat(),
+                                 probe_date=dates[0] if dates else "", published=bool(old.get("published")))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(lock, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    scored = sum(1 for b in lock["banks"] if b["score"] is not None)
+    click.echo(f"{out}: {scored} of {len(lock['banks'])} banks scored, published={lock['published']}", err=True)
+
+
 @banks_group.command("crosscheck")
 @click.argument("registry", type=click.Path(exists=True, dir_okay=False, path_type=Path))
 @click.option("--probe", type=click.Path(exists=True, dir_okay=False, path_type=Path), required=True,

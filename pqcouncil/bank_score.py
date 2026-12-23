@@ -86,3 +86,40 @@ def scores_markdown(rows: list[dict]) -> str:
         lines.append(f"| {r['rank']} | {r['name']} | {r['gsib_bucket'] or ''} | {hosts} | {score} | "
                      f"{'★ ' + r['star'] if r['star'] else ''} | {'yes' if r['reviewed'] else 'not yet'} |")
     return "\n".join(lines) + "\n"
+
+
+# --- Score lock (V2-M2) ------------------------------------------------------------------------
+# data/bank-score-lock.json is the reviewed state the site reads, like data/score-lock.json for
+# chains. It is built from a committed probe snapshot (data/banks-probe.json) and the evidence file,
+# so a change to either needs a lock update in the same PR (tests/test_bank_lock.py). The site
+# shows the Banks table only when the lock says `published: true`, which is the maintainer's call.
+
+BANK_LOCK_PATH = "data/bank-score-lock.json"
+BANK_PROBE_PATH = "data/banks-probe.json"
+
+
+def _lock_row(bank: dict, row: dict, ev: dict | None) -> dict:
+    star_url = (ev or {}).get("evidence", [{}])[0].get("url", "") if ev and ev.get("evidence") else ""
+    return {"rank": bank["rank"], "name": bank["name"], "country": bank.get("country", ""),
+            "region": bank.get("region", ""), "gsib_bucket": bank.get("gsib_bucket"),
+            "hosts": row["hosts"], "score": row["score"], "grade": row["grade"], "star": row["star"],
+            "star_url": star_url if row["star"] else "", "reviewed": (ev or {}).get("reviewed", "") and str(ev["reviewed"]),
+            "live_beyond_tls": row["live_beyond_tls"], "breakdown": row["breakdown"]}
+
+
+def build_lock(registry: dict, probe: list[dict], *, reviewed: str, probe_date: str,
+               published: bool = False, evidence: dict | None = None) -> dict:
+    evidence = evidence or load_evidence()
+    by = {p["host"]: p for p in probe}
+    banks = []
+    for b in registry["banks"]:
+        ev = evidence_for(b["name"], evidence)
+        banks.append(_lock_row(b, score_bank(b, by, ev), ev))
+    return {"reviewed": reviewed, "probe_date": probe_date, "published": published,
+            "attribution": (registry.get("source") or {}).get("attribution", ""),
+            "tracker": (registry.get("source") or {}).get("tracker", ""), "banks": banks}
+
+
+def lock_view(lock: dict) -> list[dict]:
+    """The parts of a lock that must match a rebuild (dates and the publish switch excluded)."""
+    return lock["banks"]

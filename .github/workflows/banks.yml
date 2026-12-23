@@ -1,5 +1,6 @@
 # v2 (banks), V2-M1: build the bank registry and cross-check our TLS probe against
-# PostQuantumSecurity.org's bank adoption tracker. Run by hand only; nothing is published.
+# PostQuantumSecurity.org's bank adoption tracker. Run by hand only. It can push a branch with the
+# probe snapshot and score lock (data/); the site shows banks only once the lock says published: true.
 #
 # 1. Download the tracker CSV (CC BY 4.0) and rebuild registry/largest-banks-2026.yaml.
 #    If it changed, push a branch and link it in the run summary (the maintainer opens the PR).
@@ -12,6 +13,10 @@ on:
     inputs:
       push_registry:
         description: "Push a branch with the refreshed registry if it changed"
+        type: boolean
+        default: true
+      push_snapshot:
+        description: "Push a branch with the probe snapshot and the bank score lock (data/)"
         type: boolean
         default: true
 
@@ -85,6 +90,27 @@ jobs:
           pqcouncil banks score registry/largest-banks-2026.yaml --probe tls-probe.json \
             --out banks-scores.md --json banks-scores.json
           cat banks-scores.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Push probe snapshot and score lock branch
+        if: inputs.push_snapshot
+        run: |
+          cp tls-probe.json data/banks-probe.json
+          pqcouncil banks lock registry/largest-banks-2026.yaml --probe data/banks-probe.json --out data/bank-score-lock.json
+          branch="chore/bank-snapshot-$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add data/banks-probe.json data/bank-score-lock.json
+          git commit -m "Bank probe snapshot and score lock ($(date -u +%Y-%m-%d)), for review"
+          git push --force origin "$branch"
+          {
+            echo "## Bank probe snapshot and score lock"
+            echo
+            echo "Review and open the PR: https://github.com/${GITHUB_REPOSITORY}/pull/new/${branch}"
+            echo "If the registry changed in this run, this branch also contains that commit."
+            echo "The lock keeps the current \`published\` setting; the site shows the Banks table only when it is true."
+            echo
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice title=Bank snapshot::Open the PR at https://github.com/${GITHUB_REPOSITORY}/pull/new/${branch}"
       - uses: actions/upload-artifact@v4
         with:
           name: banks-crosscheck
