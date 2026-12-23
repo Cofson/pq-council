@@ -77,8 +77,8 @@ Insurers hold some of the longest-lived sensitive data in finance: life and pens
 ### Manual pass (23 December 2026)
 
 - The 27 groups without a login host after the discovery run were checked by hand in a browser, so pages that build their links with JavaScript count too. 17 got a login or portal host with the page that links to it: 13 customer logins, 2 corporate-customer portals (Meiji Yasuda, China Life), Swiss Re's client portal, and HDI's partner portal (hdi.de links no customer login).
-- 10 have none, recorded as `login_search` with the pages checked and why: reinsurers (Arch, RenaissanceRe, China Re, SCOR), holding companies (Athora, Fairfax, W. R. Berkley), bancassurers whose policies are serviced in partner-bank portals (CNP, Crédit Agricole Assurances), and Old Mutual, whose site rendered nothing to our browser (to retry).
-- Result: login or portal hosts for 54 of 64 groups. Groups without one are scored on their homepage alone, and the insurer page says so.
+- 10 have none, recorded as `login_search` with the pages checked and why: reinsurers (Arch, RenaissanceRe, China Re, SCOR), holding companies (Athora, Fairfax, W. R. Berkley), bancassurers whose policies are serviced in partner-bank portals (CNP, Crédit Agricole Assurances), and Old Mutual, whose site rendered nothing to our browser (found later the same day from the page's HTML: `my.oldmutual.co.za`).
+- Result: login or portal hosts for 55 of 64 groups (54, plus Old Mutual in M63). Groups without one are scored on their homepage alone, and the insurer page says so.
 
 ### First discovery run (17 December 2026)
 
