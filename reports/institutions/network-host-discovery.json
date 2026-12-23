@@ -1,0 +1,489 @@
+[
+  {
+    "number": 1,
+    "name": "Visa",
+    "pages": [
+      {
+        "url": "https://www.visa.com/en-us",
+        "final_url": "https://www.visa.com/en-us",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "name": "Mastercard",
+    "pages": [
+      {
+        "url": "https://www.mastercard.com/global/en.html",
+        "final_url": "https://www.mastercard.com/global/en.html",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "name": "American Express",
+    "pages": [
+      {
+        "url": "https://www.americanexpress.com/",
+        "final_url": "https://www.americanexpress.com/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.americanexpress.com",
+            "url": "https://www.americanexpress.com/en-us/account/login?inav=en_us_menu_login",
+            "text": "Log In",
+            "matched": "log in",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "name": "UnionPay",
+    "pages": [
+      {
+        "url": "https://www.unionpayintl.com/en/",
+        "final_url": "https://www.unionpayintl.com/en/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "inst.unionpayintl.com",
+            "url": "https://inst.unionpayintl.com/portal/#/login",
+            "text": "Member Service",
+            "matched": "address",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 5,
+    "name": "JCB",
+    "pages": [
+      {
+        "url": "https://www.global.jcb/en/",
+        "final_url": "https://www.global.jcb/en/",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 6,
+    "name": "Discover Global Network",
+    "pages": [
+      {
+        "url": "https://www.discoverglobalnetwork.com/",
+        "final_url": "https://www.discoverglobalnetwork.com/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "servicecenter.discovernetwork.com",
+            "url": "https://servicecenter.discovernetwork.com/loginlogout/exec/loginForm.do",
+            "text": "Log In",
+            "matched": "log in",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 7,
+    "name": "NPCI (RuPay, UPI)",
+    "pages": [
+      {
+        "url": "https://www.npci.org.in/",
+        "final_url": "https://www.npci.org.in/",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 8,
+    "name": "SWIFT",
+    "pages": [
+      {
+        "url": "https://www.swift.com/",
+        "final_url": "https://www.swift.com/",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 9,
+    "name": "CIPS",
+    "pages": [
+      {
+        "url": "https://www.cips.com.cn/en/index/index.html",
+        "final_url": "https://www.cips.com.cn/kjjqgsyyingw/index/index.shtml",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 10,
+    "name": "Fedwire and FedNow",
+    "pages": [
+      {
+        "url": "https://www.frbservices.org/",
+        "final_url": "https://www.frbservices.org/",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 11,
+    "name": "The Clearing House (CHIPS, RTP)",
+    "pages": [
+      {
+        "url": "https://www.theclearinghouse.org/",
+        "final_url": "https://www.theclearinghouse.org/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.theclearinghouse.org",
+            "url": "https://www.theclearinghouse.org/payments-services/my-account",
+            "text": "My Account",
+            "matched": "my account",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.ecchoonline.org",
+            "url": "https://www.ecchoonline.org/s/login",
+            "text": "Account Login",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www.ecchoonline.org",
+            "url": "https://www.ecchoonline.org/s/login/",
+            "text": "ECCHO Rules changes effective March 1, 2026",
+            "matched": "address",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 12,
+    "name": "TARGET Services (T2, TIPS)",
+    "pages": [
+      {
+        "url": "https://www.ecb.europa.eu/paym/target/html/index.en.html",
+        "final_url": "https://www.ecb.europa.eu/paym/target/html/index.en.html",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "data.ecb.europa.eu",
+            "url": "https://data.ecb.europa.eu/",
+            "text": "ECB Data Portal",
+            "matched": "portal",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www.ecb.europa.eu",
+            "url": "https://www.ecb.europa.eu/pub/research/authors/html/index.en.html",
+            "text": "Papers by authors",
+            "matched": "address",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 13,
+    "name": "EBA CLEARING (EURO1, STEP2, RT1)",
+    "pages": [
+      {
+        "url": "https://www.ebaclearing.eu/",
+        "final_url": "https://www.ebaclearing.eu/",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 14,
+    "name": "Pay.UK (Faster Payments, Bacs)",
+    "pages": [
+      {
+        "url": "https://www.wearepay.uk/",
+        "final_url": "https://www.wearepay.uk/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.wearepay.uk",
+            "url": "https://www.wearepay.uk/what-we-do/standards-authority/",
+            "text": "Standards Authority",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.wearepay.uk",
+            "url": "https://www.wearepay.uk/what-we-do/standards-authority/standards-overview/",
+            "text": "Standards Overview",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.wearepay.uk",
+            "url": "https://www.wearepay.uk/what-we-do/standards-authority/standards-framework/",
+            "text": "Standards Framework",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.wearepay.uk",
+            "url": "https://www.wearepay.uk/what-we-do/standards-authority/standards-framework/changing-an-existing-standard/",
+            "text": "Changing an Existing Standard",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.wearepay.uk",
+            "url": "https://www.wearepay.uk/what-we-do/standards-authority/standards-framework/developing-a-new-standard/",
+            "text": "Developing a New Standard",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.wearepay.uk",
+            "url": "https://www.wearepay.uk/what-we-do/standards-authority/accessing-standards/",
+            "text": "Accessing Standards",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.wearepay.uk",
+            "url": "https://www.wearepay.uk/what-we-do/standards-authority/our-team/",
+            "text": "Our Team",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.wearepay.uk",
+            "url": "https://www.wearepay.uk/what-we-do/standards-authority/iso-20022/",
+            "text": "ISO 20022",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.wearepay.uk",
+            "url": "https://www.wearepay.uk/what-we-do/standards-authority/obtaining-a-standard-or-identifier-number/",
+            "text": "Obtaining a Standard or Identifier Number",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.wearepay.uk",
+            "url": "https://www.wearepay.uk/what-we-do/standards-authority/obtaining-a-standard-or-identifier-number/iin/",
+            "text": "Issuer Identification Number",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.wearepay.uk",
+            "url": "https://www.wearepay.uk/what-we-do/standards-authority/obtaining-a-standard-or-identifier-number/rin/",
+            "text": "Registered Identification Number",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.wearepay.uk",
+            "url": "https://www.wearepay.uk/app-authorised-push-payment-reimbursement-policy/",
+            "text": "About APP reimbursement",
+            "matched": "address",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 15,
+    "name": "Bank of England RTGS and CHAPS",
+    "pages": [
+      {
+        "url": "https://www.bankofengland.co.uk/payments/payment-settlement",
+        "final_url": "https://www.bankofengland.co.uk/payments/payment-settlement",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.bankofengland.co.uk",
+            "url": "https://www.bankofengland.co.uk/prudential-regulation/authorisations",
+            "text": "Authorisations",
+            "matched": "address",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 16,
+    "name": "Pix",
+    "pages": [
+      {
+        "url": "https://www.bcb.gov.br/estabilidadefinanceira/pix",
+        "final_url": "https://www.bcb.gov.br/estabilidadefinanceira/pix",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 17,
+    "name": "Australian Payments Plus (NPP, eftpos)",
+    "pages": [
+      {
+        "url": "https://www.auspayplus.com.au/",
+        "final_url": "https://www.auspayplus.com.au/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.auspayplus.com.au",
+            "url": "https://www.auspayplus.com.au/accc-grants-auspaynet-and-ap-authorisation-to-coordinate-industry-efforts-on-the-future-of-account-to-account-payments",
+            "text": "ACCC grants AusPayNet and AP+ authorisation to collaborate about the future of a",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.auspayplus.com.au",
+            "url": "https://www.auspayplus.com.au/accc-grants-auspaynet-and-ap-interim-authorisation-to-coordinate-industry-efforts-on-the-future-of-account-to-account-payments",
+            "text": "ACCC grants AusPayNet and AP+ interim authorisation to coordinate industry effor",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.auspayplus.com.au",
+            "url": "https://www.auspayplus.com.au/the-ap-pov-lessons-from-beyond-tomorrow",
+            "text": "The AP+ POV – Lessons from Beyond Tomorrow",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.auspayplus.com.au",
+            "url": "https://www.auspayplus.com.au/accc-authorises-amalgamation-of-bpay-group-eftpos-and-npp-australia-to-form-australian-payments-plus",
+            "text": "ACCC authorises amalgamation of BPAY Group, eftpos and NPP Australia to form Aus",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "members.auspayplus.com.au",
+            "url": "https://members.auspayplus.com.au/csm",
+            "text": "Member portal",
+            "matched": "portal",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www.auspayplus.com.au",
+            "url": "https://www.auspayplus.com.au/brand-portal",
+            "text": "Brand portal",
+            "matched": "portal",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.developers.auspayplus.com.au",
+            "url": "https://www.developers.auspayplus.com.au/",
+            "text": "Developer portal",
+            "matched": "portal",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 18,
+    "name": "Interac",
+    "pages": [
+      {
+        "url": "https://www.interac.ca/en/",
+        "final_url": "https://www.interac.ca/en/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.interac.ca",
+            "url": "https://www.interac.ca/en/verification/personal/sign-into-government-services/",
+            "text": "Sign into government services",
+            "matched": "sign in",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.interac.ca",
+            "url": "https://www.interac.ca/en/content/life/interac-verified-101-learn-about-verifying-and-authenticating-your-identity-and-data/",
+            "text": "",
+            "matched": "address",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 19,
+    "name": "Payments Canada (Lynx, RTR)",
+    "pages": [
+      {
+        "url": "https://www.payments.ca/",
+        "final_url": "https://www.payments.ca/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.paiements.ca",
+            "url": "https://www.paiements.ca/ressources/renseignements-specifiques/consommateurs/paiement-par-cheque",
+            "text": "Français",
+            "matched": "address",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 20,
+    "name": "Zengin-Net",
+    "pages": [
+      {
+        "url": "https://www.zengin-net.jp/en/",
+        "final_url": "https://www.zengin-net.jp/en/",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  }
+]

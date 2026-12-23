@@ -1,0 +1,607 @@
+{
+  "reviewed": "2026-12-23",
+  "probe_date": "2026-12-23",
+  "published": false,
+  "attribution": "",
+  "tracker": "",
+  "source_url": "https://github.com/Cofson/pq-council/blob/main/docs/institutions-plan.md#payment-networks-v2-m3",
+  "banks": [
+    {
+      "rank": 1,
+      "name": "Visa",
+      "country": "United States",
+      "region": "card scheme",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Mastercard",
+      "country": "United States",
+      "region": "card scheme",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "api": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "American Express",
+      "country": "United States",
+      "region": "card scheme",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "UnionPay",
+      "country": "China",
+      "region": "card scheme",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "JCB",
+      "country": "Japan",
+      "region": "card scheme",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Discover Global Network",
+      "country": "United States",
+      "region": "card scheme",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "NPCI (RuPay, UPI)",
+      "country": "India",
+      "region": "card scheme and instant payments",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "api": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "SWIFT",
+      "country": "Belgium",
+      "region": "messaging",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "CIPS",
+      "country": "China",
+      "region": "cross-border payments",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 10,
+      "name": "Fedwire and FedNow",
+      "country": "United States",
+      "region": "RTGS and instant payments",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 11,
+      "name": "The Clearing House (CHIPS, RTP)",
+      "country": "United States",
+      "region": "large-value and instant payments",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 12,
+      "name": "TARGET Services (T2, TIPS)",
+      "country": "Euro area",
+      "region": "RTGS and instant payments",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 13,
+      "name": "EBA CLEARING (EURO1, STEP2, RT1)",
+      "country": "Euro area",
+      "region": "large-value and instant payments",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 14,
+      "name": "Pay.UK (Faster Payments, Bacs)",
+      "country": "United Kingdom",
+      "region": "instant and retail payments",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 15,
+      "name": "Bank of England RTGS and CHAPS",
+      "country": "United Kingdom",
+      "region": "RTGS",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 16,
+      "name": "Pix",
+      "country": "Brazil",
+      "region": "instant payments",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 17,
+      "name": "Australian Payments Plus (NPP, eftpos)",
+      "country": "Australia",
+      "region": "instant payments and card scheme",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid",
+        "api": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 18,
+      "name": "Interac",
+      "country": "Canada",
+      "region": "debit and instant payments",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "api": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 19,
+      "name": "Payments Canada (Lynx, RTR)",
+      "country": "Canada",
+      "region": "RTGS and instant payments",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 20,
+      "name": "Zengin-Net",
+      "country": "Japan",
+      "region": "interbank payments",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    }
+  ]
+}
