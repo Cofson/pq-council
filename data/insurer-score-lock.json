@@ -342,17 +342,23 @@
       "country": "China",
       "region": "reinsurance",
       "gsib_bucket": null,
-      "hosts": {},
-      "score": null,
-      "grade": null,
+      "hosts": {
+        "homepage": "classical"
+      },
+      "score": 40,
+      "grade": "C",
       "star": null,
       "star_url": "",
       "reviewed": "",
       "live_beyond_tls": false,
       "breakdown": [
         [
-          "no observed host answered",
-          0
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
         ]
       ]
     },
