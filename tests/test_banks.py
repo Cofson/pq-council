@@ -14,8 +14,8 @@ def reg():
 
 def test_build_registry_fields_and_order():
     r = reg()
-    assert [b["rank"] for b in r["banks"]] == [1, 2, 5, 40]
-    icbc, abc, jpm, ex = r["banks"]
+    assert [b["rank"] for b in r["banks"]] == [1, 2, 5, 40, None]
+    icbc, abc, jpm, ex, extra = r["banks"]
     assert icbc["assets_usd_bn"] == 7645.80 and icbc["region"] == "Asia-Pacific"
     assert icbc["hosts"] == {"homepage": "www.icbc.com.cn", "login": "mybank.icbc.com.cn"}
     assert icbc["pqs"] == {"homepage": "classical", "login": "classical"}
@@ -24,6 +24,11 @@ def test_build_registry_fields_and_order():
     assert jpm["pqs"] == {"homepage": "hybrid", "login": "hybrid", "api": "hybrid"}
     assert ex["pqs"] == {"homepage": "hybrid"}  # empty result falls back to groups
     assert r["source"]["license"] == "CC BY 4.0"
+    # G-SIBs outside the ranking come from rules/bank_extras.yaml, after the ranked banks.
+    assert extra["name"] == "State Street Corporation" and extra["gsib_bucket"] == 1 and extra["added_by_hand"]
+    assert extra["pqs"] == {} and extra["hosts"]["homepage"] == "www.statestreet.com"
+    assert extra["host_sources"]["login"].startswith("https://www.statestreet.com/")
+    assert "State Street" not in r["gsibs_outside_list"]
 
 
 def test_gsib_tagging():

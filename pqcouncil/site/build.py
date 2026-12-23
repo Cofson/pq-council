@@ -490,7 +490,7 @@ def render_home(assets: list[Asset], ctx: dict) -> str:
     chains = [a for a in assets if a.coverage == "client"]
     live = sum(1 for a in chains if a.stage == "live")
     planned = sum(1 for a in chains if a.stage in ("live", "released", "plan"))
-    n_banks = len((ctx.get("banks") or {}).get("banks", [])) or 100
+    n_banks = len([b for b in (ctx.get("banks") or {}).get("banks", []) if not b.get("added_by_hand")]) or 100
     bank_pub = bool((ctx.get("bank_lock") or {}).get("published"))
     ins_pub = bool((ctx.get("insurer_lock") or {}).get("published"))
     n_ins = len((ctx.get("insurer_lock") or {}).get("banks", [])) or 64
@@ -542,7 +542,7 @@ def render_home(assets: list[Asset], ctx: dict) -> str:
 
 
 TABLE_KINDS = {
-    "banks": {"id": "banks", "title": "The 100 largest banks", "noun": "banks", "region": "All regions",
+    "banks": {"id": "banks", "title": "The 100 largest banks and every G-SIB", "noun": "banks", "region": "All regions",
               "flag_label": "G-SIB", "flag_all": "All banks", "flag_only": "G-SIBs only"},
     "insurers": {"id": "insurers", "title": "Internationally active insurance groups", "noun": "groups",
                  "region": "All lines", "flag_label": "Jurisdiction", "flag_all": "", "flag_only": ""},
@@ -588,7 +588,7 @@ def render_institution_page(row: dict, entry: dict, probe_by_host: dict, ev: dic
     back = '<a href="institutions.html" class="no-print small">← All institutions</a>'
     if bank:
         meta = [row.get("country", ""), f'G-SIB bucket {row["gsib_bucket"]}' if row.get("gsib_bucket") else "not a G-SIB",
-                f'rank {row["rank"]} by assets']
+                f'rank {row["rank"]} by assets' if row.get("rank") else "outside the 100 largest by assets"]
     elif net:
         meta = [entry.get("operator", ""), row.get("country", ""), row.get("region", "")]
     else:
@@ -717,7 +717,8 @@ def render_institution_table(lock: dict, ctx: dict, kind: str = "banks") -> tupl
     regions = sorted({b["region"] for b in rows_in if b.get("region")})
     rows = []
     for b in rows_in:
-        hosts = ", ".join(f"{h} {v}" for h, v in b["hosts"].items()) or "no answer"
+        hosts = ", ".join(f"{h} {v}" for h, v in b["hosts"].items()) or (
+            "not probed yet" if (b.get("breakdown") or [[""]])[0][0] == "not probed yet" else "no answer")
         score = f'{b["score"]} <span class="muted small">({_e(b["grade"])})</span>' if b["score"] is not None else '<span class="muted">-</span>'
         star = (f'<a href="{_e(b["star_url"])}">★ {_e(b["star"])}</a>' if b["star"] and b["star_url"]
                 else (f"★ {_e(b['star'])}" if b["star"] else ("" if b["reviewed"] else '<span class="muted small">not yet reviewed</span>')))
@@ -727,10 +728,11 @@ def render_institution_table(lock: dict, ctx: dict, kind: str = "banks") -> tupl
         else:
             second = b.get("country", "")
             name_sub = b.get("region", "")
-        rows.append(f'<tr data-rank="{b["rank"]}" data-name="{_e(b["name"].lower())}" data-region="{_e(b.get("region", ""))}" '
+        rank_cell = b["rank"] if b.get("rank") is not None else "–"
+        rows.append(f'<tr data-rank="{b["rank"] if b.get("rank") is not None else 999}" data-name="{_e(b["name"].lower())}" data-region="{_e(b.get("region", ""))}" '
                     f'data-gsib="{"y" if b.get("gsib_bucket") else "n"}" data-star="{_e(b["star"] or "")}" '
                     f'data-score="{b["score"] if b["score"] is not None else -1}">'
-                    f'<td class="num">{b["rank"]}</td><td><a href="{institution_slug(b["name"], kind)}">{_e(b["name"])}</a><br><span class="muted small">{_e(name_sub)}</span></td>'
+                    f'<td class="num">{rank_cell}</td><td><a href="{institution_slug(b["name"], kind)}">{_e(b["name"])}</a><br><span class="muted small">{_e(name_sub)}</span></td>'
                     f'<td>{_e(second)}</td><td class="small">{_e(hosts)}</td><td class="num">{score}</td><td>{star}</td></tr>')
     reg_opts = f'<option value="">{k["region"]}</option>' + "".join(f'<option value="{_e(r)}">{_e(r)}</option>' for r in regions)
     flag_sel = (f'<select id="{tid}-gsib" aria-label="Filter by {k["flag_label"]} status"><option value="">{k["flag_all"]}</option>'
@@ -796,9 +798,11 @@ def render_institutions(ctx: dict) -> str:
     blist = banks.get("banks", [])
     n_gsib = sum(1 for b in blist if b.get("gsib_bucket"))
     outside = banks.get("gsibs_outside_list") or []
+    by_hand = [b["name"] for b in blist if b.get("added_by_hand")]
     plan = f'{_e(ctx["repo_url"])}/blob/main/docs/institutions-plan.md'
     pop = (f"{len(blist)} banks are in the list, {n_gsib} of them on the FSB's 2026 list of global systemically important banks"
-           + (f" ({_e(_join(outside))} is the only one outside the top 100 and will be added)" if outside else "") + "."
+           + (f" ({_e(_join(outside))} is the only one outside the top 100 and will be added)" if outside else "")
+           + (f"; {_e(_join(by_hand))}, a G-SIB outside the top 100, is added so the G-SIB filter is complete" if by_hand else "") + "."
            if blist else "The list is being assembled.")
     lock = ctx.get("bank_lock") or {}
     published = bool(lock.get("published"))

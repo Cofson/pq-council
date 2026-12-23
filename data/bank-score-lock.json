@@ -2992,6 +2992,26 @@
           10
         ]
       ]
+    },
+    {
+      "rank": null,
+      "name": "State Street Corporation",
+      "country": "US",
+      "region": "United States",
+      "gsib_bucket": 1,
+      "hosts": {},
+      "score": null,
+      "grade": null,
+      "star": "discussion",
+      "star_url": "https://www.dice.com/job-detail/757456bd-b5b0-44aa-bfdb-c45a02fd499b",
+      "reviewed": "2026-12-23",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "not probed yet",
+          0
+        ]
+      ]
     }
   ]
 }

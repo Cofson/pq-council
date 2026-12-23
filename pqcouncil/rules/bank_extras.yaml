@@ -1,0 +1,19 @@
+# Banks added to the registry by hand because the asset ranking leaves them out. Today: G-SIBs on the
+# FSB 2026 list that are not among the 100 largest banks by assets, so that the G-SIB filter is complete.
+# `pqcouncil banks import` appends these after the ranked banks (rank: null). Hosts come from links on
+# the bank's own pages, with the page in `host_sources`; PostQuantumSecurity.org does not scan them, so
+# there are no `pqs` results to cross-check.
+banks:
+  - name: State Street Corporation
+    country: US
+    region: United States
+    gsib: State Street
+    hosts:
+      homepage: www.statestreet.com
+      login: invest.statestreet.com
+    host_sources:
+      homepage: https://www.statestreet.com/us/en
+      login: https://www.statestreet.com/us/en
+    note: >-
+      The homepage's Login link goes to State Street Wealth Services (invest.statestreet.com). The
+      institutional client portals are not linked from the public site.
