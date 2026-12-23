@@ -49,7 +49,9 @@ def score_bank(bank: dict, probe_by_host: dict, ev: dict | None) -> dict:
            "reviewed": bool(ev), "star": (ev or {}).get("star") if ev and ev.get("star") != "none" else None,
            "live_beyond_tls": bool(ev and ev.get("live_beyond_tls"))}
     if not observed:
-        out.update(score=None, grade=None, breakdown=[["no observed host answered", 0]])
+        probed = any(bank["hosts"].get(k) in probe_by_host for k in KINDS)
+        out.update(score=None, grade=None,
+                   breakdown=[["no observed host answered" if probed else "not probed yet", 0]])
         return out
     breakdown = [["baseline", 100]]
     keys = [p.get("cert_public_key", "") for p in observed.values()]

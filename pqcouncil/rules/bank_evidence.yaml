@@ -151,8 +151,9 @@ banks:
     evidence: []
     searched: Searched on 18 December 2026; nothing published by the bank found. As a Swiss bank it falls under FINMA Guidance 05/2026, which expects a board-approved roadmap by mid-2027.
 
-  # --- Bucket 1, reviewed 23 December 2026. Same method as bucket 2. State Street is a bucket-1
-  # G-SIB but is not among the 100 largest banks by assets, so it is not reviewed here.
+  # --- Bucket 1, reviewed 23 December 2026. Same method as bucket 2. State Street, the one bucket-1
+  # G-SIB outside the 100 largest banks by assets, was added by hand (rules/bank_extras.yaml) and is
+  # reviewed at the end of this block.
 
   - name: Santander
     match: ["santander"]
@@ -932,3 +933,17 @@ banks:
     live_beyond_tls: false
     evidence: []
     searched: 'Searched on 23 December 2026; nothing published by the bank found.'
+
+  - name: State Street Corporation
+    match: ["state street"]
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.dice.com/job-detail/757456bd-b5b0-44aa-bfdb-c45a02fd499b
+        what: State Street job posting (December 2026) for a Cryptographic Agility and Post-Quantum Engineer to help deliver the firm's enterprise cryptographic modernization strategy, including a cryptographic inventory and PQC migration paths.
+      - url: https://www.statestreet.com/ch/en/insights/digital-digest-november-2026-post-quantum
+        what: State Street Digital Digest (November 2026) on post-quantum readiness for digital-asset custodians; advice to the sector, not State Street's own plan.
+    notes: >-
+      A careers posting that describes an internal cryptographic-agility programme with post-quantum
+      migration work, so discussion, as for BNY. No published roadmap or dates.

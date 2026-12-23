@@ -375,9 +375,11 @@ def test_real_lock_gives_one_page_per_bank_with_evidence(tmp_path):
            "bank_probe": json.loads((root / "data" / "banks-probe.json").read_text()), "pages": set(),
            "snapshot_h": "", "built_h": "", "commit": "", "repo_url": "", "scanned_h": ""}
     pages = institution_pages(ctx, "banks")
-    assert len(pages) == len(ctx["bank_lock"]["banks"]) == 100
+    assert len(pages) == len(ctx["bank_lock"]["banks"]) == 101
     jpm = next(v for k, v in pages.items() if "jpmorgan" in k)
     assert "★ proposal" in jpm and "jpmorganchase.com" in jpm and "TLS 1.3" in jpm
+    ss = pages["bank-state-street-corporation.html"]
+    assert "outside the 100 largest by assets" in ss and "G-SIB bucket 1" in ss and "★ discussion" in ss
 
 
 def test_insurer_page_explains_a_missing_login():
