@@ -150,3 +150,157 @@ banks:
     live_beyond_tls: false
     evidence: []
     searched: Searched on 18 December 2026; nothing published by the bank found. As a Swiss bank it falls under FINMA Guidance 05/2026, which expects a board-approved roadmap by mid-2027.
+
+  # --- Bucket 1, reviewed 23 December 2026. Same method as bucket 2. State Street is a bucket-1
+  # G-SIB but is not among the 100 largest banks by assets, so it is not reviewed here.
+
+  - name: Santander
+    match: ["santander"]
+    reviewed: 2026-12-23
+    star: proposal
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.santander.com/en/stories/the-future-for-customer-data-security-post-quantum-cryptography
+        what: The bank's own article says its quantum technologies group defined the Santander Quantum Threat Program in 2022 as a long-term roadmap to quantum-safe cryptography.
+      - url: https://www.santander.com/en/press-room/press-releases/2025/02/santander-commitment-to-cybersecurity-in-a-post-quantum-cryptography-world
+        what: Press release (February 2025) on its founding role in the Quantum Safe Financial Forum, the FS-ISAC PQC working group and NIST's migration project.
+    notes: >-
+      A named programme with a roadmap and a global head makes this a proposal. No milestones or
+      dates were published, so not scheduled; no live deployment beyond TLS is documented.
+
+  - name: Royal Bank of Canada
+    match: ["royal bank of canada"]
+    reviewed: 2026-12-23
+    star: proposal
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.cantechletter.com/newswires/rbc-advances-quantum-technologies-strategy-with-new-appointment-and-two-academic-partnerships/
+        what: The bank's press release (28 September 2026, via Canada NewsWire) describes a Quantum-Safe Security Program for quantum-safe client services, including migration to PQC, within the next several years.
+    notes: >-
+      A published programme with scope (client services, PQC migration), so proposal; no dated
+      milestones. The programme also names quantum key distribution, which earns no points.
+
+  - name: Bank of New York Mellon
+    match: ["bank of new york mellon", "bny"]
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.career.com/job/bny-external-career-site/post-quantum-cryptography-engineer/j202603162147524115054
+        what: A Post-Quantum Cryptography Engineer role from the bank's careers site (March 2026), building a cryptographic asset management platform for the move to PQC.
+    notes: Hiring for the migration names it as the bank's own task; no programme or plan is published, so discussion (same reading as Citigroup).
+
+  - name: Wells Fargo
+    match: ["wells fargo"]
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.rsaconference.com/Library/presentation/USA/2022/Wells%20Fargo%20PQC%20Program%20The%20Five%20Ws
+        what: RSA Conference 2022 session by the bank's security architects on its own PQC programme.
+      - url: https://www.fsisac.com/hubfs/Knowledge/PQC/RiskModel.pdf
+        what: FS-ISAC technical paper (2023) describing the PQC risk model Wells Fargo developed.
+      - url: https://www.wolfssl.com/wells-fargo-and-wolfssl-explore-quantum-safe-tls-1-3/
+        what: Vendor case study on hybrid post-quantum TLS 1.3 experiments with the bank; a test, not a deployment.
+    notes: Conference talks and third-party papers count as discussion at most; no published plan.
+
+  - name: Bank of Communications
+    match: ["bank of communications"]
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.secrss.com/articles/88655
+        what: Article by the bank's deputy general manager of fintech describing research and trial use of PQC algorithms and a QKD pilot between data centres.
+    notes: QKD earns no points. PQC is at research and trial stage in an article by an executive, so discussion.
+
+  - name: ING
+    match: ["ing groep", "^ing "]
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.infosecurity-magazine.com/interviews/ing-ciso-tech-regulations/
+        what: Interview with the bank's CISO on how ING is implementing quantum-safe cryptography (press).
+      - url: https://ffnews.com/videos/ing-on-preparing-for-the-quantum-future
+        what: Interview (November 2025) on ING's early engagement with vendors and research consortia on quantum readiness.
+    notes: Press interviews only, so discussion.
+
+  - name: Société Générale
+    match: ["société générale", "societe generale"]
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.risk.net/node/7934641
+        what: The bank told Risk.net (2022) it was preparing post-quantum algorithms for use once the NIST standards were approved (press).
+    notes: Press statement only; no published programme or plan found in English or French.
+
+  - name: Mizuho FG
+    match: ["mizuho"]
+    reviewed: 2026-12-23
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.mizuhobank.co.jp/corporate/tech/report/technical-report-2025-001/mhrt004_02.pdf
+        what: Technical report (around mid-2025) by Mizuho Research & Technologies explaining ML-DSA; its conclusion says the group is promoting PQC adoption.
+    notes: >-
+      A general statement in a group research journal, so discussion at most; no plan, timeline or
+      deployment. Japan's three megabanks sat on the FSA study group on PQC (2024), which is not a
+      publication by the bank.
+
+  - name: Deutsche Bank
+    match: ["deutsche bank"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and German on 23 December 2026; nothing published by the bank on its own migration found. BaFin expects German banks to have PQC roadmaps by July 2027.
+
+  - name: Groupe BPCE
+    match: ["bpce"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and French on 23 December 2026; only an employee's social-media post on first PQC use cases at the group's IT subsidiary, which is not a publication by the bank.
+
+  - name: Morgan Stanley
+    match: ["morgan stanley"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched on 23 December 2026; nothing published by the bank on its own cryptographic migration found.
+
+  - name: MUFG
+    match: ["mitsubishi ufj", "mufg"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Japanese on 23 December 2026; no publication by the group found. It sat on the FSA study group on PQC (2024), which is not its own plan.
+
+  - name: Sumitomo Mitsui FG
+    match: ["sumitomo mitsui financial"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Japanese on 23 December 2026; only quantum-computing proofs of concept (advertising, equity indices), nothing on its own cryptographic migration.
+
+  - name: Standard Chartered
+    match: ["standard chartered"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched on 23 December 2026; the bank's quantum press releases cover a quantum-computing research programme, not cryptographic migration.
+
+  - name: Toronto Dominion
+    match: ["toronto-dominion", "toronto dominion"]
+    reviewed: 2026-12-23
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched on 23 December 2026; only advice to commercial clients and job postings listing PQC as a skill, nothing on the bank's own migration.
