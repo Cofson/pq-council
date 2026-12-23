@@ -470,48 +470,65 @@ data-exposure="{_e(exposure.lower())}" data-plan="{_e(plan.lower())}">
     return page("Crypto overview", "crypto.html", body, ctx, scripts=script)
 
 
+def home_news(ctx: dict, n: int = 4) -> list[dict]:
+    """Newest items for the home page: curated summaries and feed titles together, newest first, one per link."""
+    items = [{"date": str(c["date"]), "title": c["title"], "url": c["url"], "who": c["who"],
+              "topic": c.get("topic", ""), "curated": True}
+             for c in (ctx.get("news_rules") or {}).get("curated", [])]
+    items += [{"date": str(i.get("date") or ""), "title": i["title"], "url": i["url"], "who": i["feed"],
+               "topic": i.get("topic", ""), "curated": False}
+              for i in (ctx.get("news") or {}).get("items", []) if i.get("date")]
+    seen, out = set(), []
+    for i in sorted(items, key=lambda i: (i["date"], i["curated"]), reverse=True):
+        if i["url"] not in seen:
+            seen.add(i["url"])
+            out.append(i)
+    return out[:n]
+
+
 def render_home(assets: list[Asset], ctx: dict) -> str:
     chains = [a for a in assets if a.coverage == "client"]
     live = sum(1 for a in chains if a.stage == "live")
     planned = sum(1 for a in chains if a.stage in ("live", "released", "plan"))
-    banks = ctx.get("banks") or {}
-    n_banks = len(banks.get("banks", [])) or 100
-    n_gsib = sum(1 for b in banks.get("banks", []) if b.get("gsib_bucket"))
-    curated_items = sorted((ctx.get("news_rules") or {}).get("curated", []), key=lambda c: str(c["date"]), reverse=True)
-    curated = len(curated_items)
+    n_banks = len((ctx.get("banks") or {}).get("banks", [])) or 100
     bank_pub = bool((ctx.get("bank_lock") or {}).get("published"))
     ins_pub = bool((ctx.get("insurer_lock") or {}).get("published"))
     n_ins = len((ctx.get("insurer_lock") or {}).get("banks", [])) or 64
     latest = "".join(f"""<article class="card stack news-item" style="gap:6px">
-<p class="small muted">{_e(_news_date(str(c["date"])))} · {_e(NEWS_TOPICS.get(c.get("topic", ""), c.get("topic", "")))}</p>
-<h3 style="margin:0;font-size:1.05rem"><a href="{_e(c["url"])}">{_e(c["title"])}</a></h3>
-<p class="small"><strong>{_e(c["who"])}</strong></p>
-</article>""" for c in curated_items[:4])
+<p class="small muted">{_e(_news_date(i["date"]))} · {_e(NEWS_TOPICS.get(i["topic"], i["topic"]))}</p>
+<h3 style="margin:0;font-size:1.05rem"><a href="{_e(i["url"])}">{_e(i["title"])}</a></h3>
+<p class="small"><strong>{_e(i["who"])}</strong>{"" if i["curated"] else ' <span class="muted">· from their feed</span>'}</p>
+</article>""" for i in home_news(ctx))
     news_html = (f"""<section class="stack" aria-labelledby="home-news-h">
-<div class="row between"><h2 id="home-news-h">Latest news</h2><a class="small" href="news.html">All news and summaries →</a></div>
+<div class="row between"><h2 id="home-news-h">Latest news</h2><a class="small" href="news.html">All news →</a></div>
 <div class="grid">{latest}</div></section>""" if latest else "")
+    if ins_pub:
+        inst_title, inst_text = "Banks and insurers", f"The {n_banks} largest banks and {n_ins} global insurance groups: public connections and published plans."
+    elif bank_pub:
+        inst_title, inst_text = f"The {n_banks} largest banks", "Public connections and published plans."
+    else:
+        inst_title, inst_text = f"The {n_banks} largest banks", "In preparation; no scores yet."
     body = f"""
-<section class="stack" style="max-width:900px">
-<p class="eyebrow">PQ Council</p>
+<section class="stack" style="max-width:820px">
 <h1>How ready are crypto networks and the financial system for quantum computers?</h1>
-<p class="lede">A quantum computer large enough to run Shor's algorithm would break the signatures and key exchange that blockchains, banks and insurers rely on today. PQ Council tracks who is replacing them, how far each has got, and where the claims come from. It has three parts, and the latest research news is below.</p>
+<p class="lede">A large quantum computer would break the cryptography that blockchains, banks and insurers use today. PQ Council tracks who is replacing it and how far they have got.</p>
 </section>
 <section class="grid" aria-label="Parts of PQ Council">
 <a class="card stack part" href="explainer.html">
 <p class="eyebrow">Learn</p>
 <h2>Start here</h2>
-<p class="small">What a quantum computer breaks and what it does not, the replacement schemes, and how far away it is. A plain-language explainer and a five-step learning path.</p>
+<p class="small">What breaks, what replaces it, and how much time is left.</p>
 <span class="small">Read the explainer →</span></a>
 <a class="card stack part" href="crypto.html">
 <p class="eyebrow">Crypto</p>
 <h2>CoinGecko top 100</h2>
-<p class="small">{len(chains)} chains scanned from their source code, tokens through the chains they run on. {live} {"chain has" if live == 1 else "chains have"} post-quantum signatures live on mainnet; {planned} have a published plan or shipped code. Snapshot {_e(ctx["snapshot_h"])}.</p>
-<span class="small">Open the crypto overview →</span></a>
+<p class="small">{len(chains)} chains scanned from source: {live} live on mainnet, {planned} with a plan or code.</p>
+<span class="small">Open the overview →</span></a>
 <a class="card stack part" href="institutions.html">
-<p class="eyebrow">Institutions · {"banks and insurers" if ins_pub else ("banks" if bank_pub else "in preparation")}</p>
-<h2>{"The largest banks and insurers" if ins_pub else f"The {n_banks} largest banks"}</h2>
-<p class="small">{f"The {n_banks} largest banks and {n_ins} internationally active insurance groups, scored on what anyone can observe (their public TLS connections) and what they document themselves. Payment networks follow." if ins_pub else f"We start with what anyone can observe (their public TLS connections) and what banks document themselves. " + ("Scores and published plans are on the Institutions page." if bank_pub else "No scores are published yet.")}</p>
-<span class="small">{"Open the institutions →" if bank_pub else "See the plan →"}</span></a>
+<p class="eyebrow">Institutions</p>
+<h2>{inst_title}</h2>
+<p class="small">{inst_text}</p>
+<span class="small">{"Open the scores →" if bank_pub else "See the plan →"}</span></a>
 </section>
 {news_html}
 """

@@ -216,7 +216,7 @@ def test_three_parts_home_nav_and_institutions(tmp_path, monkeypatch):
     main_nav = re.search(r'<nav aria-label="Main">(.*?)</nav>', home).group(1)
     assert [t for t in re.findall(r">([^<]+)</a>", main_nav)] == ["Learn", "Crypto", "Institutions", "News"]
     # News: its own tab, the latest curated items on the home page.
-    assert 'id="home-news-h"' in home and 'href="news.html">All news and summaries' in home
+    assert 'id="home-news-h"' in home and 'href="news.html">All news →' in home
     assert len(re.findall(r'class="card stack news-item"', home)) == 4
     news = (out / "news.html").read_text()
     assert '<a href="news.html" aria-current="page">News</a>' in news and '<nav aria-label="Learn">' not in news
@@ -266,7 +266,7 @@ def test_bank_table_hidden_until_published(tmp_path, monkeypatch):
     out = _build(tmp_path, monkeypatch, bank_lock=_lock(False))
     inst = (out / "institutions.html").read_text()
     assert "in preparation" in inst and 'id="banks"' not in inst
-    assert "No scores are published yet." in (out / "index.html").read_text()
+    assert "In preparation; no scores yet." in (out / "index.html").read_text()
 
 
 def test_bank_table_when_published(tmp_path, monkeypatch):
@@ -276,7 +276,7 @@ def test_bank_table_when_published(tmp_path, monkeypatch):
     assert "Example Bank &lt;b&gt;" in inst and "<b>" not in inst.split('id="banks"')[1].split("</table>")[0]
     assert '<a target="_blank" rel="noopener noreferrer" href="https://example.com/plan">★ proposal</a>' in inst and "bucket 2" in inst
     assert "not yet reviewed" in inst and "CC BY 4.0" in inst
-    assert "Scores and published plans are on the Institutions page." in (out / "index.html").read_text()
+    assert "Open the scores →" in (out / "index.html").read_text()
 
 
 def test_insurer_table_only_when_published(tmp_path, monkeypatch):
@@ -371,3 +371,15 @@ def test_logo_and_favicon(tmp_path, monkeypatch):
     assert '<link rel="icon" href="favicon.svg" type="image/svg+xml">' in home
     assert 'class="logo"' in home.split('class="brand"')[1][:400]
     assert (out / "favicon.svg").read_text().startswith("<svg") and "PQ Council" in (out / "logo.svg").read_text()
+
+
+def test_home_news_mixes_curated_and_feed_items_newest_first():
+    from pqcouncil.site.build import home_news
+    ctx = {"news_rules": {"curated": [{"date": "2026-12-20", "title": "A", "url": "u1", "who": "X", "topic": "bitcoin"},
+                                      {"date": "2026-12-01", "title": "Old", "url": "u0", "who": "X"}]},
+           "news": {"items": [{"date": "2026-12-22", "title": "B", "url": "u2", "feed": "Feed", "topic": "ethereum"},
+                              {"date": "2026-12-20", "title": "A again", "url": "u1", "feed": "Feed"},
+                              {"date": "", "title": "undated", "url": "u3", "feed": "Feed"}]}}
+    got = home_news(ctx, 3)
+    assert [i["title"] for i in got] == ["B", "A", "Old"]
+    assert got[0]["curated"] is False and got[1]["curated"] is True
