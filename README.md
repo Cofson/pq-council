@@ -345,7 +345,8 @@ Coverage milestones are listed in [`docs/top100-plan.md`](docs/top100-plan.md):
 | M65 | Correction channel for banks and insurers (prefilled issue form from every page); roadmap refresh | ✅ |
 | M66 | Provenance profile: Figure's HELOC token scored through its chain | ✅ |
 | M67–M69 | Payment networks (V2-M3): 20 card schemes, messaging networks and payment systems; hosts reviewed by hand, two probe runs agree (31 of 31 hosts), evidence reviewed, table and one page per network published | ✅ |
-| Next | V2-M4 (your chain vs your bank) and V2.2 (CSDs, CCPs, exchanges, neobanks, custodians). Plan: [docs/institutions-plan.md](docs/institutions-plan.md) | next |
+| M72 | V2-M4: "Your chain next to your bank" page (Learn > Chain vs bank): pick a crypto asset and an institution and see both scores and stages side by side, why the two scores measure different things, and the groups at a glance | ✅ |
+| Next | V2.2 (CSDs, CCPs, exchanges, neobanks, custodians). Plan: [docs/institutions-plan.md](docs/institutions-plan.md) | next |
 
 Agents beyond the inventory:
 

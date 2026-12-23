@@ -300,6 +300,27 @@ def test_insurer_table_only_when_published(tmp_path, monkeypatch):
     assert "Example Re" in inst and "Bermuda" in inst and "iais.org/register-of-iaigs" in inst
 
 
+def test_compare_page_counts_networks_once_and_lists_both_sides():
+    from pqcouncil.site.build import Asset, HostInfo, compare_rows, render_compare
+    btc = Asset(rank=1, symbol="BTC", name="Bitcoin", kind="client", coverage="client", stage="plan", score=53,
+                headline="", plan="")
+    usdt = Asset(rank=3, symbol="USDT", name="Tether", kind="token", coverage="host", stage="none", score=None,
+                 headline="", plan="", host_infos=[HostInfo(key="ethereum", name="Ethereum", stage="plan", score=48, plan="")])
+    lock = {"published": True, "banks": [
+        {"name": "Example Bank", "country": "US", "score": 50, "star": "proposal", "live_beyond_tls": False},
+        {"name": "Silent Bank", "country": "DE", "score": None, "star": None, "live_beyond_tls": False}]}
+    ctx = {"bank_lock": lock, "repo_url": "https://github.com/Cofson/pq-council", "pages": set(), "fresh": [],
+           "built_h": "", "snapshot_h": "", "scanned_h": "", "commit": ""}
+    chains, inst = compare_rows([btc, usdt], ctx)
+    assert [c["symbol"] for c in chains] == ["BTC", "USDT"] and chains[1]["via"] == "Ethereum" and chains[1]["score"] == 48
+    assert [i["name"] for i in inst] == ["Example Bank"] and inst[0]["stage_label"] == "Plan announced"
+    html = render_compare([btc, usdt], ctx)
+    # The summary row counts Bitcoin only (Tether shares Ethereum's score); both appear in the picker.
+    assert 'Crypto networks (scanned directly)</th><td class="num">1</td>' in html
+    assert ">Tether (USDT)</option>" in html and ">Example Bank · Bank</option>" in html
+    assert "not the same measure" in html
+
+
 def test_network_table_and_pages_when_published(tmp_path, monkeypatch):
     ins = {"reviewed": "2026-12-23", "probe_date": "2026-12-23", "published": True, "source_url": "https://example.invalid/iais",
            "banks": [{"rank": 1, "name": "Example Re", "country": "Bermuda", "region": "reinsurance", "gsib_bucket": None,

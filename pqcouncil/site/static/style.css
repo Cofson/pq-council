@@ -169,3 +169,8 @@ th[aria-sort="ascending"], th[aria-sort="descending"] { color: var(--ink); }
 @media print { .filters-row { display: none; } }
 .clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 @media print { .clamp { display: block; -webkit-line-clamp: unset; } }
+
+/* Chain vs bank comparison */
+.score-big { font-size: 2.4rem; font-weight: 700; line-height: 1; margin: 0; }
+#cmp-out .card { background: var(--bg, transparent); }
+#cmp-chain, #cmp-inst { max-width: min(420px, 100%); margin-top: 4px; }
