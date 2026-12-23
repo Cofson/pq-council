@@ -571,7 +571,8 @@ negotiates hybrid key exchange (+5 for some); +25 for a production post-quantum 
         star = ev.get("star") if ev.get("star") not in (None, "none") else None
         items = "".join(f'<li><a href="{_e(x["url"])}">{_e(_host_of(x["url"]))}</a>: {_e(x.get("what", ""))}</li>'
                         for x in ev.get("evidence") or [])
-        searched = f'<p class="small muted">Searched: {_e(ev["searched"])}</p>' if ev.get("searched") else ""
+        searched = (f'<p class="small muted">{"" if str(ev["searched"]).lower().startswith("searched") else "Searched: "}'
+                    f'{_e(ev["searched"])}</p>') if ev.get("searched") else ""
         notes = f'<p class="small">{_e(ev["notes"])}</p>' if ev.get("notes") else ""
         plans_html = f"""<section class="card stack" aria-labelledby="plans-h"><h2 id="plans-h">Published plans</h2>
 <p>{f"<strong>★ {_e(star)}</strong>" if star else "No published plan found."}
