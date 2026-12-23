@@ -435,25 +435,6 @@
       ],
       "note": ""
     },
-    "kcc": {
-      "score": 45,
-      "grade": "C",
-      "breakdown": [
-        [
-          "baseline",
-          100
-        ],
-        [
-          "Shor-broken crypto authorises spends or consensus",
-          -60
-        ],
-        [
-          "mitigation: An EOA that has never sent a transaction exposes only the Keccak hash of its key",
-          5
-        ]
-      ],
-      "note": ""
-    },
     "lighthouse": {
       "score": 48,
       "grade": "C",
