@@ -33,7 +33,7 @@ def _match(name: str, patterns: list[str]) -> bool:
 
 
 def evidence_for(name: str, evidence: dict) -> dict | None:
-    entries = evidence.get("banks") or evidence.get("insurers") or []
+    entries = evidence.get("banks") or evidence.get("insurers") or evidence.get("networks") or []
     return next((e for e in entries if _match(name, e["match"])), None)
 
 
@@ -101,13 +101,18 @@ BANK_PROBE_PATH = "data/banks-probe.json"
 INSURER_LOCK_PATH = "data/insurer-score-lock.json"
 INSURER_PROBE_PATH = "data/insurers-probe.json"
 INSURER_EVIDENCE = "insurer_evidence.yaml"
+NETWORK_LOCK_PATH = "data/network-score-lock.json"
+NETWORK_PROBE_PATH = "data/networks-probe.json"
+NETWORK_EVIDENCE = "network_evidence.yaml"
+# Registry list -> evidence file for institutions other than banks.
+EVIDENCE_FILES = {"insurers": INSURER_EVIDENCE, "networks": NETWORK_EVIDENCE}
 
 
 def _lock_row(bank: dict, row: dict, ev: dict | None) -> dict:
     star_url = (ev or {}).get("evidence", [{}])[0].get("url", "") if ev and ev.get("evidence") else ""
     return {"rank": bank.get("rank", bank.get("number")), "name": bank["name"],
             "country": bank.get("country", bank.get("jurisdiction", "")),
-            "region": bank.get("region", bank.get("line", "")), "gsib_bucket": bank.get("gsib_bucket"),
+            "region": bank.get("region", bank.get("line", bank.get("kind", ""))), "gsib_bucket": bank.get("gsib_bucket"),
             "hosts": row["hosts"], "score": row["score"], "grade": row["grade"], "star": row["star"],
             "star_url": star_url if row["star"] else "", "reviewed": (ev or {}).get("reviewed", "") and str(ev["reviewed"]),
             "live_beyond_tls": row["live_beyond_tls"], "breakdown": row["breakdown"]}

@@ -1,0 +1,7 @@
+# Institutions (V2-M3, payment networks): what card schemes, messaging networks and payment-system
+# operators themselves document about post-quantum work. Same rules and fields as
+# rules/bank_evidence.yaml (only live deployments score; plans are a star; QKD earns no points;
+# press and conference talks are discussion at most). Networks without an entry show as "not yet
+# reviewed". Reviews start once two probe runs agree (docs/institutions-plan.md).
+
+networks: []
