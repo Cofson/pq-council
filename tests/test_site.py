@@ -219,7 +219,7 @@ def test_three_parts_home_nav_and_institutions(tmp_path, monkeypatch):
         assert f'class="card stack part" href="{href}"' in home, href
     assert "<table" not in home and 'location.replace("crypto.html"' in home
     main_nav = re.search(r'<nav aria-label="Main">(.*?)</nav>', home).group(1)
-    assert [t for t in re.findall(r">([^<]+)</a>", main_nav)] == ["Learn", "Crypto", "Banks &amp; insurers", "News"]
+    assert [t for t in re.findall(r">([^<]+)</a>", main_nav)] == ["Learn", "Crypto", "Financial system", "News"]
     # News: its own tab, the latest curated items on the home page.
     assert 'id="home-news-h"' in home and 'href="news.html">All news →' in home
     assert len(re.findall(r'class="card stack news-item"', home)) == 4

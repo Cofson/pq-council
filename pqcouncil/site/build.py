@@ -236,7 +236,7 @@ SECTIONS = [
     ("learn", "Learn", [("explainer.html", "Explainer"), ("learn.html", "Learning path")]),
     ("crypto", "Crypto", [("crypto.html", "Overview"), ("portfolio.html", "Portfolio report"),
                           ("playbook.html", "Playbook"), ("method.html", "Method")]),
-    ("institutions", "Banks &amp; insurers", [("institutions.html", "Overview")]),
+    ("institutions", "Financial system", [("institutions.html", "Overview")]),
     ("news", "News", [("news.html", "News")]),
 ]
 META_DESCRIPTION = ("Post-quantum readiness of crypto networks and financial institutions, in plain language: "
@@ -530,7 +530,7 @@ def render_home(assets: list[Asset], ctx: dict) -> str:
 <p class="small">{len(chains)} chains scanned from source: {live} live on mainnet, {planned} with a plan or code.</p>
 <span class="small">Open the overview →</span></a>
 <a class="card stack part" href="institutions.html">
-<p class="eyebrow">Banks &amp; insurers</p>
+<p class="eyebrow">Financial system</p>
 <h2>{inst_title}</h2>
 <p class="small">{inst_text}</p>
 <span class="small">{"Open the scores →" if bank_pub else "See the plan →"}</span></a>
@@ -819,7 +819,7 @@ def render_institutions(ctx: dict) -> str:
 We check every report against a public source.</p>''' if published else "")
     body = f"""
 <section class="stack" style="max-width:900px">
-<p class="eyebrow">{"Banks &amp; insurers" if ilock.get("published") else ("Banks" if published else "Banks &amp; insurers · in preparation")}</p>
+<p class="eyebrow">{"Financial system" if ilock.get("published") else ("Banks" if published else "Financial system · in preparation")}</p>
 <h1>{"How ready are the largest banks, insurers and payment networks?" if net_pub else ("How ready are the largest banks and insurers?" if ilock.get("published") else "Banks, insurers and payment networks")}</h1>
 <p class="lede">The same Shor-broken cryptography protects online banking, payment messaging and the data insurers keep for decades. This part of PQ Council tracks how far the largest financial institutions have got with replacing it. {("Banks, insurers and payment networks are scored below." if net_pub else ("Banks and insurers are scored below; payment networks follow." if ilock.get("published") else "Banks are scored below; insurers and payment networks follow.")) if published else "It is being built; no results or scores are published yet."}</p>
 </section>
@@ -847,7 +847,7 @@ We check every report against a public source.</p>''' if published else "")
 <section class="card stack" style="max-width:900px"><h2>Plan and progress</h2>
 <p class="small">The full plan, decisions and milestones are in <a href="{plan}">docs/institutions-plan.md</a>. The probe, the bank list and the cross-check are open source in the <a href="{_e(ctx["repo_url"])}">repository</a>.</p></section>
 """
-    return page("Banks and insurers", "institutions.html", body, ctx, scripts=table_script)
+    return page("Financial system", "institutions.html", body, ctx, scripts=table_script)
 
 
 def render_learn(md: str, ctx: dict) -> str:
