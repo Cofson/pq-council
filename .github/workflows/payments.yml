@@ -1,0 +1,80 @@
+# Institutions, V2-M3: find login, member-portal and API hosts for the payment networks. Run by hand only;
+# nothing is published.
+#
+# 1. Fetch each page under `sites` in registry/payment-networks-2026.yaml (one ordinary GET per
+#    page) and collect login and portal links as candidates for review.
+# 2. Push the report to a dated branch, so it can be read and reviewed without downloading
+#    artifacts. The branch is a work file, not a pull request; hosts go into the registry
+#    only after review.
+# 3. Probe the hosts of the listed sites with tools/tlsprobe (ordinary handshakes only).
+name: payments
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: tools/tlsprobe/go.mod
+          cache: false
+      - run: pip install -e .
+      - name: Discover login and portal links
+        run: |
+          pqcouncil institutions discover registry/payment-networks-2026.yaml --key networks \
+            --out reports/institutions/network-host-discovery.md \
+            --json reports/institutions/network-host-discovery.json
+      - name: Build the TLS probe
+        working-directory: tools/tlsprobe
+        run: go test ./... && go build -o /tmp/tlsprobe .
+      - name: Probe the reviewed hosts
+        run: |
+          pqcouncil institutions hosts registry/payment-networks-2026.yaml --key networks > /tmp/network-hosts.txt
+          echo "$(wc -l < /tmp/network-hosts.txt) hosts"
+          /tmp/tlsprobe -f /tmp/network-hosts.txt -parallel 8 -timeout 10s > reports/institutions/network-probe.json
+          pqcouncil institutions summary registry/payment-networks-2026.yaml --key networks --probe reports/institutions/network-probe.json \
+            --out reports/institutions/network-probe.md
+      - name: Compare with the committed snapshot, then refresh snapshot and lock
+        run: |
+          if [ -f data/networks-probe.json ]; then
+            pqcouncil institutions compare registry/payment-networks-2026.yaml --key networks \
+              --old data/networks-probe.json --new reports/institutions/network-probe.json \
+              --out reports/institutions/network-probe-compare.md > /dev/null
+          else
+            echo "No committed network snapshot yet; this run becomes the first one." > reports/institutions/network-probe-compare.md
+          fi
+          cp reports/institutions/network-probe.json data/networks-probe.json
+          pqcouncil institutions lock registry/payment-networks-2026.yaml --key networks --probe data/networks-probe.json \
+            --out data/network-score-lock.json
+      - name: Push the report branch
+        run: |
+          branch="chore/network-host-discovery-$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          # *.json is ignored repo-wide; these work files are added on purpose.
+          git add -f reports/institutions
+          git add data/networks-probe.json data/network-score-lock.json
+          git commit -m "Payment-network host discovery and probe ($(date -u +%Y-%m-%d)), for review"
+          git push --force origin "$branch"
+          {
+            echo "## Payment-network host discovery"
+            echo
+            echo "Report branch: https://github.com/${GITHUB_REPOSITORY}/tree/${branch}/reports/institutions"
+            echo
+            cat reports/institutions/network-probe.md
+            echo
+            cat reports/institutions/network-probe-compare.md
+            echo
+            head -c 40000 reports/institutions/network-host-discovery.md
+          } >> "$GITHUB_STEP_SUMMARY"

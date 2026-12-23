@@ -110,6 +110,34 @@ Same rules as banks (only live counts; plans are a star). Insurers get their own
 - **M54 (machinery for V2.1-M3/M4, built, switched off):** one lock format for banks and insurers; `pqcouncil institutions lock` and `compare`; the `insurers` workflow compares every run with the committed snapshot (`data/insurers-probe.json`) and refreshes the snapshot and lock on its report branch. Merging that branch makes the run the new snapshot; the next run's comparison is the second-run check. The insurer table appears on the Institutions page only with `published: true` in `data/insurer-score-lock.json`.
 - **V2.1-M4 (done 23 December 2026, M58-M61):** published plans reviewed (stars) for all 64 groups; scores, the insurer table and one page per group on the site (`published: true`).
 
+## Payment networks (V2-M3)
+
+### Why payment networks
+
+Card authorisation, interbank messaging and instant payments move most of the world's money, and every bank and insurer above depends on them. Their member and API connections are long-lived, and their messages are signed; both rest on the same Shor-broken cryptography.
+
+### Population (M67, 23 December 2026)
+
+Twenty networks in `registry/payment-networks-2026.yaml` (key `networks`), a selection rather than a ranking:
+
+- Card schemes: Visa, Mastercard, American Express, UnionPay, JCB, Discover Global Network, and NPCI (RuPay and UPI).
+- Financial messaging and cross-border: SWIFT, CIPS.
+- Large-value and instant payments: Fedwire and FedNow, The Clearing House (CHIPS, RTP), TARGET Services (T2, TIPS), EBA CLEARING (EURO1, STEP2, RT1), Pay.UK (Faster Payments, Bacs), Bank of England RTGS and CHAPS, Pix, Australian Payments Plus (NPP, eftpos), Interac, Payments Canada (Lynx, RTR), Zengin-Net.
+
+Missing on purpose for now: national card schemes beyond these, SEPA's EPI (wero), mobile wallets (Alipay, WeChat Pay, M-Pesa), and SIC (Switzerland) and SPFS (Russia). Candidates for a later pass.
+
+### Hosts and what the score means
+
+Each network has its homepage host, checked by hand. Login, member-portal and developer-API hosts come from the first `payments` discovery run (workflow `payments.yml`, the same steps as `insurers.yml`) and are reviewed by hand before they count (M68). Where a central bank runs the system (Fedwire and FedNow, T2 and TIPS, RTGS and CHAPS, Pix) the settlement network is not on the public internet, so the score says only how the operator's public site and portals are protected; the page says so.
+
+Scoring, stars and evidence rules are the banks' (`rules/network_evidence.yaml`). Nothing is published before two probe runs agree and every network's published plans are reviewed.
+
+### Payment-network milestones
+
+- **M67 (done):** registry with 20 networks and homepage hosts; `institutions lock` and `compare` take `--key networks`; `payments.yml`; empty evidence file; tests.
+- **M68:** first `payments` run; login, member-portal and API hosts reviewed by hand; second run and comparison; evidence review (SWIFT, Mastercard and Visa have published post-quantum material).
+- **M69:** publish: table on the Banks & insurers page (renamed if needed), one page per network.
+
 ## Signals and how each is observed
 
 All observation is passive: ordinary connections and public documents, exactly what any browser or reader does.

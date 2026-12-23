@@ -1,0 +1,234 @@
+# v2 payment-network registry (V2-M3): card schemes, financial messaging and payment systems.
+# Where a system is run by a central bank (T2/TIPS, RTGS/CHAPS, Pix, Fedwire/FedNow) the hosts
+# are the operator's public site, not the settlement system itself, which is not reachable from
+# the internet; the score then says only how the operator's public site is protected.
+# `hosts` and `host_sources` are reviewed by hand from `pqcouncil institutions discover --key networks`.
+edition: PQ Council selection of the largest card schemes, financial messaging and payment systems, December 2026
+source:
+  url: https://github.com/Cofson/pq-council/blob/main/docs/institutions-plan.md#payment-networks-v2-m3
+  retrieved: '2026-12-23'
+  note: 'Selection: the global card schemes, SWIFT and CIPS, and the large-value and instant-payment systems of the US, euro
+    area, UK, Brazil, India, Australia, Canada and Japan. Not a ranking; see the plan for the rule and what is missing.'
+status: 'V2-M3 step 1 (M67, 23 December 2026): homepage hosts for all 20 networks, checked by hand; login, member-portal and
+  developer-API hosts come from the first `payments` discovery run, reviewed by hand (M68).'
+networks:
+- number: 1
+  name: Visa
+  kind: card scheme
+  operator: Visa Inc.
+  jurisdiction: United States
+  sites:
+  - https://www.visa.com/en-us
+  hosts:
+    homepage: www.visa.com
+  host_sources:
+    homepage: https://www.visa.com/en-us
+- number: 2
+  name: Mastercard
+  kind: card scheme
+  operator: Mastercard Incorporated
+  jurisdiction: United States
+  sites:
+  - https://www.mastercard.com/global/en.html
+  hosts:
+    homepage: www.mastercard.com
+  host_sources:
+    homepage: https://www.mastercard.com/global/en.html
+- number: 3
+  name: American Express
+  kind: card scheme
+  operator: American Express Company
+  jurisdiction: United States
+  sites:
+  - https://www.americanexpress.com/
+  hosts:
+    homepage: www.americanexpress.com
+  host_sources:
+    homepage: https://www.americanexpress.com/
+- number: 4
+  name: UnionPay
+  kind: card scheme
+  operator: China UnionPay / UnionPay International
+  jurisdiction: China
+  sites:
+  - https://www.unionpayintl.com/en/
+  hosts:
+    homepage: www.unionpayintl.com
+  host_sources:
+    homepage: https://www.unionpayintl.com/en/
+- number: 5
+  name: JCB
+  kind: card scheme
+  operator: JCB Co., Ltd.
+  jurisdiction: Japan
+  sites:
+  - https://www.global.jcb/en/
+  hosts:
+    homepage: www.global.jcb
+  host_sources:
+    homepage: https://www.global.jcb/en/
+- number: 6
+  name: Discover Global Network
+  kind: card scheme
+  operator: DFS Services LLC (Capital One)
+  jurisdiction: United States
+  sites:
+  - https://www.discoverglobalnetwork.com/
+  hosts:
+    homepage: www.discoverglobalnetwork.com
+  host_sources:
+    homepage: https://www.discoverglobalnetwork.com/
+- number: 7
+  name: NPCI (RuPay, UPI)
+  kind: card scheme and instant payments
+  operator: National Payments Corporation of India
+  jurisdiction: India
+  sites:
+  - https://www.npci.org.in/
+  hosts:
+    homepage: www.npci.org.in
+  host_sources:
+    homepage: https://www.npci.org.in/
+- number: 8
+  name: SWIFT
+  kind: messaging
+  operator: S.W.I.F.T. SC
+  jurisdiction: Belgium
+  sites:
+  - https://www.swift.com/
+  hosts:
+    homepage: www.swift.com
+  host_sources:
+    homepage: https://www.swift.com/
+- number: 9
+  name: CIPS
+  kind: cross-border payments
+  operator: CIPS Co., Ltd.
+  jurisdiction: China
+  sites:
+  - https://www.cips.com.cn/en/index/index.html
+  hosts:
+    homepage: www.cips.com.cn
+  host_sources:
+    homepage: https://www.cips.com.cn/en/index/index.html
+- number: 10
+  name: Fedwire and FedNow
+  kind: RTGS and instant payments
+  operator: Federal Reserve Banks
+  jurisdiction: United States
+  sites:
+  - https://www.frbservices.org/
+  hosts:
+    homepage: www.frbservices.org
+  host_sources:
+    homepage: https://www.frbservices.org/
+- number: 11
+  name: The Clearing House (CHIPS, RTP)
+  kind: large-value and instant payments
+  operator: The Clearing House Payments Company
+  jurisdiction: United States
+  sites:
+  - https://www.theclearinghouse.org/
+  hosts:
+    homepage: www.theclearinghouse.org
+  host_sources:
+    homepage: https://www.theclearinghouse.org/
+- number: 12
+  name: TARGET Services (T2, TIPS)
+  kind: RTGS and instant payments
+  operator: European Central Bank (Eurosystem)
+  jurisdiction: Euro area
+  sites:
+  - https://www.ecb.europa.eu/paym/target/html/index.en.html
+  hosts:
+    homepage: www.ecb.europa.eu
+  host_sources:
+    homepage: https://www.ecb.europa.eu/paym/target/html/index.en.html
+- number: 13
+  name: EBA CLEARING (EURO1, STEP2, RT1)
+  kind: large-value and instant payments
+  operator: EBA CLEARING
+  jurisdiction: Euro area
+  sites:
+  - https://www.ebaclearing.eu/
+  hosts:
+    homepage: www.ebaclearing.eu
+  host_sources:
+    homepage: https://www.ebaclearing.eu/
+- number: 14
+  name: Pay.UK (Faster Payments, Bacs)
+  kind: instant and retail payments
+  operator: Pay.UK
+  jurisdiction: United Kingdom
+  sites:
+  - https://www.wearepay.uk/
+  hosts:
+    homepage: www.wearepay.uk
+  host_sources:
+    homepage: https://www.wearepay.uk/
+- number: 15
+  name: Bank of England RTGS and CHAPS
+  kind: RTGS
+  operator: Bank of England
+  jurisdiction: United Kingdom
+  sites:
+  - https://www.bankofengland.co.uk/payment-and-settlement
+  hosts:
+    homepage: www.bankofengland.co.uk
+  host_sources:
+    homepage: https://www.bankofengland.co.uk/payment-and-settlement
+- number: 16
+  name: Pix
+  kind: instant payments
+  operator: Banco Central do Brasil
+  jurisdiction: Brazil
+  sites:
+  - https://www.bcb.gov.br/estabilidadefinanceira/pix
+  hosts:
+    homepage: www.bcb.gov.br
+  host_sources:
+    homepage: https://www.bcb.gov.br/estabilidadefinanceira/pix
+- number: 17
+  name: Australian Payments Plus (NPP, eftpos)
+  kind: instant payments and card scheme
+  operator: Australian Payments Plus
+  jurisdiction: Australia
+  sites:
+  - https://www.auspayplus.com.au/
+  hosts:
+    homepage: www.auspayplus.com.au
+  host_sources:
+    homepage: https://www.auspayplus.com.au/
+- number: 18
+  name: Interac
+  kind: debit and instant payments
+  operator: Interac Corp.
+  jurisdiction: Canada
+  sites:
+  - https://www.interac.ca/en/
+  hosts:
+    homepage: www.interac.ca
+  host_sources:
+    homepage: https://www.interac.ca/en/
+- number: 19
+  name: Payments Canada (Lynx, RTR)
+  kind: RTGS and instant payments
+  operator: Payments Canada
+  jurisdiction: Canada
+  sites:
+  - https://www.payments.ca/
+  hosts:
+    homepage: www.payments.ca
+  host_sources:
+    homepage: https://www.payments.ca/
+- number: 20
+  name: Zengin-Net
+  kind: interbank payments
+  operator: Japanese Banks' Payment Clearing Network
+  jurisdiction: Japan
+  sites:
+  - https://www.zengin-net.jp/en/
+  hosts:
+    homepage: www.zengin-net.jp
+  host_sources:
+    homepage: https://www.zengin-net.jp/en/
