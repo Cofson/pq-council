@@ -10,6 +10,17 @@
 
 curated:
   - date: 2026-12-22
+    who: Anthropic
+    topic: bitcoin
+    title: "crypto-notes: 222 research notes on cryptography, with Lean proofs and code"
+    url: https://github.com/anthropics/crypto-notes
+    summary: >-
+      A repository of rough notes shared as is, without blog post or peer review. Early notes cover
+      post-quantum engineering (threshold ML-DSA designs, fast ML-KEM and ML-DSA code); others review
+      the proposed Bitcoin upgrade with SHRINCS and P-521, including a claimed bypass of its kill
+      switch, and ask whether Zcash could be rebuilt from post-quantum parts.
+
+  - date: 2026-12-22
     who: Firedancer (Jump Crypto), seen in its repository
     topic: solana
     title: Hybrid X25519MLKEM768 key exchange added to Firedancer's TLS/QUIC stack
