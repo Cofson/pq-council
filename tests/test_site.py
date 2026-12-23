@@ -15,7 +15,7 @@ PROFILE = replace(load_profile_file(FIX / "minichain-profile.yaml"), id="minicha
                   migration_plan_status="proposal", migration_plan_url="https://example.invalid/plan")
 
 
-def _build(tmp_path, monkeypatch, bank_lock=None, insurer_lock=None):
+def _build(tmp_path, monkeypatch, bank_lock=None, insurer_lock=None, bank_registry=None, bank_probe=None):
     work = tmp_path / "work"
     work.mkdir()
     (work / "minichain").symlink_to(ROOT.resolve(), target_is_directory=True)
@@ -35,8 +35,12 @@ def _build(tmp_path, monkeypatch, bank_lock=None, insurer_lock=None):
     (tmp_path / "registry").mkdir()
     reg = tmp_path / "registry" / "registry.yaml"
     reg.write_text(yaml.safe_dump(registry))
-    if bank_lock is not None or insurer_lock is not None:
+    if bank_registry is not None:
+        (tmp_path / "registry" / "largest-banks-2026.yaml").write_text(yaml.safe_dump(bank_registry))
+    if bank_lock is not None or insurer_lock is not None or bank_probe is not None:
         (tmp_path / "data").mkdir()
+    if bank_probe is not None:
+        (tmp_path / "data" / "banks-probe.json").write_text(json.dumps(bank_probe))
     if bank_lock is not None:
         (tmp_path / "data" / "bank-score-lock.json").write_text(json.dumps(bank_lock))
     if insurer_lock is not None:
@@ -301,3 +305,44 @@ def test_external_links_open_in_new_tab_and_explanation_comes_first(tmp_path, mo
             assert 'target="_blank"' not in tag, (f.name, tag)
     inst = (site / "institutions.html").read_text()
     assert inst.index("How banks are scored") < inst.index('id="banks"') < inst.index("Plan and progress")
+
+
+def test_every_published_bank_has_its_own_page(tmp_path, monkeypatch):
+    lock = _lock(True)
+    lock["banks"][0]["breakdown"] = [["baseline", 100], ["classical certificates on public hosts", -60],
+                                     ["hybrid post-quantum key exchange on some observed hosts", 5]]
+    reg = {"banks": [{"rank": 1, "name": "Example Bank <b>", "hosts": {"homepage": "www.example.com", "login": "login.example.com"}},
+                     {"rank": 2, "name": "Quiet Bank", "hosts": {"homepage": "quiet.example"}}]}
+    probe = [{"host": "www.example.com", "probed_at": "2026-12-23T03:00:00Z", "hybrid": True, "tls_version": "TLS 1.3",
+              "cert_public_key": "ECDSA-P256", "cert_issuer": "Example CA", "cert_not_after": "2027-03-01"},
+             {"host": "login.example.com", "probed_at": "2026-12-23T03:00:01Z", "hybrid": False, "tls_version": "TLS 1.2",
+              "cert_public_key": "RSA-2048", "cert_issuer": "Other CA", "cert_not_after": "2027-04-01"},
+             {"host": "quiet.example", "probed_at": "2026-12-23T03:00:02Z", "error": "timeout"}]
+    out = _build(tmp_path, monkeypatch, bank_lock=lock, bank_registry=reg, bank_probe=probe)
+    inst = (out / "institutions.html").read_text()
+    assert 'href="bank-example-bank-b.html"' in inst and 'href="bank-quiet-bank.html"' in inst
+    page = (out / "bank-example-bank-b.html").read_text()
+    assert "Example Bank &lt;b&gt;" in page and "<b>" not in page.split("<main")[-1].split("</h1>")[0][-30:]
+    assert "www.example.com" in page and "hybrid X25519MLKEM768" in page and "RSA-2048" in page and "Other CA" in page
+    assert "G-SIB bucket 2" in page and "+5" in page and "−60" not in page.split("How the score adds up")[1].split("<p")[0]
+    assert 'aria-current="page">Institutions' in page or '<a href="institutions.html" aria-current="page"' in page
+    quiet = (out / "bank-quiet-bank.html").read_text()
+    assert "no answer (timeout)" in quiet and "Not yet reviewed" in quiet
+
+
+def test_no_bank_pages_until_published(tmp_path, monkeypatch):
+    out = _build(tmp_path, monkeypatch, bank_lock=_lock(False))
+    assert not list(out.glob("bank-*.html"))
+
+
+def test_real_lock_gives_one_page_per_bank_with_evidence(tmp_path):
+    from pqcouncil.site.build import institution_pages
+    root = Path(__file__).resolve().parents[1]
+    ctx = {"bank_lock": json.loads((root / "data" / "bank-score-lock.json").read_text()),
+           "banks": yaml.safe_load((root / "registry" / "largest-banks-2026.yaml").read_text()),
+           "bank_probe": json.loads((root / "data" / "banks-probe.json").read_text()), "pages": set(),
+           "snapshot_h": "", "built_h": "", "commit": "", "repo_url": "", "scanned_h": ""}
+    pages = institution_pages(ctx, "banks")
+    assert len(pages) == len(ctx["bank_lock"]["banks"]) == 100
+    jpm = next(v for k, v in pages.items() if "jpmorgan" in k)
+    assert "★ proposal" in jpm and "jpmorganchase.com" in jpm and "TLS 1.3" in jpm

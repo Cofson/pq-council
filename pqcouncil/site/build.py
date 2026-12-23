@@ -240,6 +240,8 @@ META_DESCRIPTION = ("Post-quantum readiness of crypto networks and financial ins
 def _section_of(current: str) -> str | None:
     if current == "index.html":
         return None
+    if current.startswith(("bank-", "insurer-")):
+        return "institutions"
     for key, _, pages in SECTIONS:
         if any(h == current for h, _ in pages):
             return key
@@ -505,6 +507,127 @@ TABLE_KINDS = {
 }
 
 
+
+def institution_slug(name: str, kind: str = "banks") -> str:
+    """Page name of one bank or insurer, e.g. bank-jpmorgan-chase-co.html."""
+    return ("bank-" if kind == "banks" else "insurer-") + (_slug(name) or "unnamed") + ".html"
+
+
+HOST_ROLES = {"homepage": "Homepage", "login": "Login or customer portal", "api": "API"}
+
+
+def render_institution_page(row: dict, entry: dict, probe_by_host: dict, ev: dict | None, lock: dict, ctx: dict,
+                            kind: str = "banks") -> str:
+    """One bank's (or insurer's) page: per-host probe results, score breakdown and the evidence behind the star."""
+    bank = kind == "banks"
+    noun = "bank" if bank else "group"
+    back = '<a href="institutions.html" class="no-print small">← All institutions</a>'
+    if bank:
+        meta = [row.get("country", ""), f'G-SIB bucket {row["gsib_bucket"]}' if row.get("gsib_bucket") else "not a G-SIB",
+                f'rank {row["rank"]} by assets']
+    else:
+        meta = [row.get("country", ""), row.get("region", ""), f'number {row["rank"]} on the list']
+    meta_html = " · ".join(_e(m) for m in meta if m)
+    score = row.get("score")
+    kpi = f'{score if score is not None else "–"} <small>/ 100</small>'
+    grade = f' <span class="muted small">grade {_e(row["grade"])}</span>' if row.get("grade") else ""
+
+    host_rows = []
+    for role, host in (entry.get("hosts") or {}).items():
+        if not host:
+            continue
+        pr = probe_by_host.get(host) or {}
+        if not pr:
+            cells = '<td colspan="5" class="muted">not probed</td>'
+        elif pr.get("error"):
+            cells = f'<td colspan="5" class="muted">no answer ({_e(pr["error"])[:120]})</td>'
+        else:
+            kex = ('<strong>hybrid X25519MLKEM768</strong>' if pr.get("hybrid") else "classical only")
+            cells = (f'<td>{_e(pr.get("tls_version", ""))}</td><td>{kex}</td><td>{_e(pr.get("cert_public_key", ""))}</td>'
+                     f'<td class="small">{_e(pr.get("cert_issuer", ""))}</td><td class="small">{_e(pr.get("cert_not_after", ""))}</td>')
+        host_rows.append(f'<tr><td>{_e(HOST_ROLES.get(role, role))}<br><span class="muted small mono">{_e(host)}</span></td>{cells}</tr>')
+    probed = sorted({(probe_by_host.get(h) or {}).get("probed_at", "")[:10] for h in (entry.get("hosts") or {}).values() if h} - {""})
+    hosts_html = f"""<section class="card stack" aria-labelledby="hosts-h"><h2 id="hosts-h">Public connections (our probe)</h2>
+<p class="muted small">We opened a TLS connection to each host and offered the hybrid post-quantum key exchange X25519MLKEM768.
+Hybrid key exchange protects traffic recorded today against later decryption; the certificate key is what a future
+quantum computer could forge. Probed {_e(", ".join(_fmt_date(d) for d in probed) or "–")}.</p>
+<div class="table"><table class="min-1000"><thead><tr><th scope="col">Host</th><th scope="col">TLS</th><th scope="col">Key exchange</th>
+<th scope="col">Certificate key</th><th scope="col">Issuer</th><th scope="col">Valid until</th></tr></thead>
+<tbody>{"".join(host_rows) or '<tr><td colspan="6" class="muted">No hosts on file.</td></tr>'}</tbody></table></div></section>"""
+
+    bd = "".join(f'<tr><td>{_e(label)}</td><td class="num">{"+" if pts > 0 and label != "baseline" else ""}{pts}</td></tr>'
+                 for label, pts in row.get("breakdown", []))
+    score_html = f"""<section class="card stack" aria-labelledby="score-h"><h2 id="score-h">How the score adds up</h2>
+<div class="table"><table><tbody>{bd}<tr><th scope="row">Score</th><th class="num">{_e(score if score is not None else "–")}</th></tr></tbody></table></div>
+<p class="muted small">Baseline 100; −60 when a public host still uses a classical certificate; +10 when every observed host
+negotiates hybrid key exchange (+5 for some); +25 for a production post-quantum deployment beyond public TLS that the
+{noun} documents itself. Quantum key distribution earns no points. <a href="method.html">Method</a></p></section>"""
+
+    if ev:
+        star = ev.get("star") if ev.get("star") not in (None, "none") else None
+        items = "".join(f'<li><a href="{_e(x["url"])}">{_e(_host_of(x["url"]))}</a>: {_e(x.get("what", ""))}</li>'
+                        for x in ev.get("evidence") or [])
+        searched = f'<p class="small muted">Searched: {_e(ev["searched"])}</p>' if ev.get("searched") else ""
+        notes = f'<p class="small">{_e(ev["notes"])}</p>' if ev.get("notes") else ""
+        plans_html = f"""<section class="card stack" aria-labelledby="plans-h"><h2 id="plans-h">Published plans</h2>
+<p>{f"<strong>★ {_e(star)}</strong>" if star else "No published plan found."}
+<span class="muted small">Reviewed {_e(_fmt_date(str(ev.get("reviewed", ""))))}. The star adds no points.</span></p>
+{f'<ul class="plain small">{items}</ul>' if items else ""}{notes}{searched}
+<p class="muted small">Stages: discussion (the {noun} names post-quantum migration as its own task), proposal (a published
+programme with scope), scheduled (a dated plan with milestones). Press interviews and conference talks count as discussion at most.</p></section>"""
+    else:
+        plans_html = f"""<section class="card stack" aria-labelledby="plans-h"><h2 id="plans-h">Published plans</h2>
+<p class="muted">Not yet reviewed.</p></section>"""
+
+    if bank:
+        source = (f'{_e(lock.get("attribution", ""))} '
+                  f'(<a href="{_e(lock.get("tracker", ""))}">tracker</a>, CC BY 4.0); our own probe re-checks every host.')
+    else:
+        source = (f'Group list: the IAIS register of internationally active insurance groups (<a href="{_e(lock.get("source_url", ""))}">source</a>). '
+                  "Hosts were found on the group's own site and reviewed by hand.")
+    body = f"""
+{back}
+<section class="row between" style="gap:24px">
+<div class="stack" style="max-width:820px">
+<h1>{_e(row["name"])}</h1>
+<p class="muted">{meta_html}</p>
+<p class="lede">What anyone can observe about this {noun}'s move to post-quantum cryptography: its public connections, and what it documents itself.</p>
+</div>
+<div class="card kpi" style="min-width:220px"><span class="muted small">Readiness score</span>
+<span class="v">{kpi}</span>{grade}</div>
+</section>
+{hosts_html}
+<section class="grid wide">{score_html}{plans_html}</section>
+<section class="card stack"><h2>What this cannot see</h2>
+<p class="small">The score covers public endpoints and what the {noun} documents. It cannot see {"interbank messaging, card authorisation, hardware security modules" if bank else "policy administration systems, the data insurers keep"} or other internal systems, so a low score does not mean nothing is happening inside.</p>
+<p class="muted small">{source}</p></section>
+"""
+    return page(row["name"], institution_slug(row["name"], kind), body, ctx)
+
+
+def _host_of(url: str) -> str:
+    m = re.match(r"https?://(?:www\.)?([^/]+)", url)
+    return m.group(1) if m else url
+
+
+def institution_pages(ctx: dict, kind: str = "banks") -> dict[str, str]:
+    """All pages for a published lock: {file name: html}. Empty while the lock is not published."""
+    from pqcouncil.bank_score import INSURER_EVIDENCE, evidence_for, load_evidence
+
+    lock = ctx.get("bank_lock" if kind == "banks" else "insurer_lock") or {}
+    if not lock.get("published"):
+        return {}
+    reg = ctx.get("banks" if kind == "banks" else "insurers") or {}
+    entries = {e["name"]: e for e in reg.get("banks" if kind == "banks" else "insurers", [])}
+    probe = {p["host"]: p for p in ctx.get("bank_probe" if kind == "banks" else "insurer_probe") or []}
+    evidence = load_evidence() if kind == "banks" else load_evidence(INSURER_EVIDENCE)
+    out = {}
+    for row in lock.get("banks", []):
+        out[institution_slug(row["name"], kind)] = render_institution_page(
+            row, entries.get(row["name"], {}), probe, evidence_for(row["name"], evidence), lock, ctx, kind)
+    return out
+
+
 def render_institution_table(lock: dict, ctx: dict, kind: str = "banks") -> tuple[str, str]:
     """A published institution table (banks: V2-M2; insurers: V2.1-M4), only when its lock says published: true.
 
@@ -529,7 +652,7 @@ def render_institution_table(lock: dict, ctx: dict, kind: str = "banks") -> tupl
         rows.append(f'<tr data-rank="{b["rank"]}" data-name="{_e(b["name"].lower())}" data-region="{_e(b.get("region", ""))}" '
                     f'data-gsib="{"y" if b.get("gsib_bucket") else "n"}" data-star="{_e(b["star"] or "")}" '
                     f'data-score="{b["score"] if b["score"] is not None else -1}">'
-                    f'<td class="num">{b["rank"]}</td><td>{_e(b["name"])}<br><span class="muted small">{_e(name_sub)}</span></td>'
+                    f'<td class="num">{b["rank"]}</td><td><a href="{institution_slug(b["name"], kind)}">{_e(b["name"])}</a><br><span class="muted small">{_e(name_sub)}</span></td>'
                     f'<td>{_e(second)}</td><td class="small">{_e(hosts)}</td><td class="num">{score}</td><td>{star}</td></tr>')
     reg_opts = f'<option value="">{k["region"]}</option>' + "".join(f'<option value="{_e(r)}">{_e(r)}</option>' for r in regions)
     flag_sel = (f'<select id="{tid}-gsib" aria-label="Filter by {k["flag_label"]} status"><option value="">{k["flag_all"]}</option>'
@@ -1434,6 +1557,10 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
     ctx["banks"] = yaml.safe_load(bank_reg.read_text(encoding="utf-8")) if bank_reg.exists() else {}
     ctx["bank_lock"] = _read_json(registry_path.parent.parent / "data" / "bank-score-lock.json") or {}
     ctx["insurer_lock"] = _read_json(registry_path.parent.parent / "data" / "insurer-score-lock.json") or {}
+    ins_reg = registry_path.parent / "insurers-iaig-2026.yaml"
+    ctx["insurers"] = yaml.safe_load(ins_reg.read_text(encoding="utf-8")) if ins_reg.exists() else {}
+    ctx["bank_probe"] = _read_json(registry_path.parent.parent / "data" / "banks-probe.json") or []
+    ctx["insurer_probe"] = _read_json(registry_path.parent.parent / "data" / "insurers-probe.json") or []
     from pqcouncil.news import load_rules
     ctx["news_rules"] = load_rules()
     learn_md = Path(__file__).resolve().parents[2] / "docs" / "learn.md"
@@ -1460,6 +1587,9 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
     w("playbook.html", render_playbook(ctx))
     w("disclosure.html", render_disclosure_page(ctx))
     w("portfolio.html", render_portfolio(assets, ctx))
+    for kind in ("banks", "insurers"):
+        for name, html in institution_pages(ctx, kind).items():
+            w(name, html)
     for a in assets:
         if a.coverage == "client":
             w(a.slug, render_chain(a, ctx))
