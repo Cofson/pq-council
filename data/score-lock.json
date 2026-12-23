@@ -734,6 +734,33 @@
       ],
       "note": "M19 (Dec 2026): PQ verification on a devnet and a roadmap promised for early 2027 count as discussion (50 -> 53)."
     },
+    "provenance": {
+      "score": 63,
+      "grade": "B",
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "Shor-broken crypto authorises spends or consensus",
+          -60
+        ],
+        [
+          "post-quantum primitives present in production code",
+          10
+        ],
+        [
+          "mitigation: Addresses are hashes of the public key until the account first signs",
+          5
+        ],
+        [
+          "migration plan: proposal",
+          8
+        ]
+      ],
+      "note": "Added in M66 (23 December 2026): v1.32.1 with its SDK fork and CometBFT v0.38.26; same factors as cosmos-hub."
+    },
     "prysm": {
       "score": 48,
       "grade": "C",

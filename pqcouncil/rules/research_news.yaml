@@ -172,6 +172,17 @@ curated:
       give the execution layer post-quantum signatures; paths to a post-quantum
       consensus layer in the same quarter are being explored.
 
+  - date: 2026-12-09
+    who: Figure Technology Solutions and the Provenance Blockchain Foundation
+    topic: schemes
+    title: Post-quantum migration plan for the Provenance Blockchain
+    url: https://www.globenewswire.com/news-release/2026/12/09/3418779/0/en/figure-provenance-blockchain-publish-post-quantum-migration-plan.html
+    summary: >-
+      Three phases with targets: upgrade to Cosmos SDK v0.55 and allow ML-DSA validator keys (Q1
+      2027), then rotate validators and make ML-DSA the default for new accounts (Q2 2027), each by
+      governance vote. Provenance holds Figure's tokenised loans; the plan also leans on its
+      registered-asset records as a recovery backstop. Proposal stage in PQ Council.
+
   - date: 2026-12-07
     who: Antoine Poinsot, Pieter Wuille, Tim Ruffing and seven other Bitcoin developers
     topic: bitcoin
