@@ -1,9 +1,9 @@
 # Post-quantum crypto inventory: rippled (XRP Ledger)
 
-- **Revision:** `7057cff33406a5bd77f9c89748057062d470b965`
+- **Revision:** `11de3ab5c29e4b5a985922738f21adea3ff0c312`
 - **Profile:** rippled
-- **Source files scanned:** 1892
-- **Findings:** 217 total, 58 outside tests/benchmarks
+- **Source files scanned:** 1936
+- **Findings:** 229 total, 61 outside tests/benchmarks
 
 ## Summary
 
@@ -11,7 +11,7 @@ Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside
 
 | Status | Primitives | Files | Code hits |
 |---|---|---|---|
-| 🔴 Shor-broken | 5 | 41 | 111 |
+| 🔴 Shor-broken | 5 | 44 | 117 |
 | 🟢 Quantum-safe | 1 | 1 | 1 |
 
 ## PQ readiness: 58/100 (grade C)
@@ -32,7 +32,7 @@ Migration plan reference: https://ripple.com/insights/post-quantum-readiness-on-
 
 | Component | Layer | Quantum-vulnerable primitives | Files | Impact | Migration path |
 |---|---|---|---|---|---|
-| **Transaction signatures, multi-signing and regular keys** | consensus | ECDSA over secp256k1, Ed25519 signatures, Pedersen commitments and Bulletproofs (confidential amounts), Twisted ElGamal / Ristretto (confidential balances, Sigma proofs), secp256k1 key generation / tweaking (incl. BIP32 derivation) | 17 | Transactions are signed with secp256k1 ECDSA or Ed25519. An account's address is a hash of its public key, so the key is hidden until the account first signs; after that a Shor-capable attacker could sign for it. Multi-signing (SignerList) inherits the weakness of each signer's key. | Ripple's roadmap targets native PQ signatures via an amendment by 2028, with hybrid testing on Devnet first; an XRPL Foundation draft "Quantum" amendment uses ML-DSA-44. Regular-key rotation and master-key disabling give an in-protocol path to move control to new keys once a PQ key type exists. |
+| **Transaction signatures, multi-signing and regular keys** | consensus | ECDSA over secp256k1, Ed25519 signatures, Pedersen commitments and Bulletproofs (confidential amounts), Twisted ElGamal / Ristretto (confidential balances, Sigma proofs), secp256k1 key generation / tweaking (incl. BIP32 derivation) | 20 | Transactions are signed with secp256k1 ECDSA or Ed25519. An account's address is a hash of its public key, so the key is hidden until the account first signs; after that a Shor-capable attacker could sign for it. Multi-signing (SignerList) inherits the weakness of each signer's key. | Ripple's roadmap targets native PQ signatures via an amendment by 2028, with hybrid testing on Devnet first; an XRPL Foundation draft "Quantum" amendment uses ML-DSA-44. Regular-key rotation and master-key disabling give an in-protocol path to move control to new keys once a PQ key type exists. |
 | **Confidential multi-purpose tokens (ElGamal + Pedersen proofs)** | wallet | Pedersen commitments and Bulletproofs (confidential amounts), Twisted ElGamal / Ristretto (confidential balances, Sigma proofs), secp256k1 key generation / tweaking (incl. BIP32 derivation) | 6 | The ConfidentialTransfer amendment (supported, not enabled by default) hides MPT balances with ElGamal encryption and Pedersen-based proofs. A Shor-capable attacker could decrypt recorded balances and forge proofs, creating hidden token supply. | PQ confidential-transfer construction (research); issuers can keep clawback and freeze as a fallback. |
 | **Consensus proposals, validations and amendment/fee votes** | consensus | ECDSA over secp256k1, secp256k1 key generation / tweaking (incl. BIP32 derivation) | 4 | Validators sign proposals and validations with their keys. Forged validations from trusted UNL members could split or stall the network, and forged amendment votes could change protocol rules. | PQ validator keys through manifests, then PQ-signed validations; signature size affects consensus bandwidth. |
 | **Validator manifests and UNL publisher lists** | consensus | — | 0 | Manifests bind validators' master keys to signing keys, and UNL publishers sign the lists of trusted validators. A forged publisher signature could install an attacker-chosen UNL on nodes that trust it. | PQ master keys for validators and UNL publishers; manifests already support key rotation. |
@@ -51,7 +51,7 @@ Migration plan reference: https://ripple.com/insights/post-quantum-readiness-on-
 | Primitive | Status | Use | Files | Code hits | Post-quantum replacement |
 |---|---|---|---|---|---|
 | secp256k1 key generation / tweaking (incl. BIP32 derivation) | 🔴 Shor-broken | key-management | 16 | 46 | PQ HD derivation (research) |
-| Ed25519 signatures | 🔴 Shor-broken | signature | 14 | 30 | ML-DSA, SLH-DSA, FN-DSA |
+| Ed25519 signatures | 🔴 Shor-broken | signature | 17 | 36 | ML-DSA, SLH-DSA, FN-DSA |
 | ECDSA over secp256k1 | 🔴 Shor-broken | signature | 9 | 25 | ML-DSA, SLH-DSA, FN-DSA |
 | Twisted ElGamal / Ristretto (confidential balances, Sigma proofs) | 🔴 Shor-broken | privacy | 12 | 10 | lattice-based or hash-based confidential-transfer schemes (research) |
 | Pedersen commitments and Bulletproofs (confidential amounts) | 🔴 Shor-broken | privacy | 6 | 0 | lattice-based commitments, STARK range proofs (research) |
@@ -66,50 +66,53 @@ Migration plan reference: https://ripple.com/insights/post-quantum-readiness-on-
 
 | Layer | Code hits |
 |---|---|
-| test | 843 |
-| consensus | 79 |
+| test | 879 |
+| consensus | 86 |
 | wallet | 20 |
-| other | 6 |
 | p2p-transport | 6 |
+| other | 5 |
 
-## Call sites to migrate (top 36 of 36, by layer priority)
+## Call sites to migrate (top 39 of 39, by layer priority)
 
 - `src/libxrpl/protocol/SecretKey.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · consensus · lines 91, 151, 165, 166, 170, 172, 191, 201, 210, 245, 294, 310 …
 - `src/libxrpl/protocol/SecretKey.cpp` · ECDSA over secp256k1 · consensus · lines 208, 215, 222, 226, 227, 251, 258, 262, 264
-- `src/libxrpl/tx/transactors/token/MPTokenIssuanceSet.cpp` · Twisted ElGamal / Ristretto (confidential balances, Sigma proofs) · consensus · lines 50, 51, 62, 86, 119, 129, 133, 136
+- `src/libxrpl/protocol/PublicKey.cpp` · Ed25519 signatures · consensus · lines 15, 53, 57, 68, 164, 227, 229, 234
+- `src/libxrpl/tx/transactors/token/MPTokenIssuanceSet.cpp` · Twisted ElGamal / Ristretto (confidential balances, Sigma proofs) · consensus · lines 50, 51, 62, 84, 118, 128, 132, 135
 - `src/libxrpl/protocol/SecretKey.cpp` · Ed25519 signatures · consensus · lines 20, 240, 242, 286, 326, 329, 347
-- `src/libxrpl/protocol/PublicKey.cpp` · Ed25519 signatures · consensus · lines 16, 154, 214, 280, 282, 289
-- `src/libxrpl/protocol/PublicKey.cpp` · ECDSA over secp256k1 · consensus · lines 224, 247, 256, 258, 264, 278
+- `src/libxrpl/protocol/PublicKey.cpp` · ECDSA over secp256k1 · consensus · lines 174, 181, 193, 202, 216, 225
 - `include/xrpl/protocol/KeyType.h` · Ed25519 signatures · consensus · lines 10, 19, 20, 31, 32
-- `src/libxrpl/protocol/PublicKey.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · consensus · lines 217, 230, 239, 276
+- `src/libxrpl/protocol/PublicKey.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · consensus · lines 167, 180, 210, 224
 - `include/xrpl/protocol/SecretKey.h` · ECDSA over secp256k1 · consensus · lines 160, 163, 165
 - `src/xrpld/app/misc/detail/ValidatorKeys.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · consensus · lines 33, 67, 68
 - `include/xrpl/protocol/KeyType.h` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · consensus · lines 17, 28
-- `include/xrpl/protocol/STValidation.h` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · consensus · lines 194, 238
-- `include/xrpl/protocol/PublicKey.h` · ECDSA over secp256k1 · consensus · lines 236
-- `include/xrpl/protocol/STValidation.h` · ECDSA over secp256k1 · consensus · lines 249
-- `src/libxrpl/protocol/STValidation.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · consensus · lines 106
-- `src/libxrpl/protocol/STValidation.cpp` · ECDSA over secp256k1 · consensus · lines 129
+- `include/xrpl/protocol/PublicKey.h` · Ed25519 signatures · consensus · lines 282, 283
+- `include/xrpl/protocol/STValidation.h` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · consensus · lines 216, 260
+- `src/libxrpl/tx/Transactor.cpp` · Ed25519 signatures · consensus · lines 153, 172
+- `include/xrpl/protocol/PublicKey.h` · ECDSA over secp256k1 · consensus · lines 237
+- `include/xrpl/protocol/STValidation.h` · ECDSA over secp256k1 · consensus · lines 271
+- `src/libxrpl/protocol/STValidation.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · consensus · lines 116
+- `src/libxrpl/protocol/STValidation.cpp` · ECDSA over secp256k1 · consensus · lines 139
+- `src/libxrpl/tx/transactors/account/AccountSet.cpp` · Ed25519 signatures · consensus · lines 153
 - `src/xrpld/app/consensus/RCLConsensus.cpp` · ECDSA over secp256k1 · consensus · lines 250
 - `src/xrpld/app/consensus/RCLCxPeerPos.cpp` · ECDSA over secp256k1 · consensus · lines 38
-- `src/xrpld/app/misc/NetworkOPs.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · consensus · lines 1105
+- `src/xrpld/app/misc/NetworkOPs.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · consensus · lines 1189
 - `src/libxrpl/protocol/ConfidentialTransfer.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 138, 156, 189, 287
-- `src/xrpld/rpc/detail/RPCHelpers.cpp` · Ed25519 signatures · wallet · lines 367, 369, 373, 408
+- `src/xrpld/rpc/detail/RPCHelpers.cpp` · Ed25519 signatures · wallet · lines 435, 437, 441, 476
 - `src/libxrpl/protocol/ConfidentialTransfer.cpp` · Twisted ElGamal / Ristretto (confidential balances, Sigma proofs) · wallet · lines 205, 228
-- `src/xrpld/rpc/detail/RPCHelpers.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 378, 408
+- `src/xrpld/rpc/detail/RPCHelpers.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 446, 476
 - `src/xrpld/rpc/handlers/admin/keygen/ValidationCreate.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 42, 45
 - `src/xrpld/rpc/handlers/admin/keygen/WalletPropose.cpp` · Ed25519 signatures · wallet · lines 99, 102
 - `include/xrpl/conditions/Condition.h` · Ed25519 signatures · wallet · lines 21
-- `src/libxrpl/conditions/Condition.cpp` · Ed25519 signatures · wallet · lines 195
+- `src/libxrpl/conditions/Condition.cpp` · Ed25519 signatures · wallet · lines 187
 - `src/libxrpl/conditions/Fulfillment.cpp` · Ed25519 signatures · wallet · lines 106
 - `src/xrpld/rpc/handlers/admin/keygen/WalletPropose.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 125
-- `src/libxrpl/server/Wallet.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · p2p-transport · lines 167, 173
-- `src/xrpld/overlay/detail/Handshake.cpp` · ECDSA over secp256k1 · p2p-transport · lines 207, 319
-- `src/xrpld/overlay/detail/Handshake.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · p2p-transport · lines 295
-- `src/xrpld/overlay/detail/PeerImp.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · p2p-transport · lines 1908
-- `conanfile.py` · Ed25519 signatures · other · lines 36, 72, 216
+- `src/libxrpl/server/Wallet.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · p2p-transport · lines 175, 181
+- `src/xrpld/overlay/detail/Handshake.cpp` · ECDSA over secp256k1 · p2p-transport · lines 205, 317
+- `src/xrpld/overlay/detail/Handshake.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · p2p-transport · lines 293
+- `src/xrpld/overlay/detail/PeerImp.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · p2p-transport · lines 2592
+- `conanfile.py` · Ed25519 signatures · other · lines 38, 236
 - `src/xrpld/app/main/NodeIdentity.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · other · lines 48, 49
-- `src/libxrpl/ledger/Ledger.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · other · lines 168
+- `src/libxrpl/ledger/Ledger.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · other · lines 169
 
 ## Value behind already-revealed keys
 

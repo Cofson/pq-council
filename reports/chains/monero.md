@@ -1,9 +1,9 @@
 # Post-quantum crypto inventory: Monero
 
-- **Revision:** `4e838fba13ff4f0f279b072d9ab60c38af7a94b6`
+- **Revision:** `1a773913a61514983f3b08005a3b8619e657dcdd`
 - **Profile:** monero
-- **Source files scanned:** 989
-- **Findings:** 288 total, 172 outside tests/benchmarks
+- **Source files scanned:** 999
+- **Findings:** 291 total, 172 outside tests/benchmarks
 
 ## Summary
 
@@ -68,7 +68,7 @@ Migration plan reference: https://www.monero.how/monero-weekly-roundup/issue-6
 | Layer | Code hits |
 |---|---|
 | consensus | 901 |
-| test | 749 |
+| test | 762 |
 | core-crypto | 338 |
 | wallet | 318 |
 | other | 49 |
@@ -92,19 +92,19 @@ Migration plan reference: https://www.monero.how/monero-weekly-roundup/issue-6
 - `src/blockchain_db/lmdb/db_lmdb.cpp` · Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) · consensus · lines 47, 1358, 1375, 1395, 1408, 1436, 1448, 1484, 1701, 1740, 1865, 2031 …
 - `src/ringct/bulletproofs.cc` · Pedersen commitments and Bulletproofs (confidential amounts) · consensus · lines 45, 48, 475, 477, 480, 482, 486, 773, 776, 796, 810, 828 …
 - `src/ringct/bulletproofs_plus.cc` · Pedersen commitments and Bulletproofs (confidential amounts) · consensus · lines 52, 55, 502, 504, 507, 509, 513, 775, 778, 788, 799, 820 …
-- `src/cryptonote_core/tx_pool.cpp` · Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) · consensus · lines 520, 550, 553, 1346, 1352, 1353, 1384, 1399, 1404, 1409, 1410, 1438 …
+- `src/cryptonote_core/tx_pool.cpp` · Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) · consensus · lines 520, 550, 553, 1332, 1338, 1339, 1370, 1385, 1390, 1395, 1396, 1424 …
 - `src/fcmp_pp/verify.cpp` · Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) · consensus · lines 31, 32, 36, 38, 42, 44, 45, 49, 51, 53, 55, 57 …
 - `src/ringct/rctSigs.cpp` · Ed25519 signatures · consensus · lines 219, 223, 233, 234, 257, 410, 437, 508, 585, 587, 595, 872 …
 - `src/ringct/rctTypes.h` · Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) · consensus · lines 169, 415, 491, 493, 494, 504, 505, 509, 516, 520, 609, 737 …
 - `src/fcmp_pp/tower_cycle.h` · Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) · consensus · lines 32, 33, 38, 72, 76, 77, 78, 79, 104, 108, 109, 110 …
 - `src/cryptonote_basic/cryptonote_format_utils.cpp` · Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) · consensus · lines 418, 447, 522, 1986, 2003, 2021, 2090, 2097, 2098, 2099, 2100, 2101 …
 - `src/blockchain_db/blockchain_db.h` · Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) · consensus · lines 43, 44, 538, 550, 559, 594, 603, 696, 737, 751, 1683, 1692 …
-- `src/cryptonote_core/blockchain.cpp` · Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) · consensus · lines 113, 2846, 2852, 2854, 2860, 3154, 3235, 3238, 3384, 4015, 5058, 5070 …
+- `src/cryptonote_core/blockchain.cpp` · Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) · consensus · lines 113, 2841, 2847, 2849, 2855, 3149, 3230, 3233, 3379, 4010, 5050, 5062 …
 - `src/blockchain_db/lmdb/db_lmdb.h` · Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) · consensus · lines 33, 207, 306, 308, 331, 432, 434, 440, 442, 453, 455, 473
-- `src/cryptonote_core/cryptonote_core.cpp` · Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) · consensus · lines 906, 908, 911, 981, 1019, 1046, 1525, 1527, 1530, 1532
+- `src/cryptonote_core/cryptonote_core.cpp` · Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) · consensus · lines 897, 899, 902, 972, 1010, 1037, 1524, 1526, 1529, 1531
 - `src/fcmp_pp/fcmp_pp_serialization.h` · Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) · consensus · lines 31, 40, 45, 50, 51, 53, 54, 56, 57, 59
 - `src/multisig/multisig_tx_builder_ringct.cpp` · Pedersen commitments and Bulletproofs (confidential amounts) · consensus · lines 40, 41, 538, 539, 542, 544, 570, 572, 576, 578
-- `src/cryptonote_core/blockchain.cpp` · Pedersen commitments and Bulletproofs (confidential amounts) · consensus · lines 3023, 3024, 3026, 3109, 3110, 3112, 3122, 3123, 3125
+- `src/cryptonote_core/blockchain.cpp` · Pedersen commitments and Bulletproofs (confidential amounts) · consensus · lines 3018, 3019, 3021, 3104, 3105, 3107, 3117, 3118, 3120
 - `src/cryptonote_core/tx_verification_utils.cpp` · Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) · consensus · lines 64, 70, 74, 75, 80, 82, 167, 168, 198
 - `src/blockchain_db/testdb.h` · Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) · consensus · lines 38, 115, 121, 122, 124, 127, 128, 138
 - `src/fcmp_pp/curve_trees.h` · Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) · consensus · lines 32, 40, 227, 228, 229, 236, 237, 241
@@ -112,7 +112,7 @@ Migration plan reference: https://www.monero.how/monero-weekly-roundup/issue-6
 - `src/ringct/rctSigs.h` · Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) · consensus · lines 49, 77, 78, 80, 81, 82, 83, 144
 - `src/blockchain_db/blockchain_db.cpp` · Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) · consensus · lines 34, 335, 370, 403, 628, 633, 700
 - `src/cryptonote_basic/cryptonote_boost_serialization.h` · Pedersen commitments and Bulletproofs (confidential amounts) · consensus · lines 228, 245, 331, 344, 346, 374, 376
-- `src/cryptonote_core/tx_pool.h` · Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) · consensus · lines 311, 322, 332, 522, 592, 594, 605
+- `src/cryptonote_core/tx_pool.h` · Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) · consensus · lines 311, 322, 332, 523, 593, 595, 606
 - `src/fcmp_pp/verify.h` · Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) · consensus · lines 36, 38, 41, 44, 46, 48, 50
 - `src/multisig/multisig.cpp` · Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) · consensus · lines 70, 74, 84, 93, 96, 105, 110
 - `src/ringct/bulletproofs.h` · Pedersen commitments and Bulletproofs (confidential amounts) · consensus · lines 41, 42, 43, 44, 45, 46, 47

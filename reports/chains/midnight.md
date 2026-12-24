@@ -1,9 +1,9 @@
 # Post-quantum crypto inventory: Midnight node
 
-- **Revision:** `6395b44bef3b8c23fe548720dd49cac91774229e`
+- **Revision:** `10b98ec6a167327eab52afc86c4cee65166ceb84`
 - **Profile:** midnight
-- **Source files scanned:** 740
-- **Findings:** 164 total, 149 outside tests/benchmarks
+- **Source files scanned:** 746
+- **Findings:** 161 total, 149 outside tests/benchmarks
 
 ## Summary
 
@@ -11,7 +11,7 @@ Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside
 
 | Status | Primitives | Files | Code hits |
 |---|---|---|---|
-| 🔴 Shor-broken | 8 | 100 | 481 |
+| 🔴 Shor-broken | 8 | 100 | 490 |
 | 🟢 Quantum-safe | 3 | 20 | 55 |
 
 ## PQ readiness: 43/100 (grade C)
@@ -24,13 +24,15 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 | Shor-broken crypto authorises spends or consensus | -60 |
 | migration plan: discussion | +3 |
 
+Migration plan reference: https://lf-decentralized-trust-labs.github.io/labs/lfdt/nightstream.html
+
 ## Exposure by protocol component
 
 | Component | Layer | Quantum-vulnerable primitives | Files | Impact | Migration path |
 |---|---|---|---|---|---|
 | **Ledger transactions (Schnorr-signed unshielded intents, ZK-proven shielded transfers)** | consensus | ECDSA over secp256k1, Pedersen commitments and Bulletproofs (confidential amounts), Sapling-style shielded transactions (Groth16 / BLS12-381 / Jubjub), Sr25519 (Schnorrkel, Schnorr over Ristretto25519) | 57 | Unshielded tokens and DUST are authorised with elliptic-curve Schnorr signatures, and shielded transfers with zero-knowledge proofs (PLONK over BLS12-381) and elliptic-curve commitments. A quantum attacker could forge signatures and proofs, and break the privacy of recorded transactions. | Input Output has announced research to replace the PLONK/Halo2 core with a lattice-based design (Nightstream); no specification or date. |
 | **Block production and finality (AURA, GRANDPA, BEEFY session keys)** | consensus | ECDSA over secp256k1, Ed25519 signatures, Elliptic-curve VRF (ECVRF), Halo2 proofs over the Pallas/Vesta cycle (Orchard, RedPallas), Sr25519 (Schnorrkel, Schnorr over Ristretto25519) | 20 | Committee members author blocks and vote on finality with sr25519, Ed25519 and ECDSA (BEEFY) session keys. Forged votes could finalise conflicting histories. | PQ session keys via Substrate; Polkadot SDK work (draft RFC) would be the source. |
-| **Cardano partner-chain links (committee selection, cNIGHT observation, federated authority)** | consensus | ECDSA over secp256k1, Ed25519 signatures, Sr25519 (Schnorrkel, Schnorr over Ristretto25519), secp256k1 key generation / tweaking (incl. BIP32 derivation) | 17 | Midnight reads Cardano for its block-producer committee and bridged NIGHT, and governance acts through federated-authority signatures. It inherits Cardano's Ed25519 exposure and adds secp256k1 committee keys. | Depends on Cardano's and the partner-chain toolkit's migration. |
+| **Cardano partner-chain links (committee selection, cNIGHT observation, federated authority)** | consensus | ECDSA over secp256k1, Ed25519 signatures, Sr25519 (Schnorrkel, Schnorr over Ristretto25519), secp256k1 key generation / tweaking (incl. BIP32 derivation) | 16 | Midnight reads Cardano for its block-producer committee and bridged NIGHT, and governance acts through federated-authority signatures. It inherits Cardano's Ed25519 exposure and adds secp256k1 committee keys. | Depends on Cardano's and the partner-chain toolkit's migration. |
 
 ## What users can do now
 
@@ -40,10 +42,10 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 
 | Primitive | Status | Use | Files | Code hits | Post-quantum replacement |
 |---|---|---|---|---|---|
-| Sr25519 (Schnorrkel, Schnorr over Ristretto25519) | 🔴 Shor-broken | signature | 36 | 189 | ML-DSA, SLH-DSA, FN-DSA |
-| Pedersen commitments and Bulletproofs (confidential amounts) | 🔴 Shor-broken | privacy | 46 | 132 | lattice-based commitments, STARK range proofs (research) |
-| Ed25519 signatures | 🔴 Shor-broken | signature | 17 | 73 | ML-DSA, SLH-DSA, FN-DSA |
-| ECDSA over secp256k1 | 🔴 Shor-broken | signature | 17 | 59 | ML-DSA, SLH-DSA, FN-DSA |
+| Sr25519 (Schnorrkel, Schnorr over Ristretto25519) | 🔴 Shor-broken | signature | 36 | 196 | ML-DSA, SLH-DSA, FN-DSA |
+| Pedersen commitments and Bulletproofs (confidential amounts) | 🔴 Shor-broken | privacy | 46 | 134 | lattice-based commitments, STARK range proofs (research) |
+| Ed25519 signatures | 🔴 Shor-broken | signature | 18 | 74 | ML-DSA, SLH-DSA, FN-DSA |
+| ECDSA over secp256k1 | 🔴 Shor-broken | signature | 16 | 58 | ML-DSA, SLH-DSA, FN-DSA |
 | Elliptic-curve VRF (ECVRF) | 🔴 Shor-broken | consensus-randomness | 6 | 11 | PQ VRF (research) |
 | secp256k1 key generation / tweaking (incl. BIP32 derivation) | 🔴 Shor-broken | key-management | 3 | 8 | PQ HD derivation (research) |
 | Sapling-style shielded transactions (Groth16 / BLS12-381 / Jubjub) | 🔴 Shor-broken | privacy | 1 | 6 | STARK/FRI-based shielded protocols |
@@ -62,18 +64,18 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 
 | Layer | Code hits |
 |---|---|
-| consensus | 426 |
-| other | 44 |
-| test | 27 |
+| consensus | 434 |
+| other | 45 |
+| test | 18 |
 | p2p-transport | 11 |
 | bench | 4 |
 
 ## Call sites to migrate (top 40 of 121, by layer priority)
 
 - `node/src/aura_to_babe_migration_keystore.rs` · Sr25519 (Schnorrkel, Schnorr over Ristretto25519) · consensus · lines 58, 68, 82, 85, 86, 88, 92, 102, 106, 107, 110, 113 …
+- `node/src/babe_key_readiness/probe.rs` · Sr25519 (Schnorrkel, Schnorr over Ristretto25519) · consensus · lines 30, 129, 130, 151, 152, 153, 168, 174, 215, 229, 231, 256 …
 - `partner-chains/toolkit/committee-selection/authority-selection-inherents/src/filter_invalid_candidates.rs` · ECDSA over secp256k1 · consensus · lines 109, 130, 148, 233, 257, 260, 319, 333, 448, 522, 524, 539 …
 - `node/src/aura_to_babe_migration_keystore.rs` · Ed25519 signatures · consensus · lines 149, 152, 153, 156, 160, 161, 164, 167, 169, 170, 476, 478 …
-- `node/src/babe_key_readiness/probe.rs` · Sr25519 (Schnorrkel, Schnorr over Ristretto25519) · consensus · lines 30, 126, 127, 143, 149, 190, 204, 206, 231, 272, 273
 - `node/src/committee_membership.rs` · Sr25519 (Schnorrkel, Schnorr over Ristretto25519) · consensus · lines 36, 38, 129, 158, 173, 176, 200, 222, 223, 226, 228
 - `partner-chains/toolkit/sidechain/domain/src/lib.rs` · Ed25519 signatures · consensus · lines 43, 572, 574, 577, 599, 600, 1138, 1139, 1143, 1144
 - `ledger/helpers/src/ledger_10/types.rs` · Sr25519 (Schnorrkel, Schnorr over Ristretto25519) · consensus · lines 30, 191, 202, 209, 210, 222, 225, 232
@@ -86,7 +88,7 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 - `ledger/helpers/unsafe/src/ledger_9/transaction.rs` · Pedersen commitments and Bulletproofs (confidential amounts) · consensus · lines 19, 28, 32, 84, 205, 528, 544
 - `node/src/session_key_check.rs` · Sr25519 (Schnorrkel, Schnorr over Ristretto25519) · consensus · lines 26, 101, 137, 138, 152, 159, 168
 - `pallets/consensus-engine/src/mock.rs` · Sr25519 (Schnorrkel, Schnorr over Ristretto25519) · consensus · lines 96, 151, 154, 170, 171, 230, 246
-- `primitives/federated-authority-observation/src/lib.rs` · Sr25519 (Schnorrkel, Schnorr over Ristretto25519) · consensus · lines 37, 73, 92, 103, 107, 108, 254
+- `primitives/federated-authority-observation/src/lib.rs` · Sr25519 (Schnorrkel, Schnorr over Ristretto25519) · consensus · lines 37, 73, 92, 103, 107, 108, 256
 - `ledger/helpers/unsafe/src/indexer_client.rs` · Sapling-style shielded transactions (Groth16 / BLS12-381 / Jubjub) · consensus · lines 98, 700, 1024, 1026, 1048, 1470
 - `node/src/aura_to_babe_migration_keystore.rs` · ECDSA over secp256k1 · consensus · lines 173, 181, 188, 190, 197, 199
 - `partner-chains/toolkit/cli/commands/src/key_params.rs` · Ed25519 signatures · consensus · lines 28, 34, 39, 41, 46, 49

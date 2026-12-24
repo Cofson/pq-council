@@ -1,6 +1,6 @@
 # Post-quantum crypto inventory: stellar-core (Stellar)
 
-- **Revision:** `c4a0fbbdee8ead3b265314887c7dfdbb60f2e588`
+- **Revision:** `3c9814a3f4f4ad2acd85ba053836c110d9700c78`
 - **Profile:** stellar-core
 - **Source files scanned:** 914
 - **Findings:** 70 total, 43 outside tests/benchmarks
@@ -61,6 +61,7 @@ Migration plan reference: https://stellar.org/blog/foundation-news/introducing-t
 **Notes**
 
 - *Lattice-based homomorphic set hash (LtHash):* Security reduces to a lattice (SIS-style) problem over hash outputs; no Shor-type attack is known.
+- *BN254 / alt_bn128 pairing (EVM precompiles, Groth16):* Weak even without a quantum computer: the IRTF CFRG draft on pairing-friendly curves puts BN254 at about 100 bits instead of 128, and on December 6, 2026 the Ethereum Foundation said it should be treated as insecure against classical attackers too, so forged proofs against Groth16 or PLONK verifiers on this curve are a present risk. Ethereum L1 itself is not at risk.
 - *ML-DSA (Dilithium):* Structured lattice; see ML-KEM note. Pair with SLH-DSA as a conservative fallback.
 
 ## Quantum-vulnerable code by layer

@@ -1,8 +1,8 @@
 # Post-quantum crypto inventory: Pearl (pearld, Oyster wallet)
 
-- **Revision:** `81327bd264529c8482991980bb15ed74808f067e`
+- **Revision:** `b8bd72c3a74e586f3bc14af4e81ef287b2ca55d0`
 - **Profile:** pearl
-- **Source files scanned:** 1322
+- **Source files scanned:** 1328
 - **Findings:** 86 total, 62 outside tests/benchmarks
 
 ## Summary

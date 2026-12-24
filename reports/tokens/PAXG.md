@@ -57,14 +57,14 @@
 
 ## Who holds the keys on Ethereum
 
-Read from Ethereum at block 26,559,403 (2026-12-04), token `0x45804880De22913dAFE09f4980848ECE6EcbAf78`.
+Read from Ethereum at block 26,701,260 (2026-12-24), token `0x45804880De22913dAFE09f4980848ECE6EcbAf78`.
 
 | Role | Holder | What controls it |
 |---|---|---|
-| owner | `0x6d8b8f7ebd9860e80694665f05033df06ddc3acc` | timelock (delay 1 d); proposers: single key (EOA, key revealed on-chain) |
-| defaultAdmin | `0x6d8b8f7ebd9860e80694665f05033df06ddc3acc` | timelock (delay 1 d); proposers: single key (EOA, key revealed on-chain) |
-| proxy admin (ZeppelinOS) | `0x4a515afe11581fd87ba90d6459dc93db6591f5e3` | timelock (delay 1 d); proposers: single key (EOA, key revealed on-chain) |
-| DEFAULT_ADMIN_ROLE | `0x6d8b8f7ebd9860e80694665f05033df06ddc3acc` | timelock (delay 1 d); proposers: single key (EOA, key revealed on-chain) |
+| owner | `0x6d8b8f7ebd9860e80694665f05033df06ddc3acc` | timelock (delay 1 d); proposers: single key (EOA, key revealed on-chain); executors: single key (EOA, key revealed on-chain); cancellers: single key (EOA, key revealed on-chain) |
+| defaultAdmin | `0x6d8b8f7ebd9860e80694665f05033df06ddc3acc` | timelock (delay 1 d); proposers: single key (EOA, key revealed on-chain); executors: single key (EOA, key revealed on-chain); cancellers: single key (EOA, key revealed on-chain) |
+| proxy admin (ZeppelinOS) | `0x4a515afe11581fd87ba90d6459dc93db6591f5e3` | timelock (delay 1 d); proposers: single key (EOA, key revealed on-chain); executors: single key (EOA, key revealed on-chain); cancellers: single key (EOA, key revealed on-chain) |
+| DEFAULT_ADMIN_ROLE | `0x6d8b8f7ebd9860e80694665f05033df06ddc3acc` | timelock (delay 1 d); proposers: single key (EOA, key revealed on-chain); executors: single key (EOA, key revealed on-chain); cancellers: single key (EOA, key revealed on-chain) |
 | PAUSE_ROLE | `0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b` | single key (EOA, key revealed on-chain) |
 | ASSET_PROTECTION_ROLE | `0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b` | single key (EOA, key revealed on-chain) |
 

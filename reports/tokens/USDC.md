@@ -95,7 +95,7 @@
 
 ## Who holds the keys on Ethereum
 
-Read from Ethereum at block 26,559,403 (2026-12-04), token `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48`.
+Read from Ethereum at block 26,701,260 (2026-12-24), token `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48`.
 
 | Role | Holder | What controls it |
 |---|---|---|
@@ -110,7 +110,7 @@ A single key, or a multisig of single keys, is broken by a quantum attacker once
 
 ## Who holds the keys on BNB Chain
 
-Read from BNB Chain at block 137,449,511 (2026-12-04), token `0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d`.
+Read from BNB Chain at block 141,245,499 (2026-12-24), token `0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d`.
 
 | Role | Holder | What controls it |
 |---|---|---|
@@ -121,7 +121,7 @@ A single key, or a multisig of single keys, is broken by a quantum attacker once
 
 ## Who holds the keys on Solana
 
-Read from Solana at slot 477,521,590 (2026-12-04), mint `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`.
+Read from Solana at slot 485,458,016 (2026-12-24), mint `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`.
 
 | Role | Holder | What controls it |
 |---|---|---|

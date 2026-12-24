@@ -1,9 +1,9 @@
 # Post-quantum crypto inventory: Internet Computer (dfinity/ic)
 
-- **Revision:** `3fe8e86ac31786c111a6d5ebc863d84001c721fd`
+- **Revision:** `971368070b089d8c75394d5140aec27a3ab5c40e`
 - **Profile:** ic
-- **Source files scanned:** 4266
-- **Findings:** 720 total, 528 outside tests/benchmarks
+- **Source files scanned:** 4275
+- **Findings:** 720 total, 516 outside tests/benchmarks
 
 ## Summary
 
@@ -11,11 +11,11 @@ Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside
 
 | Status | Primitives | Files | Code hits |
 |---|---|---|---|
-| 🔴 Shor-broken | 9 | 233 | 1387 |
-| 🟢 Quantum-safe | 4 | 176 | 573 |
+| 🔴 Shor-broken | 9 | 233 | 1386 |
+| 🟢 Quantum-safe | 4 | 164 | 537 |
 | ⚪ Non-security | 1 | 1 | 0 |
 
-## PQ readiness: 43/100 (grade C)
+## PQ readiness: 48/100 (grade C)
 
 Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 
@@ -23,17 +23,17 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 |---|---|
 | baseline | 100 |
 | Shor-broken crypto authorises spends or consensus | -60 |
-| migration plan: discussion | +3 |
+| migration plan: proposal | +8 |
 
-Migration plan reference: https://forum.dfinity.org/t/long-term-r-d-pq-security-proposal/9395
+Migration plan reference: https://github.com/dfinity/ic/pull/12460
 
 ## Exposure by protocol component
 
 | Component | Layer | Quantum-vulnerable primitives | Files | Impact | Migration path |
 |---|---|---|---|---|---|
-| **Ingress message signatures (Ed25519, ECDSA k1/r1, canister signatures, WebAuthn)** | consensus | BIP340 Schnorr over secp256k1, BLS signatures (BLS12-381 / BN254 pairings), ECDSA over secp256k1, Ed25519 signatures, NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH, Pedersen commitments and Bulletproofs (confidential amounts), RSA | 37 | User principals are derived from public keys (Internet Identity uses canister signatures backed by the subnet's BLS key). A quantum attacker could sign ingress messages for any principal whose key is known. | PQ ingress signature schemes and Internet Identity support for them. |
+| **Ingress message signatures (Ed25519, ECDSA k1/r1, canister signatures, WebAuthn)** | consensus | BIP340 Schnorr over secp256k1, BLS signatures (BLS12-381 / BN254 pairings), ECDSA over secp256k1, Ed25519 signatures, NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH, Pedersen commitments and Bulletproofs (confidential amounts), RSA | 37 | User principals are derived from public keys (Internet Identity uses canister signatures backed by the subnet's BLS key). A quantum attacker could sign ingress messages for any principal whose key is known. | DFINITY started a series of changes on 10 December 2026 that lets clients sign ingress messages and delegations with ML-DSA-65 (FIPS 204): an algorithm ID first, then a verifier built on RustCrypto's ml-dsa, RFC 9881 public keys and ingress-validator support. Internet Identity and canister signatures still need their own path. |
 | **Subnet threshold keys (NIDKG / threshold BLS, chain-key ECDSA and Schnorr)** | consensus | BIP340 Schnorr over secp256k1, BLS signatures (BLS12-381 / BN254 pairings), ECDSA over secp256k1, Ed25519 signatures, NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH, Pedersen commitments and Bulletproofs (confidential amounts), RSA, X25519 / Curve25519 (key exchange, curve operations) | 180 | Each subnet certifies state with a threshold BLS key; chain-key ECDSA and Schnorr let canisters hold Bitcoin and Ethereum keys. Breaking the subnet key forges certified state, and breaking chain keys exposes the funds canisters control on other chains, on top of those chains' own exposure. | PQ threshold signatures and DKG (open research for practical threshold PQ schemes). |
-| **NNS / SNS governance and ledgers** | wallet | BLS signatures (BLS12-381 / BN254 pairings), ECDSA over secp256k1, Ed25519 signatures, Halo2 proofs over the Pallas/Vesta cycle (Orchard, RedPallas), NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH, X25519 / Curve25519 (key exchange, curve operations) | 71 | Neurons and ledger accounts are controlled by the same signature schemes as ingress messages. | Follows the ingress signature migration. |
+| **NNS / SNS governance and ledgers** | wallet | BLS signatures (BLS12-381 / BN254 pairings), ECDSA over secp256k1, Ed25519 signatures, Halo2 proofs over the Pallas/Vesta cycle (Orchard, RedPallas), NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH, X25519 / Curve25519 (key exchange, curve operations) | 60 | Neurons and ledger accounts are controlled by the same signature schemes as ingress messages. | Follows the ingress signature migration. |
 | **Node-to-node TLS (Ed25519 node keys)** | p2p-transport | Ed25519 signatures | 1 | Nodes authenticate with Ed25519 TLS certificates; identities could be forged and traffic decrypted later. | Hybrid ML-KEM TLS and PQ node keys. |
 
 ## What users can do now
@@ -44,8 +44,8 @@ Migration plan reference: https://forum.dfinity.org/t/long-term-r-d-pq-security-
 
 | Primitive | Status | Use | Files | Code hits | Post-quantum replacement |
 |---|---|---|---|---|---|
-| Ed25519 signatures | 🔴 Shor-broken | signature | 164 | 828 | ML-DSA, SLH-DSA, FN-DSA |
-| ECDSA over secp256k1 | 🔴 Shor-broken | signature | 39 | 149 | ML-DSA, SLH-DSA, FN-DSA |
+| Ed25519 signatures | 🔴 Shor-broken | signature | 163 | 824 | ML-DSA, SLH-DSA, FN-DSA |
+| ECDSA over secp256k1 | 🔴 Shor-broken | signature | 40 | 152 | ML-DSA, SLH-DSA, FN-DSA |
 | BLS signatures (BLS12-381 / BN254 pairings) | 🔴 Shor-broken | signature | 64 | 135 | hash-based aggregate signatures (e.g. XMSS-style), SLH-DSA |
 | NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH | 🔴 Shor-broken | signature | 32 | 107 | ML-DSA, ML-KEM |
 | Pedersen commitments and Bulletproofs (confidential amounts) | 🔴 Shor-broken | privacy | 24 | 101 | lattice-based commitments, STARK range proofs (research) |
@@ -53,7 +53,7 @@ Migration plan reference: https://forum.dfinity.org/t/long-term-r-d-pq-security-
 | BIP340 Schnorr over secp256k1 | 🔴 Shor-broken | signature | 11 | 22 | ML-DSA, SLH-DSA, FN-DSA |
 | RSA | 🔴 Shor-broken | signature | 8 | 14 | ML-DSA, ML-KEM |
 | Halo2 proofs over the Pallas/Vesta cycle (Orchard, RedPallas) | 🔴 Shor-broken | privacy | 1 | 5 | STARK/FRI-based shielded protocols |
-| SHA-256 (incl. double-SHA256, HMAC/HKDF-SHA256) | 🟢 Quantum-safe | hashing | 117 | 400 | — |
+| SHA-256 (incl. double-SHA256, HMAC/HKDF-SHA256) | 🟢 Quantum-safe | hashing | 105 | 364 | — |
 | ChaCha20 / Poly1305 AEAD | 🟢 Quantum-safe | encryption | 39 | 136 | — |
 | SHA-3 / Keccak-256 | 🟢 Quantum-safe | hashing | 17 | 21 | — |
 | Lattice-based homomorphic set hash (LtHash) | 🟢 Quantum-safe | state-commitment | 6 | 16 | — |
@@ -70,9 +70,9 @@ Migration plan reference: https://forum.dfinity.org/t/long-term-r-d-pq-security-
 | Layer | Code hits |
 |---|---|
 | consensus | 1030 |
-| test | 411 |
-| wallet | 244 |
-| other | 100 |
+| test | 413 |
+| wallet | 242 |
+| other | 101 |
 | bench | 45 |
 | core-crypto | 13 |
 | example | 4 |
@@ -129,7 +129,7 @@ Prior art matched by what this scan found; a pointer, not a recommendation. Trad
   - [Algorand: Falcon accounts, first through logic signatures, then native](../../docs/playbook.md#algorand-falcon) (live on mainnet)
   - [NEAR: ML-DSA-65 access keys added to existing accounts](../../docs/playbook.md#near-ml-dsa-access-keys) (live on mainnet)
 - **Aggregated consensus signatures (BLS)** (found in: , Ingress message signatures (Ed25519, ECDSA k1/r1, canister signatures, WebAuthn), Subnet threshold keys (NIDKG / threshold BLS, chain-key ECDSA and Schnorr))
-  - [Ethereum: Hash-based multi-signatures to replace BLS in consensus](../../docs/playbook.md#ethereum-hash-based-multisig) (research)
+  - [Ethereum: Hash-based validator signatures, proven in STARKs instead of aggregated](../../docs/playbook.md#ethereum-hash-based-multisig) (specified)
   - [Research: Designing for algorithm agility](../../docs/playbook.md#crypto-agility) (research)
 - **Shielded and confidential transactions** (found in: Subnet threshold keys (NIDKG / threshold BLS, chain-key ECDSA and Schnorr))
   - [Zcash: Quantum recoverability for shielded notes](../../docs/playbook.md#zcash-quantum-recoverability) (live on mainnet)

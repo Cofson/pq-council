@@ -1,8 +1,8 @@
 # Post-quantum crypto inventory: Bitcoin Core
 
-- **Revision:** `2c0b8c4efc56ed530d5b69fc6d0f23cf79eaf77c`
+- **Revision:** `f53ba7ee780a5d49b8bdaf0339c8a8c40fd2f55b`
 - **Profile:** bitcoin-core
-- **Source files scanned:** 2065
+- **Source files scanned:** 2066
 - **Findings:** 401 total, 216 outside tests/benchmarks
 
 ## Summary
@@ -82,7 +82,7 @@ Migration plan reference: https://github.com/bitcoin/bips/blob/master/bip-0360.m
 
 | Layer | Code hits |
 |---|---|
-| test | 776 |
+| test | 778 |
 | vendored-crypto-library | 430 |
 | wallet | 400 |
 | consensus | 92 |
@@ -111,27 +111,27 @@ Migration plan reference: https://github.com/bitcoin/bips/blob/master/bip-0360.m
 - `src/pubkey.h` · ECDSA over secp256k1 · consensus · lines 226
 - `src/script/sigcache.h` · ECDSA over secp256k1 · consensus · lines 73
 - `src/musig.cpp` · MuSig2 multisignatures (secp256k1) · wallet · lines 16, 36, 42, 46, 57, 68, 70, 71, 85, 89, 92, 95 …
-- `src/script/descriptor.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 267, 369, 434, 455, 461, 474, 493, 506, 507, 508, 519, 520 …
+- `src/script/descriptor.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 274, 343, 364, 370, 383, 402, 415, 416, 417, 428, 429, 482 …
 - `src/key.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 80, 101, 125, 151, 160, 163, 184, 189, 191, 231, 265, 269 …
 - `src/common/bip352.cpp` · BIP352 silent payments (ECDH-based addresses) · wallet · lines 39, 40, 47, 108, 109, 110, 116, 117, 128, 134, 140, 235 …
 - `src/musig.h` · MuSig2 multisignatures (secp256k1) · wallet · lines 15, 16, 17, 24, 25, 41, 44, 47, 48, 49, 50, 53 …
 - `src/script/sign.cpp` · BIP340 Schnorr over secp256k1 · wallet · lines 108, 118, 288, 306, 319, 334, 341, 381, 516, 527, 529, 536 …
 - `src/script/signingprovider.h` · BIP340 Schnorr over secp256k1 · wallet · lines 45, 120, 121, 138, 164, 177, 178, 185, 193, 201, 225, 226 …
-- `src/script/descriptor.cpp` · BIP340 Schnorr over secp256k1 · wallet · lines 389, 1253, 1432, 1574, 1665, 1678, 1748, 1825, 2280, 2358, 2833, 2844 …
+- `src/script/descriptor.cpp` · BIP340 Schnorr over secp256k1 · wallet · lines 298, 1162, 1341, 1483, 1574, 1587, 1657, 1734, 2193, 2271, 2746, 2757 …
 - `src/key.cpp` · ECDSA over secp256k1 · wallet · lines 16, 201, 210, 219, 224, 227, 233, 251, 256, 259, 267
 - `src/wallet/rpc/wallet.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 702, 703, 712, 795, 813, 870, 875, 992, 1001, 1036, 1041
 - `src/common/bip352.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 241, 254, 336, 338, 395, 422, 428, 438, 484, 512
-- `src/wallet/wallet.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 3336, 3350, 3370, 3576, 3601, 3639, 3679, 3681, 3703, 3706
+- `src/wallet/wallet.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 3376, 3390, 3410, 3616, 3641, 3679, 3719, 3721, 3743, 3746
+- `src/script/descriptor.h` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 28, 46, 52, 59, 66, 72, 78, 148, 288
 - `src/script/signingprovider.h` · MuSig2 multisignatures (secp256k1) · wallet · lines 30, 181, 182, 229, 230, 241, 242, 253, 254
 - `src/common/bip352.cpp` · BIP340 Schnorr over secp256k1 · wallet · lines 170, 232, 253, 280, 299, 397, 467, 482
 - `src/common/bip352.h` · BIP352 silent payments (ECDH-based addresses) · wallet · lines 30, 31, 44, 47, 56, 107, 115, 157
-- `src/key_io.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 246, 248, 259, 267, 269, 283, 285, 302
+- `src/key_io.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 252, 254, 265, 273, 275, 289, 291, 308
 - `src/musig.cpp` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 26, 53, 74, 76, 141, 168, 193, 281
 - `src/psbt.h` · BIP340 Schnorr over secp256k1 · wallet · lines 308, 310, 311, 798, 834, 948, 950, 1179
-- `src/script/descriptor.h` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 27, 45, 51, 58, 65, 71, 77, 199
 - `src/script/signingprovider.cpp` · BIP340 Schnorr over secp256k1 · wallet · lines 53, 57, 102, 111, 332, 340, 452, 492
 - `src/key.h` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · wallet · lines 238, 245, 254, 255, 278, 279, 287
-- `src/script/descriptor.cpp` · MuSig2 multisignatures (secp256k1) · wallet · lines 666, 682, 719, 753, 860, 2187, 2216
+- `src/script/descriptor.cpp` · MuSig2 multisignatures (secp256k1) · wallet · lines 575, 591, 628, 662, 769, 2100, 2129
 - `src/key.cpp` · BIP340 Schnorr over secp256k1 · wallet · lines 274, 277, 415, 421, 426, 431
 - `src/key.cpp` · ECDH over secp256k1 (incl. ElligatorSwift / BIP324) · wallet · lines 313, 317, 319, 329, 336, 342
 
