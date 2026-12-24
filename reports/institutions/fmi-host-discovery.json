@@ -1,0 +1,918 @@
+[
+  {
+    "number": 1,
+    "name": "DTCC (DTC, NSCC, FICC)",
+    "pages": [
+      {
+        "url": "https://www.dtcc.com/",
+        "final_url": "https://www.dtcc.com/",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "name": "CME Group (CME Clearing)",
+    "pages": [
+      {
+        "url": "https://www.cmegroup.com/",
+        "final_url": "https://www.cmegroup.com/",
+        "status": null,
+        "error": "TimeoutError: The read operation timed out",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "name": "Intercontinental Exchange (NYSE, ICE Clear)",
+    "pages": [
+      {
+        "url": "https://www.ice.com/",
+        "final_url": "https://www.ice.com/index",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "sso.ice.com",
+            "url": "https://sso.ice.com/memberLogin",
+            "text": "LOGIN",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "developer.ice.com",
+            "url": "https://developer.ice.com",
+            "text": "ICE developer portal",
+            "matched": "portal",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "name": "Nasdaq",
+    "pages": [
+      {
+        "url": "https://www.nasdaq.com/",
+        "final_url": "https://www.nasdaq.com/",
+        "status": null,
+        "error": "TimeoutError: The read operation timed out",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 5,
+    "name": "Cboe Global Markets",
+    "pages": [
+      {
+        "url": "https://www.cboe.com/",
+        "final_url": "https://www.cboe.com/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.cboe.com",
+            "url": "https://www.cboe.com/account/login/",
+            "text": "Sign In",
+            "matched": "sign in",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 6,
+    "name": "OCC (Options Clearing Corporation)",
+    "pages": [
+      {
+        "url": "https://www.theocc.com/",
+        "final_url": "https://www.theocc.com/",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 7,
+    "name": "LSEG (London Stock Exchange, LCH)",
+    "pages": [
+      {
+        "url": "https://www.lseg.com/",
+        "final_url": "https://www.lseg.com/en",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.lseg.com",
+            "url": "https://www.lseg.com/en/product-logins",
+            "text": "Product Logins",
+            "matched": "login",
+            "same_host_as_page": true
+          },
+          {
+            "host": "clearingservices.lch.com",
+            "url": "https://clearingservices.lch.com/openam/XUI/#login/",
+            "text": "LCH Portal",
+            "matched": "portal",
+            "same_host_as_page": false
+          },
+          {
+            "host": "myaccount.lseg.com",
+            "url": "https://myaccount.lseg.com/en/signin",
+            "text": "MyAccount",
+            "matched": "myaccount",
+            "same_host_as_page": false
+          },
+          {
+            "host": "serviceinsight.lseg.com",
+            "url": "https://serviceinsight.lseg.com/signin",
+            "text": "LSEG Service Insight",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www.lseg.com",
+            "url": "https://www.lseg.com/en/insights/sustainable-growth-in-a-changing-world-seven-lessons-learnt-from-the-lseg-sustainable-growth-podcast",
+            "text": "Sustainability Sustainable growth in a changing world: Seven lessons I’ve learnt",
+            "matched": "address",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 8,
+    "name": "Euroclear",
+    "pages": [
+      {
+        "url": "https://www.euroclear.com/",
+        "final_url": "https://www.euroclear.com/",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 9,
+    "name": "Deutsche Börse Group (Eurex Clearing, Clearstream)",
+    "pages": [
+      {
+        "url": "https://www.deutsche-boerse.com/",
+        "final_url": "https://www.deutsche-boerse.com/dbg-de/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.deutsche-boerse.com",
+            "url": "https://www.deutsche-boerse.com/dbg-de/ueber-uns/kontakt/Lieferantenportal",
+            "text": "Lieferantenportal",
+            "matched": "portal",
+            "same_host_as_page": true
+          },
+          {
+            "host": "karriere.deutsche-boerse.com",
+            "url": "https://karriere.deutsche-boerse.com/",
+            "text": "KARRIERE-PORTAL",
+            "matched": "portal",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www.deutsche-boerse.com",
+            "url": "https://www.deutsche-boerse.com/dbg-de/meta/Weitere-Logins-55326",
+            "text": "Weitere Logins",
+            "matched": "login",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 10,
+    "name": "Euronext",
+    "pages": [
+      {
+        "url": "https://www.euronext.com/",
+        "final_url": "https://www.euronext.com/en",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "connect2.euronext.com",
+            "url": "https://connect2.euronext.com",
+            "text": "Connect - client portal",
+            "matched": "client portal",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www.euronext.com",
+            "url": "https://www.euronext.com/en/csd/oslo/login",
+            "text": "Login",
+            "matched": "login",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.euronext.com",
+            "url": "https://www.euronext.com/en/csd/copenhagen/investor-services/investorportal",
+            "text": "InvestorPortal",
+            "matched": "portal",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.euronext.com",
+            "url": "https://www.euronext.com/en/csd/copenhagen/corporate-governance/articles-association",
+            "text": "Articles of Association",
+            "matched": "address",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.euronext.com",
+            "url": "https://www.euronext.com/en/csd/oslo/safekeeping-and-asset-servicing/investor-portal",
+            "text": "Investor Portal",
+            "matched": "portal",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 11,
+    "name": "SIX Group",
+    "pages": [
+      {
+        "url": "https://www.six-group.com/",
+        "final_url": "https://www.six-group.com/en/home.html",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "secure.six-swiss-exchange.com",
+            "url": "https://secure.six-swiss-exchange.com/member_section/login.html",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "secure-test.six-swiss-exchange.com",
+            "url": "https://secure-test.six-swiss-exchange.com/member_section/login.html",
+            "text": "Login (Test system)",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "asap.six-group.com",
+            "url": "https://asap.six-group.com/",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "asap-test.six-group.com",
+            "url": "https://asap-test.six-group.com/",
+            "text": "Login (Test system)",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "ibc.six-swiss-exchange.com",
+            "url": "https://ibc.six-swiss-exchange.com/",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www.exfeed.com",
+            "url": "https://www.exfeed.com/",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "connexor.six-group.com",
+            "url": "https://connexor.six-group.com/ibe",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "connexor-tst.np.six-group.com",
+            "url": "https://connexor-tst.np.six-group.com/ibe",
+            "text": "Login (Test system)",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "ibt.six-group.com",
+            "url": "https://ibt.six-group.com/issuers/services/connexor/ibt2/login_en.html",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "ibt-test.six-group.com",
+            "url": "https://ibt-test.six-group.com/",
+            "text": "Login (Test system)",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "editor.derizone.com",
+            "url": "https://editor.derizone.com/editor/connexor.html",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "editor-test.derizone.com",
+            "url": "https://editor-test.derizone.com/",
+            "text": "Login (Test system)",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "indexdata.six-group.com",
+            "url": "https://indexdata.six-group.com/login",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "disclosure.six-exchange-regulation.com",
+            "url": "https://disclosure.six-exchange-regulation.com/obligations/management_transaction/ddeal/login_en.html",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "disclosure.six-exchange-regulation.com",
+            "url": "https://disclosure.six-exchange-regulation.com/gui/",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "secure.six-swiss-exchange.com",
+            "url": "https://secure.six-swiss-exchange.com/member_section/reporting/obe-module-web/",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "billing.six-group.com",
+            "url": "https://billing.six-group.com/ebill-bank-portal/ui/",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "billing-xp.np.six-group.com",
+            "url": "https://billing-xp.np.six-group.com/ebill-bank-portal/ui/",
+            "text": "Login (test system)",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "billing.six-group.com",
+            "url": "https://billing.six-group.com/directdebit-bank-portal",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "billing.six-group.com",
+            "url": "https://billing.six-group.com/private/",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "billing.six-group.com",
+            "url": "https://billing.six-group.com/directdebit-customer-portal",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "web.banking-services.six-group.com",
+            "url": "https://web.banking-services.six-group.com/service-management/servicedesk/customer/portal/85",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "gate.sic.ch",
+            "url": "https://gate.sic.ch/cug",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "gate.sic.ch",
+            "url": "https://gate.sic.ch/chf/sicweb-portal/ui/",
+            "text": "Login via internet",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "gate-sic.six.ssfn.ch",
+            "url": "https://gate-sic.six.ssfn.ch/chf/sicweb-portal/ui/",
+            "text": "Login via SSFN",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "gate-x-e.np.sic.ch",
+            "url": "https://gate-x-e.np.sic.ch/chf/sicweb-portal/ui/",
+            "text": "Login via internet",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "gate-sic-etu.np.six.ssfn.ch",
+            "url": "https://gate-sic-etu.np.six.ssfn.ch/chf/sicweb-portal/ui/",
+            "text": "Login via SSFN",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "gate-a-e.np.sic.ch",
+            "url": "https://gate-a-e.np.sic.ch/chf/sicweb-portal/ui/",
+            "text": "Login via internet",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "gate-sic-tst.np.six.ssfn.ch",
+            "url": "https://gate-sic-tst.np.six.ssfn.ch/chf/sicweb-portal/ui/",
+            "text": "Login via SSFN",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "gate-x-p.np.sic.ch",
+            "url": "https://gate-x-p.np.sic.ch/chf/sicweb-portal/ui/",
+            "text": "Login via internet",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "gate-sic-int.np.six.ssfn.ch",
+            "url": "https://gate-sic-int.np.six.ssfn.ch/chf/sicweb-portal/ui/",
+            "text": "Login via SSFN",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "gate-a-p.np.sic.ch",
+            "url": "https://gate-a-p.np.sic.ch/chf/sicweb-portal/ui/",
+            "text": "Login via internet",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "gate-sic-ppd.np.six.ssfn.ch",
+            "url": "https://gate-sic-ppd.np.six.ssfn.ch/chf/sicweb-portal/ui/",
+            "text": "Login via SSFN",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "gate.sic.ch",
+            "url": "https://gate.sic.ch/eur/sicweb-portal/ui/",
+            "text": "Login via internet",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "gate-sic.six.ssfn.ch",
+            "url": "https://gate-sic.six.ssfn.ch/eur/sicweb-portal/ui/",
+            "text": "Login via SSFN",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "gate-x-e.np.sic.ch",
+            "url": "https://gate-x-e.np.sic.ch/eur/sicweb-portal/ui/",
+            "text": "Login via internet",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "gate-sic-etu.np.six.ssfn.ch",
+            "url": "https://gate-sic-etu.np.six.ssfn.ch/eur/sicweb-portal/ui/",
+            "text": "Login via SSFN",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "gate-a-e.np.sic.ch",
+            "url": "https://gate-a-e.np.sic.ch/eur/sicweb-portal/ui/",
+            "text": "Login via internet",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "gate-sic-tst.np.six.ssfn.ch",
+            "url": "https://gate-sic-tst.np.six.ssfn.ch/eur/sicweb-portal/ui/",
+            "text": "Login via SSFN",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "gate-x-p.np.sic.ch",
+            "url": "https://gate-x-p.np.sic.ch/eur/sicweb-portal/ui/",
+            "text": "Login via internet",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "gate-sic-int.np.six.ssfn.ch",
+            "url": "https://gate-sic-int.np.six.ssfn.ch/eur/sicweb-portal/ui/",
+            "text": "Login via SSFN",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "gate-a-p.np.sic.ch",
+            "url": "https://gate-a-p.np.sic.ch/eur/sicweb-portal/ui/",
+            "text": "Login via internet",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "gate-sic-ppd.np.six.ssfn.ch",
+            "url": "https://gate-sic-ppd.np.six.ssfn.ch/eur/sicweb-portal/ui/",
+            "text": "Login via SSFN",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "portal.six-group.com",
+            "url": "https://portal.six-group.com",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "sws.six-group.com",
+            "url": "https://sws.six-group.com/private/en/home.html",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "custody.six-group.com",
+            "url": "https://custody.six-group.com/cockpit/",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "custody-etu.np.six-group.com",
+            "url": "https://custody-etu.np.six-group.com/cockpit/",
+            "text": "Login (Test system)",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "sws.six-group.com",
+            "url": "https://sws.six-group.com",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "sws-etu.np.six-group.com",
+            "url": "https://sws-etu.np.six-group.com",
+            "text": "Login (Test system)",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "clearing.six-group.com",
+            "url": "https://clearing.six-group.com/cockpit",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "clearing-etu.np.six-group.com",
+            "url": "https://clearing-etu.np.six-group.com/cockpit",
+            "text": "Login (Test system)",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "clearing.six-group.com",
+            "url": "https://clearing.six-group.com/member-section/en/home.html",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "secure.six-repo.com",
+            "url": "https://secure.six-repo.com",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "collateral-cockpit.six-group.com",
+            "url": "https://collateral-cockpit.six-group.com",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "collateral-cockpit-etu.np.six-group.com",
+            "url": "https://collateral-cockpit-etu.np.six-group.com",
+            "text": "Login (Test system)",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "triparty-agent.six-group.com",
+            "url": "https://triparty-agent.six-group.com/member-section/en/home.html",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "collateralized-products.six-group.com",
+            "url": "https://collateralized-products.six-group.com/",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "collateralized-products-etu.np.six-group.com",
+            "url": "https://collateralized-products-etu.np.six-group.com/",
+            "text": "Login (Test system)",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "career5.successfactors.eu",
+            "url": "https://career5.successfactors.eu/career?career_company=sixgroupse&amp;lang=en_UK&amp;company=sixgroupse&amp;site=&amp;loginFlowRequired=true",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "bip.six-group.com",
+            "url": "https://bip.six-group.com/",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "six.tendertracker.ch",
+            "url": "https://six.tendertracker.ch",
+            "text": "To the login page",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www.six-group.com",
+            "url": "https://www.six-group.com/en/products-services/specialized-offerings/six-developer-portal.html",
+            "text": "SIX Developer Portal",
+            "matched": "portal",
+            "same_host_as_page": true
+          },
+          {
+            "host": "developer.six-group.com",
+            "url": "https://developer.six-group.com/en/home.html",
+            "text": "SIX Developer Portal",
+            "matched": "portal",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 12,
+    "name": "Japan Exchange Group (TSE, JSCC)",
+    "pages": [
+      {
+        "url": "https://www.jpx.co.jp/english/",
+        "final_url": "https://www.jpx.co.jp/english/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.jpx.co.jp",
+            "url": "https://www.jpx.co.jp/english/markets/data-catalog/index.html",
+            "text": "JPxData Portal This is a portal site that provides a comprehensive catalog of da",
+            "matched": "portal",
+            "same_host_as_page": true
+          },
+          {
+            "host": "clientportal.jpx.co.jp",
+            "url": "https://clientportal.jpx.co.jp/ClientPortalEN/s/",
+            "text": "JPX Client Portal",
+            "matched": "client portal",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 13,
+    "name": "JASDEC",
+    "pages": [
+      {
+        "url": "https://www.jasdec.com/en/",
+        "final_url": "https://www.jasdec.com/en/",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 14,
+    "name": "HKEX",
+    "pages": [
+      {
+        "url": "https://www.hkex.com.hk/",
+        "final_url": "https://www.hkex.com.hk/?sc_lang=zh-HK",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 15,
+    "name": "Shanghai Stock Exchange",
+    "pages": [
+      {
+        "url": "https://english.sse.com.cn/",
+        "final_url": "https://english.sse.com.cn/",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 16,
+    "name": "Shenzhen Stock Exchange",
+    "pages": [
+      {
+        "url": "https://www.szse.cn/English/",
+        "final_url": "https://www.szse.cn/English/",
+        "status": null,
+        "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 17,
+    "name": "China Securities Depository and Clearing (CSDC)",
+    "pages": [
+      {
+        "url": "https://www.chinaclear.cn/",
+        "final_url": "https://www.chinaclear.cn/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "uums.chinaclear.cn",
+            "url": "https://uums.chinaclear.cn/login.action",
+            "text": "TA参数管理平台",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "custodian.chinaclear.cn",
+            "url": "https://custodian.chinaclear.cn",
+            "text": "资产托管网上服务平台",
+            "matched": "网上服务",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www.chinaclear.cn",
+            "url": "https://www.chinaclear.cn/zdjs/wzdlck/index_login.shtml",
+            "text": "",
+            "matched": "address",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 18,
+    "name": "National Stock Exchange of India",
+    "pages": [
+      {
+        "url": "https://www.nseindia.com/",
+        "final_url": "https://www.nseindia.com/",
+        "status": null,
+        "error": "TimeoutError: The read operation timed out",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 19,
+    "name": "BSE",
+    "pages": [
+      {
+        "url": "https://www.bseindia.com/",
+        "final_url": "https://www.bseindia.com/",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 20,
+    "name": "Korea Exchange",
+    "pages": [
+      {
+        "url": "https://global.krx.co.kr/",
+        "final_url": "https://global.krx.co.kr/",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 21,
+    "name": "Saudi Tadawul Group",
+    "pages": [
+      {
+        "url": "https://www.saudiexchange.sa/",
+        "final_url": "https://www.saudiexchange.sa/",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 22,
+    "name": "TMX Group",
+    "pages": [
+      {
+        "url": "https://www.tmx.com/",
+        "final_url": "https://www.tmx.com/",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 23,
+    "name": "ASX",
+    "pages": [
+      {
+        "url": "https://www.asx.com.au/",
+        "final_url": "https://www.asx.com.au/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "author-p100253-e919674.adobeaemcloud.com",
+            "url": "https://author-p100253-e919674.adobeaemcloud.com/content/asx/home/about/sustainability.html",
+            "text": "",
+            "matched": "address",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 24,
+    "name": "B3",
+    "pages": [
+      {
+        "url": "https://www.b3.com.br/en_us/",
+        "final_url": "https://www.b3.com.br/en_us/",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  }
+]
