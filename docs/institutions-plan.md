@@ -130,7 +130,7 @@ Missing on purpose for now: national card schemes beyond these, SEPA's EPI (wero
 
 Each network has its homepage host, checked by hand. Login, member-portal and developer-API hosts come from the first `payments` discovery run (workflow `payments.yml`, the same steps as `insurers.yml`) and are reviewed by hand before they count (M68). Where a central bank runs the system (Fedwire and FedNow, T2 and TIPS, RTGS and CHAPS, Pix) the settlement network is not on the public internet, so the score says only how the operator's public site and portals are protected; the page says so.
 
-Scoring, stars and evidence rules are the banks' (`rules/network_evidence.yaml`). Nothing is published before two probe runs agree and every network's published plans are reviewed.
+Scoring, stars and evidence rules are the banks' (`pqcouncil/rules/network_evidence.yaml`). Nothing is published before two probe runs agree and every network's published plans are reviewed.
 
 ### First run and host review (23 December 2026, M68)
 
@@ -179,7 +179,7 @@ A selection, not a ranking. Missing on purpose for now: smaller national exchang
 
 ### Hosts and what the score means
 
-One homepage host per group, from the group's own site. Login, member-portal and API hosts come from the first `fmi` discovery run (workflow `fmi.yml`, the same steps as `payments.yml`) and are reviewed by hand before they count. Clearing and settlement links run over private networks, so the score covers only the operator's public sites and portals and what it publishes; the page will say so. Scoring, stars and evidence rules are the banks' (`rules/fmi_evidence.yaml`).
+One homepage host per group, from the group's own site. Login, member-portal and API hosts come from the first `fmi` discovery run (workflow `fmi.yml`, the same steps as `payments.yml`) and are reviewed by hand before they count. Clearing and settlement links run over private networks, so the score covers only the operator's public sites and portals and what it publishes; the page will say so. Scoring, stars and evidence rules are the banks' (`pqcouncil/rules/fmi_evidence.yaml`).
 
 ### First run and host review (24 December 2026, M74)
 
@@ -189,7 +189,7 @@ The first `fmi` run read every homepage: 17 of 24 negotiate the hybrid key excha
 
 The second run agreed with the first on 37 of 38 hosts; CSDC's custody platform did not answer the second time and is shown as "no answer" on its page. The six run-only `login_search` records were checked in a browser: the Shanghai, Shenzhen, BSE and Korea Exchange sites link membership pages but no member login; Saudi Tadawul's site refused the browser as well (HTTP 403), and NSE redirected to another domain, so nothing was taken from either.
 
-Evidence (`rules/fmi_evidence.yaml`, all 24 reviewed): **discussion** for DTCC (its 2022 white paper on post-quantum security), Nasdaq (a staff paper on exchanges in the quantum era, July 2026), LSEG (a job posting for a PQC technical lead to run its post-quantum programme), Euroclear (contributor to the Europol Quantum Safe Financial Forum report), SIX (trade-press report that SDX is building in post-quantum encryption) and NSE (press report of its chief on a network review and the quantum threat). The other 18 have no published post-quantum plan found; each carries a `searched` note with the languages used. Regulators' frameworks (HKMA, RBI, KISA) and sector papers (WFE, SIFMA, IOSCO) are not a group's own words and are not counted.
+Evidence (`pqcouncil/rules/fmi_evidence.yaml`, all 24 reviewed): **discussion** for DTCC (its 2022 white paper on post-quantum security), Nasdaq (a staff paper on exchanges in the quantum era, July 2026), LSEG (a job posting for a PQC technical lead to run its post-quantum programme), Euroclear (contributor to the Europol Quantum Safe Financial Forum report), SIX (trade-press report that SDX is building in post-quantum encryption) and NSE (press report of its chief on a network review and the quantum threat). The other 18 have no published post-quantum plan found; each carries a `searched` note with the languages used. Regulators' frameworks (HKMA, RBI, KISA) and sector papers (WFE, SIFMA, IOSCO) are not a group's own words and are not counted.
 
 Scores: 16 groups at 50 (hybrid on every host), Euroclear and JPX at 45 (hybrid on some), Deutsche Börse, SIX, JASDEC, the Shanghai and Shenzhen exchanges and CSDC at 40 (classical only). Published as the fourth table on the Financial system page, with one page per group (`fmi-*.html`) and a row on compare.html.
 
@@ -212,7 +212,7 @@ T-Bank also meets the rule but is held back from the list for now (maintainer's 
 
 ### Hosts and scoring
 
-One homepage host per bank, checked in a browser on 24 December 2026. Login and API hosts come from the first `neobanks` run (workflow `neobanks.yml`, the same steps as `fmi.yml`) and are reviewed by hand. Neobanks run their service mostly in apps, so the public web login may be missing or thin; the page will say so. Scoring, stars and evidence rules are the banks' (`rules/neobank_evidence.yaml`). T-Bank's homepage presents a certificate from a national root that browsers do not trust; the probe records the certificate either way.
+One homepage host per bank, checked in a browser on 24 December 2026. Login and API hosts come from the first `neobanks` run (workflow `neobanks.yml`, the same steps as `fmi.yml`) and are reviewed by hand. Neobanks run their service mostly in apps, so the public web login may be missing or thin; the page will say so. Scoring, stars and evidence rules are the banks' (`pqcouncil/rules/neobank_evidence.yaml`). T-Bank's homepage presents a certificate from a national root that browsers do not trust; the probe records the certificate either way.
 
 ### First run and host review (24 December 2026, M78)
 
@@ -222,7 +222,7 @@ Result: a login host for 8 banks, each linked from the bank's own homepage: Nuba
 
 ### Evidence and publish (24 December 2026, M79)
 
-Evidence (`rules/neobank_evidence.yaml`, all 15 reviewed): **discussion** for Nubank, whose CISO told its first Investor Day (December 2026, as reported by the Brazilian press) that the bank's own move to post-quantum cryptography began more than a year earlier and should take less than five years. The other 14 have no published post-quantum plan found; each carries a `searched` note with the languages used. Toss Payments, a sister company of Toss Bank, announced post-quantum cryptography across its payment service in April 2026; it is not the bank and is not counted.
+Evidence (`pqcouncil/rules/neobank_evidence.yaml`, all 15 reviewed): **discussion** for Nubank, whose CISO told its first Investor Day (December 2026, as reported by the Brazilian press) that the bank's own move to post-quantum cryptography began more than a year earlier and should take less than five years. The other 14 have no published post-quantum plan found; each carries a `searched` note with the languages used. Toss Payments, a sister company of Toss Bank, announced post-quantum cryptography across its payment service in April 2026; it is not the bank and is not counted.
 
 Scores: 8 banks at 50 (hybrid on every host), 6 at 40 (classical only: WeBank, MYbank, KakaoBank, Rakuten Bank, Toss Bank, K Bank). T-Bank, scored 40 in M79, was taken off the list on 24 December 2026 (see Who). Published as the fifth table on the Financial system page, with one page per bank (`neobank-*.html`) that shows the customer figure and its source, and a row on compare.html.
 
@@ -249,7 +249,7 @@ Left out: crypto-collateralised and synthetic dollars (DAI, USDS, USDe, GHO, USD
 
 ### Hosts and scoring
 
-One homepage host per company, checked in a browser on 24 December 2026 where we were not sure of the address. Login and API hosts come from the first `custodians` run (workflow `custodians.yml`, the same steps as `neobanks.yml`) and are reviewed by hand. The score covers the company's own public services and what it documents; the tokens themselves keep their chain scores in the Crypto section, and a company page will link the two. Scoring, stars and evidence rules are the banks' (`rules/custodian_evidence.yaml`).
+One homepage host per company, checked in a browser on 24 December 2026 where we were not sure of the address. Login and API hosts come from the first `custodians` run (workflow `custodians.yml`, the same steps as `neobanks.yml`) and are reviewed by hand. The score covers the company's own public services and what it documents; the tokens themselves keep their chain scores in the Crypto section, and a company page will link the two. Scoring, stars and evidence rules are the banks' (`pqcouncil/rules/custodian_evidence.yaml`).
 
 ### First run and host review (24 December 2026, M81)
 
@@ -261,7 +261,7 @@ Result: a login or app host for 12 companies, each linked from the company's own
 
 The second run measured the 12 new login hosts for the first time; the third run (24 December 2026) agreed on all 34 of 34 hosts. Login results: Ripple's `home.ripple.com` and TrueUSD's `login.tusd.io` are classical, the other ten are hybrid.
 
-Evidence for all 22 companies is in `rules/custodian_evidence.yaml`, reviewed on 24 December 2026, under the same rules as banks (the company's own publications only; press counts as discussion at most; work by sister companies, DAOs or partners is noted but not counted):
+Evidence for all 22 companies is in `pqcouncil/rules/custodian_evidence.yaml`, reviewed on 24 December 2026, under the same rules as banks (the company's own publications only; press counts as discussion at most; work by sister companies, DAOs or partners is noted but not counted):
 
 - **Scheduled (4):** Circle (readiness targets for its issuance, administration and custody keys by 31 March 2027), Ripple (XRP Ledger readiness plan to 2028), OKX (X Layer plan with dates), Bitget (dated plan in a commissioned release).
 - **Proposal (2):** Anchorage Digital, which also documents post-quantum cryptography in production inside its HSM infrastructure and hybrid internal TLS (`live_beyond_tls`, +25); Binance (a programme with scope; deadlines appear only in the press).
@@ -344,7 +344,7 @@ Every bank page says plainly what the score covers (public endpoints and what th
 
 - **V2-M1 (offline):** TLS probe (M33); bank registry built from the tracker CSV and a manual `banks` workflow that probes every host and compares the result with the tracker host by host (M34); then every disagreement explained (different host, date, group offered or IP), before anything is scored. Nothing published on the site yet.
 - **V2-M2:** published-plan review (stages) for all 100, starting with the 29 G-SIBs; score lock; institution pages; "Banks" table on the site with G-SIB, country and region filters.
-- **V2-M3:** disclosure questionnaire and correction channel; payment networks. Correction channel done (M65, 23 December 2026): every bank and insurer page links a prefilled issue form (`.github/ISSUE_TEMPLATE/institution-correction.yml`); reports are checked against a public source. State Street (the one G-SIB outside the top 100) was added by hand in M71 (`rules/bank_extras.yaml`, hosts from its own homepage; evidence reviewed: discussion); it is shown as not probed yet until the next `banks` run probes its two hosts. Insurers have their own milestones (V2.1-M1 to M4, above).
+- **V2-M3:** disclosure questionnaire and correction channel; payment networks. Correction channel done (M65, 23 December 2026): every bank and insurer page links a prefilled issue form (`.github/ISSUE_TEMPLATE/institution-correction.yml`); reports are checked against a public source. State Street (the one G-SIB outside the top 100) was added by hand in M71 (`pqcouncil/rules/bank_extras.yaml`, hosts from its own homepage; evidence reviewed: discussion); it is shown as not probed yet until the next `banks` run probes its two hosts. Insurers have their own milestones (V2.1-M1 to M4, above).
 - **V2-M4 (done, M72):** "Your chain next to your bank" (`compare.html`, under Learn): a picker for one crypto asset and one institution, a plain explanation of why the two scores measure different things (source code and plans for chains, public TLS and published plans for institutions), and a summary table by group (crypto networks counted once; tokens are left out because they share their chain's score).
 
 ## Decisions

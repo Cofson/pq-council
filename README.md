@@ -13,7 +13,7 @@ PQ Council has three parts, each a section of the [dashboard](https://pqcouncil.
 |---|---|---|---|
 | **Learn** | What a quantum computer breaks and what it does not, the replacement schemes, timelines, and researchers' latest work | [Explainer](https://pqcouncil.com/explainer.html), [Learning path](https://pqcouncil.com/learn.html), [News](https://pqcouncil.com/news.html) | [`docs/learn.md`](docs/learn.md), [`docs/research.md`](docs/research.md) |
 | **Crypto** | The CoinGecko top 100: chains scanned from source, tokens through their host chains, issuer keys, scores and plans (the rest of this README) | [Crypto overview](https://pqcouncil.com/crypto.html), [Portfolio report](https://pqcouncil.com/portfolio.html), [Playbook](https://pqcouncil.com/playbook.html), [Method](https://pqcouncil.com/method.html) | `pqcouncil/`, `registry/coingecko-top100.yaml`, `reports/` |
-| **Institutions** | The 100 largest banks, 64 internationally active insurance groups and 20 payment networks: public TLS and what they document, scored, with one page per institution | [Institutions](https://pqcouncil.com/institutions.html) | [`docs/institutions-plan.md`](docs/institutions-plan.md), `registry/largest-banks-2026.yaml`, `registry/payment-networks-2026.yaml`, `tools/tlsprobe/` |
+| **Financial system** | The 100 largest banks (plus State Street), 64 internationally active insurance groups, 20 payment networks, 24 market-infrastructure groups, 14 neobanks and the 22 custodians and issuers behind top-100 tokens: public TLS and what they document, scored, with one page per institution | [Financial system](https://pqcouncil.com/institutions.html) | [`docs/institutions-plan.md`](docs/institutions-plan.md), `registry/*-2026.yaml`, `pqcouncil/rules/*_evidence.yaml`, `tools/tlsprobe/` |
 
 ## Crypto: the CoinGecko top 100
 
@@ -39,53 +39,51 @@ In December 2026 the NSA told operators of national security systems to accelera
 
 For a blockchain, "migrating to PQC" is not a single library swap. Signatures, validator votes, block propagation, P2P handshakes, stealth addresses, confidential amounts, ZK proof systems and the precompiles that smart contracts call can each rest on elliptic curves or pairings. Each chain combines these differently, and PQ Council shows that combination chain by chain.
 
-## Leaderboard (snapshot, 6 Dec 2026; scores locked in [`data/score-lock.json`](data/score-lock.json))
+## Leaderboard (scores locked in [`data/score-lock.json`](data/score-lock.json))
 
-Full table with per-asset coverage: [`reports/index.md`](reports/index.md).
+Generated from the score lock and the registry, so it always matches the dashboard. Assets with several clients show their least prepared client. Each client links its inventory (files and findings); per-asset coverage and briefings are on the [crypto overview](https://pqcouncil.com/crypto.html).
 
-| Asset | Client(s) | Score | Prod. files with Shor-broken crypto | Migration plan |
-|---|---|---|---|---|
-| PEARL | [pearl](reports/chains/pearl.md) | 90 | 11 | activated |
-| ALGO | [go-algorand](reports/chains/go-algorand.md) | 85 | 121 | activated |
-| NEAR | [nearcore](reports/chains/nearcore.md) | 80 | 53 | activated |
-| SUI | [sui](reports/chains/sui.md) | 63 | 140 | proposal |
-| XLM | [stellar-core](reports/chains/stellar-core.md) | 63 | 25 | proposal |
-| ATOM | [cosmos-hub](reports/chains/cosmos-hub.md) | 63 | 64 | proposal |
-| CC | [canton](reports/chains/canton.md) | 58 | 36 | proposal |
-| TRX | [java-tron](reports/chains/java-tron.md) | 58 | 70 | proposal |
-| XRP | [rippled](reports/chains/rippled.md) | 58 | 25 | proposal |
-| BNB | [bsc](reports/chains/bsc.md) | 58 | 170 | proposal |
-| BCH | [bitcoin-cash-node](reports/chains/bitcoin-cash-node.md) | 53 | 35 | proposal |
-| BTC | [bitcoin-core](reports/chains/bitcoin-core.md) | 53 | 68 | proposal |
-| HBAR | [hedera](reports/chains/hedera.md) | 53 | 63 | proposal |
-| XDC | [xdposchain](reports/chains/xdposchain.md) | 53 | 149 | proposal |
-| POL | [polygon-pos](reports/chains/polygon-pos.md) | 53 | 186 | discussion |
-| ADA | [cardano](reports/chains/cardano.md) | 51 | 228 | discussion |
-| SOL | [agave](reports/chains/agave.md) + [firedancer](reports/chains/firedancer.md) | 51 | 453 | proposal |
-| M | [memecore](reports/chains/memecore.md) | 50 | 158 | none found |
-| TAO | [subtensor](reports/chains/subtensor.md) | 50 | 181 | none found |
-| DOT | [polkadot-sdk](reports/chains/polkadot-sdk.md) | 48 | 316 | proposal |
-| ETH | [go-ethereum](reports/chains/go-ethereum.md) + [reth](reports/chains/reth.md) + [lighthouse](reports/chains/lighthouse.md) + [prysm](reports/chains/prysm.md) | 48 | 692 | proposal |
-| ZEC | [zebra](reports/chains/zebra.md) | 48 | 100 | proposal |
-| ARB | [nitro](reports/chains/nitro.md) | 48 | 54 | discussion |
-| CRO | [cronos](reports/chains/cronos.md) | 45 | 83 | none found |
-| DOGE | [dogecoin](reports/chains/dogecoin.md) | 45 | 27 | none found |
-| ETC | [core-geth](reports/chains/core-geth.md) | 45 | 146 | none found |
-| LTC | [litecoin](reports/chains/litecoin.md) | 45 | 76 | none found |
-| AVAX | [avalanchego](reports/chains/avalanchego.md) | 43 | 155 | discussion |
-| BDX | [beldex](reports/chains/beldex.md) | 43 | 160 | discussion |
-| ICP | [ic](reports/chains/ic.md) | 43 | 216 | discussion |
-| KAS | [rusty-kaspa](reports/chains/rusty-kaspa.md) | 43 | 55 | discussion |
-| NIGHT | [midnight](reports/chains/midnight.md) | 43 | 93 | discussion |
-| STX | [stacks-core](reports/chains/stacks-core.md) | 43 | 62 | discussion |
-| XMR | [monero](reports/chains/monero.md) | 43 | 126 | discussion |
-| FIL | [lotus](reports/chains/lotus.md) | 40 | 57 | none found |
-| GRAM | [ton](reports/chains/ton.md) | 40 | 107 | none found |
-| MNT | [mantle](reports/chains/mantle.md) | 40 | 307 | none found |
+<!-- leaderboard:start (generated by scripts/update_readme_leaderboard.py; do not edit by hand) -->
+| Asset | Client(s) | Score | Migration plan |
+|---|---|---|---|
+| PEARL | [pearl](reports/chains/pearl.md) | 90 | activated |
+| ALGO | [go-algorand](reports/chains/go-algorand.md) | 85 | activated |
+| NEAR | [nearcore](reports/chains/nearcore.md) | 80 | activated |
+| TAO | [subtensor](reports/chains/subtensor.md) | 75 | activated |
+| BNB | [bsc](reports/chains/bsc.md) | 68 | proposal |
+| XLM | [stellar-core](reports/chains/stellar-core.md) | 63 | proposal |
+| SUI | [sui](reports/chains/sui.md) | 63 | proposal |
+| ATOM | [cosmos-hub](reports/chains/cosmos-hub.md) | 63 | proposal |
+| XRP | [rippled](reports/chains/rippled.md) | 58 | proposal |
+| TRX | [java-tron](reports/chains/java-tron.md) | 58 | proposal |
+| CC | [canton](reports/chains/canton.md) | 58 | proposal |
+| BTC | [bitcoin-core](reports/chains/bitcoin-core.md) | 53 | proposal |
+| BCH | [bitcoin-cash-node](reports/chains/bitcoin-cash-node.md) | 53 | proposal |
+| HBAR | [hedera](reports/chains/hedera.md) | 53 | proposal |
+| CRO | [cronos](reports/chains/cronos.md) | 53 | proposal |
+| POL | [polygon-pos](reports/chains/polygon-pos.md) | 53 | discussion |
+| XDC | [xdposchain](reports/chains/xdposchain.md) | 53 | proposal |
+| SOL | [agave](reports/chains/agave.md) + [firedancer](reports/chains/firedancer.md) | 51 | proposal |
+| ADA | [cardano](reports/chains/cardano.md) | 51 | discussion |
+| M | [memecore](reports/chains/memecore.md) | 50 | none found |
+| ETH | [go-ethereum](reports/chains/go-ethereum.md) + [reth](reports/chains/reth.md) + [lighthouse](reports/chains/lighthouse.md) + [prysm](reports/chains/prysm.md) | 48 | proposal |
+| ZEC | [zebra](reports/chains/zebra.md) | 48 | proposal |
+| DOT | [polkadot-sdk](reports/chains/polkadot-sdk.md) | 48 | proposal |
+| ICP | [ic](reports/chains/ic.md) | 48 | proposal |
+| ARB | [nitro](reports/chains/nitro.md) | 48 | discussion |
+| DOGE | [dogecoin](reports/chains/dogecoin.md) | 45 | none found |
+| LTC | [litecoin](reports/chains/litecoin.md) | 45 | none found |
+| ETC | [core-geth](reports/chains/core-geth.md) | 45 | none found |
+| MNT | [mantle](reports/chains/mantle.md) | 45 | none found |
+| XMR | [monero](reports/chains/monero.md) | 43 | discussion |
+| AVAX | [avalanchego](reports/chains/avalanchego.md) | 43 | discussion |
+| NIGHT | [midnight](reports/chains/midnight.md) | 43 | discussion |
+| KAS | [rusty-kaspa](reports/chains/rusty-kaspa.md) | 43 | discussion |
+| BDX | [beldex](reports/chains/beldex.md) | 43 | discussion |
+| GRAM | [ton](reports/chains/ton.md) | 40 | none found |
+<!-- leaderboard:end -->
 
-Plan statuses are sourced from public announcements or from the code; each chain report links its source.
-
-**How to read it.** Every chain loses the same 60 points, because some Shor-broken primitive authorises spends or consensus on all of them. The spread comes from post-quantum code that is already live, from mitigations (key rotation, hash-hidden keys, account abstraction) and from how far each migration plan has got. **Algorand** (native Falcon-1024 transactions since consensus v42), **NEAR** (ML-DSA access keys since protocol 2.13) and **Pearl** (an XMSS signature opcode in P2MR scripts since its April 2026 launch) are the scanned chains with PQ signatures activated on mainnet. Bitcoin Cash users can already opt into hash-based Quantumroot vaults in script. The **Cosmos stack** has shipped ML-DSA for accounts and consensus keys; the Hub runs an earlier SDK and verifies ML-DSA only for counterparty chains. A chain with several clients takes its weakest client's score; Ethereum is scanned as go-ethereum, reth, Lighthouse and Prysm, and Solana as Agave and Firedancer. Tokens score as their weakest host chain.
+**How to read it.** Every chain loses the same 60 points, because some Shor-broken primitive authorises spends or consensus on all of them. The spread comes from post-quantum code that is already live, from mitigations (key rotation, hash-hidden keys, account abstraction) and from how far each migration plan has got. **Algorand** (native Falcon-1024 transactions since consensus v42), **NEAR** (ML-DSA access keys since protocol 2.13), **Pearl** (an XMSS signature opcode in P2MR scripts since its April 2026 launch) and **Bittensor** (opt-in ML-DSA-65 and Falcon accounts since runtime 488) are the scanned chains with PQ signatures activated on mainnet. Bitcoin Cash users can already opt into hash-based Quantumroot vaults in script. The **Cosmos stack** has shipped ML-DSA for accounts and consensus keys; the Hub runs an earlier SDK and verifies ML-DSA only for counterparty chains. A chain with several clients takes its weakest client's score; Ethereum is scanned as go-ethereum, reth, Lighthouse and Prysm, and Solana as Agave and Firedancer. Tokens score as their weakest host chain.
 
 ### Selected findings
 
@@ -100,7 +98,7 @@ Plan statuses are sourced from public announcements or from the code; each chain
 - **Kaspa:** addresses are public keys (P2PK), so every used address is exposed, and block headers commit to the UTXO set with MuHash.
 - **Hedera:** consensus events are signed with RSA-3072 node keys, while hashing (SHA-384) is already quantum-safe.
 - **Arbitrum (L2):** fraud proofs bisect over Keccak-hashed state and are not broken by Shor. Exposure sits in EOAs, sequencer and batch-poster keys, the AnyTrust BLS committee, and the L1 contracts' admin keys.
-- **Bittensor:** the code contains a hashed-accounts pallet with ML-DSA and Falcon verification; whether it is enabled on mainnet was not verified.
+- **Bittensor:** opt-in ML-DSA-65 and Falcon accounts are live on mainnet since runtime 488; binding them to an existing address is irreversible.
 - **Cardano:** block signing uses Sum-KES built on Ed25519. Forward security protects past periods from key theft, not from Shor, because the KES verification key is published in the operational certificate. Leader election uses an elliptic-curve VRF, and IOR is researching a post-quantum replacement.
 
 ### Issuer contracts
@@ -141,11 +139,11 @@ flowchart LR
     T --> IDX
 ```
 
-1. **Catalogue** (`rules/primitives.yaml`). Each primitive has code patterns across C/C++, Rust, Go, Java, Solidity, TS/JS, Python and Haskell, plus its quantum status and its PQ replacement.
+1. **Catalogue** (`pqcouncil/rules/primitives.yaml`). Each primitive has code patterns across C/C++, Rust, Go, Java, Solidity, TS/JS, Python and Haskell, plus its quantum status and its PQ replacement.
 2. **Profiles** (`profiles/*.yaml`). Protocol knowledge that a regex cannot infer: which paths form which component, what an attacker gains there, how it can migrate, what users can do, which mitigations exist, and the status of the public migration plan, with a source link.
 3. **Inventory agent.** A deterministic scan: the same commit always gives the same output, so results can be diffed and used as a CI gate.
 4. **Classifier** (optional, `--llm`). Claude labels each vulnerable call site by purpose (spending authority, consensus, transport, privacy, and so on). Its output is labelled as model output and kept separate from the deterministic scan.
-5. **Issuer Contract agent** (`agents/contracts.py`, `rules/contract_features.yaml`). For tokens listed with `contracts:` in the registry, it scans the Solidity sources for admin roles, ECDSA signature paths (permit, EIP-3009, delegate-by-signature, ecrecover), ERC-1271 support and migration levers (upgradeability, pause, freeze, wipe and reissue).
+5. **Issuer Contract agent** (`agents/contracts.py`, `pqcouncil/rules/contract_features.yaml`). For tokens listed with `contracts:` in the registry, it scans the Solidity sources for admin roles, ECDSA signature paths (permit, EIP-3009, delegate-by-signature, ecrecover), ERC-1271 support and migration levers (upgradeability, pause, freeze, wipe and reissue).
 6. **Score and reports.** One Markdown and one JSON report per chain, one report per reviewed token, and a leaderboard.
 
 ### Quantum status
@@ -288,13 +286,14 @@ migration_plan:
   url: https://link-to-the-public-plan
 ```
 
-Projects split across several repositories (such as Cardano) list them under `repos:` (`name: url`); globs are then relative to the folder that holds the checkouts. For forks, use `extends: <parent>` and override only what differs (components merge by `id`, and `remove_components` drops what the fork lacks). See [`bsc.yaml`](pqcouncil/profiles/bsc.yaml), [`dogecoin.yaml`](pqcouncil/profiles/dogecoin.yaml) and [`litecoin.yaml`](pqcouncil/profiles/litecoin.yaml). If the chain uses a primitive the catalogue does not know, add it to `rules/primitives.yaml` with a test case. Then add the asset's `profile` to the registry (or `profiles: [a, b]` when a chain has several clients) and open a PR. To review a token's contracts, add `contracts: {repo: <url>, include: ["contracts/**"]}`. In `include`, `*` stays within one folder and `**` crosses folders.
+Projects split across several repositories (such as Cardano) list them under `repos:` (`name: url`); globs are then relative to the folder that holds the checkouts. For forks, use `extends: <parent>` and override only what differs (components merge by `id`, and `remove_components` drops what the fork lacks). See [`bsc.yaml`](pqcouncil/profiles/bsc.yaml), [`dogecoin.yaml`](pqcouncil/profiles/dogecoin.yaml) and [`litecoin.yaml`](pqcouncil/profiles/litecoin.yaml). If the chain uses a primitive the catalogue does not know, add it to `pqcouncil/rules/primitives.yaml` with a test case. Then add the asset's `profile` to the registry (or `profiles: [a, b]` when a chain has several clients) and open a PR. To review a token's contracts, add `contracts: {repo: <url>, include: ["contracts/**"]}`. In `include`, `*` stays within one folder and `**` crosses folders.
 
 ## Repository layout
 
 ```
 pqcouncil/
   agents/inventory.py      deterministic Crypto Inventory agent
+  leaderboard.py           README leaderboard from the score lock (scripts/update_readme_leaderboard.py)
   agents/classifier.py     optional LLM call-site classifier
   agents/contracts.py      Issuer Contract agent (Solidity)
   rules/primitives.yaml    primitive catalogue (patterns, status, replacements)
@@ -319,58 +318,9 @@ tests/                           fixtures and tests
 
 ## Roadmap
 
-Coverage milestones are listed in [`docs/top100-plan.md`](docs/top100-plan.md):
+Done so far: milestones M1 to M83, from the scanning engine to six published sectors of the financial system. The full list is in [`docs/roadmap.md`](docs/roadmap.md); the plans are [`docs/top100-plan.md`](docs/top100-plan.md) and [`docs/institutions-plan.md`](docs/institutions-plan.md).
 
-| Milestone | Scope | Status |
-|---|---|---|
-| M1 | Engine (inheritance, batch, score, registry refresh) + Solana, XRP, TRON, BSC, DOGE, LTC | ✅ |
-| M2 | Ethereum consensus client (Lighthouse), Cardano (multi-repository), Issuer Contract agent with 8 token reviews | ✅ |
-| M3 | 18 more L1s (Zcash, Monero, Stellar, NEAR, Avalanche, TON, Sui, Hedera, Polkadot SDK, Cosmos Hub, ICP, Kaspa, Algorand, Filecoin, Stacks, ETC, XDC, Polygon PoS, Bittensor) and the first L2 profile (Arbitrum Nitro) | ✅ |
-| M4 | Dashboard for business readers: overview by migration stage, plain-language page per asset, portfolio report with PDF export, weekly deploy to GitHub Pages | ✅ |
-| M5 | Bitcoin Cash, Cronos, Mantle, Beldex, Midnight, Pearl, OP Stack as host (Base, OP Mainnet); host chains for 22 more tokens, RWAs and exchange tokens; parallel batch; pinned dependency commits | ✅ |
-| M6 | Migration playbook with primary sources, matched to each chain's problems; disclosure checklist for closed, custodial and RWA assets; MemeCore; issuer reviews for USDe, ENA, USDS, SKY, GHO, AAVE and USDY | ✅ |
-| M7 | Client diversity: Firedancer for Solana, reth and Prysm for Ethereum (each chain scores as its weakest client); stricter FN-DSA/Falcon detection; host chains verified for BUIDL, USDY, WLD, VVV and USD1; World Chain as a host | ✅ |
-| M8 | Canton (Scala support, opt-in ML-DSA-65 found), sourced on-chain exposure for Bitcoin, Ethereum and Solana, RLUSD issuer review, every `verify: true` entry resolved (HYPE, PI closed; LIT, OKB, BGB, WBT, WLFI, HTX, KCS, GT hosts confirmed) | ✅ |
-| M9 | Canton Coin's Splice apps (Super Validator onboarding signs with ECDSA P-256), profile-level excludes; host chains for exchange tokens: X Layer and Whitechain (both OP Stack) for OKB and WBT, Morph for BGB, KCC for KCS; Glassnode exposure estimate; EdDSA seed-proof playbook entry; 4-byte selector database no longer counted as Falcon code | ✅ |
-| M10 | USDT and USD1 issuer reviews from explorer-verified source kept in `explorer-sources/` with address, compiler, retrieval date and SHA-256 per file; detection of Tether's `BlackList`/`deprecate`, OpenZeppelin upgradeable permit, `ECDSAUpgradeable` and reinitializers; USD1's owner-only `drain` and `reallocate` of frozen balances | ✅ |
-| M11 | Who holds issuer admin keys, read from Ethereum: role getters and proxy-admin slots, holders classified as single key (revealed or not), EIP-7702, Safe or older multisig (threshold, owners), timelock (delay) or contract; snapshot in `data/key-holders.json`, refreshed by the weekly batch and printed on every PR | ✅ |
-| M12 | Role registries (all 18 tokens listed since the key was added): AccessControlEnumerable members read directly; AccessControl members, Maker-style wards and timelock proposers from event logs through Etherscan when `ETHERSCAN_API_KEY` is set (public RPC nodes cap log ranges); RPC fallback across public endpoints | ✅ |
-| M13 | Key holders on Solana (mint, freeze and Token-2022 extension authorities; Ed25519 keys told apart from program-derived addresses) and TRON (TRC-20 role getters, multisig contracts, account permissions); one snapshot per chain | ✅ |
-| M14 | Key holders on BNB Chain (USD1, Binance-Peg USDT and USDC); INJ confirmed closed (its public repository holds only a notice that the source is private from 2026-09-09) | ✅ |
-| M15 | "In plain words" on every asset page: how a holder's coins are exposed (address reuse, first transaction, address is the key), the published exposure estimate, whether a post-quantum option already works on mainnet, and for tokens who holds the issuer's keys (Binance-Peg tokens attributed to Binance) | ✅ |
-| M16 | Long-form explainer on the site ([explainer.html](https://pqcouncil.com/explainer.html), source in `pqcouncil/site/static/explainer.md`): what quantum computers break, timelines, exposed supply, the NIST schemes, the November 30 lattice result, chain progress, token key holders and what to do | ✅ |
-| M17 | v1.0: every score reviewed and locked (`data/score-lock.json`, checked by CI and the weekly batch); independent review package (`docs/review.md`); key-holder gaps closed (Paxos role names, timelock executors and cancellers, RLUSD MultiSign, TRON revealed keys); stale-data warnings and pinned-source policy; changelog, contributing guide, issue templates | ✅ |
-| M18 | Gate: GT hosted on Gate Layer (OP Stack, read as upstream, a best case) and a prepared disclosure request for GateChain and Gate Layer ([docs/disclosures/gate.md](docs/disclosures/gate.md)); XRP exposure from a full-history validator scan (indicative, data unpublished) | ✅ |
-| M19 | December 2026 update: plan stages and sources after the NSA advisory (BNB Chain BEP-713 to proposal, Polygon devnet to discussion; new targets for Solana, Bitcoin, Ethereum, Zcash, Avalanche, Injective); ECDSA.fail record and a "first week of December" section in the explainer | ✅ |
-| M21 | December accuracy pass: Ethereum's Q1 2027 Hegota target and the EIP-8530/8483 consensus drafts, Solana's Winternitz 0.1 checksum flaw and multi-scheme recovery keys, the BN254 classical warning, qubit counts and the ECDSA.fail record corrected, Polkadot's signature schemes corrected | ✅ |
-| M20 | Findings from the independent review; Gate's reply to the disclosure request; January 2027 checks (Bitcoin Waystone, Ethereum timeline review, BNB mainnet); profiles for Starknet and Provenance (new in the top 100) | next |
-| M22-M53 | Banks (v2): TLS probe and bank registry from the PostQuantumSecurity.org tracker, host-by-host comparison, published-plan review for all 100 (4 proposal, 31 discussion), score lock; Banks table published on 23 December 2026; Firedancer release pin | ✅ |
-| M54-M61 | Insurers (v2.1): 64 groups (IAIS register plus three AM Best non-IAIGs), hosts found by hand (55 with a login or portal), two probe runs that agree (111 of 112 hosts), evidence review (Meiji Yasuda proposal; Allianz, AXA, Zurich discussion), published on 23 December 2026; one page per bank and insurer | ✅ |
-| M62-M64 | Logo and favicon; News as its own tab, on the home page and fed by a daily news task; Waystone and crypto-notes in the explainer; shorter home page; "Banks & insurers" section | ✅ |
-| M65 | Correction channel for banks and insurers (prefilled issue form from every page); roadmap refresh | ✅ |
-| M66 | Provenance profile: Figure's HELOC token scored through its chain | ✅ |
-| M67–M69 | Payment networks (V2-M3): 20 card schemes, messaging networks and payment systems; hosts reviewed by hand, two probe runs agree (31 of 31 hosts), evidence reviewed, table and one page per network published | ✅ |
-| M72 | V2-M4: "Your chain next to your bank" page (Learn > Chain vs bank): pick a crypto asset and an institution and see both scores and stages side by side, why the two scores measure different things, and the groups at a glance | ✅ |
-| M73 | V2.2 market infrastructure, step 1: 24 exchange groups, CSDs and CCPs with homepage hosts, `fmi.yml` workflow | ✅ |
-| M74 | V2.2 market infrastructure, host review: login, portal and API hosts from the groups' own pages (38 hosts) | ✅ |
-| M75 | Probe workflows open their own pull requests with a change report | ✅ |
-| M76 | V2.2 market infrastructure published: evidence for all 24 groups, table on the Financial system page, one page per group | ✅ |
-| M77 | V2.2 neobanks, step 1: 15 digital-only banks with at least 10 million customers, homepage hosts, `neobanks.yml` workflow | ✅ |
-| M78 | V2.2 neobanks, host review: login and API hosts from the banks' own homepages (24 hosts) | ✅ |
-| M79 | V2.2 neobanks published: evidence for all 15 banks, table on the Financial system page, one page per bank | ✅ |
-| M80 | V2.2 custodians and issuers, step 1: 22 companies behind custodial, fiat-backed and RWA tokens in the top 100, homepage hosts, `custodians.yml` workflow | ✅ |
-| M81 | V2.2 custodians and issuers, host review: login and app hosts from the companies' own homepages (34 hosts) | ✅ |
-| M82 | V2.2 custodians and issuers published: evidence for all 22 companies, table on the Financial system page, one page per company, token pages link their issuer or custodian | ✅ |
-| Next | Repository cleanup and release 1.1.0. Plan: [docs/institutions-plan.md](docs/institutions-plan.md) | next |
-
-Agents beyond the inventory:
-
-| Agent | Role |
-|---|---|
-| Protocol Analyst | Map findings to attack outcomes such as theft, forged blocks and deanonymisation |
-| Migration Planner | Replacement per component, fork type, links to live BIPs/EIPs/CIPs |
-| Adversary | Challenge the plan: signature sizes vs. throughput and fees, lattice-break fallback, coordination risk |
-| On-chain exposure | Value held behind already-revealed public keys (P2PK, reused addresses, Taproot, EOAs, Solana accounts) |
+Next: release 1.1.0.
 
 ## Review
 

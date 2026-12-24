@@ -6,7 +6,7 @@ PQ Council publishes a readiness score for every chain it scans and an explainer
 
 | Area | Reviewer | Date | Outcome |
 |---|---|---|---|
-| Quantum status of primitives (`rules/primitives.yaml`) | open | | |
+| Quantum status of primitives (`pqcouncil/rules/primitives.yaml`) | open | | |
 | Readiness score and weights (`pqcouncil/scoring.py`) | open | | |
 | Chain profiles: layer mapping and migration stage | open | | |
 | Migration playbook (`docs/playbook.md`) | open | | |
@@ -25,7 +25,7 @@ A reviewer is listed only with their permission. A review can be anonymous; it i
 
 **Classification**
 
-- Is every primitive in `rules/primitives.yaml` in the right status (Shor-broken, Grover-weakened, quantum-safe, post-quantum, needs review)? Pairing-based SNARKs, KZG commitments, VRFs and threshold schemes are the cases we are least sure about.
+- Is every primitive in `pqcouncil/rules/primitives.yaml` in the right status (Shor-broken, Grover-weakened, quantum-safe, post-quantum, needs review)? Pairing-based SNARKs, KZG commitments, VRFs and threshold schemes are the cases we are least sure about.
 - After the November 30, 2026 lattice result, is it right to keep ML-DSA, ML-KEM and Falcon as "post-quantum" with a confidence note, rather than a separate status?
 - Are the LMS/XMSS and SHA-2 notes (Strenzke, ePrint 2026/2635) stated accurately?
 

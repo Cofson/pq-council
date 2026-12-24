@@ -23,6 +23,7 @@ jobs:
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
         run: |
           pqcouncil registry-refresh registry/coingecko-top100.yaml | tee changes.txt
+          python scripts/update_readme_leaderboard.py
       # Push the refresh to a branch and link it in the run summary. The maintainer opens the PR,
       # so CI runs on it (bot-created PRs do not trigger workflows) and nothing needs the repository
       # setting that lets Actions create pull requests.
@@ -35,7 +36,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git add registry/coingecko-top100.yaml
+          git add registry/coingecko-top100.yaml README.md
           git commit -m "Refresh CoinGecko top-100 registry"
           git push --force origin "$branch"
           {
