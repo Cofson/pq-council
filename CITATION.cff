@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use PQ Council's data or method, please cite it as below."
-title: "PQ Council: post-quantum migration readiness of the CoinGecko top 100"
+title: "PQ Council: post-quantum readiness of crypto networks and financial institutions"
 type: software
 authors:
   - family-names: "Dimitrijević"
@@ -8,7 +8,7 @@ authors:
 repository-code: "https://github.com/Cofson/pq-council"
 url: "https://pqcouncil.com/"
 license: Apache-2.0
-version: 1.0.0
+version: 1.1.0
 keywords:
   - post-quantum cryptography
   - blockchain

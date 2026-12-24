@@ -2,7 +2,15 @@
 
 All notable changes to PQ Council. Scores are only comparable between runs of the same version: a change that moves a score names the chain here and updates the score lock (`data/score-lock.json`) in the same pull request.
 
-## 1.1.0 (unreleased)
+## 1.1.0 (2026-12-24)
+
+Highlights:
+
+- **Financial system.** Six sectors published, with one page per institution: the 100 largest banks plus State Street, 64 internationally active insurance groups, 20 payment networks, 24 market-infrastructure groups, 14 neobanks and the 22 custodians and issuers behind top-100 tokens. Each is scored from its public TLS (our own probe) and what it documents; every page links a correction form.
+- **Crypto.** Registry refreshes and score reviews through December (Bittensor activated, BNB Smart Chain, Cronos, Internet Computer, Mantle and others re-scored), token pages linked to their issuer or custodian, and a README leaderboard generated from the score lock.
+- **Learn and News.** Explainer, learning path, researchers and a curated news page.
+- **Operations.** Probe workflows open their own pull requests and run monthly; Markdown reports refresh weekly; a legal and terms review with attributions, data-source and privacy sections.
+
 
 - Registry refresh of December 7, 2026: Figure Heloc (rank 8, on Provenance, not scored yet), TrueUSD, 币安人生, Spiko EU T-Bills and Starknet (scored on Ethereum for now) join; Filecoin, Stacks, WLFI and ether.fi leave, and the Lotus and Stacks locks are dropped. 95 of 100 assets covered.
 - The weekly registry workflow pushes a dated branch and links it in the run summary instead of opening the PR itself, which GitHub refused for Actions and which would have skipped CI.
