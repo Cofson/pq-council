@@ -1,0 +1,6 @@
+# Institutions (V2.2, custodians and issuers): what the companies in registry/custodians-2026.yaml themselves
+# document about post-quantum work. Same rules and fields as rules/bank_evidence.yaml (only live deployments
+# score; plans are a star; QKD earns no points; press and conference talks are discussion at most).
+# Filled in after two probe runs agree. Note: the tokens themselves are scored on their chains in the
+# Crypto section; this list scores the companies' own public services.
+custodians: []

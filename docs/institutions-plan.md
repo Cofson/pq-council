@@ -38,7 +38,7 @@ What v2 adds: one page per institution that combines what can be observed (TLS, 
 - **V2.0:** the 100 largest banks in the world by total assets, as ranked by S&P Global Market Intelligence (April 2026 edition, mostly year-end 2025 assets, as reported). <https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/04/the-worlds-largest-banks-by-assets-2026> This is the same population PostQuantumSecurity.org scans, so every host-level result can be cross-checked. The ranking is refreshed each April; the registry records which edition it follows.
   - Each bank also carries its G-SIB status and bucket from the FSB's 2026 list (29 banks, published 25 November 2026, unchanged from 2025) as a column and filter. <https://www.fsb.org/2026/11/2026-list-of-global-systemically-important-banks/> Any G-SIB that falls outside the asset top 100 is added so the G-SIB filter is complete.
 - **V2.1:** insurers: the 61 groups on the IAIS register of Internationally Active Insurance Groups (see [Insurers](#insurers-v21) below). Then the card schemes (Visa, Mastercard, ...), SWIFT and the large instant-payment systems.
-- **V2.2:** central securities depositories, CCPs and exchanges (M73 to M76, see [Market infrastructure](#market-infrastructure-v22-m1)); large neobanks (started in M77, see [Neobanks](#neobanks-v22-m4)); selected custodians already in v1's orbit (for example the custodians behind wrapped assets).
+- **V2.2:** central securities depositories, CCPs and exchanges (M73 to M76, see [Market infrastructure](#market-infrastructure-v22-m1)); large neobanks (M77 to M79, see [Neobanks](#neobanks-v22-m4)); selected custodians already in v1's orbit (started in M80, see [Custodians and issuers](#custodians-and-issuers-v22-m6)).
 - **Later:** identity providers, governments, healthcare.
 
 ## Insurers (V2.1)
@@ -231,7 +231,30 @@ Scores: 8 banks at 50 (hybrid on every host), 7 at 40 (classical only: WeBank, M
 - **M77 (done):** registry with 15 banks, customer figures and homepage hosts; `--key neobanks`; `neobanks.yml`; empty evidence file; tests.
 - **M78 (done):** first run; login and API hosts reviewed by hand (24 hosts).
 - **M79 (done):** second run and comparison; evidence for all 15 banks; published (table, one page per bank, compare page).
-- **Then:** the custodians and issuers behind tokens in the CoinGecko top 100.
+- **Then:** the custodians and issuers behind tokens in the CoinGecko top 100 (below).
+
+## Custodians and issuers (V2.2-M6)
+
+Started 24 December 2026 (M80).
+
+### Who
+
+The off-chain companies that the Crypto section's tokens rest on. Every token in `registry/coingecko-top100.yaml` of kind `custodial` or `rwa`, and every fiat-backed stablecoin of kind `token`, maps to the company that issues it or holds its reserves; one entry per company, in `registry/custodians-2026.yaml` (key `custodians`), with the top-100 symbols it stands behind. Twenty-two companies:
+
+- Stablecoin issuers: Tether (USDT, XAUT), Circle (USDC, EURC, USYC), Paxos (PAXG, USDG, PYUSD), Ripple (RLUSD), World Liberty Financial (USD1), Anchorage Digital (USDGO), Societe Generale-FORGE (EURCV), TrueUSD (TUSD).
+- Tokenized-fund and loan issuers: BlackRock (BUIDL), Ondo Finance (USDY), Superstate (USTB), Spiko (EUTBL, EURSAFO), Centrifuge (JAAA), Figure (FIGR_HELOC).
+- Exchanges and platforms behind custodial tokens: Binance (BFUSD), OKX (OKB), Bitfinex (LEO), Bitget (BGB), Gate (GT), HTX (HTX), WhiteBIT (WBT), Nexo (NEXO).
+
+Left out: crypto-collateralised and synthetic dollars (DAI, USDS, USDe, GHO, USDF, USDD, USD0), which have no such company; SoFiUSD, because SoFi is already in the neobank list; United Stables (U) and Open USD (OUSD), whose issuer and reserve holder are not yet identified in our registry. A test checks that every custodial, RWA and fiat-backed token is either mapped to exactly one company or listed as left out.
+
+### Hosts and scoring
+
+One homepage host per company, checked in a browser on 24 December 2026 where we were not sure of the address. Login and API hosts come from the first `custodians` run (workflow `custodians.yml`, the same steps as `neobanks.yml`) and are reviewed by hand. The score covers the company's own public services and what it documents; the tokens themselves keep their chain scores in the Crypto section, and a company page will link the two. Scoring, stars and evidence rules are the banks' (`rules/custodian_evidence.yaml`).
+
+### Custodian milestones
+
+- **M80 (done):** registry with 22 companies, their tokens and homepage hosts; `--key custodians`; `custodians.yml`; empty evidence file; tests, including the token-coverage check.
+- **Next:** first run and host review; second run and comparison; evidence; publish.
 
 ## Signals and how each is observed
 

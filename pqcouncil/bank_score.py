@@ -33,7 +33,7 @@ def _match(name: str, patterns: list[str]) -> bool:
 
 
 def evidence_for(name: str, evidence: dict) -> dict | None:
-    entries = evidence.get("banks") or evidence.get("insurers") or evidence.get("networks") or evidence.get("fmis") or evidence.get("neobanks") or []
+    entries = evidence.get("banks") or evidence.get("insurers") or evidence.get("networks") or evidence.get("fmis") or evidence.get("neobanks") or evidence.get("custodians") or []
     return next((e for e in entries if _match(name, e["match"])), None)
 
 
@@ -113,8 +113,11 @@ FMI_EVIDENCE = "fmi_evidence.yaml"
 NEOBANK_LOCK_PATH = "data/neobank-score-lock.json"
 NEOBANK_PROBE_PATH = "data/neobanks-probe.json"
 NEOBANK_EVIDENCE = "neobank_evidence.yaml"
+CUSTODIAN_LOCK_PATH = "data/custodian-score-lock.json"
+CUSTODIAN_PROBE_PATH = "data/custodians-probe.json"
+CUSTODIAN_EVIDENCE = "custodian_evidence.yaml"
 EVIDENCE_FILES = {"insurers": INSURER_EVIDENCE, "networks": NETWORK_EVIDENCE, "fmis": FMI_EVIDENCE,
-                  "neobanks": NEOBANK_EVIDENCE}
+                  "neobanks": NEOBANK_EVIDENCE, "custodians": CUSTODIAN_EVIDENCE}
 
 
 def _lock_row(bank: dict, row: dict, ev: dict | None) -> dict:
