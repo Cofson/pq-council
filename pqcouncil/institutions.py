@@ -156,7 +156,8 @@ def probe_summary(registry: dict, probe: list[dict], key: str = "insurers") -> d
     return {"counts": counts, "rows": rows}
 
 
-SUMMARY_LABELS = {"insurers": ("Insurer", "groups", "Group"), "networks": ("Payment-network", "networks", "Network")}
+SUMMARY_LABELS = {"insurers": ("Insurer", "groups", "Group"), "networks": ("Payment-network", "networks", "Network"),
+                  "fmis": ("Market-infrastructure", "groups", "Group")}
 
 
 def probe_summary_markdown(s: dict, key: str = "insurers") -> str:

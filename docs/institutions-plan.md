@@ -38,7 +38,7 @@ What v2 adds: one page per institution that combines what can be observed (TLS, 
 - **V2.0:** the 100 largest banks in the world by total assets, as ranked by S&P Global Market Intelligence (April 2026 edition, mostly year-end 2025 assets, as reported). <https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/04/the-worlds-largest-banks-by-assets-2026> This is the same population PostQuantumSecurity.org scans, so every host-level result can be cross-checked. The ranking is refreshed each April; the registry records which edition it follows.
   - Each bank also carries its G-SIB status and bucket from the FSB's 2026 list (29 banks, published 25 November 2026, unchanged from 2025) as a column and filter. <https://www.fsb.org/2026/11/2026-list-of-global-systemically-important-banks/> Any G-SIB that falls outside the asset top 100 is added so the G-SIB filter is complete.
 - **V2.1:** insurers: the 61 groups on the IAIS register of Internationally Active Insurance Groups (see [Insurers](#insurers-v21) below). Then the card schemes (Visa, Mastercard, ...), SWIFT and the large instant-payment systems.
-- **V2.2:** central securities depositories, CCPs and exchanges; large neobanks; selected custodians already in v1's orbit (for example the custodians behind wrapped assets).
+- **V2.2:** central securities depositories, CCPs and exchanges (started in M73, see [Market infrastructure](#market-infrastructure-v22-m1)); large neobanks; selected custodians already in v1's orbit (for example the custodians behind wrapped assets).
 - **Later:** identity providers, governments, healthcare.
 
 ## Insurers (V2.1)
@@ -157,6 +157,35 @@ No network documents a production post-quantum deployment beyond public TLS, so 
 - **None** for the other 15, each with a record of what was searched. Requests from governments or supervisors (India's to NPCI, the Bank of Canada's letter to payment providers) and vendors' case studies (Entrust on Pay.UK) are noted but are not the network's own plan.
 
 Scores: 14 networks score 50 (C, every observed host hybrid); Mastercard (developer portal classical) and the Federal Reserve (FedLine host classical) 45; UnionPay, CIPS, EBA CLEARING and Zengin-Net 40 (no host hybrid).
+
+## Market infrastructure (V2.2-M1)
+
+Planned 24 December 2026.
+
+### Why market infrastructure
+
+Exchanges, central securities depositories (CSDs) and central counterparties (CCPs) sit under every bank and broker: they hold the record of who owns which securities and stand between the two sides of most trades. Their member links run for decades and carry signed instructions, the same pattern as payment networks.
+
+### Population (M73)
+
+Twenty-four operator groups in `registry/market-infrastructure-2026.yaml` (key `fmis`), one entry per group, so an exchange group that also runs a CCP or CSD is counted once (Deutsche Börse covers Xetra, Eurex Clearing and Clearstream; LSEG covers LCH; Japan Exchange Group covers JSCC):
+
+- United States: DTCC, CME Group, Intercontinental Exchange (NYSE, ICE Clear), Nasdaq, Cboe, OCC.
+- Europe: LSEG, Euroclear, Deutsche Börse Group, Euronext, SIX Group.
+- Asia-Pacific: Japan Exchange Group, JASDEC, HKEX, Shanghai and Shenzhen stock exchanges, China Securities Depository and Clearing, NSE and BSE (India), Korea Exchange, ASX.
+- Others: Saudi Tadawul Group, TMX Group, B3.
+
+A selection, not a ranking. Missing on purpose for now: smaller national exchanges and CSDs, derivatives-only venues outside these groups, and crypto exchanges (covered by v1 where they issue a token).
+
+### Hosts and what the score means
+
+One homepage host per group, from the group's own site. Login, member-portal and API hosts come from the first `fmi` discovery run (workflow `fmi.yml`, the same steps as `payments.yml`) and are reviewed by hand before they count. Clearing and settlement links run over private networks, so the score covers only the operator's public sites and portals and what it publishes; the page will say so. Scoring, stars and evidence rules are the banks' (`rules/fmi_evidence.yaml`).
+
+### Market-infrastructure milestones
+
+- **M73 (done):** registry with 24 groups and homepage hosts; `--key fmis` for `institutions` commands; `fmi.yml`; empty evidence file; tests.
+- **Next:** first `fmi` run; login, portal and API hosts reviewed by hand; second run and comparison; evidence review; publish (table on the Financial system page and one page per group).
+- **Then:** large neobanks, and the custodians behind wrapped assets in v1's orbit.
 
 ## Signals and how each is observed
 
