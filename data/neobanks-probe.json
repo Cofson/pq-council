@@ -2,7 +2,7 @@
   {
     "host": "www.webank.com",
     "addr": "www.webank.com:443",
-    "probed_at": "2026-12-24T03:14:36Z",
+    "probed_at": "2026-12-24T03:18:26Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -14,7 +14,7 @@
   {
     "host": "nubank.com.br",
     "addr": "nubank.com.br:443",
-    "probed_at": "2026-12-24T03:14:36Z",
+    "probed_at": "2026-12-24T03:18:26Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -26,7 +26,7 @@
   {
     "host": "app.nubank.com.br",
     "addr": "app.nubank.com.br:443",
-    "probed_at": "2026-12-24T03:14:36Z",
+    "probed_at": "2026-12-24T03:18:26Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -38,7 +38,7 @@
   {
     "host": "www.mybank.cn",
     "addr": "www.mybank.cn:443",
-    "probed_at": "2026-12-24T03:14:36Z",
+    "probed_at": "2026-12-24T03:18:26Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -50,7 +50,7 @@
   {
     "host": "e.mybank.cn",
     "addr": "e.mybank.cn:443",
-    "probed_at": "2026-12-24T03:14:36Z",
+    "probed_at": "2026-12-24T03:18:26Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -62,7 +62,7 @@
   {
     "host": "picpay.com",
     "addr": "picpay.com:443",
-    "probed_at": "2026-12-24T03:14:36Z",
+    "probed_at": "2026-12-24T03:18:26Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -74,7 +74,7 @@
   {
     "host": "www.revolut.com",
     "addr": "www.revolut.com:443",
-    "probed_at": "2026-12-24T03:14:36Z",
+    "probed_at": "2026-12-24T03:18:26Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -86,7 +86,7 @@
   {
     "host": "app.revolut.com",
     "addr": "app.revolut.com:443",
-    "probed_at": "2026-12-24T03:14:36Z",
+    "probed_at": "2026-12-24T03:18:26Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -98,7 +98,7 @@
   {
     "host": "developer.revolut.com",
     "addr": "developer.revolut.com:443",
-    "probed_at": "2026-12-24T03:14:37Z",
+    "probed_at": "2026-12-24T03:18:26Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -110,7 +110,7 @@
   {
     "host": "www.tbank.ru",
     "addr": "www.tbank.ru:443",
-    "probed_at": "2026-12-24T03:14:37Z",
+    "probed_at": "2026-12-24T03:18:26Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -123,7 +123,7 @@
   {
     "host": "inter.co",
     "addr": "inter.co:443",
-    "probed_at": "2026-12-24T03:14:37Z",
+    "probed_at": "2026-12-24T03:18:26Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -135,7 +135,7 @@
   {
     "host": "contadigital.inter.co",
     "addr": "contadigital.inter.co:443",
-    "probed_at": "2026-12-24T03:14:37Z",
+    "probed_at": "2026-12-24T03:18:26Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -147,7 +147,7 @@
   {
     "host": "www.c6bank.com.br",
     "addr": "www.c6bank.com.br:443",
-    "probed_at": "2026-12-24T03:14:37Z",
+    "probed_at": "2026-12-24T03:18:26Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -159,7 +159,7 @@
   {
     "host": "www.kakaobank.com",
     "addr": "www.kakaobank.com:443",
-    "probed_at": "2026-12-24T03:14:37Z",
+    "probed_at": "2026-12-24T03:18:26Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -171,7 +171,7 @@
   {
     "host": "auth.kakaobank.com",
     "addr": "auth.kakaobank.com:443",
-    "probed_at": "2026-12-24T03:14:37Z",
+    "probed_at": "2026-12-24T03:18:26Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -183,7 +183,7 @@
   {
     "host": "www.rakuten-bank.co.jp",
     "addr": "www.rakuten-bank.co.jp:443",
-    "probed_at": "2026-12-24T03:14:37Z",
+    "probed_at": "2026-12-24T03:18:26Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: protocol version not supported",
     "tls_version": "TLS 1.2",
@@ -195,7 +195,7 @@
   {
     "host": "fes.rakuten-bank.co.jp",
     "addr": "fes.rakuten-bank.co.jp:443",
-    "probed_at": "2026-12-24T03:14:37Z",
+    "probed_at": "2026-12-24T03:18:26Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: protocol version not supported",
     "tls_version": "TLS 1.2",
@@ -207,7 +207,7 @@
   {
     "host": "www.sofi.com",
     "addr": "www.sofi.com:443",
-    "probed_at": "2026-12-24T03:14:37Z",
+    "probed_at": "2026-12-24T03:18:27Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -219,7 +219,7 @@
   {
     "host": "www.tossbank.com",
     "addr": "www.tossbank.com:443",
-    "probed_at": "2026-12-24T03:14:37Z",
+    "probed_at": "2026-12-24T03:18:27Z",
     "hybrid": false,
     "hybrid_error": "EOF",
     "tls_version": "TLS 1.3",
@@ -231,7 +231,7 @@
   {
     "host": "www.kbanknow.com",
     "addr": "www.kbanknow.com:443",
-    "probed_at": "2026-12-24T03:14:37Z",
+    "probed_at": "2026-12-24T03:18:27Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -243,7 +243,7 @@
   {
     "host": "monzo.com",
     "addr": "monzo.com:443",
-    "probed_at": "2026-12-24T03:14:37Z",
+    "probed_at": "2026-12-24T03:18:27Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -255,7 +255,7 @@
   {
     "host": "web.monzo.com",
     "addr": "web.monzo.com:443",
-    "probed_at": "2026-12-24T03:14:37Z",
+    "probed_at": "2026-12-24T03:18:27Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -267,7 +267,7 @@
   {
     "host": "www.paypay-bank.co.jp",
     "addr": "www.paypay-bank.co.jp:443",
-    "probed_at": "2026-12-24T03:14:38Z",
+    "probed_at": "2026-12-24T03:18:27Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -279,7 +279,7 @@
   {
     "host": "login.paypay-bank.co.jp",
     "addr": "login.paypay-bank.co.jp:443",
-    "probed_at": "2026-12-24T03:14:38Z",
+    "probed_at": "2026-12-24T03:18:27Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
