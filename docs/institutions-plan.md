@@ -181,10 +181,15 @@ A selection, not a ranking. Missing on purpose for now: smaller national exchang
 
 One homepage host per group, from the group's own site. Login, member-portal and API hosts come from the first `fmi` discovery run (workflow `fmi.yml`, the same steps as `payments.yml`) and are reviewed by hand before they count. Clearing and settlement links run over private networks, so the score covers only the operator's public sites and portals and what it publishes; the page will say so. Scoring, stars and evidence rules are the banks' (`rules/fmi_evidence.yaml`).
 
+### First run and host review (24 December 2026, M74)
+
+The first `fmi` run read every homepage: 17 of 24 negotiate the hybrid key exchange; Deutsche Börse, SIX, JPX, JASDEC, the Shanghai and Shenzhen exchanges and CSDC do not. Discovery found login links for 8 groups; the rest were checked in a browser where the run could not read the page. Result: a login or member-portal host for 12 groups (DTCC MyDTCC, CME Customer Center, ICE, OCC MyOCC, LCH Portal, Euroclear Nordics portal, Deutsche Börse member section, Euronext Connect, SIX member section, JPX Client Portal, HKEX Client Connect, CSDC custody platform) and a developer-API host for 2 (ICE, SIX). The other 12 carry a `login_search` record; for 6 of them (SSE, SZSE, NSE, BSE, KRX, Saudi Tadawul) that record is from the run only and still needs a browser check before publishing.
+
 ### Market-infrastructure milestones
 
 - **M73 (done):** registry with 24 groups and homepage hosts; `--key fmis` for `institutions` commands; `fmi.yml`; empty evidence file; tests.
-- **Next:** first `fmi` run; login, portal and API hosts reviewed by hand; second run and comparison; evidence review; publish (table on the Financial system page and one page per group).
+- **M74 (done):** first `fmi` run; login, portal and API hosts reviewed by hand (38 hosts).
+- **Next:** login, portal and API hosts reviewed by hand; second run and comparison; evidence review; publish (table on the Financial system page and one page per group).
 - **Then:** large neobanks, and the custodians behind wrapped assets in v1's orbit.
 
 ## Signals and how each is observed

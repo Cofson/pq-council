@@ -30,7 +30,7 @@ def test_registry_has_one_sourced_homepage_per_group():
 def test_lock_and_compare_work_for_fmis(tmp_path):
     reg = _reg()
     hosts = institutions.registry_hosts(reg, key="fmis")
-    assert "www.dtcc.com" in hosts and len(hosts) == 24
+    assert "www.dtcc.com" in hosts and "portal.dtcc.com" in hosts and len(hosts) == len(set(hosts))
     probe = [{"host": h, "probed_at": "2026-12-24T12:00:00Z", "hybrid": i % 3 != 0, "cert_public_key": "RSA-2048"}
              for i, h in enumerate(hosts)]
     pf = tmp_path / "probe.json"
@@ -46,7 +46,7 @@ def test_lock_and_compare_work_for_fmis(tmp_path):
     assert dtcc["name"].startswith("DTCC") and dtcc["country"] == "United States" and dtcc["region"] == "CSD and CCP"
     assert dtcc["star"] is None and dtcc["reviewed"] == ""
     r = CliRunner().invoke(main, ["institutions", "compare", str(REG), "--key", "fmis", "--old", str(pf), "--new", str(pf)])
-    assert r.exit_code == 0 and "24 of 24 hosts agree" in r.output
+    assert r.exit_code == 0 and f"{len(hosts)} of {len(hosts)} hosts agree" in r.output
 
 
 def test_fmi_evidence_file_loads_empty_and_summary_is_labelled():
@@ -55,3 +55,15 @@ def test_fmi_evidence_file_loads_empty_and_summary_is_labelled():
     probe = [{"host": h, "hybrid": True} for h in institutions.registry_hosts(reg, key="fmis")]
     md = institutions.probe_summary_markdown(institutions.probe_summary(reg, probe, key="fmis"), key="fmis")
     assert md.startswith("# Market-infrastructure TLS probe") and "| Group |" in md
+
+
+def test_every_group_has_a_login_or_a_login_search_and_sourced_hosts():
+    for g in _reg()["fmis"]:
+        hosts, src = g["hosts"], g["host_sources"]
+        assert set(hosts) <= {"homepage", "login", "api"} and set(src) == set(hosts), g["name"]
+        assert all(src[k].startswith("https://") for k in hosts), g["name"]
+        if "login" in hosts:
+            assert "login_search" not in g, g["name"]
+        else:
+            s = g["login_search"]
+            assert s["pages"] and s["result"] and s["how"] and str(s["date"]) == "2026-12-24", g["name"]
