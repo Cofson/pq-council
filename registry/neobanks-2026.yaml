@@ -18,8 +18,9 @@ excluded:
   why: Its Argentine banking licence was approved in 2026, but the bank is not operating yet, and its Mexican application
     was still pending.
   source: https://www.fintechfutures.com/regulatory-actions/mercado-pago-banking-licence-argentina-approval
-status: 'V2.2-M4 (M77, 24 December 2026): 15 neobanks with sourced customer figures and homepage hosts; login and API hosts
-  come from the first neobanks run. Nothing published.'
+status: 'V2.2-M5 (M78, 24 December 2026): first run read 15 of 15 homepages (8 hybrid, 7 classical). Login hosts for 8 banks
+  and a developer-API host for 1, each from a link on the bank''s own homepage; the other 7 carry a login_search record. Nothing
+  published.'
 neobanks:
 - number: 1
   name: WeBank
@@ -36,6 +37,12 @@ neobanks:
     homepage: www.webank.com
   host_sources:
     homepage: https://www.webank.com/
+  login_search:
+    date: '2026-12-24'
+    pages:
+    - https://www.webank.com/
+    how: checked in a browser
+    result: The homepage links no web login; the bank serves customers in its app and in WeChat.
 - number: 2
   name: Nubank (Nu Holdings)
   kind: digital bank
@@ -49,8 +56,10 @@ neobanks:
   - https://nubank.com.br/
   hosts:
     homepage: nubank.com.br
+    login: app.nubank.com.br
   host_sources:
     homepage: https://nubank.com.br/
+    login: https://nubank.com.br/
 - number: 3
   name: MYbank
   kind: digital bank for small businesses
@@ -64,8 +73,10 @@ neobanks:
   - https://www.mybank.cn/
   hosts:
     homepage: www.mybank.cn
+    login: e.mybank.cn
   host_sources:
     homepage: https://www.mybank.cn/
+    login: https://www.mybank.cn/
 - number: 4
   name: PicPay
   kind: digital bank
@@ -81,6 +92,12 @@ neobanks:
     homepage: picpay.com
   host_sources:
     homepage: https://picpay.com/
+  login_search:
+    date: '2026-12-24'
+    pages:
+    - https://picpay.com/
+    how: checked in a browser
+    result: The homepage links only to the app download and WhatsApp, no web login.
 - number: 5
   name: Revolut
   kind: digital bank
@@ -94,8 +111,12 @@ neobanks:
   - https://www.revolut.com/
   hosts:
     homepage: www.revolut.com
+    login: app.revolut.com
+    api: developer.revolut.com
   host_sources:
     homepage: https://www.revolut.com/
+    login: https://www.revolut.com/
+    api: https://www.revolut.com/
 - number: 6
   name: T-Bank
   kind: branchless bank
@@ -111,6 +132,13 @@ neobanks:
     homepage: www.tbank.ru
   host_sources:
     homepage: https://www.tbank.ru/
+  login_search:
+    date: '2026-12-24'
+    pages:
+    - https://www.tbank.ru/
+    how: first `neobanks` run and a browser (both refused the certificate)
+    result: The site's certificate chains to a national root that neither the run nor the browser trusts, so the page could
+      not be read and no login host was taken from it.
 - number: 7
   name: Inter&Co (Banco Inter)
   kind: digital bank
@@ -124,8 +152,10 @@ neobanks:
   - https://inter.co/
   hosts:
     homepage: inter.co
+    login: contadigital.inter.co
   host_sources:
     homepage: https://inter.co/
+    login: https://inter.co/
 - number: 8
   name: C6 Bank
   kind: digital bank
@@ -141,6 +171,12 @@ neobanks:
     homepage: www.c6bank.com.br
   host_sources:
     homepage: https://www.c6bank.com.br/
+  login_search:
+    date: '2026-12-24'
+    pages:
+    - https://www.c6bank.com.br/
+    how: checked in a browser
+    result: The Web Banking page offers a desktop installer and app links, but no web login host.
 - number: 9
   name: KakaoBank
   kind: internet-only bank
@@ -154,8 +190,10 @@ neobanks:
   - https://www.kakaobank.com/
   hosts:
     homepage: www.kakaobank.com
+    login: auth.kakaobank.com
   host_sources:
     homepage: https://www.kakaobank.com/
+    login: https://www.kakaobank.com/
 - number: 10
   name: Rakuten Bank
   kind: digital bank
@@ -169,8 +207,10 @@ neobanks:
   - https://www.rakuten-bank.co.jp/
   hosts:
     homepage: www.rakuten-bank.co.jp
+    login: fes.rakuten-bank.co.jp
   host_sources:
     homepage: https://www.rakuten-bank.co.jp/
+    login: https://www.rakuten-bank.co.jp/
 - number: 11
   name: SoFi
   kind: digital bank (national bank charter)
@@ -186,6 +226,12 @@ neobanks:
     homepage: www.sofi.com
   host_sources:
     homepage: https://www.sofi.com/
+  login_search:
+    date: '2026-12-24'
+    pages:
+    - https://www.sofi.com/
+    how: first `neobanks` run (HTTP 403) and a browser
+    result: The Log In link stays on www.sofi.com, so there is no separate login host.
 - number: 12
   name: Toss Bank
   kind: internet-only bank
@@ -201,6 +247,12 @@ neobanks:
     homepage: www.tossbank.com
   host_sources:
     homepage: https://www.tossbank.com/
+  login_search:
+    date: '2026-12-24'
+    pages:
+    - https://www.tossbank.com/
+    how: checked in a browser
+    result: The homepage links no web login; the bank is served in the Toss app.
 - number: 13
   name: K Bank
   kind: internet-only bank
@@ -216,6 +268,12 @@ neobanks:
     homepage: www.kbanknow.com
   host_sources:
     homepage: https://www.kbanknow.com/
+  login_search:
+    date: '2026-12-24'
+    pages:
+    - https://www.kbanknow.com/
+    how: checked in a browser
+    result: The homepage links no web login.
 - number: 14
   name: Monzo
   kind: digital bank
@@ -229,8 +287,10 @@ neobanks:
   - https://monzo.com/
   hosts:
     homepage: monzo.com
+    login: web.monzo.com
   host_sources:
     homepage: https://monzo.com/
+    login: https://monzo.com/
 - number: 15
   name: PayPay Bank
   kind: internet-only bank
@@ -244,5 +304,7 @@ neobanks:
   - https://www.paypay-bank.co.jp/
   hosts:
     homepage: www.paypay-bank.co.jp
+    login: login.paypay-bank.co.jp
   host_sources:
     homepage: https://www.paypay-bank.co.jp/
+    login: https://www.paypay-bank.co.jp/
