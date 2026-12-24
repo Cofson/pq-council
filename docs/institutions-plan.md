@@ -227,7 +227,7 @@ Every bank page says plainly what the score covers (public endpoints and what th
 - **V2-M1 (offline):** TLS probe (M33); bank registry built from the tracker CSV and a manual `banks` workflow that probes every host and compares the result with the tracker host by host (M34); then every disagreement explained (different host, date, group offered or IP), before anything is scored. Nothing published on the site yet.
 - **V2-M2:** published-plan review (stages) for all 100, starting with the 29 G-SIBs; score lock; institution pages; "Banks" table on the site with G-SIB, country and region filters.
 - **V2-M3:** disclosure questionnaire and correction channel; payment networks. Correction channel done (M65, 23 December 2026): every bank and insurer page links a prefilled issue form (`.github/ISSUE_TEMPLATE/institution-correction.yml`); reports are checked against a public source. State Street (the one G-SIB outside the top 100) was added by hand in M71 (`rules/bank_extras.yaml`, hosts from its own homepage; evidence reviewed: discussion); it is shown as not probed yet until the next `banks` run probes its two hosts. Insurers have their own milestones (V2.1-M1 to M4, above).
-- **V2-M4:** v1-vs-v2 comparison on the explainer ("your chain vs your bank").
+- **V2-M4 (done, M72):** "Your chain next to your bank" (`compare.html`, under Learn): a picker for one crypto asset and one institution, a plain explanation of why the two scores measure different things (source code and plans for chains, public TLS and published plans for institutions), and a summary table by group (crypto networks counted once; tokens are left out because they share their chain's score).
 
 ## Decisions
 

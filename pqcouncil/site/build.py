@@ -234,7 +234,7 @@ LOGO = ('<svg width="28" height="28" viewBox="0 0 96 96" aria-hidden="true" clas
 
 # The site has three parts, plus the news. Each part's first page is where its tab in the header leads.
 SECTIONS = [
-    ("learn", "Learn", [("explainer.html", "Explainer"), ("learn.html", "Learning path")]),
+    ("learn", "Learn", [("explainer.html", "Explainer"), ("learn.html", "Learning path"), ("compare.html", "Chain vs bank")]),
     ("crypto", "Crypto", [("crypto.html", "Overview"), ("portfolio.html", "Portfolio report"),
                           ("playbook.html", "Playbook"), ("method.html", "Method")]),
     ("institutions", "Financial system", [("institutions.html", "Overview")]),
@@ -1567,6 +1567,119 @@ def _slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
+INST_STAGE = {"live": ("live", "Live beyond TLS"), "scheduled": ("released", "Plan with dates"),
+              "proposal": ("plan", "Plan announced"), "discussion": ("discussion", "Discussion only"),
+              None: ("none", "Nothing public"), "none": ("none", "Nothing public")}
+INST_KIND_LABEL = {"banks": "Bank", "insurers": "Insurer", "networks": "Payment network"}
+
+
+def compare_rows(assets: list[Asset], ctx: dict) -> tuple[list[dict], list[dict]]:
+    """The two sides of the comparison page: crypto assets with a score, and published institutions with a score."""
+    chains = []
+    for a in sorted(assets, key=lambda a: a.rank):
+        if a.coverage == "client" and a.score is not None:
+            chains.append({"name": a.name, "symbol": a.symbol, "score": a.score, "stage": a.stage,
+                           "stage_label": a.stage_label, "page": a.slug, "via": ""})
+        elif a.coverage == "host":
+            scored = [i for i in a.host_infos if i.score is not None]
+            if scored:
+                h = scored[0]
+                chains.append({"name": a.name, "symbol": a.symbol, "score": h.score, "stage": h.stage,
+                               "stage_label": dict(STAGES.values()).get(h.stage, ""), "page": a.slug, "via": h.name})
+    inst = []
+    for kind in ("banks", "insurers", "networks"):
+        lock = ctx.get(INSTITUTION_KINDS[kind]["lock"]) or {}
+        if not lock.get("published"):
+            continue
+        for b in lock.get("banks", []):
+            if b.get("score") is None:
+                continue
+            stage, label = INST_STAGE["live" if b.get("live_beyond_tls") else b.get("star")]
+            inst.append({"name": b["name"], "kind": INST_KIND_LABEL[kind], "score": b["score"], "stage": stage,
+                         "stage_label": label, "page": institution_slug(b["name"], kind), "country": b.get("country", "")})
+    return chains, inst
+
+
+def _median(xs: list[int]) -> float | None:
+    xs = sorted(xs)
+    if not xs:
+        return None
+    m = len(xs) // 2
+    return xs[m] if len(xs) % 2 else (xs[m - 1] + xs[m]) / 2
+
+
+def render_compare(assets: list[Asset], ctx: dict) -> str:
+    chains, inst = compare_rows(assets, ctx)
+    # Tokens share their host chain's score, so the summary counts each scanned network once.
+    groups = [("Crypto networks (scanned directly)", [c for c in chains if not c["via"]])] + [
+        (f"{INST_KIND_LABEL[k]}s" if k != "networks" else "Payment networks", [r for r in inst if r["kind"] == INST_KIND_LABEL[k]])
+        for k in ("banks", "insurers", "networks")]
+    rows = []
+    for label, rs in groups:
+        if not rs:
+            continue
+        n = len(rs)
+        med = _median([r["score"] for r in rs])
+        pct = lambda pred: f"{round(100 * sum(1 for r in rs if pred(r)) / n)}%"
+        rows.append(f'<tr><th scope="row">{_e(label)}</th><td class="num">{n}</td>'
+                    f'<td class="num">{med:g}</td><td class="num">{pct(lambda r: r["score"] >= 60)}</td>'
+                    f'<td class="num">{pct(lambda r: r["stage"] == "live")}</td>'
+                    f'<td class="num">{pct(lambda r: r["stage"] in ("released", "plan"))}</td>'
+                    f'<td class="num">{pct(lambda r: r["stage"] == "discussion")}</td>'
+                    f'<td class="num">{pct(lambda r: r["stage"] == "none")}</td></tr>')
+    summary = (f'<div class="table-wrap"><table class="data"><caption class="small muted">Scored entries only; tokens are left out of the crypto row because they share their chain\'s score. '
+               "Stages: for crypto, the network's migration plan; for institutions, the star from what they publish.</caption>"
+               '<thead><tr><th scope="col">Group</th><th scope="col" class="num">Scored</th><th scope="col" class="num">Median score</th>'
+               '<th scope="col" class="num">60 or more</th><th scope="col" class="num">Live</th><th scope="col" class="num">Plan</th>'
+               '<th scope="col" class="num">Discussion</th><th scope="col" class="num">Nothing public</th></tr></thead>'
+               f'<tbody>{"".join(rows)}</tbody></table></div>')
+    data = json.dumps({"chains": chains, "inst": inst}, ensure_ascii=False).replace("</", "<\\/")
+    chain_opts = "".join(f'<option value="{i}">{_e(c["name"])} ({_e(c["symbol"])})</option>' for i, c in enumerate(chains))
+    inst_opts = "".join(f'<option value="{i}">{_e(r["name"])} · {_e(r["kind"])}</option>' for i, r in enumerate(inst))
+    html = f"""<article class="stack">
+<p class="eyebrow">Learn · Chain vs bank</p>
+<h1>Your chain next to your bank</h1>
+<p class="lede">Pick a crypto network and a bank, insurer or payment network, and see both side by side. The two scores use the same 0 to 100 scale, but they look at different things, so read the stage as well as the number.</p>
+<section class="card stack" aria-labelledby="pick-h">
+<h2 id="pick-h">Compare two</h2>
+<div class="row" style="gap:16px;flex-wrap:wrap">
+<label class="small">Crypto asset<br><select id="cmp-chain">{chain_opts}</select></label>
+<label class="small">Institution<br><select id="cmp-inst">{inst_opts}</select></label>
+</div>
+<div class="grid" id="cmp-out" aria-live="polite"></div>
+<noscript><p class="small muted">The picker needs JavaScript; the table below works without it.</p></noscript>
+</section>
+<section class="stack" aria-labelledby="diff-h">
+<h2 id="diff-h">Why the numbers are not the same measure</h2>
+<ul>
+<li><strong>Same frame.</strong> Both start at 100, lose 60 when cryptography that Shor's algorithm breaks protects something that matters, and gain points for post-quantum protection that is in use. They differ in what they look at and in how plans count.</li>
+<li><strong>A crypto score reads the network's own code.</strong> What matters most is the signatures that authorise spending: a quantum computer that can run Shor's algorithm could forge them for any address whose public key is on chain. Published migration plans add points (a proposal less than a scheduled upgrade), because the network itself has to switch. <a href="method.html">Method</a></li>
+<li><strong>An institution score reads its public websites and what it publishes.</strong> It checks the TLS certificates (classical on every host scanned so far) and whether connections use hybrid post-quantum key exchange, which protects today's traffic against being recorded now and decrypted later. Plans earn a star but no points until something is live beyond TLS. <a href="institutions.html">Financial system</a></li>
+<li><strong>So read the stage.</strong> A chain at 63 and a bank at 50 do not mean the chain is safer. The chain may have a plan but every spend is still signed classically; the bank may already protect today's traffic but have published nothing about its internal systems, which no outside scan can see.</li>
+</ul>
+</section>
+<section class="stack" aria-labelledby="sum-h">
+<h2 id="sum-h">The groups at a glance</h2>
+{summary}
+<p class="small muted">{_e(DISCLAIMER)}</p>
+</section>
+</article>"""
+    script = """<script>
+(function(){
+var D=""" + data + """;
+var cs=document.getElementById('cmp-chain'), is=document.getElementById('cmp-inst'), out=document.getElementById('cmp-out');
+function esc(t){var d=document.createElement('span');d.textContent=t;return d.innerHTML;}
+function card(r,sub){return '<div class="card stack"><p class="eyebrow">'+esc(sub)+'</p><h3><a href="'+esc(r.page)+'">'+esc(r.name)+'</a></h3>'+
+ '<p class="score-big">'+r.score+'<span class="small muted"> / 100</span></p><p><span class="chip s-'+esc(r.stage)+'">'+esc(r.stage_label)+'</span></p>'+
+ (r.via?'<p class="small muted">Scored through its chain, '+esc(r.via)+'.</p>':'')+'</div>';}
+function draw(){var c=D.chains[cs.value], i=D.inst[is.value]; if(!c||!i){out.innerHTML='';return;}
+ out.innerHTML=card(c,'Crypto · '+c.symbol)+card(i,i.kind+(i.country?' · '+i.country:''));}
+cs.addEventListener('change',draw); is.addEventListener('change',draw); draw();
+})();
+</script>"""
+    return page("Your chain next to your bank", "compare.html", html, ctx, scripts=script)
+
+
 def render_explainer(ctx: dict) -> str:
     md = resources.files("pqcouncil.site").joinpath("static/explainer.md").read_text(encoding="utf-8")
     title, body = markdown_to_html(md)
@@ -1685,6 +1798,7 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
         w("learn.html", render_learn(learn_md.read_text(encoding="utf-8"), ctx))
     w("method.html", render_method(ctx))
     w("explainer.html", render_explainer(ctx))
+    w("compare.html", render_compare(assets, ctx))
     w("news.html", render_news(ctx))
     w("playbook.html", render_playbook(ctx))
     w("disclosure.html", render_disclosure_page(ctx))
