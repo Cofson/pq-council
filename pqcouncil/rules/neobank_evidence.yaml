@@ -1,5 +1,134 @@
 # Institutions (V2.2, neobanks): what the digital banks in registry/neobanks-2026.yaml themselves document
 # about post-quantum work. Same rules and fields as rules/bank_evidence.yaml (only live deployments
-# score; plans are a star; QKD earns no points; press and conference talks are discussion at most).
-# Filled in after two probe runs agree.
-neobanks: []
+# score; plans are a star; QKD earns no points; press, conference talks and investor-day remarks are
+# discussion at most). Reviewed 24 December 2026.
+#
+# Method: web searches for the bank with "post-quantum" and "quantum-safe" in English, plus Chinese for
+# WeBank and MYbank, Portuguese for Nubank, PicPay, Inter&Co and C6 Bank, Russian for T-Bank, Korean for
+# KakaoBank, Toss Bank and K Bank, and Japanese for Rakuten Bank and PayPay Bank. "none" with `searched`
+# means nothing the bank published was found, not that nothing is happening. Regulators' guidance
+# (Japan FSA, Korea's KISA, RBI) and work by a sister company are not the bank's own words.
+
+neobanks:
+  - name: WeBank
+    match: ["^webank"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Chinese on 24 December 2026; no publication by WeBank on post-quantum migration found.
+
+  - name: Nubank (Nu Holdings)
+    match: ["^nubank"]
+    reviewed: 2026-12-24
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://letsmoney.com.br/noticias/nubank-stablecoins-criptografia-pos-quantica/
+        what: Brazilian press report (10 December 2026) of Nubank's first Investor Day, where its CISO said the bank's own move to post-quantum cryptography began more than a year earlier and should take less than five years, with no completion date; press, not a Nubank document.
+    notes: Investor-day remarks reported by the press count as discussion at most. No published Nubank plan found.
+
+  - name: MYbank
+    match: ["^mybank"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Chinese on 24 December 2026; no publication by MYbank on post-quantum migration found.
+
+  - name: PicPay
+    match: ["^picpay"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Portuguese on 24 December 2026; no publication by PicPay on post-quantum migration found.
+
+  - name: Revolut
+    match: ["^revolut"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 24 December 2026; no publication by Revolut on post-quantum migration found (third-party TLS trackers do not count).
+
+  - name: T-Bank
+    match: ["^t-bank"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Russian on 24 December 2026; no publication by T-Bank on post-quantum migration found.
+
+  - name: Inter&Co (Banco Inter)
+    match: ["^inter&co"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Portuguese on 24 December 2026; no publication by Inter&Co on post-quantum migration found.
+
+  - name: C6 Bank
+    match: ["^c6 bank"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Portuguese on 24 December 2026; no publication by C6 Bank on post-quantum migration found.
+
+  - name: KakaoBank
+    match: ["^kakaobank"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Korean on 24 December 2026; no publication by KakaoBank on post-quantum migration found.
+
+  - name: Rakuten Bank
+    match: ["^rakuten bank"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Japanese on 24 December 2026; no publication by Rakuten Bank on post-quantum migration found.
+
+  - name: SoFi
+    match: ["^sofi"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 24 December 2026; no publication by SoFi on post-quantum migration found.
+
+  - name: Toss Bank
+    match: ["^toss bank"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Korean on 24 December 2026; no publication by Toss Bank on post-quantum migration found.
+    notes: Its sister company Toss Payments announced post-quantum cryptography across its payment service in April 2026; that is a different company and is not counted here.
+
+  - name: K Bank
+    match: ["^k bank"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Korean on 24 December 2026; no publication by K Bank on post-quantum migration found.
+
+  - name: Monzo
+    match: ["^monzo"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 24 December 2026; no publication by Monzo on post-quantum migration found.
+
+  - name: PayPay Bank
+    match: ["^paypay bank"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Japanese on 24 December 2026; no publication by PayPay Bank on post-quantum migration found.

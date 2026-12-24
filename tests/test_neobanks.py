@@ -50,13 +50,12 @@ def test_lock_and_compare_work_for_neobanks(tmp_path):
     assert lock["published"] is False and len(lock["banks"]) == 15
     first = lock["banks"][0]
     assert first["name"] == "WeBank" and first["country"] == "China" and first["region"] == "digital bank"
-    assert first["star"] is None and first["reviewed"] == ""
+    assert first["star"] is None and first["reviewed"] == "2026-12-24"
     r = CliRunner().invoke(main, ["institutions", "compare", str(REG), "--key", "neobanks", "--old", str(pf), "--new", str(pf)])
     assert r.exit_code == 0 and "24 of 24 hosts agree" in r.output
 
 
-def test_neobank_evidence_file_loads_empty_and_summary_is_labelled():
-    assert bank_score.load_evidence(bank_score.EVIDENCE_FILES["neobanks"]) == {"neobanks": []}
+def test_summary_is_labelled_for_neobanks():
     reg = _reg()
     probe = [{"host": h, "hybrid": True} for h in institutions.registry_hosts(reg, key="neobanks")]
     md = institutions.probe_summary_markdown(institutions.probe_summary(reg, probe, key="neobanks"), key="neobanks")
@@ -81,3 +80,37 @@ def test_every_bank_has_a_login_or_a_login_search_and_sourced_hosts():
         else:
             s = b["login_search"]
             assert s["pages"] and s["result"] and s["how"] and str(s["date"]) == "2026-12-24", b["name"]
+
+
+def test_every_bank_is_reviewed_and_stars_are_sourced():
+    ev = bank_score.load_evidence(bank_score.EVIDENCE_FILES["neobanks"])
+    assert len(ev["neobanks"]) == 15
+    for b in _reg()["neobanks"]:
+        e = bank_score.evidence_for(b["name"], ev)
+        assert e and e["name"] == b["name"] and str(e["reviewed"]) == "2026-12-24", b["name"]
+        assert e["live_beyond_tls"] is False, b["name"]
+        if e["star"] == "none":
+            assert e["searched"] and not e["evidence"], b["name"]
+        else:
+            assert e["star"] in ("discussion", "proposal", "scheduled") and e["evidence"], b["name"]
+            assert all(x["url"].startswith("https://") and x["what"] for x in e["evidence"]), b["name"]
+
+
+def test_neobank_lock_matches_probe_and_evidence_and_is_published():
+    lock = json.loads((ROOT / "data" / "neobank-score-lock.json").read_text(encoding="utf-8"))
+    probe = json.loads((ROOT / "data" / "neobanks-probe.json").read_text(encoding="utf-8"))
+    rebuilt = bank_score.build_lock(_reg(), probe, key="neobanks",
+                                    evidence=bank_score.load_evidence(bank_score.EVIDENCE_FILES["neobanks"]),
+                                    reviewed=lock["reviewed"], probe_date=lock["probe_date"])
+    for old, new in zip(lock["banks"], rebuilt["banks"], strict=True):
+        assert old == new, f"{new['name']}: neobank lock is out of date (run pqcouncil institutions lock --key neobanks)"
+    assert lock["published"] is True
+
+
+def test_neobank_table_and_pages_render():
+    from pqcouncil.site.build import render_institution_table
+    lock = json.loads((ROOT / "data" / "neobank-score-lock.json").read_text(encoding="utf-8"))
+    ctx = {"neobank_lock": lock, "neobanks": _reg(), "repo_url": "https://github.com/Cofson/pq-council",
+           "neobank_probe": json.loads((ROOT / "data" / "neobanks-probe.json").read_text(encoding="utf-8"))}
+    html, _ = render_institution_table(lock, ctx, "neobanks")
+    assert 'id="neobanks"' in html and ">Bank</button>" in html and "neobank-monzo.html" in html

@@ -1,7 +1,7 @@
 {
   "reviewed": "2026-12-24",
   "probe_date": "2026-12-24",
-  "published": false,
+  "published": true,
   "attribution": "",
   "tracker": "",
   "source_url": "https://github.com/Cofson/pq-council/blob/main/docs/institutions-plan.md#neobanks-v22-m4",
@@ -19,7 +19,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -44,9 +44,9 @@
       },
       "score": 50,
       "grade": "C",
-      "star": null,
-      "star_url": "",
-      "reviewed": "",
+      "star": "discussion",
+      "star_url": "https://letsmoney.com.br/noticias/nubank-stablecoins-criptografia-pos-quantica/",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -77,7 +77,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -103,7 +103,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -135,7 +135,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -165,7 +165,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -192,7 +192,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -222,7 +222,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -253,7 +253,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -280,7 +280,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -306,7 +306,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -336,7 +336,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -362,7 +362,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -389,7 +389,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -420,7 +420,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
