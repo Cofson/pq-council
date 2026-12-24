@@ -312,7 +312,7 @@ def _page_html(title: str, current: str, body: str, ctx: dict, *, scripts: str =
 </main>
 <footer><div class="wrap">
 <p>Data snapshot {_e(ctx["snapshot_h"])}, built {_e(ctx["built_h"])}{commit_html}. Open source:
-<a href="{_e(ctx["repo_url"])}">{_e(ctx["repo_url"].removeprefix("https://"))}</a> (Apache-2.0). Follow updates on X: <a href="{X_URL}">@pqcouncil</a>.</p>
+<a href="{_e(ctx["repo_url"])}">{_e(ctx["repo_url"].removeprefix("https://"))}</a> (Apache-2.0). Follow updates on X: <a href="{X_URL}">@pqcouncil</a>. Need a review for your project? <a href="review.html">Readiness review</a>.</p>
 <p>{_e(DISCLAIMER)}</p>
 <p>{FOOTER_TERMS}</p>
 </div></footer>
@@ -1908,6 +1908,34 @@ def _read_json(path: Path):
         return None
 
 
+def render_review(ctx: dict) -> str:
+    """Paid post-quantum readiness review for crypto projects (offered by the maintainer)."""
+    body = """<section class="stack" style="max-width:820px">
+<h1>Post-quantum readiness review for your project</h1>
+<p>A written review of where your network, wallets and dependencies stand on replacing the cryptography a large quantum computer could break, and a prioritized plan for what to do next. Built on PQ Council's open data, with a source for every claim.</p>
+<p><strong>EUR 3,000 fixed</strong>, excluding VAT. About one to two weeks, remote.</p>
+<p><a class="btn" href="mailto:filip@pqcouncil.com?subject=Post-quantum%20readiness%20review">Email filip@pqcouncil.com</a></p>
+</section>
+<section class="card stack" style="max-width:820px" aria-labelledby="rv-what">
+<h2 id="rv-what">What you get</h2>
+<ol>
+<li><strong>Inventory.</strong> Where the project depends on quantum-vulnerable cryptography: signatures, key exchange, address formats, and dependencies such as wallets, bridges, custody and libraries.</li>
+<li><strong>Status.</strong> Where the project and each dependency stand today, from public sources and PQ Council's tracker data, each claim with its source.</li>
+<li><strong>Comparison.</strong> How similar networks are approaching migration, from the chains and assets PQ Council tracks.</li>
+<li><strong>Roadmap.</strong> A prioritized migration plan and the open questions for your cryptographers.</li>
+</ol>
+</section>
+<section class="card stack" style="max-width:820px" aria-labelledby="rv-not">
+<h2 id="rv-not">What it is not</h2>
+<p>Not a cryptographic audit, a code audit or a security guarantee. The reviewer is not a cryptographer: this is an inventory, status and planning document that your security team and cryptographers can act on. These are the first reviews, so there are no past client reports to show yet.</p>
+</section>
+<section class="card stack" style="max-width:820px" aria-labelledby="rv-who">
+<h2 id="rv-who">Who does it</h2>
+<p>Filip Dimitrijevi&#263;, maintainer of PQ Council: about ten years as a technical product and program manager on protocol and infrastructure teams (IOG/Cardano, Parity/Polkadot, Matter Labs/zkSync, Institute of Free Technology). The review uses the same <a href="method.html">method</a> and sources as the public tracker.</p>
+</section>"""
+    return page("Readiness review", "review.html", body, ctx)
+
+
 def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str = REPO_URL,
                commit: str = "", now: datetime | None = None,
                profiles: list[Profile] | None = None) -> list[Path]:
@@ -1969,6 +1997,7 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
     w("explainer.html", render_explainer(ctx))
     w("compare.html", render_compare(assets, ctx))
     w("news.html", render_news(ctx))
+    w("review.html", render_review(ctx))
     w("playbook.html", render_playbook(ctx))
     w("disclosure.html", render_disclosure_page(ctx))
     w("portfolio.html", render_portfolio(assets, ctx))
