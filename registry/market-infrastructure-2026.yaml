@@ -1,0 +1,279 @@
+# v2.2 market-infrastructure registry: exchange groups, central securities depositories (CSDs) and
+# central counterparties (CCPs). One entry per operator group (for example Deutsche Börse covers
+# Xetra, Eurex Clearing and Clearstream). The clearing and settlement links themselves run on
+# private networks; the score covers the operator's public sites, portals and what it publishes.
+# `hosts` and `host_sources` are reviewed by hand from `pqcouncil institutions discover --key fmis`.
+edition: 'PQ Council selection of market infrastructure: the largest exchange groups, central securities depositories and
+  central counterparties, December 2026'
+source:
+  url: https://github.com/Cofson/pq-council/blob/main/docs/institutions-plan.md#market-infrastructure-v22-m1
+  retrieved: '2026-12-24'
+  note: 'Selection: operator groups, so an exchange group that also runs a CCP or CSD is one entry. Not a ranking; see the
+    plan for the rule and what is missing.'
+status: 'V2.2-M1 (M73, 24 December 2026): one homepage host per group, from the group''s own site; login, member-portal and
+  API hosts come from the first `fmi` discovery run, reviewed by hand (V2.2-M2). Homepage hosts are confirmed by that run.'
+fmis:
+- number: 1
+  name: DTCC (DTC, NSCC, FICC)
+  kind: CSD and CCP
+  operator: The Depository Trust & Clearing Corporation
+  jurisdiction: United States
+  sites:
+  - https://www.dtcc.com/
+  hosts:
+    homepage: www.dtcc.com
+  host_sources:
+    homepage: https://www.dtcc.com/
+- number: 2
+  name: CME Group (CME Clearing)
+  kind: exchange group and CCP
+  operator: CME Group Inc.
+  jurisdiction: United States
+  sites:
+  - https://www.cmegroup.com/
+  hosts:
+    homepage: www.cmegroup.com
+  host_sources:
+    homepage: https://www.cmegroup.com/
+- number: 3
+  name: Intercontinental Exchange (NYSE, ICE Clear)
+  kind: exchange group and CCPs
+  operator: Intercontinental Exchange, Inc.
+  jurisdiction: United States
+  sites:
+  - https://www.ice.com/
+  hosts:
+    homepage: www.ice.com
+  host_sources:
+    homepage: https://www.ice.com/
+- number: 4
+  name: Nasdaq
+  kind: exchange group
+  operator: Nasdaq, Inc.
+  jurisdiction: United States
+  sites:
+  - https://www.nasdaq.com/
+  hosts:
+    homepage: www.nasdaq.com
+  host_sources:
+    homepage: https://www.nasdaq.com/
+- number: 5
+  name: Cboe Global Markets
+  kind: exchange group
+  operator: Cboe Global Markets, Inc.
+  jurisdiction: United States
+  sites:
+  - https://www.cboe.com/
+  hosts:
+    homepage: www.cboe.com
+  host_sources:
+    homepage: https://www.cboe.com/
+- number: 6
+  name: OCC (Options Clearing Corporation)
+  kind: CCP
+  operator: The Options Clearing Corporation
+  jurisdiction: United States
+  sites:
+  - https://www.theocc.com/
+  hosts:
+    homepage: www.theocc.com
+  host_sources:
+    homepage: https://www.theocc.com/
+- number: 7
+  name: LSEG (London Stock Exchange, LCH)
+  kind: exchange group and CCP
+  operator: London Stock Exchange Group plc
+  jurisdiction: United Kingdom
+  sites:
+  - https://www.lseg.com/
+  hosts:
+    homepage: www.lseg.com
+  host_sources:
+    homepage: https://www.lseg.com/
+- number: 8
+  name: Euroclear
+  kind: CSD and ICSD
+  operator: Euroclear SA/NV
+  jurisdiction: Belgium
+  sites:
+  - https://www.euroclear.com/
+  hosts:
+    homepage: www.euroclear.com
+  host_sources:
+    homepage: https://www.euroclear.com/
+- number: 9
+  name: Deutsche Börse Group (Eurex Clearing, Clearstream)
+  kind: exchange group, CCP and CSD
+  operator: Deutsche Börse AG
+  jurisdiction: Germany
+  sites:
+  - https://www.deutsche-boerse.com/
+  hosts:
+    homepage: www.deutsche-boerse.com
+  host_sources:
+    homepage: https://www.deutsche-boerse.com/
+- number: 10
+  name: Euronext
+  kind: exchange group, CCP and CSDs
+  operator: Euronext N.V.
+  jurisdiction: Netherlands
+  sites:
+  - https://www.euronext.com/
+  hosts:
+    homepage: www.euronext.com
+  host_sources:
+    homepage: https://www.euronext.com/
+- number: 11
+  name: SIX Group
+  kind: exchange group, CCP and CSD
+  operator: SIX Group AG
+  jurisdiction: Switzerland
+  sites:
+  - https://www.six-group.com/
+  hosts:
+    homepage: www.six-group.com
+  host_sources:
+    homepage: https://www.six-group.com/
+- number: 12
+  name: Japan Exchange Group (TSE, JSCC)
+  kind: exchange group and CCP
+  operator: Japan Exchange Group, Inc.
+  jurisdiction: Japan
+  sites:
+  - https://www.jpx.co.jp/english/
+  hosts:
+    homepage: www.jpx.co.jp
+  host_sources:
+    homepage: https://www.jpx.co.jp/english/
+- number: 13
+  name: JASDEC
+  kind: CSD
+  operator: Japan Securities Depository Center, Inc.
+  jurisdiction: Japan
+  sites:
+  - https://www.jasdec.com/en/
+  hosts:
+    homepage: www.jasdec.com
+  host_sources:
+    homepage: https://www.jasdec.com/en/
+- number: 14
+  name: HKEX
+  kind: exchange group, CCPs and CSD
+  operator: Hong Kong Exchanges and Clearing Limited
+  jurisdiction: Hong Kong
+  sites:
+  - https://www.hkex.com.hk/
+  hosts:
+    homepage: www.hkex.com.hk
+  host_sources:
+    homepage: https://www.hkex.com.hk/
+- number: 15
+  name: Shanghai Stock Exchange
+  kind: exchange
+  operator: Shanghai Stock Exchange
+  jurisdiction: Mainland China
+  sites:
+  - https://english.sse.com.cn/
+  hosts:
+    homepage: english.sse.com.cn
+  host_sources:
+    homepage: https://english.sse.com.cn/
+- number: 16
+  name: Shenzhen Stock Exchange
+  kind: exchange
+  operator: Shenzhen Stock Exchange
+  jurisdiction: Mainland China
+  sites:
+  - https://www.szse.cn/English/
+  hosts:
+    homepage: www.szse.cn
+  host_sources:
+    homepage: https://www.szse.cn/English/
+- number: 17
+  name: China Securities Depository and Clearing (CSDC)
+  kind: CSD and CCP
+  operator: China Securities Depository and Clearing Corporation Limited
+  jurisdiction: Mainland China
+  sites:
+  - https://www.chinaclear.cn/
+  hosts:
+    homepage: www.chinaclear.cn
+  host_sources:
+    homepage: https://www.chinaclear.cn/
+- number: 18
+  name: National Stock Exchange of India
+  kind: exchange group and CCP
+  operator: National Stock Exchange of India Limited
+  jurisdiction: India
+  sites:
+  - https://www.nseindia.com/
+  hosts:
+    homepage: www.nseindia.com
+  host_sources:
+    homepage: https://www.nseindia.com/
+- number: 19
+  name: BSE
+  kind: exchange group and CCP
+  operator: BSE Limited
+  jurisdiction: India
+  sites:
+  - https://www.bseindia.com/
+  hosts:
+    homepage: www.bseindia.com
+  host_sources:
+    homepage: https://www.bseindia.com/
+- number: 20
+  name: Korea Exchange
+  kind: exchange and CCP
+  operator: Korea Exchange
+  jurisdiction: South Korea
+  sites:
+  - https://global.krx.co.kr/
+  hosts:
+    homepage: global.krx.co.kr
+  host_sources:
+    homepage: https://global.krx.co.kr/
+- number: 21
+  name: Saudi Tadawul Group
+  kind: exchange group, CCP and CSD
+  operator: Saudi Tadawul Group Holding Company
+  jurisdiction: Saudi Arabia
+  sites:
+  - https://www.saudiexchange.sa/
+  hosts:
+    homepage: www.saudiexchange.sa
+  host_sources:
+    homepage: https://www.saudiexchange.sa/
+- number: 22
+  name: TMX Group
+  kind: exchange group, CCPs and CSD
+  operator: TMX Group Limited
+  jurisdiction: Canada
+  sites:
+  - https://www.tmx.com/
+  hosts:
+    homepage: www.tmx.com
+  host_sources:
+    homepage: https://www.tmx.com/
+- number: 23
+  name: ASX
+  kind: exchange group, CCPs and CSD
+  operator: ASX Limited
+  jurisdiction: Australia
+  sites:
+  - https://www.asx.com.au/
+  hosts:
+    homepage: www.asx.com.au
+  host_sources:
+    homepage: https://www.asx.com.au/
+- number: 24
+  name: B3
+  kind: exchange, CCP and CSD
+  operator: B3 S.A. - Brasil, Bolsa, Balcão
+  jurisdiction: Brazil
+  sites:
+  - https://www.b3.com.br/en_us/
+  hosts:
+    homepage: www.b3.com.br
+  host_sources:
+    homepage: https://www.b3.com.br/en_us/
