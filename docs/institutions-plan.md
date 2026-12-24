@@ -220,11 +220,17 @@ The first `neobanks` run read every homepage: 8 of 15 negotiate the hybrid key e
 
 Result: a login host for 8 banks, each linked from the bank's own homepage: Nubank (`app.nubank.com.br`, the business-account login; personal accounts are app-only), MYbank (`e.mybank.cn`, enterprise online banking), Revolut (`app.revolut.com`), Inter&Co (`contadigital.inter.co`), KakaoBank (`auth.kakaobank.com`, its authentication-certificate service), Rakuten Bank (`fes.rakuten-bank.co.jp`), Monzo (`web.monzo.com`) and PayPay Bank (`login.paypay-bank.co.jp`); and a developer-API host for Revolut (`developer.revolut.com`). The other 7 carry a `login_search` record: WeBank, PicPay, C6 Bank, Toss Bank and K Bank link no web login (their service is in the app); SoFi's login stays on `www.sofi.com`; T-Bank's page could not be read. 24 hosts in all.
 
+### Evidence and publish (24 December 2026, M79)
+
+Evidence (`rules/neobank_evidence.yaml`, all 15 reviewed): **discussion** for Nubank, whose CISO told its first Investor Day (December 2026, as reported by the Brazilian press) that the bank's own move to post-quantum cryptography began more than a year earlier and should take less than five years. The other 14 have no published post-quantum plan found; each carries a `searched` note with the languages used. Toss Payments, a sister company of Toss Bank, announced post-quantum cryptography across its payment service in April 2026; it is not the bank and is not counted.
+
+Scores: 8 banks at 50 (hybrid on every host), 7 at 40 (classical only: WeBank, MYbank, T-Bank, KakaoBank, Rakuten Bank, Toss Bank, K Bank). Published as the fifth table on the Financial system page, with one page per bank (`neobank-*.html`) that shows the customer figure and its source, and a row on compare.html.
+
 ### Neobank milestones
 
 - **M77 (done):** registry with 15 banks, customer figures and homepage hosts; `--key neobanks`; `neobanks.yml`; empty evidence file; tests.
 - **M78 (done):** first run; login and API hosts reviewed by hand (24 hosts).
-- **Next:** second run and comparison; evidence; publish.
+- **M79 (done):** second run and comparison; evidence for all 15 banks; published (table, one page per bank, compare page).
 - **Then:** the custodians and issuers behind tokens in the CoinGecko top 100.
 
 ## Signals and how each is observed
