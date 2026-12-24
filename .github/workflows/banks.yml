@@ -22,6 +22,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   crosscheck:
@@ -92,6 +93,8 @@ jobs:
           cat banks-scores.md >> "$GITHUB_STEP_SUMMARY"
       - name: Push probe snapshot and score lock branch
         if: inputs.push_snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           cp tls-probe.json data/banks-probe.json
           pqcouncil banks lock registry/largest-banks-2026.yaml --probe data/banks-probe.json --out data/bank-score-lock.json
@@ -102,6 +105,8 @@ jobs:
           git add data/banks-probe.json data/bank-score-lock.json
           git commit -m "Bank probe snapshot and score lock ($(date -u +%Y-%m-%d)), for review"
           git push --force origin "$branch"
+          python3 scripts/pr_report.py --lock data/bank-score-lock.json --summary banks-scores.md > /tmp/pr-body.md
+          scripts/open_pr.sh "$branch" "Bank probe snapshot and score lock ($(date -u +%Y-%m-%d))" /tmp/pr-body.md
           {
             echo "## Bank probe snapshot and score lock"
             echo

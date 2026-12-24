@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   discover:
@@ -57,6 +58,8 @@ jobs:
           pqcouncil institutions lock registry/insurers-iaig-2026.yaml --probe data/insurers-probe.json \
             --out data/insurer-score-lock.json
       - name: Push the report branch
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           branch="chore/insurer-host-discovery-$(date -u +%Y-%m-%d)"
           git config user.name "github-actions[bot]"
@@ -67,6 +70,8 @@ jobs:
           git add data/insurers-probe.json data/insurer-score-lock.json
           git commit -m "Insurer host discovery and probe ($(date -u +%Y-%m-%d)), for review"
           git push --force origin "$branch"
+          python3 scripts/pr_report.py --lock data/insurer-score-lock.json --compare reports/institutions/insurer-probe-compare.md --summary reports/institutions/insurer-probe.md > /tmp/pr-body.md
+          scripts/open_pr.sh "$branch" "Insurer host discovery and probe ($(date -u +%Y-%m-%d)), for review" /tmp/pr-body.md
           {
             echo "## Insurer host discovery"
             echo
