@@ -251,10 +251,17 @@ Left out: crypto-collateralised and synthetic dollars (DAI, USDS, USDe, GHO, USD
 
 One homepage host per company, checked in a browser on 24 December 2026 where we were not sure of the address. Login and API hosts come from the first `custodians` run (workflow `custodians.yml`, the same steps as `neobanks.yml`) and are reviewed by hand. The score covers the company's own public services and what it documents; the tokens themselves keep their chain scores in the Crypto section, and a company page will link the two. Scoring, stars and evidence rules are the banks' (`rules/custodian_evidence.yaml`).
 
+### First run and host review (24 December 2026, M81)
+
+The first `custodians` run read every homepage: 19 of 22 negotiate the hybrid key exchange; Societe Generale-FORGE, TrueUSD and HTX do not. Discovery found login links for 10 companies and could not read WhiteBIT (HTTP 403); every company without a usable candidate was checked in a browser.
+
+Result: a login or app host for 12 companies, each linked from the company's own homepage: Tether (`app.tether.to`), Circle (`app.circle.com`), Paxos (`dashboard.paxos.com`), Ripple (`home.ripple.com`), Anchorage Digital (`anchoragelogin.com`), TrueUSD (`login.tusd.io`), Ondo Finance (`app.ondo.finance`), Spiko (`app.spiko.io`), Centrifuge (`app.centrifuge.io`), Binance (`accounts.binance.com`), OKX (`app.okx.com`) and Nexo (`platform.nexo.com`). The other 10 carry a `login_search` record: World Liberty Financial, Societe Generale-FORGE and BlackRock link no client login of their own (BlackRock's only candidate was a third-party mutual-fund portal); Figure's only login link goes to Figure Markets, a separate company; Superstate, Bitfinex, Bitget, Gate, HTX and WhiteBIT keep their login on the homepage host. Documentation sites (`docs.*`) are not taken as API hosts. 34 hosts in all.
+
 ### Custodian milestones
 
 - **M80 (done):** registry with 22 companies, their tokens and homepage hosts; `--key custodians`; `custodians.yml`; empty evidence file; tests, including the token-coverage check.
-- **Next:** first run and host review; second run and comparison; evidence; publish.
+- **M81 (done):** first run; login and app hosts reviewed by hand (34 hosts).
+- **Next:** second run and comparison; evidence; publish.
 
 ## Signals and how each is observed
 
