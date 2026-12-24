@@ -18,7 +18,7 @@ def _reg():
 
 def test_registry_has_one_sourced_homepage_and_customer_figure_per_bank():
     banks = _reg()["neobanks"]
-    assert len(banks) == 15 and [b["number"] for b in banks] == list(range(1, 16))
+    assert len(banks) == 14 and [b["number"] for b in banks] == list(range(1, 15))
     assert len({b["name"] for b in banks}) == len(banks)
     assert len({b["hosts"]["homepage"] for b in banks}) == len(banks)
     for b in banks:
@@ -36,7 +36,7 @@ def test_exclusions_are_sourced():
 
 def test_lock_and_compare_work_for_neobanks(tmp_path):
     hosts = institutions.registry_hosts(_reg(), key="neobanks")
-    assert len(hosts) == 24
+    assert len(hosts) == 23
     probe = [{"host": h, "hybrid": i % 2 == 0, "cert_public_key": "RSA-2048", "probed_at": "2026-12-24T00:00:00Z"}
              for i, h in enumerate(hosts)]
     pf = tmp_path / "probe.json"
@@ -45,14 +45,14 @@ def test_lock_and_compare_work_for_neobanks(tmp_path):
     r = CliRunner().invoke(main, ["institutions", "lock", str(REG), "--key", "neobanks", "--probe", str(pf),
                                   "--out", str(out), "--reviewed", "2026-12-24"])
     assert r.exit_code == 0, r.output
-    assert "15 of 15 banks scored" in r.output
+    assert "14 of 14 banks scored" in r.output
     lock = json.loads(out.read_text())
-    assert lock["published"] is False and len(lock["banks"]) == 15
+    assert lock["published"] is False and len(lock["banks"]) == 14
     first = lock["banks"][0]
     assert first["name"] == "WeBank" and first["country"] == "China" and first["region"] == "digital bank"
     assert first["star"] is None and first["reviewed"] == "2026-12-24"
     r = CliRunner().invoke(main, ["institutions", "compare", str(REG), "--key", "neobanks", "--old", str(pf), "--new", str(pf)])
-    assert r.exit_code == 0 and "24 of 24 hosts agree" in r.output
+    assert r.exit_code == 0 and "23 of 23 hosts agree" in r.output
 
 
 def test_summary_is_labelled_for_neobanks():
@@ -84,7 +84,7 @@ def test_every_bank_has_a_login_or_a_login_search_and_sourced_hosts():
 
 def test_every_bank_is_reviewed_and_stars_are_sourced():
     ev = bank_score.load_evidence(bank_score.EVIDENCE_FILES["neobanks"])
-    assert len(ev["neobanks"]) == 15
+    assert len(ev["neobanks"]) == 14
     for b in _reg()["neobanks"]:
         e = bank_score.evidence_for(b["name"], ev)
         assert e and e["name"] == b["name"] and str(e["reviewed"]) == "2026-12-24", b["name"]

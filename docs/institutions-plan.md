@@ -206,9 +206,9 @@ Started 24 December 2026 (M77).
 
 ### Who
 
-Digital-only banks that meet three conditions: a banking licence of their own (a group's banking subsidiary counts), no branch network, and at least 10 million customers in the bank's own latest report. Fifteen banks qualify, in `registry/neobanks-2026.yaml` (key `neobanks`), ordered by that figure: WeBank, Nubank, MYbank, PicPay, Revolut, T-Bank, Inter&Co, C6 Bank, KakaoBank, Rakuten Bank, SoFi, Toss Bank, K Bank, Monzo, PayPay Bank. Each entry records the figure, its date and the page it was read from. Banks count differently (customers, members, deposit accounts, small businesses served), so the figures decide who is in, not an order of size.
+Digital-only banks that meet three conditions: a banking licence of their own (a group's banking subsidiary counts), no branch network, and at least 10 million customers in the bank's own latest report. Fifteen banks qualify; fourteen are listed in `registry/neobanks-2026.yaml` (key `neobanks`), ordered by that figure: WeBank, Nubank, MYbank, PicPay, Revolut, Inter&Co, C6 Bank, KakaoBank, Rakuten Bank, SoFi, Toss Bank, K Bank, Monzo, PayPay Bank. Each entry records the figure, its date and the page it was read from. Banks count differently (customers, members, deposit accounts, small businesses served), so the figures decide who is in, not an order of size.
 
-Left out, with the reason and a source in the registry: Airtel Payments Bank (a payments-bank licence and about 500,000 physical banking points) and Mercado Pago (its Argentine licence is approved but the bank is not operating yet, and the Mexican application was still pending).
+T-Bank also meets the rule but is held back from the list for now (maintainer's decision, 24 December 2026); it can be added back without other changes. Left out, with the reason and a source in the registry: Airtel Payments Bank (a payments-bank licence and about 500,000 physical banking points) and Mercado Pago (its Argentine licence is approved but the bank is not operating yet, and the Mexican application was still pending).
 
 ### Hosts and scoring
 
@@ -224,7 +224,7 @@ Result: a login host for 8 banks, each linked from the bank's own homepage: Nuba
 
 Evidence (`rules/neobank_evidence.yaml`, all 15 reviewed): **discussion** for Nubank, whose CISO told its first Investor Day (December 2026, as reported by the Brazilian press) that the bank's own move to post-quantum cryptography began more than a year earlier and should take less than five years. The other 14 have no published post-quantum plan found; each carries a `searched` note with the languages used. Toss Payments, a sister company of Toss Bank, announced post-quantum cryptography across its payment service in April 2026; it is not the bank and is not counted.
 
-Scores: 8 banks at 50 (hybrid on every host), 7 at 40 (classical only: WeBank, MYbank, T-Bank, KakaoBank, Rakuten Bank, Toss Bank, K Bank). Published as the fifth table on the Financial system page, with one page per bank (`neobank-*.html`) that shows the customer figure and its source, and a row on compare.html.
+Scores: 8 banks at 50 (hybrid on every host), 6 at 40 (classical only: WeBank, MYbank, KakaoBank, Rakuten Bank, Toss Bank, K Bank). T-Bank, scored 40 in M79, was taken off the list on 24 December 2026 (see Who). Published as the fifth table on the Financial system page, with one page per bank (`neobank-*.html`) that shows the customer figure and its source, and a row on compare.html.
 
 ### Neobank milestones
 
