@@ -1,0 +1,5 @@
+# Institutions (V2.2, neobanks): what the digital banks in registry/neobanks-2026.yaml themselves document
+# about post-quantum work. Same rules and fields as rules/bank_evidence.yaml (only live deployments
+# score; plans are a star; QKD earns no points; press and conference talks are discussion at most).
+# Filled in after two probe runs agree.
+neobanks: []

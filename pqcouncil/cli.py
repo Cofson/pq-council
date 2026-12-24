@@ -444,7 +444,7 @@ def institutions_hosts(registry, key):
 @click.option("--out", type=click.Path(dir_okay=False, path_type=Path), default=Path("data/insurer-score-lock.json"),
               show_default=True, help="Where to write the lock.")
 @click.option("--reviewed", default=None, help="Review date (YYYY-MM-DD); default today (UTC).")
-@click.option("--key", default="insurers", show_default=True, help="List in the registry (insurers, networks or fmis).")
+@click.option("--key", default="insurers", show_default=True, help="List in the registry (insurers, networks, fmis or neobanks).")
 def institutions_lock(registry, probe, out, reviewed, key):
     """Write an institution score lock the site reads (same rules as banks). Keeps the `published` switch."""
     import datetime as dt
@@ -463,7 +463,7 @@ def institutions_lock(registry, probe, out, reviewed, key):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(lock, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     scored = sum(1 for b in lock["banks"] if b["score"] is not None)
-    noun = {"insurers": "groups", "networks": "networks", "fmis": "groups"}.get(key, "institutions")
+    noun = {"insurers": "groups", "networks": "networks", "fmis": "groups", "neobanks": "banks"}.get(key, "institutions")
     click.echo(f"{out}: {scored} of {len(lock['banks'])} {noun} scored, published={lock['published']}", err=True)
 
 
@@ -472,7 +472,7 @@ def institutions_lock(registry, probe, out, reviewed, key):
 @click.option("--old", "old_probe", type=click.Path(exists=True, dir_okay=False, path_type=Path), required=True)
 @click.option("--new", "new_probe", type=click.Path(exists=True, dir_okay=False, path_type=Path), required=True)
 @click.option("--out", type=click.Path(dir_okay=False, path_type=Path), help="Write the Markdown report here.")
-@click.option("--key", default="insurers", show_default=True, help="List in the registry (insurers, networks or fmis).")
+@click.option("--key", default="insurers", show_default=True, help="List in the registry (insurers, networks, fmis or neobanks).")
 def institutions_compare(registry, old_probe, new_probe, out, key):
     """Compare two probe runs host by host (two runs must agree before publishing)."""
     import yaml
