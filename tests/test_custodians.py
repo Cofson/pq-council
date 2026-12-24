@@ -66,12 +66,38 @@ def test_lock_and_compare_work_for_custodians(tmp_path):
     assert r.exit_code == 0 and "34 of 34 hosts agree" in r.output
 
 
-def test_custodian_evidence_file_loads_empty_and_summary_is_labelled():
-    assert bank_score.load_evidence(bank_score.EVIDENCE_FILES["custodians"]) == {"custodians": []}
+def test_summary_is_labelled_for_custodians():
     reg = _reg()
     probe = [{"host": h, "hybrid": True} for h in institutions.registry_hosts(reg, key="custodians")]
     md = institutions.probe_summary_markdown(institutions.probe_summary(reg, probe, key="custodians"), key="custodians")
     assert md.startswith("# Custodian and issuer TLS probe") and "| Company |" in md
+
+
+def test_every_company_is_reviewed_and_stars_are_sourced():
+    ev = bank_score.load_evidence(bank_score.EVIDENCE_FILES["custodians"])
+    assert len(ev["custodians"]) == 22
+    for c in _reg()["custodians"]:
+        e = bank_score.evidence_for(c["name"], ev)
+        assert e and e["name"] == c["name"] and str(e["reviewed"]) == "2026-12-24", c["name"]
+        if e["star"] == "none":
+            assert e["searched"] and not e["evidence"] and e["live_beyond_tls"] is False, c["name"]
+        else:
+            assert e["star"] in ("discussion", "proposal", "scheduled") and e["evidence"], c["name"]
+            assert all(x["url"].startswith("https://") and x["what"] for x in e["evidence"]), c["name"]
+    live = [e["name"] for e in ev["custodians"] if e["live_beyond_tls"]]
+    assert live == ["Anchorage Digital"]
+
+
+def test_token_pages_link_their_published_custodian():
+    from pqcouncil.site.build import _custodian_note_html, custodian_for_symbol
+    ctx = {"custodians": _reg(), "custodian_lock": {"published": True, "banks": [
+        {"name": "Circle", "score": 50, "star": "scheduled"}]}}
+    c = custodian_for_symbol("EURC", ctx)
+    assert c == {"name": "Circle", "page": "custodian-circle.html", "score": 50, "star": "scheduled"}
+    assert 'href="custodian-circle.html"' in _custodian_note_html("USDC", ctx)
+    assert custodian_for_symbol("DAI", ctx) is None
+    ctx["custodian_lock"]["published"] = False
+    assert _custodian_note_html("USDC", ctx) == ""
 
 
 def test_workflow_uses_the_custodian_registry_and_files():
