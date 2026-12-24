@@ -19,8 +19,8 @@ excluded:
   - U
   - OUSD
   why: The issuer and the reserve holder are not yet identified in our registry; to review before they can be added.
-status: 'V2.2-M6 (M80, 24 December 2026): 22 companies with homepage hosts and the top-100 tokens they stand behind; login
-  and API hosts come from the first custodians run. Nothing published.'
+status: 'V2.2-M7 (M81, 24 December 2026): first run read 22 of 22 homepages (19 hybrid, 3 classical). Login or app hosts for
+  12 companies, each from a link on the company''s own homepage; the other 10 carry a login_search record. Nothing published.'
 custodians:
 - number: 1
   name: Tether
@@ -33,8 +33,10 @@ custodians:
   - https://tether.to/
   hosts:
     homepage: tether.to
+    login: app.tether.to
   host_sources:
     homepage: https://tether.to/
+    login: https://tether.to/
 - number: 2
   name: Circle
   kind: stablecoin and tokenized-fund issuer
@@ -47,8 +49,10 @@ custodians:
   - https://www.circle.com/
   hosts:
     homepage: www.circle.com
+    login: app.circle.com
   host_sources:
     homepage: https://www.circle.com/
+    login: https://www.circle.com/
 - number: 3
   name: Paxos
   kind: stablecoin issuer
@@ -62,8 +66,10 @@ custodians:
   - https://www.paxos.com/
   hosts:
     homepage: www.paxos.com
+    login: dashboard.paxos.com
   host_sources:
     homepage: https://www.paxos.com/
+    login: https://www.paxos.com/
 - number: 4
   name: Ripple
   kind: stablecoin issuer
@@ -74,8 +80,10 @@ custodians:
   - https://ripple.com/
   hosts:
     homepage: ripple.com
+    login: home.ripple.com
   host_sources:
     homepage: https://ripple.com/
+    login: https://ripple.com/
 - number: 5
   name: World Liberty Financial
   kind: stablecoin issuer
@@ -88,6 +96,12 @@ custodians:
     homepage: worldlibertyfinancial.com
   host_sources:
     homepage: https://worldlibertyfinancial.com/
+  login_search:
+    date: '2026-12-24'
+    pages:
+    - https://worldlibertyfinancial.com/
+    how: checked in a browser
+    result: The homepage links no login or app host.
 - number: 6
   name: Anchorage Digital
   kind: stablecoin issuer (federally chartered digital-asset bank)
@@ -98,8 +112,10 @@ custodians:
   - https://www.anchorage.com/
   hosts:
     homepage: www.anchorage.com
+    login: anchoragelogin.com
   host_sources:
     homepage: https://www.anchorage.com/
+    login: https://www.anchorage.com/
 - number: 7
   name: Societe Generale-FORGE
   kind: e-money token issuer
@@ -113,6 +129,12 @@ custodians:
     homepage: www.sgforge.com
   host_sources:
     homepage: https://www.sgforge.com/
+  login_search:
+    date: '2026-12-24'
+    pages:
+    - https://www.sgforge.com/
+    how: checked in a browser
+    result: The homepage links no client login.
 - number: 8
   name: TrueUSD
   kind: stablecoin issuer
@@ -123,8 +145,10 @@ custodians:
   - https://tusd.io/
   hosts:
     homepage: tusd.io
+    login: login.tusd.io
   host_sources:
     homepage: https://tusd.io/
+    login: https://tusd.io/
 - number: 9
   name: BlackRock
   kind: tokenized-fund issuer
@@ -138,6 +162,13 @@ custodians:
     homepage: www.blackrock.com
   host_sources:
     homepage: https://www.blackrock.com/
+  login_search:
+    date: '2026-12-24'
+    pages:
+    - https://www.blackrock.com/
+    how: checked in a browser
+    result: The corporate homepage links no client login; the only login link the run found is a third-party mutual-fund account
+      portal (my.accessportals.com), which is not BlackRock's own host and is unrelated to the tokenized fund.
 - number: 10
   name: Ondo Finance
   kind: tokenized-fund issuer
@@ -148,8 +179,10 @@ custodians:
   - https://ondo.finance/
   hosts:
     homepage: ondo.finance
+    login: app.ondo.finance
   host_sources:
     homepage: https://ondo.finance/
+    login: https://ondo.finance/
 - number: 11
   name: Superstate
   kind: tokenized-fund issuer
@@ -162,6 +195,12 @@ custodians:
     homepage: superstate.com
   host_sources:
     homepage: https://superstate.com/
+  login_search:
+    date: '2026-12-24'
+    pages:
+    - https://superstate.com/
+    how: checked in a browser
+    result: The Sign In link stays on superstate.com, so there is no separate login host.
 - number: 12
   name: Spiko
   kind: tokenized-fund issuer
@@ -174,8 +213,10 @@ custodians:
   - https://www.spiko.io/
   hosts:
     homepage: www.spiko.io
+    login: app.spiko.io
   host_sources:
     homepage: https://www.spiko.io/
+    login: https://www.spiko.io/
 - number: 13
   name: Centrifuge
   kind: tokenized-fund platform
@@ -187,8 +228,10 @@ custodians:
   - https://centrifuge.io/
   hosts:
     homepage: centrifuge.io
+    login: app.centrifuge.io
   host_sources:
     homepage: https://centrifuge.io/
+    login: https://centrifuge.io/
 - number: 14
   name: Figure
   kind: tokenized-loan issuer
@@ -201,6 +244,13 @@ custodians:
     homepage: www.figure.com
   host_sources:
     homepage: https://www.figure.com/
+  login_search:
+    date: '2026-12-24'
+    pages:
+    - https://www.figure.com/
+    how: checked in a browser
+    result: The only login link goes to Figure Markets (figuremarkets.com), a separate company, so it is not taken as Figure's
+      login.
 - number: 15
   name: Binance
   kind: exchange (custodial token)
@@ -211,8 +261,10 @@ custodians:
   - https://www.binance.com/
   hosts:
     homepage: www.binance.com
+    login: accounts.binance.com
   host_sources:
     homepage: https://www.binance.com/
+    login: https://www.binance.com/
 - number: 16
   name: OKX
   kind: exchange (custodial token)
@@ -223,8 +275,10 @@ custodians:
   - https://www.okx.com/
   hosts:
     homepage: www.okx.com
+    login: app.okx.com
   host_sources:
     homepage: https://www.okx.com/
+    login: https://www.okx.com/
 - number: 17
   name: Bitfinex
   kind: exchange (custodial token)
@@ -237,6 +291,13 @@ custodians:
     homepage: www.bitfinex.com
   host_sources:
     homepage: https://www.bitfinex.com/
+  login_search:
+    date: '2026-12-24'
+    pages:
+    - https://www.bitfinex.com/
+    how: checked in a browser
+    result: The Log in link stays on www.bitfinex.com, so there is no separate login host; docs.bitfinex.com is documentation,
+      not an API endpoint.
 - number: 18
   name: Bitget
   kind: exchange (custodial token)
@@ -249,6 +310,12 @@ custodians:
     homepage: www.bitget.com
   host_sources:
     homepage: https://www.bitget.com/
+  login_search:
+    date: '2026-12-24'
+    pages:
+    - https://www.bitget.com/
+    how: checked in a browser
+    result: The Log in link stays on www.bitget.com, so there is no separate login host.
 - number: 19
   name: Gate
   kind: exchange (custodial token)
@@ -261,6 +328,12 @@ custodians:
     homepage: www.gate.com
   host_sources:
     homepage: https://www.gate.com/
+  login_search:
+    date: '2026-12-24'
+    pages:
+    - https://www.gate.com/
+    how: checked in a browser
+    result: The Log In link stays on www.gate.com, so there is no separate login host.
 - number: 20
   name: HTX
   kind: exchange (custodial token)
@@ -273,6 +346,12 @@ custodians:
     homepage: www.htx.com
   host_sources:
     homepage: https://www.htx.com/
+  login_search:
+    date: '2026-12-24'
+    pages:
+    - https://www.htx.com/
+    how: checked in a browser
+    result: Account and API links stay on www.htx.com, so there is no separate login host.
 - number: 21
   name: WhiteBIT
   kind: exchange (custodial token)
@@ -285,6 +364,13 @@ custodians:
     homepage: whitebit.com
   host_sources:
     homepage: https://whitebit.com/
+  login_search:
+    date: '2026-12-24'
+    pages:
+    - https://whitebit.com/
+    how: first `custodians` run (HTTP 403) and a browser
+    result: The Log in link stays on whitebit.com, so there is no separate login host; docs.whitebit.com is documentation,
+      not an API endpoint.
 - number: 22
   name: Nexo
   kind: lending platform (custodial token)
@@ -295,5 +381,7 @@ custodians:
   - https://nexo.com/
   hosts:
     homepage: nexo.com
+    login: platform.nexo.com
   host_sources:
     homepage: https://nexo.com/
+    login: https://nexo.com/

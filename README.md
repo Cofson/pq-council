@@ -359,7 +359,8 @@ Coverage milestones are listed in [`docs/top100-plan.md`](docs/top100-plan.md):
 | M78 | V2.2 neobanks, host review: login and API hosts from the banks' own homepages (24 hosts) | ✅ |
 | M79 | V2.2 neobanks published: evidence for all 15 banks, table on the Financial system page, one page per bank | ✅ |
 | M80 | V2.2 custodians and issuers, step 1: 22 companies behind custodial, fiat-backed and RWA tokens in the top 100, homepage hosts, `custodians.yml` workflow | ✅ |
-| Next | V2.2: custodian probe, evidence and publish. Plan: [docs/institutions-plan.md](docs/institutions-plan.md) | next |
+| M81 | V2.2 custodians and issuers, host review: login and app hosts from the companies' own homepages (34 hosts) | ✅ |
+| Next | V2.2: custodian evidence and publish. Plan: [docs/institutions-plan.md](docs/institutions-plan.md) | next |
 
 Agents beyond the inventory:
 

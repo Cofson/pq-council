@@ -50,7 +50,7 @@ def test_every_custodial_rwa_and_fiat_backed_token_maps_once():
 
 def test_lock_and_compare_work_for_custodians(tmp_path):
     hosts = institutions.registry_hosts(_reg(), key="custodians")
-    assert len(hosts) == 22
+    assert len(hosts) == 34
     probe = [{"host": h, "hybrid": True, "cert_public_key": "ECDSA-P256", "probed_at": "2026-12-24T00:00:00Z"} for h in hosts]
     pf = tmp_path / "probe.json"
     pf.write_text(json.dumps(probe))
@@ -63,7 +63,7 @@ def test_lock_and_compare_work_for_custodians(tmp_path):
     assert lock["published"] is False and len(lock["banks"]) == 22
     assert lock["banks"][0]["name"] == "Tether" and lock["banks"][0]["region"] == "stablecoin issuer"
     r = CliRunner().invoke(main, ["institutions", "compare", str(REG), "--key", "custodians", "--old", str(pf), "--new", str(pf)])
-    assert r.exit_code == 0 and "22 of 22 hosts agree" in r.output
+    assert r.exit_code == 0 and "34 of 34 hosts agree" in r.output
 
 
 def test_custodian_evidence_file_loads_empty_and_summary_is_labelled():
@@ -78,3 +78,17 @@ def test_workflow_uses_the_custodian_registry_and_files():
     wf = (ROOT / ".github" / "workflows" / "custodians.yml").read_text()
     assert "registry/custodians-2026.yaml --key custodians" in wf and "data/custodian-score-lock.json" in wf
     assert "neobank" not in wf
+
+
+def test_every_company_has_a_login_or_a_login_search_and_sourced_hosts():
+    cos = _reg()["custodians"]
+    assert sum("login" in c["hosts"] for c in cos) == 12
+    for c in cos:
+        hosts, src = c["hosts"], c["host_sources"]
+        assert set(hosts) <= {"homepage", "login", "api"} and set(src) == set(hosts), c["name"]
+        assert all(src[k].startswith("https://") for k in hosts), c["name"]
+        if "login" in hosts:
+            assert "login_search" not in c, c["name"]
+        else:
+            s = c["login_search"]
+            assert s["pages"] and s["result"] and s["how"] and str(s["date"]) == "2026-12-24", c["name"]
