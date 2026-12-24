@@ -39,7 +39,8 @@
       "region": "digital bank",
       "gsib_bucket": null,
       "hosts": {
-        "homepage": "hybrid"
+        "homepage": "hybrid",
+        "login": "hybrid"
       },
       "score": 50,
       "grade": "C",
@@ -69,7 +70,8 @@
       "region": "digital bank for small businesses",
       "gsib_bucket": null,
       "hosts": {
-        "homepage": "classical"
+        "homepage": "classical",
+        "login": "classical"
       },
       "score": 40,
       "grade": "C",
@@ -125,7 +127,9 @@
       "region": "digital bank",
       "gsib_bucket": null,
       "hosts": {
-        "homepage": "hybrid"
+        "homepage": "hybrid",
+        "login": "hybrid",
+        "api": "hybrid"
       },
       "score": 50,
       "grade": "C",
@@ -181,7 +185,8 @@
       "region": "digital bank",
       "gsib_bucket": null,
       "hosts": {
-        "homepage": "hybrid"
+        "homepage": "hybrid",
+        "login": "hybrid"
       },
       "score": 50,
       "grade": "C",
@@ -241,7 +246,8 @@
       "region": "internet-only bank",
       "gsib_bucket": null,
       "hosts": {
-        "homepage": "classical"
+        "homepage": "classical",
+        "login": "classical"
       },
       "score": 40,
       "grade": "C",
@@ -267,7 +273,8 @@
       "region": "digital bank",
       "gsib_bucket": null,
       "hosts": {
-        "homepage": "classical"
+        "homepage": "classical",
+        "login": "classical"
       },
       "score": 40,
       "grade": "C",
@@ -375,7 +382,8 @@
       "region": "digital bank",
       "gsib_bucket": null,
       "hosts": {
-        "homepage": "hybrid"
+        "homepage": "hybrid",
+        "login": "hybrid"
       },
       "score": 50,
       "grade": "C",
@@ -405,7 +413,8 @@
       "region": "internet-only bank",
       "gsib_bucket": null,
       "hosts": {
-        "homepage": "hybrid"
+        "homepage": "hybrid",
+        "login": "hybrid"
       },
       "score": 50,
       "grade": "C",

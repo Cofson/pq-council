@@ -2,7 +2,7 @@
   {
     "host": "www.webank.com",
     "addr": "www.webank.com:443",
-    "probed_at": "2026-12-24T03:02:28Z",
+    "probed_at": "2026-12-24T03:14:36Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -14,7 +14,7 @@
   {
     "host": "nubank.com.br",
     "addr": "nubank.com.br:443",
-    "probed_at": "2026-12-24T03:02:28Z",
+    "probed_at": "2026-12-24T03:14:36Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -24,9 +24,33 @@
     "cert_not_after": "2027-06-20"
   },
   {
+    "host": "app.nubank.com.br",
+    "addr": "app.nubank.com.br:443",
+    "probed_at": "2026-12-24T03:14:36Z",
+    "hybrid": true,
+    "hybrid_group": "X25519MLKEM768",
+    "tls_version": "TLS 1.3",
+    "cert_signature_algorithm": "ECDSA-SHA256",
+    "cert_public_key": "ECDSA-P-256",
+    "cert_issuer": "WE1",
+    "cert_not_after": "2027-02-10"
+  },
+  {
     "host": "www.mybank.cn",
     "addr": "www.mybank.cn:443",
-    "probed_at": "2026-12-24T03:02:28Z",
+    "probed_at": "2026-12-24T03:14:36Z",
+    "hybrid": false,
+    "hybrid_error": "remote error: tls: handshake failure",
+    "tls_version": "TLS 1.3",
+    "cert_signature_algorithm": "SHA256-RSA",
+    "cert_public_key": "RSA-2048",
+    "cert_issuer": "DigiCert Secure Site OV G2 TLS CN RSA4096 SHA256 2022 CA1",
+    "cert_not_after": "2027-01-05"
+  },
+  {
+    "host": "e.mybank.cn",
+    "addr": "e.mybank.cn:443",
+    "probed_at": "2026-12-24T03:14:36Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -38,7 +62,7 @@
   {
     "host": "picpay.com",
     "addr": "picpay.com:443",
-    "probed_at": "2026-12-24T03:02:28Z",
+    "probed_at": "2026-12-24T03:14:36Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -50,7 +74,31 @@
   {
     "host": "www.revolut.com",
     "addr": "www.revolut.com:443",
-    "probed_at": "2026-12-24T03:02:28Z",
+    "probed_at": "2026-12-24T03:14:36Z",
+    "hybrid": true,
+    "hybrid_group": "X25519MLKEM768",
+    "tls_version": "TLS 1.3",
+    "cert_signature_algorithm": "SHA256-RSA",
+    "cert_public_key": "RSA-2048",
+    "cert_issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "cert_not_after": "2027-02-14"
+  },
+  {
+    "host": "app.revolut.com",
+    "addr": "app.revolut.com:443",
+    "probed_at": "2026-12-24T03:14:36Z",
+    "hybrid": true,
+    "hybrid_group": "X25519MLKEM768",
+    "tls_version": "TLS 1.3",
+    "cert_signature_algorithm": "SHA256-RSA",
+    "cert_public_key": "RSA-2048",
+    "cert_issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "cert_not_after": "2027-02-14"
+  },
+  {
+    "host": "developer.revolut.com",
+    "addr": "developer.revolut.com:443",
+    "probed_at": "2026-12-24T03:14:37Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -62,7 +110,7 @@
   {
     "host": "www.tbank.ru",
     "addr": "www.tbank.ru:443",
-    "probed_at": "2026-12-24T03:02:28Z",
+    "probed_at": "2026-12-24T03:14:37Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -75,7 +123,7 @@
   {
     "host": "inter.co",
     "addr": "inter.co:443",
-    "probed_at": "2026-12-24T03:02:28Z",
+    "probed_at": "2026-12-24T03:14:37Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -85,9 +133,21 @@
     "cert_not_after": "2027-04-27"
   },
   {
+    "host": "contadigital.inter.co",
+    "addr": "contadigital.inter.co:443",
+    "probed_at": "2026-12-24T03:14:37Z",
+    "hybrid": true,
+    "hybrid_group": "X25519MLKEM768",
+    "tls_version": "TLS 1.3",
+    "cert_signature_algorithm": "SHA256-RSA",
+    "cert_public_key": "RSA-2048",
+    "cert_issuer": "Amazon RSA 2048 S22",
+    "cert_not_after": "2027-06-02"
+  },
+  {
     "host": "www.c6bank.com.br",
     "addr": "www.c6bank.com.br:443",
-    "probed_at": "2026-12-24T03:02:28Z",
+    "probed_at": "2026-12-24T03:14:37Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -99,7 +159,7 @@
   {
     "host": "www.kakaobank.com",
     "addr": "www.kakaobank.com:443",
-    "probed_at": "2026-12-24T03:02:28Z",
+    "probed_at": "2026-12-24T03:14:37Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -109,9 +169,21 @@
     "cert_not_after": "2027-06-06"
   },
   {
+    "host": "auth.kakaobank.com",
+    "addr": "auth.kakaobank.com:443",
+    "probed_at": "2026-12-24T03:14:37Z",
+    "hybrid": false,
+    "hybrid_error": "remote error: tls: handshake failure",
+    "tls_version": "TLS 1.2",
+    "cert_signature_algorithm": "SHA256-RSA",
+    "cert_public_key": "RSA-2048",
+    "cert_issuer": "Thawte EV RSA CA G2",
+    "cert_not_after": "2027-05-15"
+  },
+  {
     "host": "www.rakuten-bank.co.jp",
     "addr": "www.rakuten-bank.co.jp:443",
-    "probed_at": "2026-12-24T03:02:28Z",
+    "probed_at": "2026-12-24T03:14:37Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: protocol version not supported",
     "tls_version": "TLS 1.2",
@@ -121,9 +193,21 @@
     "cert_not_after": "2027-03-12"
   },
   {
+    "host": "fes.rakuten-bank.co.jp",
+    "addr": "fes.rakuten-bank.co.jp:443",
+    "probed_at": "2026-12-24T03:14:37Z",
+    "hybrid": false,
+    "hybrid_error": "remote error: tls: protocol version not supported",
+    "tls_version": "TLS 1.2",
+    "cert_signature_algorithm": "SHA256-RSA",
+    "cert_public_key": "RSA-2048",
+    "cert_issuer": "DigiCert EV RSA CA G2",
+    "cert_not_after": "2027-05-28"
+  },
+  {
     "host": "www.sofi.com",
     "addr": "www.sofi.com:443",
-    "probed_at": "2026-12-24T03:02:28Z",
+    "probed_at": "2026-12-24T03:14:37Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -135,7 +219,7 @@
   {
     "host": "www.tossbank.com",
     "addr": "www.tossbank.com:443",
-    "probed_at": "2026-12-24T03:02:28Z",
+    "probed_at": "2026-12-24T03:14:37Z",
     "hybrid": false,
     "hybrid_error": "EOF",
     "tls_version": "TLS 1.3",
@@ -147,7 +231,7 @@
   {
     "host": "www.kbanknow.com",
     "addr": "www.kbanknow.com:443",
-    "probed_at": "2026-12-24T03:02:28Z",
+    "probed_at": "2026-12-24T03:14:37Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -159,7 +243,7 @@
   {
     "host": "monzo.com",
     "addr": "monzo.com:443",
-    "probed_at": "2026-12-24T03:02:28Z",
+    "probed_at": "2026-12-24T03:14:37Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -169,9 +253,21 @@
     "cert_not_after": "2027-02-27"
   },
   {
+    "host": "web.monzo.com",
+    "addr": "web.monzo.com:443",
+    "probed_at": "2026-12-24T03:14:37Z",
+    "hybrid": true,
+    "hybrid_group": "X25519MLKEM768",
+    "tls_version": "TLS 1.3",
+    "cert_signature_algorithm": "SHA256-RSA",
+    "cert_public_key": "RSA-2048",
+    "cert_issuer": "Amazon RSA 2048 M01",
+    "cert_not_after": "2027-05-04"
+  },
+  {
     "host": "www.paypay-bank.co.jp",
     "addr": "www.paypay-bank.co.jp:443",
-    "probed_at": "2026-12-24T03:02:28Z",
+    "probed_at": "2026-12-24T03:14:38Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -179,5 +275,17 @@
     "cert_public_key": "RSA-2048",
     "cert_issuer": "Cybertrust Japan SureServer CA G4",
     "cert_not_after": "2027-01-23"
+  },
+  {
+    "host": "login.paypay-bank.co.jp",
+    "addr": "login.paypay-bank.co.jp:443",
+    "probed_at": "2026-12-24T03:14:38Z",
+    "hybrid": true,
+    "hybrid_group": "X25519MLKEM768",
+    "tls_version": "TLS 1.3",
+    "cert_signature_algorithm": "SHA256-RSA",
+    "cert_public_key": "RSA-2048",
+    "cert_issuer": "Cybertrust Japan SureServer EV CA G3",
+    "cert_not_after": "2027-02-26"
   }
 ]
