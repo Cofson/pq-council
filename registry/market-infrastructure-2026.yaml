@@ -10,10 +10,9 @@ source:
   retrieved: '2026-12-24'
   note: 'Selection: operator groups, so an exchange group that also runs a CCP or CSD is one entry. Not a ranking; see the
     plan for the rule and what is missing.'
-status: 'V2.2-M2 (M74, 24 December 2026): candidates from the first `fmi` run reviewed by hand, plus each group''s own pages
-  checked in a browser where the run could not read them: 12 groups have a login or member-portal host, 2 a developer-API
-  host; the other 12 carry a login_search record (6 of them from the run only, to be checked in a browser). Hosts come only
-  from links on the group''s own pages.'
+status: 'V2.2-M3 (M76, 24 December 2026): two probe runs agree on 37 of 38 hosts (CSDC''s custody platform did not answer
+  the second time); 12 groups have a login or member-portal host and 2 a developer-API host, all from links on the group''s
+  own pages; the other 12 carry a login_search record, checked in a browser except where the site refused it.'
 fmis:
 - number: 1
   name: DTCC (DTC, NSCC, FICC)
@@ -228,8 +227,8 @@ fmis:
     date: '2026-12-24'
     pages:
     - https://english.sse.com.cn/
-    how: first `fmi` run only (page fetched by the discovery step); to be checked in a browser
-    result: No login link found.
+    how: checked in a browser
+    result: The English site links membership pages but no member login.
 - number: 16
   name: Shenzhen Stock Exchange
   kind: exchange
@@ -245,8 +244,8 @@ fmis:
     date: '2026-12-24'
     pages:
     - https://www.szse.cn/English/
-    how: first `fmi` run only (page fetched by the discovery step); to be checked in a browser
-    result: The page did not load for the discovery step (connection reset).
+    how: checked in a browser
+    result: The English site links membership services but no member login.
 - number: 17
   name: China Securities Depository and Clearing (CSDC)
   kind: CSD and CCP
@@ -275,7 +274,7 @@ fmis:
     date: '2026-12-24'
     pages:
     - https://www.nseindia.com/
-    how: first `fmi` run only (page fetched by the discovery step); to be checked in a browser
+    how: first `fmi` run and a browser
     result: The page timed out for the discovery step; in a browser it redirected to another domain, so nothing was taken
       from it.
 - number: 19
@@ -293,8 +292,8 @@ fmis:
     date: '2026-12-24'
     pages:
     - https://www.bseindia.com/
-    how: first `fmi` run only (page fetched by the discovery step); to be checked in a browser
-    result: No login link found.
+    how: checked in a browser
+    result: The homepage links a SEBI portal and a members directory, but no BSE member login.
 - number: 20
   name: Korea Exchange
   kind: exchange and CCP
@@ -310,8 +309,8 @@ fmis:
     date: '2026-12-24'
     pages:
     - https://global.krx.co.kr/
-    how: first `fmi` run only (page fetched by the discovery step); to be checked in a browser
-    result: The page answered the discovery step with HTTP 403.
+    how: checked in a browser
+    result: The global site links member lists and margin pages but no member login.
 - number: 21
   name: Saudi Tadawul Group
   kind: exchange group, CCP and CSD
@@ -327,8 +326,8 @@ fmis:
     date: '2026-12-24'
     pages:
     - https://www.saudiexchange.sa/
-    how: first `fmi` run only (page fetched by the discovery step); to be checked in a browser
-    result: The page answered the discovery step with HTTP 403.
+    how: 'first `fmi` run and a browser (both refused: HTTP 403, Access Denied)'
+    result: The page could not be read, so no login host could be taken from it.
 - number: 22
   name: TMX Group
   kind: exchange group, CCPs and CSD

@@ -16,7 +16,7 @@ PROFILE = replace(load_profile_file(FIX / "minichain-profile.yaml"), id="minicha
 
 
 def _build(tmp_path, monkeypatch, bank_lock=None, insurer_lock=None, bank_registry=None, bank_probe=None,
-           network_lock=None, network_registry=None):
+           network_lock=None, network_registry=None, fmi_lock=None, fmi_registry=None):
     work = tmp_path / "work"
     work.mkdir()
     (work / "minichain").symlink_to(ROOT.resolve(), target_is_directory=True)
@@ -40,8 +40,12 @@ def _build(tmp_path, monkeypatch, bank_lock=None, insurer_lock=None, bank_regist
         (tmp_path / "registry" / "largest-banks-2026.yaml").write_text(yaml.safe_dump(bank_registry))
     if network_registry is not None:
         (tmp_path / "registry" / "payment-networks-2026.yaml").write_text(yaml.safe_dump(network_registry))
-    if bank_lock is not None or insurer_lock is not None or bank_probe is not None or network_lock is not None:
+    if fmi_registry is not None:
+        (tmp_path / "registry" / "market-infrastructure-2026.yaml").write_text(yaml.safe_dump(fmi_registry))
+    if bank_lock is not None or insurer_lock is not None or bank_probe is not None or network_lock is not None or fmi_lock is not None:
         (tmp_path / "data").mkdir()
+    if fmi_lock is not None:
+        (tmp_path / "data" / "fmi-score-lock.json").write_text(json.dumps(fmi_lock))
     if network_lock is not None:
         (tmp_path / "data" / "network-score-lock.json").write_text(json.dumps(network_lock))
     if bank_probe is not None:
@@ -340,6 +344,29 @@ def test_network_table_and_pages_when_published(tmp_path, monkeypatch):
     page = (out / "network-swift.html").read_text()
     assert "S.W.I.F.T. SC" in page and "★ proposal" in page and "settlement network itself" in page
     assert "payment networks" in (out / "index.html").read_text()
+
+
+def test_fmi_table_and_pages_when_published(tmp_path, monkeypatch):
+    ins = {"reviewed": "2026-12-23", "probe_date": "2026-12-23", "published": True, "source_url": "https://example.invalid/iais",
+           "banks": [{"rank": 1, "name": "Example Re", "country": "Bermuda", "region": "reinsurance", "gsib_bucket": None,
+                      "hosts": {"homepage": "hybrid"}, "score": 50, "grade": "C", "star": None, "star_url": "",
+                      "reviewed": "", "live_beyond_tls": False, "breakdown": []}]}
+    net = dict(ins, banks=[dict(ins["banks"][0], name="SWIFT", region="messaging")])
+    fmi = {"reviewed": "2026-12-24", "probe_date": "2026-12-24", "published": True, "source_url": "https://example.invalid/plan",
+           "banks": [{"rank": 8, "name": "Euroclear", "country": "Belgium", "region": "CSD", "gsib_bucket": None,
+                      "hosts": {"homepage": "hybrid", "login": "classical"}, "score": 45, "grade": "C", "star": "discussion",
+                      "star_url": "https://example.invalid/qsff", "reviewed": "2026-12-24", "live_beyond_tls": False,
+                      "breakdown": [["baseline", 100]]}]}
+    freg = {"fmis": [{"number": 8, "name": "Euroclear", "operator": "Euroclear SA/NV", "jurisdiction": "Belgium",
+                      "kind": "CSD", "hosts": {"homepage": "www.euroclear.com"}}]}
+    out = _build(tmp_path, monkeypatch, bank_lock=_lock(True), insurer_lock=ins, network_lock=net, fmi_lock=fmi, fmi_registry=freg)
+    inst = (out / "institutions.html").read_text()
+    assert 'id="fmis"' in inst and "payment networks and market infrastructure are scored below." in inst
+    assert "fmi-euroclear.html" in inst
+    page = (out / "fmi-euroclear.html").read_text()
+    assert "Euroclear SA/NV" in page and "★ discussion" in page and "matching engines" in page
+    assert "exchange and clearing groups" in (out / "index.html").read_text()
+    assert "Market infrastructure" in (out / "compare.html").read_text()
 
 
 def test_external_links_open_in_new_tab_and_explanation_comes_first(tmp_path, monkeypatch):

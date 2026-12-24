@@ -1,6 +1,216 @@
 # Institutions (V2.2, market infrastructure): what exchange groups, CSDs and CCPs themselves document
 # about post-quantum work. Same rules and fields as rules/bank_evidence.yaml (only live deployments
 # score; plans are a star; QKD earns no points; press and conference talks are discussion at most).
-# Groups without an entry show as "not yet reviewed". Reviews start once two probe runs agree.
+# Reviewed 24 December 2026, after two probe runs agreed on 37 of 38 hosts.
+#
+# Method: web searches for the group with "post-quantum" and "quantum-safe" in English, plus Chinese
+# for the Shanghai and Shenzhen exchanges and CSDC, Japanese for JPX and JASDEC, Korean for Korea
+# Exchange and Portuguese for B3. "none" with `searched` means nothing the group published was found,
+# not that nothing is happening. Regulators' frameworks (HKMA, RBI, Japan FSA) and industry bodies'
+# papers (WFE, SIFMA) are not a group's own words.
 
-fmis: []
+fmis:
+  - name: DTCC (DTC, NSCC, FICC)
+    match: ["^dtcc"]
+    reviewed: 2026-12-24
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.dtcc.com/press-releases/2022/dtcc-outlines-post-quantum-security-risks-and-considerations
+        what: DTCC white paper "Post-Quantum Security Considerations for the Financial Industry" (September 2022), with its CISO saying DTCC is taking proactive steps to protect its data; advice to the sector more than a plan.
+    notes: Names post-quantum protection as its own concern and published research, so discussion. No migration plan or dates found.
+
+  - name: CME Group (CME Clearing)
+    match: ["^cme group"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 24 December 2026; no publication by CME Group on post-quantum migration found.
+
+  - name: Intercontinental Exchange (NYSE, ICE Clear)
+    match: ["^intercontinental exchange"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 24 December 2026; no publication by ICE on post-quantum migration found.
+
+  - name: Nasdaq
+    match: ["^nasdaq"]
+    reviewed: 2026-12-24
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.nasdaq.com/docs/2026/07/22/Entangled-Markets_Preparing-Exchanges-for-the-Quantum-Era.pdf
+        what: Nasdaq staff paper Entangled Markets, Preparing Exchanges for the Quantum Era (July 2026), written on what quantum computing means for exchanges, including the risk to today's cryptography; research, not a plan.
+    notes: Nasdaq-authored research on the exchange sector's quantum risk, so discussion. No migration plan found.
+
+  - name: Cboe Global Markets
+    match: ["^cboe"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 24 December 2026; no publication by Cboe on post-quantum migration found.
+
+  - name: OCC (Options Clearing Corporation)
+    match: ["^occ "]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 24 December 2026; no publication by OCC on post-quantum migration found.
+
+  - name: LSEG (London Stock Exchange, LCH)
+    match: ["^lseg"]
+    reviewed: 2026-12-24
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://builtinlondon.uk/job/pqc-technical-lead/11338560
+        what: LSEG job posting (December 2026) for a PQC Technical Lead to lead its enterprise post-quantum cryptography and crypto-agility programme (migration roadmaps, PKI, third parties).
+    notes: A careers posting that describes an internal post-quantum programme, so discussion, as for BNY and State Street. No published roadmap.
+
+  - name: Euroclear
+    match: ["^euroclear"]
+    reviewed: 2026-12-24
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.europol.europa.eu/cms/sites/default/files/documents/Post-quantum-cryptography-report.pdf
+        what: Europol Quantum Safe Financial Forum report "Prioritising post-quantum cryptography migration activities in financial services" (2026), which lists Euroclear among the contributing institutions.
+    notes: Contributes to the financial sector's post-quantum migration work, so discussion. No own plan found.
+
+  - name: Deutsche Börse Group (Eurex Clearing, Clearstream)
+    match: ["^deutsche b"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and German on 24 December 2026; no publication by Deutsche Börse on post-quantum migration found.
+    notes: Its new member PKI (Eurex circular, August 2026) is a certificate-authority change, not a post-quantum one.
+
+  - name: Euronext
+    match: ["^euronext"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 24 December 2026; no publication by Euronext on post-quantum migration found (results were news it republishes).
+
+  - name: SIX Group
+    match: ["^six group"]
+    reviewed: 2026-12-24
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.waterstechnology.com/node/4840891
+        what: WatersTechnology report that SIX is building post-quantum encryption into SIX Digital Exchange (SDX), its DLT-based exchange and CSD; trade press, not SIX's own document.
+    notes: Press is discussion at most. No SIX publication on a migration plan found.
+
+  - name: Japan Exchange Group (TSE, JSCC)
+    match: ["^japan exchange group"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Japanese on 24 December 2026; no publication by JPX on post-quantum migration found.
+
+  - name: JASDEC
+    match: ["^jasdec"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Japanese on 24 December 2026; no publication by JASDEC on post-quantum migration found.
+
+  - name: HKEX
+    match: ["^hkex"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 24 December 2026; no publication by HKEX on post-quantum migration found (results were the HKMA's bank programme).
+
+  - name: Shanghai Stock Exchange
+    match: ["^shanghai stock exchange"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Chinese on 24 December 2026; no publication by the exchange on post-quantum migration found.
+
+  - name: Shenzhen Stock Exchange
+    match: ["^shenzhen stock exchange"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Chinese on 24 December 2026; no publication by the exchange on post-quantum migration found.
+
+  - name: China Securities Depository and Clearing (CSDC)
+    match: ["^china securities depository"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Chinese on 24 December 2026; no publication by CSDC on post-quantum migration found.
+
+  - name: National Stock Exchange of India
+    match: ["^national stock exchange of india"]
+    reviewed: 2026-12-24
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://the420.in/nse-chief-warns-ai-cyberattacks-brokers-security/
+        what: Indian press report (October 2026, from the ANMI convention) that NSE has started a review of its whole network for vulnerabilities, with its chief warning that quantum computing could make current cryptography obsolete; press, not NSE's own document.
+    notes: Press is discussion at most. The RBI's Q-SAFE framework (December 2026) is the regulator's, not NSE's.
+
+  - name: BSE
+    match: ["^bse"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 24 December 2026; no publication by BSE on post-quantum migration found.
+
+  - name: Korea Exchange
+    match: ["^korea exchange"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Korean on 24 December 2026; no publication by Korea Exchange on post-quantum migration found (results were KISA's national programme and crypto exchanges).
+
+  - name: Saudi Tadawul Group
+    match: ["^saudi tadawul"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 24 December 2026; no publication by Saudi Tadawul Group on post-quantum migration found.
+
+  - name: TMX Group
+    match: ["^tmx"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 24 December 2026; no publication by TMX Group on post-quantum migration found.
+
+  - name: ASX
+    match: ["^asx"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 24 December 2026; no publication by ASX on post-quantum migration found (results were the Australian Signals Directorate's guidance).
+
+  - name: B3
+    match: ["^b3"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English and Portuguese on 24 December 2026; no publication by B3 on post-quantum migration found.
