@@ -10,8 +10,10 @@ source:
   retrieved: '2026-12-24'
   note: 'Selection: operator groups, so an exchange group that also runs a CCP or CSD is one entry. Not a ranking; see the
     plan for the rule and what is missing.'
-status: 'V2.2-M1 (M73, 24 December 2026): one homepage host per group, from the group''s own site; login, member-portal and
-  API hosts come from the first `fmi` discovery run, reviewed by hand (V2.2-M2). Homepage hosts are confirmed by that run.'
+status: 'V2.2-M2 (M74, 24 December 2026): candidates from the first `fmi` run reviewed by hand, plus each group''s own pages
+  checked in a browser where the run could not read them: 12 groups have a login or member-portal host, 2 a developer-API
+  host; the other 12 carry a login_search record (6 of them from the run only, to be checked in a browser). Hosts come only
+  from links on the group''s own pages.'
 fmis:
 - number: 1
   name: DTCC (DTC, NSCC, FICC)
@@ -22,8 +24,10 @@ fmis:
   - https://www.dtcc.com/
   hosts:
     homepage: www.dtcc.com
+    login: portal.dtcc.com
   host_sources:
     homepage: https://www.dtcc.com/
+    login: https://www.dtcc.com/
 - number: 2
   name: CME Group (CME Clearing)
   kind: exchange group and CCP
@@ -33,8 +37,10 @@ fmis:
   - https://www.cmegroup.com/
   hosts:
     homepage: www.cmegroup.com
+    login: login.cmegroup.com
   host_sources:
     homepage: https://www.cmegroup.com/
+    login: https://www.cmegroup.com/
 - number: 3
   name: Intercontinental Exchange (NYSE, ICE Clear)
   kind: exchange group and CCPs
@@ -44,8 +50,12 @@ fmis:
   - https://www.ice.com/
   hosts:
     homepage: www.ice.com
+    login: sso.ice.com
+    api: developer.ice.com
   host_sources:
     homepage: https://www.ice.com/
+    login: https://www.ice.com/index
+    api: https://www.ice.com/index
 - number: 4
   name: Nasdaq
   kind: exchange group
@@ -57,6 +67,12 @@ fmis:
     homepage: www.nasdaq.com
   host_sources:
     homepage: https://www.nasdaq.com/
+  login_search:
+    date: '2026-12-24'
+    pages:
+    - https://www.nasdaq.com/
+    how: checked in a browser
+    result: The Log in link stays on www.nasdaq.com, so there is no separate login host.
 - number: 5
   name: Cboe Global Markets
   kind: exchange group
@@ -68,6 +84,12 @@ fmis:
     homepage: www.cboe.com
   host_sources:
     homepage: https://www.cboe.com/
+  login_search:
+    date: '2026-12-24'
+    pages:
+    - https://www.cboe.com/
+    how: checked in a browser (discovery)
+    result: The Sign In link stays on www.cboe.com, so there is no separate login host.
 - number: 6
   name: OCC (Options Clearing Corporation)
   kind: CCP
@@ -77,8 +99,10 @@ fmis:
   - https://www.theocc.com/
   hosts:
     homepage: www.theocc.com
+    login: myocc.theocc.com
   host_sources:
     homepage: https://www.theocc.com/
+    login: https://www.theocc.com/
 - number: 7
   name: LSEG (London Stock Exchange, LCH)
   kind: exchange group and CCP
@@ -88,8 +112,10 @@ fmis:
   - https://www.lseg.com/
   hosts:
     homepage: www.lseg.com
+    login: clearingservices.lch.com
   host_sources:
     homepage: https://www.lseg.com/
+    login: https://www.lseg.com/en
 - number: 8
   name: Euroclear
   kind: CSD and ICSD
@@ -99,8 +125,10 @@ fmis:
   - https://www.euroclear.com/
   hosts:
     homepage: www.euroclear.com
+    login: portal.euroclear.eu
   host_sources:
     homepage: https://www.euroclear.com/
+    login: https://www.euroclear.com/en.html
 - number: 9
   name: Deutsche Börse Group (Eurex Clearing, Clearstream)
   kind: exchange group, CCP and CSD
@@ -110,8 +138,10 @@ fmis:
   - https://www.deutsche-boerse.com/
   hosts:
     homepage: www.deutsche-boerse.com
+    login: membersection.deutsche-boerse.com
   host_sources:
     homepage: https://www.deutsche-boerse.com/
+    login: https://www.deutsche-boerse.com/dbg-en/
 - number: 10
   name: Euronext
   kind: exchange group, CCP and CSDs
@@ -121,8 +151,10 @@ fmis:
   - https://www.euronext.com/
   hosts:
     homepage: www.euronext.com
+    login: connect2.euronext.com
   host_sources:
     homepage: https://www.euronext.com/
+    login: https://www.euronext.com/en
 - number: 11
   name: SIX Group
   kind: exchange group, CCP and CSD
@@ -132,8 +164,12 @@ fmis:
   - https://www.six-group.com/
   hosts:
     homepage: www.six-group.com
+    login: secure.six-swiss-exchange.com
+    api: developer.six-group.com
   host_sources:
     homepage: https://www.six-group.com/
+    login: https://www.six-group.com/en/home.html
+    api: https://www.six-group.com/en/home.html
 - number: 12
   name: Japan Exchange Group (TSE, JSCC)
   kind: exchange group and CCP
@@ -143,8 +179,10 @@ fmis:
   - https://www.jpx.co.jp/english/
   hosts:
     homepage: www.jpx.co.jp
+    login: clientportal.jpx.co.jp
   host_sources:
     homepage: https://www.jpx.co.jp/english/
+    login: https://www.jpx.co.jp/english/
 - number: 13
   name: JASDEC
   kind: CSD
@@ -156,6 +194,12 @@ fmis:
     homepage: www.jasdec.com
   host_sources:
     homepage: https://www.jasdec.com/en/
+  login_search:
+    date: '2026-12-24'
+    pages:
+    - https://www.jasdec.com/en/
+    how: checked in a browser
+    result: The English site links participant lists but no participant login.
 - number: 14
   name: HKEX
   kind: exchange group, CCPs and CSD
@@ -165,8 +209,10 @@ fmis:
   - https://www.hkex.com.hk/
   hosts:
     homepage: www.hkex.com.hk
+    login: connect.hkex.com.hk
   host_sources:
     homepage: https://www.hkex.com.hk/
+    login: https://www.hkex.com.hk/?sc_lang=en
 - number: 15
   name: Shanghai Stock Exchange
   kind: exchange
@@ -178,6 +224,12 @@ fmis:
     homepage: english.sse.com.cn
   host_sources:
     homepage: https://english.sse.com.cn/
+  login_search:
+    date: '2026-12-24'
+    pages:
+    - https://english.sse.com.cn/
+    how: first `fmi` run only (page fetched by the discovery step); to be checked in a browser
+    result: No login link found.
 - number: 16
   name: Shenzhen Stock Exchange
   kind: exchange
@@ -189,6 +241,12 @@ fmis:
     homepage: www.szse.cn
   host_sources:
     homepage: https://www.szse.cn/English/
+  login_search:
+    date: '2026-12-24'
+    pages:
+    - https://www.szse.cn/English/
+    how: first `fmi` run only (page fetched by the discovery step); to be checked in a browser
+    result: The page did not load for the discovery step (connection reset).
 - number: 17
   name: China Securities Depository and Clearing (CSDC)
   kind: CSD and CCP
@@ -198,8 +256,10 @@ fmis:
   - https://www.chinaclear.cn/
   hosts:
     homepage: www.chinaclear.cn
+    login: custodian.chinaclear.cn
   host_sources:
     homepage: https://www.chinaclear.cn/
+    login: https://www.chinaclear.cn/
 - number: 18
   name: National Stock Exchange of India
   kind: exchange group and CCP
@@ -211,6 +271,13 @@ fmis:
     homepage: www.nseindia.com
   host_sources:
     homepage: https://www.nseindia.com/
+  login_search:
+    date: '2026-12-24'
+    pages:
+    - https://www.nseindia.com/
+    how: first `fmi` run only (page fetched by the discovery step); to be checked in a browser
+    result: The page timed out for the discovery step; in a browser it redirected to another domain, so nothing was taken
+      from it.
 - number: 19
   name: BSE
   kind: exchange group and CCP
@@ -222,6 +289,12 @@ fmis:
     homepage: www.bseindia.com
   host_sources:
     homepage: https://www.bseindia.com/
+  login_search:
+    date: '2026-12-24'
+    pages:
+    - https://www.bseindia.com/
+    how: first `fmi` run only (page fetched by the discovery step); to be checked in a browser
+    result: No login link found.
 - number: 20
   name: Korea Exchange
   kind: exchange and CCP
@@ -233,6 +306,12 @@ fmis:
     homepage: global.krx.co.kr
   host_sources:
     homepage: https://global.krx.co.kr/
+  login_search:
+    date: '2026-12-24'
+    pages:
+    - https://global.krx.co.kr/
+    how: first `fmi` run only (page fetched by the discovery step); to be checked in a browser
+    result: The page answered the discovery step with HTTP 403.
 - number: 21
   name: Saudi Tadawul Group
   kind: exchange group, CCP and CSD
@@ -244,6 +323,12 @@ fmis:
     homepage: www.saudiexchange.sa
   host_sources:
     homepage: https://www.saudiexchange.sa/
+  login_search:
+    date: '2026-12-24'
+    pages:
+    - https://www.saudiexchange.sa/
+    how: first `fmi` run only (page fetched by the discovery step); to be checked in a browser
+    result: The page answered the discovery step with HTTP 403.
 - number: 22
   name: TMX Group
   kind: exchange group, CCPs and CSD
@@ -255,6 +340,12 @@ fmis:
     homepage: www.tmx.com
   host_sources:
     homepage: https://www.tmx.com/
+  login_search:
+    date: '2026-12-24'
+    pages:
+    - https://www.tmx.com/
+    how: checked in a browser
+    result: The group site links its exchanges, CDS and CDCC but no participant login.
 - number: 23
   name: ASX
   kind: exchange group, CCPs and CSD
@@ -266,6 +357,12 @@ fmis:
     homepage: www.asx.com.au
   host_sources:
     homepage: https://www.asx.com.au/
+  login_search:
+    date: '2026-12-24'
+    pages:
+    - https://www.asx.com.au/
+    how: checked in a browser
+    result: No participant login link on the homepage.
 - number: 24
   name: B3
   kind: exchange, CCP and CSD
@@ -277,3 +374,9 @@ fmis:
     homepage: www.b3.com.br
   host_sources:
     homepage: https://www.b3.com.br/en_us/
+  login_search:
+    date: '2026-12-24'
+    pages:
+    - https://www.b3.com.br/en_us/
+    how: first `fmi` run only (page fetched by the discovery step); to be checked in a browser
+    result: No login link found.
