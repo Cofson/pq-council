@@ -9,6 +9,41 @@
 # title matches the post-quantum keywords in pqcouncil/news.py (for general feeds).
 
 curated:
+  - date: 2026-12-23
+    who: Ripple and the XRP Ledger Foundation
+    topic: schemes
+    title: Accelerating post-quantum readiness on the XRP Ledger
+    url: https://xrpl.org/blog/2026/accelerating-post-quantum-readiness-on-xrpl
+    summary: >-
+      Post-quantum signature code is to be put to XRPL validators for review and an amendment
+      vote by the end of Q1 2027, with the mainnet transition following through 2027 instead of
+      the 2028 target set in April. So far it is test work only: four schemes tried on AlphaNet
+      and a hybrid elliptic-curve plus post-quantum proof of concept on DevNet; a detailed
+      roadmap is promised for January.
+
+  - date: 2026-12-22
+    who: House Financial Services and House Intelligence committee leaders
+    topic: timelines
+    title: Bipartisan letter urging the financial industry to move to post-quantum cryptography now
+    url: https://financialservices.house.gov/uploadedfiles/2026_12_22_house_letter_to_financial_services_leaders.pdf
+    summary: >-
+      The chairs and ranking members of both committees (Hill, Waters, Crawford, Himes) ask
+      financial firms to start the transition immediately and to share what stands in the way;
+      it is copied to dozens of groups, from bank associations and DTCC and SWIFT to crypto
+      trade bodies. It is a letter, not a rule: it sets no deadline and names no
+      algorithms or standards.
+
+  - date: 2026-12-21
+    who: Stacks Labs
+    topic: schemes
+    title: "Next on the Stacks post-quantum roadmap: protected blocks and assets by April 2027"
+    url: https://www.stacks.co/blog/next-on-the-stacks-pq-roadmap-protected-block-production-and-assets-by-april-2027
+    summary: >-
+      An update moves the target for a network upgrade (post-quantum block signatures next to the
+      current ones, ML-DSA and SLH-DSA for transactions and Clarity) to mainnet readiness by March
+      31, 2027. Migration would be opt-in with a registered post-quantum key; a first SIP draft is
+      still being written, so nothing is approved, and the post-quantum vault is on testnet only.
+
   - date: 2026-12-22
     who: Anthropic
     topic: bitcoin
