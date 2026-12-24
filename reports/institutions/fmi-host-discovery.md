@@ -1,6 +1,6 @@
 # Host discovery: login and portal links on institutions' own pages
 
-24 institutions, 24 pages fetched, 8 pages failed, 15 institutions with no candidate (JavaScript-built pages or no login link).
+24 institutions, 24 pages fetched, 10 pages failed, 16 institutions with no candidate (JavaScript-built pages or no login link).
 
 Candidates are leads for review, not hosts: a person checks each before it goes into the registry.
 
@@ -43,12 +43,7 @@ Candidates are leads for review, not hosts: a person checks each before it goes 
   - `www.deutsche-boerse.com` from "Weitere Logins" (https://www.deutsche-boerse.com/dbg-de/meta/Weitere-Logins-55326)
 
 ## 10. Euronext
-- `https://www.euronext.com/` -> https://www.euronext.com/en (HTTP 200)
-  - `connect2.euronext.com` from "Connect - client portal" (https://connect2.euronext.com)
-  - `www.euronext.com` from "Login" (https://www.euronext.com/en/csd/oslo/login)
-  - `www.euronext.com` from "InvestorPortal" (https://www.euronext.com/en/csd/copenhagen/investor-services/investorportal)
-  - `www.euronext.com` from "Articles of Association" (https://www.euronext.com/en/csd/copenhagen/corporate-governance/articles-association)
-  - `www.euronext.com` from "Investor Portal" (https://www.euronext.com/en/csd/oslo/safekeeping-and-asset-servicing/investor-portal)
+- `https://www.euronext.com/` -> https://www.euronext.com/ (HTTP 503)
 
 ## 11. SIX Group
 - `https://www.six-group.com/` -> https://www.six-group.com/en/home.html (HTTP 200)
@@ -125,10 +120,10 @@ Candidates are leads for review, not hosts: a person checks each before it goes 
 - `https://www.jasdec.com/en/` -> https://www.jasdec.com/en/ (HTTP 200)
 
 ## 14. HKEX
-- `https://www.hkex.com.hk/` -> https://www.hkex.com.hk/?sc_lang=zh-HK (HTTP 200)
+- `https://www.hkex.com.hk/` -> https://www.hkex.com.hk/?sc_lang=en (HTTP 200)
 
 ## 15. Shanghai Stock Exchange
-- `https://english.sse.com.cn/` -> https://english.sse.com.cn/ (HTTP 200)
+- `https://english.sse.com.cn/` -> https://english.sse.com.cn/ (HTTP 403)
 
 ## 16. Shenzhen Stock Exchange
 - `https://www.szse.cn/English/` -> https://www.szse.cn/English/ (URLError: <urlopen error [Errno 104] Connection reset by peer>)
