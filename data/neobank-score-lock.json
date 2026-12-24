@@ -1,0 +1,432 @@
+{
+  "reviewed": "2026-12-24",
+  "probe_date": "2026-12-24",
+  "published": false,
+  "attribution": "",
+  "tracker": "",
+  "source_url": "https://github.com/Cofson/pq-council/blob/main/docs/institutions-plan.md#neobanks-v22-m4",
+  "banks": [
+    {
+      "rank": 1,
+      "name": "WeBank",
+      "country": "China",
+      "region": "digital bank",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Nubank (Nu Holdings)",
+      "country": "Brazil, Mexico, Colombia",
+      "region": "digital bank",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "MYbank",
+      "country": "China",
+      "region": "digital bank for small businesses",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "PicPay",
+      "country": "Brazil",
+      "region": "digital bank",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "Revolut",
+      "country": "United Kingdom (licensed in over 30 countries)",
+      "region": "digital bank",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "T-Bank",
+      "country": "Russia",
+      "region": "branchless bank",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "Inter&Co (Banco Inter)",
+      "country": "Brazil",
+      "region": "digital bank",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "C6 Bank",
+      "country": "Brazil",
+      "region": "digital bank",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "KakaoBank",
+      "country": "South Korea",
+      "region": "internet-only bank",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 10,
+      "name": "Rakuten Bank",
+      "country": "Japan",
+      "region": "digital bank",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 11,
+      "name": "SoFi",
+      "country": "United States",
+      "region": "digital bank (national bank charter)",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 12,
+      "name": "Toss Bank",
+      "country": "South Korea",
+      "region": "internet-only bank",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 13,
+      "name": "K Bank",
+      "country": "South Korea",
+      "region": "internet-only bank",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 14,
+      "name": "Monzo",
+      "country": "United Kingdom",
+      "region": "digital bank",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 15,
+      "name": "PayPay Bank",
+      "country": "Japan",
+      "region": "internet-only bank",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    }
+  ]
+}

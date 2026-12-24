@@ -1,0 +1,266 @@
+[
+  {
+    "number": 1,
+    "name": "WeBank",
+    "pages": [
+      {
+        "url": "https://www.webank.com/",
+        "final_url": "https://www.webank.com/",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "name": "Nubank (Nu Holdings)",
+    "pages": [
+      {
+        "url": "https://nubank.com.br/",
+        "final_url": "https://nubank.com.br/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "app.nubank.com.br",
+            "url": "https://app.nubank.com.br/beta/",
+            "text": "Login Empresas",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "nubank.com.br",
+            "url": "https://nubank.com.br/transparencia/espolio",
+            "text": "Link para o Portal de suporte ao falecimento Portal de suporte ao falecimento",
+            "matched": "portal",
+            "same_host_as_page": true
+          },
+          {
+            "host": "nubank.com.br",
+            "url": "https://nubank.com.br/transparencia/praja",
+            "text": "Link para Portal de Relacionamento com Autoridades Judiciais e Administrativas a",
+            "matched": "portal",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "name": "MYbank",
+    "pages": [
+      {
+        "url": "https://www.mybank.cn/",
+        "final_url": "https://www.mybank.cn/",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "name": "PicPay",
+    "pages": [
+      {
+        "url": "https://picpay.com/",
+        "final_url": "https://picpay.com/pt-br/pf",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 5,
+    "name": "Revolut",
+    "pages": [
+      {
+        "url": "https://www.revolut.com/",
+        "final_url": "https://www.revolut.com/",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 6,
+    "name": "T-Bank",
+    "pages": [
+      {
+        "url": "https://www.tbank.ru/",
+        "final_url": "https://www.tbank.ru/",
+        "status": null,
+        "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1011)>",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 7,
+    "name": "Inter&Co (Banco Inter)",
+    "pages": [
+      {
+        "url": "https://inter.co/",
+        "final_url": "https://inter.co/us/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "inter-co.onelink.me",
+            "url": "https://inter-co.onelink.me/Qyu7/5vjbdqrg",
+            "text": "Sign in",
+            "matched": "sign in",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 8,
+    "name": "C6 Bank",
+    "pages": [
+      {
+        "url": "https://www.c6bank.com.br/",
+        "final_url": "https://www.c6bank.com.br/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.c6bank.com.br",
+            "url": "https://www.c6bank.com.br/emprestimo-pessoal/",
+            "text": "Conhecer produto",
+            "matched": "address",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 9,
+    "name": "KakaoBank",
+    "pages": [
+      {
+        "url": "https://www.kakaobank.com/",
+        "final_url": "https://www.kakaobank.com/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "auth.kakaobank.com",
+            "url": "https://auth.kakaobank.com/",
+            "text": "카카오뱅크 인증서 (새 창 열림) 카카오뱅크 인증서",
+            "matched": "address",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 10,
+    "name": "Rakuten Bank",
+    "pages": [
+      {
+        "url": "https://www.rakuten-bank.co.jp/",
+        "final_url": "https://www.rakuten-bank.co.jp/",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 11,
+    "name": "SoFi",
+    "pages": [
+      {
+        "url": "https://www.sofi.com/",
+        "final_url": "https://www.sofi.com/",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 12,
+    "name": "Toss Bank",
+    "pages": [
+      {
+        "url": "https://www.tossbank.com/",
+        "final_url": "https://www.tossbank.com/",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 13,
+    "name": "K Bank",
+    "pages": [
+      {
+        "url": "https://www.kbanknow.com/",
+        "final_url": "https://www.kbanknow.com/web/web-home/home/main",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 14,
+    "name": "Monzo",
+    "pages": [
+      {
+        "url": "https://monzo.com/",
+        "final_url": "https://monzo.com/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "web.monzo.com",
+            "url": "https://web.monzo.com",
+            "text": "Web app login",
+            "matched": "login",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 15,
+    "name": "PayPay Bank",
+    "pages": [
+      {
+        "url": "https://www.paypay-bank.co.jp/",
+        "final_url": "https://www.paypay-bank.co.jp/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "login.paypay-bank.co.jp",
+            "url": "https://login.paypay-bank.co.jp/wctx/NBCW2102.do?page=NBG129A0G11&aatc=top2609jb04a",
+            "text": "�O���Ђ̕��EWeb�Ō����J�݂�����͂�����",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "paypay.ne.jp",
+            "url": "https://paypay.ne.jp/guide/auth/",
+            "text": "PayPay�ł̖{�l�m�F�i�O�������N�j",
+            "matched": "address",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  }
+]
