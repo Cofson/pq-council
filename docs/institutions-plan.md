@@ -214,10 +214,17 @@ Left out, with the reason and a source in the registry: Airtel Payments Bank (a 
 
 One homepage host per bank, checked in a browser on 24 December 2026. Login and API hosts come from the first `neobanks` run (workflow `neobanks.yml`, the same steps as `fmi.yml`) and are reviewed by hand. Neobanks run their service mostly in apps, so the public web login may be missing or thin; the page will say so. Scoring, stars and evidence rules are the banks' (`rules/neobank_evidence.yaml`). T-Bank's homepage presents a certificate from a national root that browsers do not trust; the probe records the certificate either way.
 
+### First run and host review (24 December 2026, M78)
+
+The first `neobanks` run read every homepage: 8 of 15 negotiate the hybrid key exchange (Nubank, PicPay, Revolut, Inter&Co, C6 Bank, SoFi, Monzo, PayPay Bank); WeBank, MYbank, T-Bank, KakaoBank, Rakuten Bank, Toss Bank and K Bank do not. Discovery could not read Revolut, Rakuten Bank and SoFi (HTTP 403) or T-Bank (certificate not trusted), so those and every bank without a candidate were checked in a browser.
+
+Result: a login host for 8 banks, each linked from the bank's own homepage: Nubank (`app.nubank.com.br`, the business-account login; personal accounts are app-only), MYbank (`e.mybank.cn`, enterprise online banking), Revolut (`app.revolut.com`), Inter&Co (`contadigital.inter.co`), KakaoBank (`auth.kakaobank.com`, its authentication-certificate service), Rakuten Bank (`fes.rakuten-bank.co.jp`), Monzo (`web.monzo.com`) and PayPay Bank (`login.paypay-bank.co.jp`); and a developer-API host for Revolut (`developer.revolut.com`). The other 7 carry a `login_search` record: WeBank, PicPay, C6 Bank, Toss Bank and K Bank link no web login (their service is in the app); SoFi's login stays on `www.sofi.com`; T-Bank's page could not be read. 24 hosts in all.
+
 ### Neobank milestones
 
 - **M77 (done):** registry with 15 banks, customer figures and homepage hosts; `--key neobanks`; `neobanks.yml`; empty evidence file; tests.
-- **Next:** first run and host review; second run and comparison; evidence; publish.
+- **M78 (done):** first run; login and API hosts reviewed by hand (24 hosts).
+- **Next:** second run and comparison; evidence; publish.
 - **Then:** the custodians and issuers behind tokens in the CoinGecko top 100.
 
 ## Signals and how each is observed

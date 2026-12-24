@@ -36,7 +36,7 @@ def test_exclusions_are_sourced():
 
 def test_lock_and_compare_work_for_neobanks(tmp_path):
     hosts = institutions.registry_hosts(_reg(), key="neobanks")
-    assert len(hosts) == 15
+    assert len(hosts) == 24
     probe = [{"host": h, "hybrid": i % 2 == 0, "cert_public_key": "RSA-2048", "probed_at": "2026-12-24T00:00:00Z"}
              for i, h in enumerate(hosts)]
     pf = tmp_path / "probe.json"
@@ -52,7 +52,7 @@ def test_lock_and_compare_work_for_neobanks(tmp_path):
     assert first["name"] == "WeBank" and first["country"] == "China" and first["region"] == "digital bank"
     assert first["star"] is None and first["reviewed"] == ""
     r = CliRunner().invoke(main, ["institutions", "compare", str(REG), "--key", "neobanks", "--old", str(pf), "--new", str(pf)])
-    assert r.exit_code == 0 and "15 of 15 hosts agree" in r.output
+    assert r.exit_code == 0 and "24 of 24 hosts agree" in r.output
 
 
 def test_neobank_evidence_file_loads_empty_and_summary_is_labelled():
@@ -67,3 +67,17 @@ def test_workflow_uses_the_neobank_registry_and_files():
     wf = (ROOT / ".github" / "workflows" / "neobanks.yml").read_text()
     assert "registry/neobanks-2026.yaml --key neobanks" in wf and "data/neobank-score-lock.json" in wf
     assert "fmi" not in wf and "market" not in wf.lower()
+
+
+def test_every_bank_has_a_login_or_a_login_search_and_sourced_hosts():
+    banks = _reg()["neobanks"]
+    assert sum("login" in b["hosts"] for b in banks) == 8 and sum("api" in b["hosts"] for b in banks) == 1
+    for b in banks:
+        hosts, src = b["hosts"], b["host_sources"]
+        assert set(hosts) <= {"homepage", "login", "api"} and set(src) == set(hosts), b["name"]
+        assert all(src[k].startswith("https://") for k in hosts), b["name"]
+        if "login" in hosts:
+            assert "login_search" not in b, b["name"]
+        else:
+            s = b["login_search"]
+            assert s["pages"] and s["result"] and s["how"] and str(s["date"]) == "2026-12-24", b["name"]

@@ -355,7 +355,8 @@ Coverage milestones are listed in [`docs/top100-plan.md`](docs/top100-plan.md):
 | M75 | Probe workflows open their own pull requests with a change report | ✅ |
 | M76 | V2.2 market infrastructure published: evidence for all 24 groups, table on the Financial system page, one page per group | ✅ |
 | M77 | V2.2 neobanks, step 1: 15 digital-only banks with at least 10 million customers, homepage hosts, `neobanks.yml` workflow | ✅ |
-| Next | V2.2: neobank probe, evidence and publish; then custodians and issuers. Plan: [docs/institutions-plan.md](docs/institutions-plan.md) | next |
+| M78 | V2.2 neobanks, host review: login and API hosts from the banks' own homepages (24 hosts) | ✅ |
+| Next | V2.2: neobank evidence and publish; then custodians and issuers. Plan: [docs/institutions-plan.md](docs/institutions-plan.md) | next |
 
 Agents beyond the inventory:
 
