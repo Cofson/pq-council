@@ -1,0 +1,80 @@
+"""Custodians and issuers (V2.2): registry sanity, coverage of the top-100 tokens, and the shared machinery."""
+import json
+from pathlib import Path
+
+import yaml
+from click.testing import CliRunner
+
+from pqcouncil import bank_score, institutions
+from pqcouncil.cli import main
+
+ROOT = Path(__file__).resolve().parents[1]
+REG = ROOT / "registry" / "custodians-2026.yaml"
+TOP100 = ROOT / "registry" / "coingecko-top100.yaml"
+FIAT_BACKED = {"USDT", "USDC", "RLUSD", "USDG", "PYUSD", "USD1", "USDGO", "EURCV", "EURC", "TUSD", "SOFID", "U", "OUSD"}
+
+
+def _reg():
+    return yaml.safe_load(REG.read_text())
+
+
+def _coins():
+    return {c["symbol"]: c for c in yaml.safe_load(TOP100.read_text())["coins"]}
+
+
+def test_registry_has_one_sourced_homepage_per_company():
+    cos = _reg()["custodians"]
+    assert len(cos) == 22 and [c["number"] for c in cos] == list(range(1, 23))
+    assert len({c["name"] for c in cos}) == len(cos)
+    assert len({c["hosts"]["homepage"] for c in cos}) == len(cos)
+    for c in cos:
+        assert c["kind"] and c["operator"] and c["tokens"], c["name"]
+        assert c["sites"] and all(s.startswith("https://") for s in c["sites"]), c["name"]
+        assert c["host_sources"]["homepage"].startswith("https://" + c["hosts"]["homepage"]), c["name"]
+
+
+def test_every_custodial_rwa_and_fiat_backed_token_maps_once():
+    coins = _coins()
+    reg = _reg()
+    mapped = [t for c in reg["custodians"] for t in c["tokens"]]
+    excluded = [t for e in reg["excluded"] for t in e["tokens"]]
+    assert len(mapped) == len(set(mapped)) and not set(mapped) & set(excluded)
+    for t in mapped + excluded:
+        assert t in coins, t
+        assert coins[t]["kind"] in ("custodial", "rwa", "token"), t
+    must = {s for s, c in coins.items() if c["kind"] in ("custodial", "rwa")} | (FIAT_BACKED & set(coins))
+    assert must == set(mapped) | set(excluded)
+    for e in reg["excluded"]:
+        assert e["why"], e
+
+
+def test_lock_and_compare_work_for_custodians(tmp_path):
+    hosts = institutions.registry_hosts(_reg(), key="custodians")
+    assert len(hosts) == 22
+    probe = [{"host": h, "hybrid": True, "cert_public_key": "ECDSA-P256", "probed_at": "2026-12-24T00:00:00Z"} for h in hosts]
+    pf = tmp_path / "probe.json"
+    pf.write_text(json.dumps(probe))
+    out = tmp_path / "lock.json"
+    r = CliRunner().invoke(main, ["institutions", "lock", str(REG), "--key", "custodians", "--probe", str(pf),
+                                  "--out", str(out), "--reviewed", "2026-12-24"])
+    assert r.exit_code == 0, r.output
+    assert "22 of 22 companies scored" in r.output
+    lock = json.loads(out.read_text())
+    assert lock["published"] is False and len(lock["banks"]) == 22
+    assert lock["banks"][0]["name"] == "Tether" and lock["banks"][0]["region"] == "stablecoin issuer"
+    r = CliRunner().invoke(main, ["institutions", "compare", str(REG), "--key", "custodians", "--old", str(pf), "--new", str(pf)])
+    assert r.exit_code == 0 and "22 of 22 hosts agree" in r.output
+
+
+def test_custodian_evidence_file_loads_empty_and_summary_is_labelled():
+    assert bank_score.load_evidence(bank_score.EVIDENCE_FILES["custodians"]) == {"custodians": []}
+    reg = _reg()
+    probe = [{"host": h, "hybrid": True} for h in institutions.registry_hosts(reg, key="custodians")]
+    md = institutions.probe_summary_markdown(institutions.probe_summary(reg, probe, key="custodians"), key="custodians")
+    assert md.startswith("# Custodian and issuer TLS probe") and "| Company |" in md
+
+
+def test_workflow_uses_the_custodian_registry_and_files():
+    wf = (ROOT / ".github" / "workflows" / "custodians.yml").read_text()
+    assert "registry/custodians-2026.yaml --key custodians" in wf and "data/custodian-score-lock.json" in wf
+    assert "neobank" not in wf

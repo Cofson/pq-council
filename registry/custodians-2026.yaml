@@ -1,0 +1,299 @@
+# v2.2 custodians and issuers: the off-chain companies whose reserves or assets back custodial, fiat-backed
+# and real-world-asset tokens in the CoinGecko top 100 (registry/coingecko-top100.yaml). One entry per company;
+# `tokens` lists the top-100 symbols it stands behind. `hosts` and `host_sources` are reviewed by hand from
+# `pqcouncil institutions discover --key custodians`.
+edition: 'PQ Council selection of custodians and issuers: the off-chain companies behind custodial, fiat-backed and real-world-asset
+  tokens in the CoinGecko top 100, December 2026'
+source:
+  url: https://github.com/Cofson/pq-council/blob/main/docs/institutions-plan.md#custodians-and-issuers-v22-m6
+  retrieved: '2026-12-24'
+  note: 'Rule: every token in registry/coingecko-top100.yaml whose value rests on an off-chain company holding reserves or
+    assets (kind custodial or rwa, and fiat-backed stablecoins of kind token) maps to the company that issues or holds it;
+    one entry per company. Crypto-collateralised and synthetic dollars (DAI, USDS, USDe, GHO, USDF, USDD, USD0) have no such
+    company and are left out. Not a ranking.'
+excluded:
+- tokens:
+  - SOFID
+  why: Issued by SoFi Bank, N.A.; SoFi is already scored in the neobank list.
+- tokens:
+  - U
+  - OUSD
+  why: The issuer and the reserve holder are not yet identified in our registry; to review before they can be added.
+status: 'V2.2-M6 (M80, 24 December 2026): 22 companies with homepage hosts and the top-100 tokens they stand behind; login
+  and API hosts come from the first custodians run. Nothing published.'
+custodians:
+- number: 1
+  name: Tether
+  kind: stablecoin issuer
+  operator: Tether
+  tokens:
+  - USDT
+  - XAUT
+  sites:
+  - https://tether.to/
+  hosts:
+    homepage: tether.to
+  host_sources:
+    homepage: https://tether.to/
+- number: 2
+  name: Circle
+  kind: stablecoin and tokenized-fund issuer
+  operator: Circle Internet Group
+  tokens:
+  - USDC
+  - EURC
+  - USYC
+  sites:
+  - https://www.circle.com/
+  hosts:
+    homepage: www.circle.com
+  host_sources:
+    homepage: https://www.circle.com/
+- number: 3
+  name: Paxos
+  kind: stablecoin issuer
+  operator: Paxos
+  tokens:
+  - PAXG
+  - USDG
+  - PYUSD
+  note: Issues PayPal USD (PYUSD) for PayPal and Global Dollar (USDG).
+  sites:
+  - https://www.paxos.com/
+  hosts:
+    homepage: www.paxos.com
+  host_sources:
+    homepage: https://www.paxos.com/
+- number: 4
+  name: Ripple
+  kind: stablecoin issuer
+  operator: Ripple
+  tokens:
+  - RLUSD
+  sites:
+  - https://ripple.com/
+  hosts:
+    homepage: ripple.com
+  host_sources:
+    homepage: https://ripple.com/
+- number: 5
+  name: World Liberty Financial
+  kind: stablecoin issuer
+  operator: World Liberty Financial
+  tokens:
+  - USD1
+  sites:
+  - https://worldlibertyfinancial.com/
+  hosts:
+    homepage: worldlibertyfinancial.com
+  host_sources:
+    homepage: https://worldlibertyfinancial.com/
+- number: 6
+  name: Anchorage Digital
+  kind: stablecoin issuer (federally chartered digital-asset bank)
+  operator: Anchorage Digital
+  tokens:
+  - USDGO
+  sites:
+  - https://www.anchorage.com/
+  hosts:
+    homepage: www.anchorage.com
+  host_sources:
+    homepage: https://www.anchorage.com/
+- number: 7
+  name: Societe Generale-FORGE
+  kind: e-money token issuer
+  operator: Societe Generale-FORGE (Societe Generale subsidiary)
+  tokens:
+  - EURCV
+  note: Its parent Societe Generale is in the bank list; SG-FORGE runs its own site and token.
+  sites:
+  - https://www.sgforge.com/
+  hosts:
+    homepage: www.sgforge.com
+  host_sources:
+    homepage: https://www.sgforge.com/
+- number: 8
+  name: TrueUSD
+  kind: stablecoin issuer
+  operator: TrueUSD
+  tokens:
+  - TUSD
+  sites:
+  - https://tusd.io/
+  hosts:
+    homepage: tusd.io
+  host_sources:
+    homepage: https://tusd.io/
+- number: 9
+  name: BlackRock
+  kind: tokenized-fund issuer
+  operator: BlackRock
+  tokens:
+  - BUIDL
+  note: The fund is tokenized by Securitize.
+  sites:
+  - https://www.blackrock.com/
+  hosts:
+    homepage: www.blackrock.com
+  host_sources:
+    homepage: https://www.blackrock.com/
+- number: 10
+  name: Ondo Finance
+  kind: tokenized-fund issuer
+  operator: Ondo Finance
+  tokens:
+  - USDY
+  sites:
+  - https://ondo.finance/
+  hosts:
+    homepage: ondo.finance
+  host_sources:
+    homepage: https://ondo.finance/
+- number: 11
+  name: Superstate
+  kind: tokenized-fund issuer
+  operator: Superstate
+  tokens:
+  - USTB
+  sites:
+  - https://superstate.com/
+  hosts:
+    homepage: superstate.com
+  host_sources:
+    homepage: https://superstate.com/
+- number: 12
+  name: Spiko
+  kind: tokenized-fund issuer
+  operator: Spiko
+  tokens:
+  - EUTBL
+  - EURSAFO
+  note: EURSAFO is a Spiko and Amundi UCITS fund.
+  sites:
+  - https://www.spiko.io/
+  hosts:
+    homepage: www.spiko.io
+  host_sources:
+    homepage: https://www.spiko.io/
+- number: 13
+  name: Centrifuge
+  kind: tokenized-fund platform
+  operator: Centrifuge (Anemoy)
+  tokens:
+  - JAAA
+  note: JAAA is the Janus Henderson Anemoy AAA CLO Fund, issued through Centrifuge.
+  sites:
+  - https://centrifuge.io/
+  hosts:
+    homepage: centrifuge.io
+  host_sources:
+    homepage: https://centrifuge.io/
+- number: 14
+  name: Figure
+  kind: tokenized-loan issuer
+  operator: Figure Technology Solutions
+  tokens:
+  - FIGR_HELOC
+  sites:
+  - https://www.figure.com/
+  hosts:
+    homepage: www.figure.com
+  host_sources:
+    homepage: https://www.figure.com/
+- number: 15
+  name: Binance
+  kind: exchange (custodial token)
+  operator: Binance
+  tokens:
+  - BFUSD
+  sites:
+  - https://www.binance.com/
+  hosts:
+    homepage: www.binance.com
+  host_sources:
+    homepage: https://www.binance.com/
+- number: 16
+  name: OKX
+  kind: exchange (custodial token)
+  operator: OKX
+  tokens:
+  - OKB
+  sites:
+  - https://www.okx.com/
+  hosts:
+    homepage: www.okx.com
+  host_sources:
+    homepage: https://www.okx.com/
+- number: 17
+  name: Bitfinex
+  kind: exchange (custodial token)
+  operator: iFinex
+  tokens:
+  - LEO
+  sites:
+  - https://www.bitfinex.com/
+  hosts:
+    homepage: www.bitfinex.com
+  host_sources:
+    homepage: https://www.bitfinex.com/
+- number: 18
+  name: Bitget
+  kind: exchange (custodial token)
+  operator: Bitget
+  tokens:
+  - BGB
+  sites:
+  - https://www.bitget.com/
+  hosts:
+    homepage: www.bitget.com
+  host_sources:
+    homepage: https://www.bitget.com/
+- number: 19
+  name: Gate
+  kind: exchange (custodial token)
+  operator: Gate
+  tokens:
+  - GT
+  sites:
+  - https://www.gate.com/
+  hosts:
+    homepage: www.gate.com
+  host_sources:
+    homepage: https://www.gate.com/
+- number: 20
+  name: HTX
+  kind: exchange (custodial token)
+  operator: HTX
+  tokens:
+  - HTX
+  sites:
+  - https://www.htx.com/
+  hosts:
+    homepage: www.htx.com
+  host_sources:
+    homepage: https://www.htx.com/
+- number: 21
+  name: WhiteBIT
+  kind: exchange (custodial token)
+  operator: WhiteBIT
+  tokens:
+  - WBT
+  sites:
+  - https://whitebit.com/
+  hosts:
+    homepage: whitebit.com
+  host_sources:
+    homepage: https://whitebit.com/
+- number: 22
+  name: Nexo
+  kind: lending platform (custodial token)
+  operator: Nexo
+  tokens:
+  - NEXO
+  sites:
+  - https://nexo.com/
+  hosts:
+    homepage: nexo.com
+  host_sources:
+    homepage: https://nexo.com/

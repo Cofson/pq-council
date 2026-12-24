@@ -258,8 +258,9 @@ pqcouncil playbook                          # validate the playbook, regenerate 
 | `payments.yml` | by hand only | Institutions (payment networks): the same steps as `insurers.yml` for the 20 networks in `registry/payment-networks-2026.yaml` (`--key networks`); the snapshot and lock it pushes go through review before they replace the published ones |
 | `fmi.yml` | by hand only | Institutions (market infrastructure): the same steps for the 24 exchange groups, CSDs and CCPs in `registry/market-infrastructure-2026.yaml` (`--key fmis`); published since M76 |
 | `neobanks.yml` | by hand only | Institutions (neobanks): the same steps for the 15 digital-only banks in `registry/neobanks-2026.yaml` (`--key neobanks`); published since M79 |
+| `custodians.yml` | by hand only | Institutions (custodians and issuers): the same steps for the 22 companies behind custodial, fiat-backed and RWA tokens in `registry/custodians-2026.yaml` (`--key custodians`); nothing published yet |
 
-`banks.yml` (snapshot), `insurers.yml`, `payments.yml`, `fmi.yml` and `neobanks.yml` open a pull request for their snapshot branch (or update it on a rerun the same day). Its description lists score and host changes against main, warns when an institution lost its score because no host answered, and includes the two-run comparison. Merge it, or ask for a review when it warns. Pull requests opened by workflows do not run CI by themselves; the data files they change are checked by the tests on main.
+`banks.yml` (snapshot), `insurers.yml`, `payments.yml`, `fmi.yml`, `neobanks.yml` and `custodians.yml` open a pull request for their snapshot branch (or update it on a rerun the same day). Its description lists score and host changes against main, warns when an institution lost its score because no host answered, and includes the two-run comparison. Merge it, or ask for a review when it warns. Pull requests opened by workflows do not run CI by themselves; the data files they change are checked by the tests on main.
 | `registry.yml` | weekly and on demand | refreshes ranks from CoinGecko and opens a PR; new assets arrive as `kind: unknown` for human review |
 
 ## Adding a chain
@@ -357,7 +358,8 @@ Coverage milestones are listed in [`docs/top100-plan.md`](docs/top100-plan.md):
 | M77 | V2.2 neobanks, step 1: 15 digital-only banks with at least 10 million customers, homepage hosts, `neobanks.yml` workflow | ✅ |
 | M78 | V2.2 neobanks, host review: login and API hosts from the banks' own homepages (24 hosts) | ✅ |
 | M79 | V2.2 neobanks published: evidence for all 15 banks, table on the Financial system page, one page per bank | ✅ |
-| Next | V2.2: custodians and issuers behind tokens in the CoinGecko top 100. Plan: [docs/institutions-plan.md](docs/institutions-plan.md) | next |
+| M80 | V2.2 custodians and issuers, step 1: 22 companies behind custodial, fiat-backed and RWA tokens in the top 100, homepage hosts, `custodians.yml` workflow | ✅ |
+| Next | V2.2: custodian probe, evidence and publish. Plan: [docs/institutions-plan.md](docs/institutions-plan.md) | next |
 
 Agents beyond the inventory:
 
