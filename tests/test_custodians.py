@@ -118,3 +118,14 @@ def test_every_company_has_a_login_or_a_login_search_and_sourced_hosts():
         else:
             s = c["login_search"]
             assert s["pages"] and s["result"] and s["how"] and str(s["date"]) == "2026-12-24", c["name"]
+
+
+def test_custodian_lock_matches_probe_and_evidence_and_is_published():
+    lock = json.loads((ROOT / "data" / "custodian-score-lock.json").read_text(encoding="utf-8"))
+    probe = json.loads((ROOT / "data" / "custodians-probe.json").read_text(encoding="utf-8"))
+    rebuilt = bank_score.build_lock(_reg(), probe, key="custodians",
+                                    evidence=bank_score.load_evidence(bank_score.EVIDENCE_FILES["custodians"]),
+                                    reviewed=lock["reviewed"], probe_date=lock["probe_date"])
+    for old, new in zip(lock["banks"], rebuilt["banks"], strict=True):
+        assert old == new, f"{new['name']}: custodian lock is out of date (run pqcouncil institutions lock --key custodians)"
+    assert lock["published"] is True and len(lock["banks"]) == 22

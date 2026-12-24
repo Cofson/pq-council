@@ -1,7 +1,7 @@
 {
   "reviewed": "2026-12-24",
   "probe_date": "2026-12-24",
-  "published": false,
+  "published": true,
   "attribution": "",
   "tracker": "",
   "source_url": "https://github.com/Cofson/pq-council/blob/main/docs/institutions-plan.md#custodians-and-issuers-v22-m6",
@@ -20,7 +20,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -49,9 +49,9 @@
       },
       "score": 50,
       "grade": "C",
-      "star": null,
-      "star_url": "",
-      "reviewed": "",
+      "star": "scheduled",
+      "star_url": "https://www.circle.com/blog/circles-post-quantum-readiness-targets",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -82,7 +82,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -111,9 +111,9 @@
       },
       "score": 45,
       "grade": "C",
-      "star": null,
-      "star_url": "",
-      "reviewed": "",
+      "star": "scheduled",
+      "star_url": "https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -143,7 +143,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -170,12 +170,12 @@
         "homepage": "hybrid",
         "login": "hybrid"
       },
-      "score": 50,
-      "grade": "C",
-      "star": null,
-      "star_url": "",
-      "reviewed": "",
-      "live_beyond_tls": false,
+      "score": 75,
+      "grade": "B",
+      "star": "proposal",
+      "star_url": "https://www.anchorage.com/insights/anchorage-digital-outlines-industry-leading-post-quantum-compute-preparedness-strategy",
+      "reviewed": "2026-12-24",
+      "live_beyond_tls": true,
       "breakdown": [
         [
           "baseline",
@@ -188,6 +188,10 @@
         [
           "hybrid post-quantum key exchange on every observed host",
           10
+        ],
+        [
+          "documented post-quantum deployment beyond public TLS",
+          25
         ]
       ]
     },
@@ -204,7 +208,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -231,7 +235,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -255,9 +259,9 @@
       },
       "score": 50,
       "grade": "C",
-      "star": null,
-      "star_url": "",
-      "reviewed": "",
+      "star": "discussion",
+      "star_url": "https://www.blackrock.com/us/financial-professionals/insights/quantum-computing-and-blockchains",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -288,7 +292,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -318,7 +322,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -349,7 +353,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -380,7 +384,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -410,7 +414,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -439,9 +443,9 @@
       },
       "score": 50,
       "grade": "C",
-      "star": null,
-      "star_url": "",
-      "reviewed": "",
+      "star": "proposal",
+      "star_url": "https://www.zawya.com/en/press-release/binance-commits-us10mln-to-advance-post-quantum-security-across-the-blockchain-industry-2826063",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -470,9 +474,9 @@
       },
       "score": 50,
       "grade": "C",
-      "star": null,
-      "star_url": "",
-      "reviewed": "",
+      "star": "scheduled",
+      "star_url": "https://www.okx.com/en-br/learn/x-layer-post-quantum-verifiable",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -502,7 +506,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -530,9 +534,9 @@
       },
       "score": 50,
       "grade": "C",
-      "star": null,
-      "star_url": "",
-      "reviewed": "",
+      "star": "scheduled",
+      "star_url": "https://cryptobriefing.com/bitget-unveils-post-quantum-roadmap-completing-bitcoin-cold-storage-migration-by-year-end/",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -560,9 +564,9 @@
       },
       "score": 50,
       "grade": "C",
-      "star": null,
-      "star_url": "",
-      "reviewed": "",
+      "star": "discussion",
+      "star_url": "https://en.cryptonomist.ch/2026/12/07/bitcoin-quantum-security-3/",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -592,7 +596,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -616,9 +620,9 @@
       },
       "score": 50,
       "grade": "C",
-      "star": null,
-      "star_url": "",
-      "reviewed": "",
+      "star": "discussion",
+      "star_url": "https://www.criptonoticias.com/tecnologia/whitebit-estamos-planea-transicion-hacia-criptografia-post-cuantica/",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -647,9 +651,9 @@
       },
       "score": 50,
       "grade": "C",
-      "star": null,
-      "star_url": "",
-      "reviewed": "",
+      "star": "discussion",
+      "star_url": "https://nexo.com/blog/nexo-in-the-post-quantum-era",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [

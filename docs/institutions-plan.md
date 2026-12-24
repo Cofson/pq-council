@@ -257,11 +257,24 @@ The first `custodians` run read every homepage: 19 of 22 negotiate the hybrid ke
 
 Result: a login or app host for 12 companies, each linked from the company's own homepage: Tether (`app.tether.to`), Circle (`app.circle.com`), Paxos (`dashboard.paxos.com`), Ripple (`home.ripple.com`), Anchorage Digital (`anchoragelogin.com`), TrueUSD (`login.tusd.io`), Ondo Finance (`app.ondo.finance`), Spiko (`app.spiko.io`), Centrifuge (`app.centrifuge.io`), Binance (`accounts.binance.com`), OKX (`app.okx.com`) and Nexo (`platform.nexo.com`). The other 10 carry a `login_search` record: World Liberty Financial, Societe Generale-FORGE and BlackRock link no client login of their own (BlackRock's only candidate was a third-party mutual-fund portal); Figure's only login link goes to Figure Markets, a separate company; Superstate, Bitfinex, Bitget, Gate, HTX and WhiteBIT keep their login on the homepage host. Documentation sites (`docs.*`) are not taken as API hosts. 34 hosts in all.
 
+### Evidence, second run and publication (24 December 2026, M82)
+
+The second run measured the 12 new login hosts for the first time; the third run (24 December 2026) agreed on all 34 of 34 hosts. Login results: Ripple's `home.ripple.com` and TrueUSD's `login.tusd.io` are classical, the other ten are hybrid.
+
+Evidence for all 22 companies is in `rules/custodian_evidence.yaml`, reviewed on 24 December 2026, under the same rules as banks (the company's own publications only; press counts as discussion at most; work by sister companies, DAOs or partners is noted but not counted):
+
+- **Scheduled (4):** Circle (readiness targets for its issuance, administration and custody keys by 31 March 2027), Ripple (XRP Ledger readiness plan to 2028), OKX (X Layer plan with dates), Bitget (dated plan in a commissioned release).
+- **Proposal (2):** Anchorage Digital, which also documents post-quantum cryptography in production inside its HSM infrastructure and hybrid internal TLS (`live_beyond_tls`, +25); Binance (a programme with scope; deadlines appear only in the press).
+- **Discussion (4):** BlackRock, Gate, WhiteBIT, Nexo.
+- **None (12):** Tether, Paxos, World Liberty Financial, Societe Generale-FORGE, TrueUSD, Ondo Finance, Superstate, Spiko, Centrifuge, Figure, Bitfinex, HTX, each with a `searched` note.
+
+Scores: Anchorage Digital 75; 17 companies at 50 (hybrid on every host); Ripple 45 (hybrid homepage, classical login); Societe Generale-FORGE, TrueUSD and HTX 40 (classical only). Published as the sixth table on the Financial system page, with one page per company that lists its tokens, and each token page links back to its issuer or custodian.
+
 ### Custodian milestones
 
 - **M80 (done):** registry with 22 companies, their tokens and homepage hosts; `--key custodians`; `custodians.yml`; empty evidence file; tests, including the token-coverage check.
 - **M81 (done):** first run; login and app hosts reviewed by hand (34 hosts).
-- **Next:** second run and comparison; evidence; publish.
+- **M82 (done):** second and third runs (34 of 34 hosts agree); evidence for all 22 companies; published (table, one page per company, links between token and company pages, compare page).
 
 ## Signals and how each is observed
 
