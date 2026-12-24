@@ -50,6 +50,11 @@ PRODUCTION_SKIP = {"test", "bench", "example", "vendored-crypto-library"}
 
 DISCLAIMER = ("A heuristic for comparing post-quantum migration progress. It is not a security rating, not an audit, "
               "not investment advice, and not a prediction of when quantum computers will break these keys.")
+COINGECKO_ATTRIBUTION = 'Crypto ranking <a href="https://www.coingecko.com/">powered by CoinGecko</a>.'
+ETHERSCAN_ATTRIBUTION = 'Role registries on Ethereum: <a href="https://etherscan.io/">Powered by Etherscan.io APIs</a>.'
+FOOTER_TERMS = (COINGECKO_ATTRIBUTION + " Not affiliated with, sponsored or endorsed by any company or project listed; "
+                "names and marks belong to their owners. "
+                '<a href="method.html#sources">Data sources and terms</a> · <a href="method.html#privacy">Privacy</a>.')
 
 
 @dataclass
@@ -309,6 +314,7 @@ def _page_html(title: str, current: str, body: str, ctx: dict, *, scripts: str =
 <p>Data snapshot {_e(ctx["snapshot_h"])}, built {_e(ctx["built_h"])}{commit_html}. Open source:
 <a href="{_e(ctx["repo_url"])}">{_e(ctx["repo_url"].removeprefix("https://"))}</a> (Apache-2.0). Follow updates on X: <a href="{X_URL}">@pqcouncil</a>.</p>
 <p>{_e(DISCLAIMER)}</p>
+<p>{FOOTER_TERMS}</p>
 </div></footer>
 <script>(function(){{var b=document.getElementById("theme-toggle"),r=document.documentElement;
 function sync(){{var l=r.dataset.theme==="light";b.textContent=l?"Dark mode":"Light mode";b.setAttribute("aria-pressed",String(l));}}
@@ -692,7 +698,7 @@ programme with scope), scheduled (a dated plan with milestones). Press interview
                   "Hosts were taken from links on the network's own pages and reviewed by hand.")
     elif bank:
         source = (f'{_e(lock.get("attribution", ""))} '
-                  f'(<a href="{_e(lock.get("tracker", ""))}">tracker</a>, CC BY 4.0); our own probe re-checks every host.')
+                  f'(<a href="{_e(lock.get("tracker", ""))}">tracker</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, host list adapted); our own probe re-checks every host.')
     else:
         source = (f'Group list: the IAIS register of internationally active insurance groups (<a href="{_e(lock.get("source_url", ""))}">source</a>). '
                   "Hosts were found on the group's own site and reviewed by hand.")
@@ -773,7 +779,7 @@ def render_institution_table(lock: dict, ctx: dict, kind: str = "banks") -> tupl
     flag_sel = (f'<select id="{tid}-gsib" aria-label="Filter by {k["flag_label"]} status"><option value="">{k["flag_all"]}</option>'
                 f'<option value="y">{k["flag_only"]}</option></select>') if k["flag_only"] else ""
     if kind == "banks":
-        footer = (f'Bank list and hosts: {_e(lock.get("attribution", ""))} (<a href="{_e(lock.get("tracker", ""))}">tracker</a>, CC BY 4.0). '
+        footer = (f'Bank list and hosts: {_e(lock.get("attribution", ""))} (<a href="{_e(lock.get("tracker", ""))}">tracker</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, host list adapted). '
                   "Scores cover public endpoints and what banks document; they cannot see interbank messaging, card authorisation, "
                   "hardware security modules or internal systems.")
     elif kind == "neobanks":
@@ -1277,7 +1283,8 @@ def _key_holders_html(symbol: str, ctx: dict) -> str:
         parts.append(render_freshness(ctx, (f"keys:{snap.get('chain', 'ethereum')}",)))
         parts.append(f'<h3>Who holds the keys on {name}</h3><div class="table"><table><thead><tr><th scope="col">Role</th>'
                      f'<th scope="col">Held by</th></tr></thead><tbody>{rows}</tbody></table></div>'
-                     f'<p class="small muted">Read from chain state at {where} ({_e(snap["read_at"])}).</p>')
+                     f'<p class="small muted">Read from chain state at {where} ({_e(snap["read_at"])}).'
+                     + (f' {ETHERSCAN_ATTRIBUTION}' if snap.get("chain", "ethereum") == "ethereum" else "") + '</p>')
     return "".join(parts) + (f'<p class="small muted">{_e(NOTE)}</p>' if parts else "")
 
 
@@ -1447,6 +1454,18 @@ def render_method(ctx: dict) -> str:
 <section class="card stack"><h2>Data</h2>
 <p class="small">The data behind these pages is in <a href="data.json">data.json</a>. Full technical reports, profiles and the scanner are on <a href="{_e(ctx["repo_url"])}">GitHub</a>. Corrections are welcome as issues or pull requests.</p>
 <p class="small">The method is open for independent review before v1.0: <a href="{_e(ctx["repo_url"])}/blob/main/docs/review.md">what reviewers are asked and how findings are handled</a>.</p></section>
+"""
+    body += f"""
+<section class="card stack" id="sources"><h2>Data sources and terms</h2><ul class="plain small">
+<li>Crypto ranking (name, ticker and market-cap rank of the top 100): <a href="https://www.coingecko.com/">powered by CoinGecko</a>, under the <a href="https://www.coingecko.com/en/api_terms">CoinGecko API terms</a>. No prices are stored or shown.</li>
+<li>Role registries on Ethereum (who was granted an admin role, read from event logs): <a href="https://etherscan.io/">Powered by Etherscan.io APIs</a>. Everything else about key holders is read directly from public chain state.</li>
+<li>Bank list and first hosts: <a href="https://www.postquantumsecurity.org/trackers/bank-adoption.html">PostQuantumSecurity.org</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; we adapted the host list and re-probe every host ourselves.</li>
+<li>Institution lists, customer figures and published plans: each entry links the public page it comes from. Short quotations are used only to identify a source.</li>
+<li>TLS results: our own probe makes ordinary TLS handshakes to public hosts, the same a browser makes before it asks for a page. It requests no page, signs in nowhere and submits nothing; each host is contacted a few times per run, at most a few runs per month.</li>
+<li>PQ Council is an independent open-source project. It is not affiliated with, sponsored or endorsed by any company, project or data provider named here; names and marks belong to their owners. Anyone listed can ask for a correction through the link on their page.</li>
+</ul></section>
+<section class="card stack" id="privacy"><h2>Privacy</h2>
+<p class="small">This site has no accounts, no analytics, no advertising and no third-party scripts, and sets no cookies. Your choice of light or dark mode is kept in your own browser (local storage) and never sent anywhere. The site is a static page served by GitHub Pages; GitHub, as the host, processes the technical data any web server needs to deliver a page (such as your IP address), under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>. Correction reports are GitHub issues and are public.</p></section>
 """
     return page("Method", "method.html", body, ctx)
 

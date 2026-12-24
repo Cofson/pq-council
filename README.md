@@ -390,4 +390,4 @@ Corrections are the most useful contribution: see [CONTRIBUTING.md](CONTRIBUTING
 
 ## License
 
-[Apache-2.0](LICENSE). Built by [Filip Dimitrijević](https://github.com/Cofson).
+[Apache-2.0](LICENSE) for the code. Third-party data keeps its own terms; see [`NOTICE`](NOTICE) and the [legal and terms review](docs/legal-review.md). Built by [Filip Dimitrijević](https://github.com/Cofson).
