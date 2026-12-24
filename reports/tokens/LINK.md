@@ -17,7 +17,7 @@
 
 ## Who holds the keys on Ethereum
 
-Read from Ethereum at block 26,559,403 (2026-12-04), token `0x514910771AF9Ca656af840dff83E8264EcF986CA`.
+Read from Ethereum at block 26,701,260 (2026-12-24), token `0x514910771AF9Ca656af840dff83E8264EcF986CA`.
 
 No role getter or proxy-admin slot returned an address (roles may be held through a role registry this reader does not enumerate).
 

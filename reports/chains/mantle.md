@@ -1,9 +1,9 @@
 # Post-quantum crypto inventory: Mantle (mantle-v2 + op-geth fork)
 
-- **Revisions:** op-geth `a45c5d3f59d6ae31470e5ebb8db1be8830c119ef`, optimism `08c695528dfc1f8fcdda709973d74dfbb58c0387`
+- **Revisions:** op-geth `a45c5d3f59d6ae31470e5ebb8db1be8830c119ef`, optimism `de24e0e696955e8e45d4f4fcba9cc220331fbefa`
 - **Profile:** mantle
-- **Source files scanned:** 5545
-- **Findings:** 1265 total, 727 outside tests/benchmarks
+- **Source files scanned:** 4992
+- **Findings:** 1176 total, 686 outside tests/benchmarks
 
 ## Summary
 
@@ -11,11 +11,11 @@ Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside
 
 | Status | Primitives | Files | Code hits |
 |---|---|---|---|
-| 🔴 Shor-broken | 13 | 312 | 1692 |
+| 🔴 Shor-broken | 13 | 294 | 1637 |
 | 🟡 Grover-weakened | 1 | 1 | 11 |
-| 🟢 Quantum-safe | 5 | 293 | 758 |
+| 🟢 Quantum-safe | 5 | 273 | 714 |
 
-## PQ readiness: 40/100 (grade C)
+## PQ readiness: 45/100 (grade C)
 
 Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 
@@ -23,7 +23,6 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 |---|---|
 | baseline | 100 |
 | Shor-broken crypto authorises spends or consensus | -60 |
-| Shor-broken crypto in node-integrity | -5 |
 | mitigation: An EOA that has never sent a transaction exposes only the Keccak hash of its key | +5 |
 
 ## Exposure by protocol component
@@ -33,8 +32,8 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 | **L2 accounts and transaction signatures (secp256k1, EVM precompiles)** | consensus | BIP340 Schnorr over secp256k1, BLS signatures (BLS12-381 / BN254 pairings), BN254 / alt_bn128 pairing (EVM precompiles, Groth16), ECDH over secp256k1 (incl. ElligatorSwift / BIP324), ECDSA over secp256k1, Ed25519 signatures, KZG polynomial commitments, MuSig2 multisignatures (secp256k1), NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH, secp256k1 key generation / tweaking (incl. BIP32 derivation) | 109 | Same exposure as Ethereum: secp256k1 externally owned accounts (exposed after the first transaction) and the EVM precompiles, including the secp256r1 (P-256) verifier. | Account abstraction and PQ precompiles following Ethereum. Mantle has not published its own plan; as a customised OP Stack fork it is not bound by the Superchain roadmap. |
 | **Sequencer block gossip signatures (op-node, op-conductor)** | consensus | ECDSA over secp256k1, secp256k1 key generation / tweaking (incl. BIP32 derivation), secp256k1 node identity (enode v4 / ENR) | 10 | The sequencer signs unsafe blocks it gossips to other nodes with a secp256k1 key. A forged key could feed nodes conflicting pre-confirmed blocks until L1 data settles them. | PQ sequencer keys, listed in the Superchain roadmap. |
 | **Batch submission and output proposals to L1 (ECDSA, blobs)** | consensus | KZG polynomial commitments | 5 | The batcher posts L2 data to Ethereum as KZG-committed blobs from a secp256k1 account the rollup trusts; the proposer posts output roots. Both inherit Ethereum's account and blob exposure. | PQ batcher and proposer keys once Ethereum supports PQ accounts, and Ethereum's PQ blob commitments. |
-| **Proof system (OP fault-proof code in the repo; live chain uses OP Succinct validity proofs)** | node-integrity | BLS signatures (BLS12-381 / BN254 pairings), BN254 / alt_bn128 pairing (EVM precompiles, Groth16), KZG polynomial commitments | 37 | The fault-proof code here is hash-based. The live chain settles with OP Succinct validity proofs, whose on-chain verifier wraps the proof in a pairing-based SNARK over BN254; a quantum attacker could forge such a proof and withdraw from the bridge. That verifier is outside this scan. | A post-quantum (hash-based, STARK) on-chain verifier, as Ethereum's roadmap plans for zkEVMs. |
-| **L1 bridge, portal and upgrade contracts (contracts-bedrock)** | consensus | — | 15 | OptimismPortal, the standard bridge and the system config on Ethereum are upgradable by governance and Security Council multisigs (Safe), and several roles are single secp256k1 keys. Deposits held by the bridge inherit those keys' exposure. | Move admin roles to PQ-verifying smart accounts once Ethereum supports them. |
+| **Proof system (live chain uses OP Succinct validity proofs)** | node-integrity | — | 0 | Mantle removed the unused Go fault-proof code (cannon, op-challenger, op-program) from mantle-v2 on December 22, 2026 (PR #443), so the scan no longer finds secp256k1 challenger accounts there. The live chain settles with OP Succinct validity proofs, whose on-chain verifier wraps the proof in a pairing-based SNARK over BN254; a quantum attacker could forge such a proof and withdraw from the bridge. That verifier is outside this scan. | A post-quantum (hash-based, STARK) on-chain verifier, as Ethereum's roadmap plans for zkEVMs. |
+| **L1 bridge, portal and upgrade contracts (contracts-bedrock)** | consensus | — | 16 | OptimismPortal, the standard bridge and the system config on Ethereum are upgradable by governance and Security Council multisigs (Safe), and several roles are single secp256k1 keys. Deposits held by the bridge inherit those keys' exposure. | Move admin roles to PQ-verifying smart accounts once Ethereum supports them. |
 | **Node networking (libp2p secp256k1 identities, devp2p)** | p2p-transport | ECDH over secp256k1 (incl. ElligatorSwift / BIP324), ECDSA over secp256k1, ECIES over secp256k1 (ECDH + AES), secp256k1 key generation / tweaking (incl. BIP32 derivation), secp256k1 node identity (enode v4 / ENR) | 18 | Peer identities and handshakes use secp256k1 and X25519; recorded traffic could be decrypted later. | PQ or hybrid transport once libp2p supports it. |
 
 ## What users can do now
@@ -45,13 +44,13 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 
 | Primitive | Status | Use | Files | Code hits | Post-quantum replacement |
 |---|---|---|---|---|---|
-| secp256k1 key generation / tweaking (incl. BIP32 derivation) | 🔴 Shor-broken | key-management | 150 | 483 | PQ HD derivation (research) |
-| KZG polynomial commitments | 🔴 Shor-broken | data-availability | 51 | 285 | FRI / hash-based commitments |
-| ECDSA over secp256k1 | 🔴 Shor-broken | signature | 100 | 274 | ML-DSA, SLH-DSA, FN-DSA |
-| BN254 / alt_bn128 pairing (EVM precompiles, Groth16) | 🔴 Shor-broken | zk-proof | 37 | 204 | hash-based proof systems (STARK/FRI) |
-| BLS signatures (BLS12-381 / BN254 pairings) | 🔴 Shor-broken | signature | 18 | 172 | hash-based aggregate signatures (e.g. XMSS-style), SLH-DSA |
+| secp256k1 key generation / tweaking (incl. BIP32 derivation) | 🔴 Shor-broken | key-management | 136 | 460 | PQ HD derivation (research) |
+| ECDSA over secp256k1 | 🔴 Shor-broken | signature | 100 | 281 | ML-DSA, SLH-DSA, FN-DSA |
+| KZG polynomial commitments | 🔴 Shor-broken | data-availability | 45 | 263 | FRI / hash-based commitments |
+| BN254 / alt_bn128 pairing (EVM precompiles, Groth16) | 🔴 Shor-broken | zk-proof | 36 | 183 | hash-based proof systems (STARK/FRI) |
+| BLS signatures (BLS12-381 / BN254 pairings) | 🔴 Shor-broken | signature | 17 | 174 | hash-based aggregate signatures (e.g. XMSS-style), SLH-DSA |
 | MuSig2 multisignatures (secp256k1) | 🔴 Shor-broken | signature | 6 | 112 | threshold/multi-sig PQ schemes (research), SLH-DSA k-of-n |
-| secp256k1 node identity (enode v4 / ENR) | 🔴 Shor-broken | p2p-identity | 25 | 54 | ML-DSA / SLH-DSA identity schemes |
+| secp256k1 node identity (enode v4 / ENR) | 🔴 Shor-broken | p2p-identity | 26 | 56 | ML-DSA / SLH-DSA identity schemes |
 | ECDH over secp256k1 (incl. ElligatorSwift / BIP324) | 🔴 Shor-broken | key-exchange | 6 | 51 | ML-KEM (hybrid with ECDH) |
 | NIST curves (P-256/P-384, secp256r1) ECDSA/ECDH | 🔴 Shor-broken | signature | 6 | 24 | ML-DSA, ML-KEM |
 | BIP340 Schnorr over secp256k1 | 🔴 Shor-broken | signature | 3 | 15 | ML-DSA, SLH-DSA, FN-DSA |
@@ -59,34 +58,34 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 | Ed25519 signatures | 🔴 Shor-broken | signature | 1 | 4 | ML-DSA, SLH-DSA, FN-DSA |
 | X25519 / Curve25519 (key exchange, curve operations) | 🔴 Shor-broken | key-exchange | 1 | 1 | X25519MLKEM768 hybrid, ML-KEM |
 | RIPEMD-160 / HASH160 (160-bit) | 🟡 Grover-weakened | address-commitment | 1 | 11 | — |
-| SHA-3 / Keccak-256 | 🟢 Quantum-safe | hashing | 260 | 656 | — |
-| SHA-256 (incl. double-SHA256, HMAC/HKDF-SHA256) | 🟢 Quantum-safe | hashing | 44 | 61 | — |
+| SHA-3 / Keccak-256 | 🟢 Quantum-safe | hashing | 236 | 597 | — |
+| SHA-256 (incl. double-SHA256, HMAC/HKDF-SHA256) | 🟢 Quantum-safe | hashing | 47 | 72 | — |
 | AES | 🟢 Quantum-safe | encryption | 8 | 25 | — |
-| Lattice-based homomorphic set hash (LtHash) | 🟢 Quantum-safe | state-commitment | 6 | 10 | — |
+| Lattice-based homomorphic set hash (LtHash) | 🟢 Quantum-safe | state-commitment | 7 | 14 | — |
 | scrypt / PBKDF2 (password KDF, scrypt proof-of-work) | 🟢 Quantum-safe | key-derivation | 3 | 6 | — |
 
 **Notes**
 
 - *AES:* AES-256 keeps ~128-bit security under Grover; AES-128 drops to ~64-bit.
 - *Lattice-based homomorphic set hash (LtHash):* Security reduces to a lattice (SIS-style) problem over hash outputs; no Shor-type attack is known.
+- *BN254 / alt_bn128 pairing (EVM precompiles, Groth16):* Weak even without a quantum computer: the IRTF CFRG draft on pairing-friendly curves puts BN254 at about 100 bits instead of 128, and on December 6, 2026 the Ethereum Foundation said it should be treated as insecure against classical attackers too, so forged proofs against Groth16 or PLONK verifiers on this curve are a present risk. Ethereum L1 itself is not at risk.
 - *RIPEMD-160 / HASH160 (160-bit):* 160-bit output: quantum collision search (BHT) is ~2^53 and preimage ~2^80. Hashing a public key still hides it from Shor until it is revealed on spend, which is why unused P2PKH/P2WPKH outputs are less exposed.
 
 ## Quantum-vulnerable code by layer
 
 | Layer | Code hits |
 |---|---|
-| test | 2004 |
+| test | 2024 |
 | consensus | 795 |
-| other | 688 |
+| other | 682 |
 | p2p-transport | 108 |
 | example | 61 |
-| node-integrity | 49 |
 | bench | 34 |
 | rpc-api | 28 |
 | wallet | 20 |
 | core-crypto | 4 |
 
-## Call sites to migrate (top 40 of 397, by layer priority)
+## Call sites to migrate (top 40 of 376, by layer priority)
 
 - `op-geth/crypto/secp256k1/libsecp256k1/src/modules/musig/session_impl.h` · MuSig2 multisignatures (secp256k1) · consensus · lines 24, 42, 55, 57, 58, 64, 66, 80, 86, 90, 94, 96 …
 - `op-geth/core/vm/contracts.go` · BLS signatures (BLS12-381 / BN254 pairings) · consensus · lines 30, 31, 32, 137, 138, 139, 140, 141, 142, 143, 163, 164 …
@@ -140,7 +139,7 @@ Prior art matched by what this scan found; a pointer, not a recommendation. Trad
   - [Canton: ML-DSA-65 as an opt-in signing scheme next to existing key specs](../../docs/playbook.md#canton-ml-dsa) (released in software)
   - [Cosmos SDK / CometBFT: ML-DSA account keys and in-place validator key rotation](../../docs/playbook.md#cosmos-ml-dsa) (released in software)
 - **Aggregated consensus signatures (BLS)** (found in: , L2 accounts and transaction signatures (secp256k1, EVM precompiles))
-  - [Ethereum: Hash-based multi-signatures to replace BLS in consensus](../../docs/playbook.md#ethereum-hash-based-multisig) (research)
+  - [Ethereum: Hash-based validator signatures, proven in STARKs instead of aggregated](../../docs/playbook.md#ethereum-hash-based-multisig) (specified)
   - [Research: Designing for algorithm agility](../../docs/playbook.md#crypto-agility) (research)
 - **Pairing- or curve-based proof systems** (found in: Batch submission and output proposals to L1 (ECDSA, blobs), L2 accounts and transaction signatures (secp256k1, EVM precompiles))
   - [Pearl and Ethereum research: Hash-based (FRI/STARK) proofs and commitments instead of pairings](../../docs/playbook.md#hash-based-proofs) (live on mainnet)

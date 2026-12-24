@@ -1,6 +1,6 @@
 # Post-quantum crypto inventory: Beldex
 
-- **Revision:** `bc13fc8a798ec9c70c13df08555dd4177b5a9b7f`
+- **Revision:** `0ec0fb2b07bd16b5a9331960a262edaadfa1b54e`
 - **Profile:** beldex
 - **Source files scanned:** 918
 - **Findings:** 278 total, 221 outside tests/benchmarks
@@ -11,7 +11,7 @@ Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside
 
 | Status | Primitives | Files | Code hits |
 |---|---|---|---|
-| 🔴 Shor-broken | 5 | 164 | 1592 |
+| 🔴 Shor-broken | 5 | 164 | 1591 |
 | 🟢 Quantum-safe | 1 | 4 | 3 |
 
 ## PQ readiness: 43/100 (grade C)
@@ -23,6 +23,8 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 | baseline | 100 |
 | Shor-broken crypto authorises spends or consensus | -60 |
 | migration plan: discussion | +3 |
+
+Migration plan reference: https://blockchainreporter.net/beldex-2026-building-the-next-phase-of-privacy-infrastructure/
 
 ## Exposure by protocol component
 
@@ -46,7 +48,7 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 | Primitive | Status | Use | Files | Code hits | Post-quantum replacement |
 |---|---|---|---|---|---|
 | Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) | 🔴 Shor-broken | privacy | 113 | 729 | lattice-based ring signatures or hash-based membership proofs (research) |
-| Ed25519 signatures | 🔴 Shor-broken | signature | 69 | 435 | ML-DSA, SLH-DSA, FN-DSA |
+| Ed25519 signatures | 🔴 Shor-broken | signature | 69 | 434 | ML-DSA, SLH-DSA, FN-DSA |
 | Pedersen commitments and Bulletproofs (confidential amounts) | 🔴 Shor-broken | privacy | 22 | 303 | lattice-based commitments, STARK range proofs (research) |
 | X25519 / Curve25519 (key exchange, curve operations) | 🔴 Shor-broken | key-exchange | 12 | 123 | X25519MLKEM768 hybrid, ML-KEM |
 | BLS signatures (BLS12-381 / BN254 pairings) | 🔴 Shor-broken | signature | 1 | 2 | hash-based aggregate signatures (e.g. XMSS-style), SLH-DSA |
@@ -62,7 +64,7 @@ Heuristic, explained line by line; see `pqcouncil/scoring.py` for the weights.
 | Layer | Code hits |
 |---|---|
 | consensus | 737 |
-| wallet | 350 |
+| wallet | 349 |
 | core-crypto | 328 |
 | test | 275 |
 | other | 139 |

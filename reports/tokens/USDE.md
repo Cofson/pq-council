@@ -25,12 +25,12 @@
 
 ## Who holds the keys on Ethereum
 
-Read from Ethereum at block 26,559,403 (2026-12-04), token `0x4c9EDD5852cd905f086C759E8383e09bff1E68B3`.
+Read from Ethereum at block 26,701,260 (2026-12-24), token `0x4c9EDD5852cd905f086C759E8383e09bff1E68B3`.
 
 | Role | Holder | What controls it |
 |---|---|---|
-| owner | `0xe8dc0fab349ea169283c48ccfd09d797e6db7c94` | timelock (delay 1 d); proposers: Safe multisig, 5 of 10 (10 owners are single keys) |
-| minter | `0xe3490297a08d6fc8da46edb7b6142e4f461b62d3` | contract; its owner is timelock (delay 1 d) |
+| owner | `0xe8dc0fab349ea169283c48ccfd09d797e6db7c94` | timelock (delay 1 d); proposers: Safe multisig, 5 of 10 (10 owners are single keys); executors: single key (EOA, key revealed on-chain), Safe multisig, 5 of 10 (10 owners are single keys), Safe multisig, 3 of 6 (6 owners are single keys); cancellers: Safe multisig, 5 of 10 (10 owners are single keys) |
+| minter | `0xe3490297a08d6fc8da46edb7b6142e4f461b62d3` | contract; its owner is timelock (delay 1 d); proposers: Safe multisig, 5 of 10 (10 owners are single keys); executors: single key (EOA, key revealed on-chain), Safe multisig, 5 of 10 (10 owners are single keys), Safe multisig, 3 of 6 (6 owners are single keys); cancellers: Safe multisig, 5 of 10 (10 owners are single keys) |
 
 A single key, or a multisig of single keys, is broken by a quantum attacker once its public key is known: secp256k1 on Ethereum and TRON after the key signs, Ed25519 on Solana from the start because the address is the public key. A key may sit in an HSM or with MPC custody, but on-chain it is still one key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it. A program-derived address has no key of its own; its exposure is that of whoever controls the program.
 

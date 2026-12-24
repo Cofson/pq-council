@@ -60,22 +60,22 @@
 
 ## Who holds the keys on Ethereum
 
-Read from Ethereum at block 26,559,403 (2026-12-04), token `0xe343167631d89B6Ffc58B88d6b7fB0228795491D`.
+Read from Ethereum at block 26,701,260 (2026-12-24), token `0xe343167631d89B6Ffc58B88d6b7fB0228795491D`.
 
 | Role | Holder | What controls it |
 |---|---|---|
-| owner | `0x9036566eaa5f83e0b9e1161c6c602b0adf997654` | timelock (delay 1 d); proposers: single key (EOA, key revealed on-chain) |
-| defaultAdmin | `0x9036566eaa5f83e0b9e1161c6c602b0adf997654` | timelock (delay 1 d); proposers: single key (EOA, key revealed on-chain) |
+| owner | `0x9036566eaa5f83e0b9e1161c6c602b0adf997654` | timelock (delay 1 d); proposers: single key (EOA, key revealed on-chain); executors: single key (EOA, key revealed on-chain); cancellers: single key (EOA, key revealed on-chain) |
+| defaultAdmin | `0x9036566eaa5f83e0b9e1161c6c602b0adf997654` | timelock (delay 1 d); proposers: single key (EOA, key revealed on-chain); executors: single key (EOA, key revealed on-chain); cancellers: single key (EOA, key revealed on-chain) |
 | PAUSE_ROLE | `0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b` | single key (EOA, key revealed on-chain) |
 | ASSET_PROTECTION_ROLE | `0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b` | single key (EOA, key revealed on-chain) |
-| DEFAULT_ADMIN_ROLE | `0x9036566eaa5f83e0b9e1161c6c602b0adf997654` | timelock (delay 1 d); proposers: single key (EOA, key revealed on-chain) |
-| role 0xf8708381… | `0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b` | single key (EOA, key revealed on-chain) |
-| role 0x14682d18… (1/2) | `0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b` | single key (EOA, key revealed on-chain) |
-| role 0x14682d18… (2/2) | `0x4e4336d068df68000d6d6ab326feef9ad4faeef8` | single key (EOA, key revealed on-chain) |
-| role 0x2a0ee64a… | `0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b` | single key (EOA, key revealed on-chain) |
-| role 0xf5c39a02… | `0x55f78e37adb9d1f6931c1da7314b374558ae9684` | single key (EOA, key revealed on-chain) |
-| role 0x36dc7495… | `0x5fd949b0fd3a994a6d7e364c82e43be23de22e38` | single key (EOA, key revealed on-chain) |
-| role 0xb552f1be… | `0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b` | single key (EOA, key revealed on-chain) |
+| DEFAULT_ADMIN_ROLE | `0x9036566eaa5f83e0b9e1161c6c602b0adf997654` | timelock (delay 1 d); proposers: single key (EOA, key revealed on-chain); executors: single key (EOA, key revealed on-chain); cancellers: single key (EOA, key revealed on-chain) |
+| MULT_ADMIN_ROLE | `0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b` | single key (EOA, key revealed on-chain) |
+| MULT_RATE_ROLE (1/2) | `0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b` | single key (EOA, key revealed on-chain) |
+| MULT_RATE_ROLE (2/2) | `0x4e4336d068df68000d6d6ab326feef9ad4faeef8` | single key (EOA, key revealed on-chain) |
+| PAYOUT_GROUP_ADMIN_ROLE | `0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b` | single key (EOA, key revealed on-chain) |
+| PAYOUT_GROUP_REGISTRAR_ROLE | `0x55f78e37adb9d1f6931c1da7314b374558ae9684` | single key (EOA, key revealed on-chain) |
+| CLAIM_OPERATOR_ROLE | `0x5fd949b0fd3a994a6d7e364c82e43be23de22e38` | single key (EOA, key revealed on-chain) |
+| CLAIM_ADMIN_ROLE | `0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b` | single key (EOA, key revealed on-chain) |
 
 A single key, or a multisig of single keys, is broken by a quantum attacker once its public key is known: secp256k1 on Ethereum and TRON after the key signs, Ed25519 on Solana from the start because the address is the public key. A key may sit in an HSM or with MPC custody, but on-chain it is still one key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it. A program-derived address has no key of its own; its exposure is that of whoever controls the program.
 

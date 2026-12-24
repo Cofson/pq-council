@@ -1,9 +1,9 @@
 # Post-quantum crypto inventory: AvalancheGo (Avalanche)
 
-- **Revision:** `6a38cfc220d22754ac3b2503d988c7a206ae5a5c`
+- **Revision:** `088d735d20a9f6b5362cfe0b2740275f8e9cc53d`
 - **Profile:** avalanchego
-- **Source files scanned:** 2805
-- **Findings:** 532 total, 218 outside tests/benchmarks
+- **Source files scanned:** 2819
+- **Findings:** 529 total, 218 outside tests/benchmarks
 
 ## Summary
 
@@ -67,7 +67,7 @@ Migration plan reference: https://forum.avax.network/t/acp-idea-staged-transitio
 
 | Layer | Code hits |
 |---|---|
-| test | 2206 |
+| test | 2210 |
 | consensus | 577 |
 | example | 39 |
 | p2p-transport | 30 |
@@ -128,7 +128,7 @@ Prior art matched by what this scan found; a pointer, not a recommendation. Trad
   - [Canton: ML-DSA-65 as an opt-in signing scheme next to existing key specs](../../docs/playbook.md#canton-ml-dsa) (released in software)
   - [Cosmos SDK / CometBFT: ML-DSA account keys and in-place validator key rotation](../../docs/playbook.md#cosmos-ml-dsa) (released in software)
 - **Aggregated consensus signatures (BLS)** (found in: C-Chain and subnet EVMs (coreth, subnet-evm), Validator BLS keys, Warp/ICM messages and Simplex certificates, X-Chain and P-Chain signatures (secp256k1fx))
-  - [Ethereum: Hash-based multi-signatures to replace BLS in consensus](../../docs/playbook.md#ethereum-hash-based-multisig) (research)
+  - [Ethereum: Hash-based validator signatures, proven in STARKs instead of aggregated](../../docs/playbook.md#ethereum-hash-based-multisig) (specified)
   - [Research: Designing for algorithm agility](../../docs/playbook.md#crypto-agility) (research)
 - **Pairing- or curve-based proof systems** (found in: C-Chain and subnet EVMs (coreth, subnet-evm))
   - [Pearl and Ethereum research: Hash-based (FRI/STARK) proofs and commitments instead of pairings](../../docs/playbook.md#hash-based-proofs) (live on mainnet)

@@ -1,6 +1,6 @@
 # Post-quantum crypto inventory: Dogecoin Core
 
-- **Revision:** `138f7a8517d3a9553ee99e0909ada2a620fc77d4`
+- **Revision:** `13ab626ec4d18fdf4e6c82eac8b84e8831cbc667`
 - **Profile:** dogecoin
 - **Source files scanned:** 881
 - **Findings:** 140 total, 97 outside tests/benchmarks

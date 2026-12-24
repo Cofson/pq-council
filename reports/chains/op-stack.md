@@ -1,9 +1,9 @@
 # Post-quantum crypto inventory: OP Stack (optimism monorepo + op-geth)
 
-- **Revisions:** op-geth `79e9d244748a1201fe686ca8a882b5fe7e173348`, optimism `a08d53fb9c210e3722f77557e7379e3f2d138a94`
+- **Revisions:** op-geth `79e9d244748a1201fe686ca8a882b5fe7e173348`, optimism `107f14f685e73365880828d383bc8918b7d004ce`
 - **Profile:** op-stack
-- **Source files scanned:** 5868
-- **Findings:** 1434 total, 828 outside tests/benchmarks
+- **Source files scanned:** 5875
+- **Findings:** 1438 total, 831 outside tests/benchmarks
 
 ## Summary
 
@@ -11,9 +11,9 @@ Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside
 
 | Status | Primitives | Files | Code hits |
 |---|---|---|---|
-| 🔴 Shor-broken | 14 | 315 | 1824 |
+| 🔴 Shor-broken | 14 | 315 | 1830 |
 | 🟡 Grover-weakened | 1 | 1 | 12 |
-| 🟢 Quantum-safe | 5 | 382 | 1059 |
+| 🟢 Quantum-safe | 5 | 385 | 1067 |
 
 ## PQ readiness: 53/100 (grade C)
 
@@ -54,7 +54,7 @@ Migration plan reference: https://optimism.io/blog/a-post-quantum-roadmap-for-th
 | BLS signatures (BLS12-381 / BN254 pairings) | 🔴 Shor-broken | signature | 24 | 267 | hash-based aggregate signatures (e.g. XMSS-style), SLH-DSA |
 | KZG polynomial commitments | 🔴 Shor-broken | data-availability | 55 | 260 | FRI / hash-based commitments |
 | ECDSA over secp256k1 | 🔴 Shor-broken | signature | 86 | 245 | ML-DSA, SLH-DSA, FN-DSA |
-| BN254 / alt_bn128 pairing (EVM precompiles, Groth16) | 🔴 Shor-broken | zk-proof | 38 | 226 | hash-based proof systems (STARK/FRI) |
+| BN254 / alt_bn128 pairing (EVM precompiles, Groth16) | 🔴 Shor-broken | zk-proof | 38 | 232 | hash-based proof systems (STARK/FRI) |
 | MuSig2 multisignatures (secp256k1) | 🔴 Shor-broken | signature | 6 | 112 | threshold/multi-sig PQ schemes (research), SLH-DSA k-of-n |
 | secp256k1 node identity (enode v4 / ENR) | 🔴 Shor-broken | p2p-identity | 27 | 86 | ML-DSA / SLH-DSA identity schemes |
 | ECDH over secp256k1 (incl. ElligatorSwift / BIP324) | 🔴 Shor-broken | key-exchange | 6 | 51 | ML-KEM (hybrid with ECDH) |
@@ -65,8 +65,8 @@ Migration plan reference: https://optimism.io/blog/a-post-quantum-roadmap-for-th
 | Pairing-based SNARKs (Groth16, PLONK-KZG) | 🔴 Shor-broken | zk-proof | 4 | 12 | STARK/FRI-based proofs |
 | X25519 / Curve25519 (key exchange, curve operations) | 🔴 Shor-broken | key-exchange | 2 | 2 | X25519MLKEM768 hybrid, ML-KEM |
 | RIPEMD-160 / HASH160 (160-bit) | 🟡 Grover-weakened | address-commitment | 1 | 12 | — |
-| SHA-3 / Keccak-256 | 🟢 Quantum-safe | hashing | 338 | 908 | — |
-| SHA-256 (incl. double-SHA256, HMAC/HKDF-SHA256) | 🟢 Quantum-safe | hashing | 61 | 110 | — |
+| SHA-3 / Keccak-256 | 🟢 Quantum-safe | hashing | 340 | 913 | — |
+| SHA-256 (incl. double-SHA256, HMAC/HKDF-SHA256) | 🟢 Quantum-safe | hashing | 62 | 113 | — |
 | AES | 🟢 Quantum-safe | encryption | 8 | 25 | — |
 | Lattice-based homomorphic set hash (LtHash) | 🟢 Quantum-safe | state-commitment | 6 | 10 | — |
 | scrypt / PBKDF2 (password KDF, scrypt proof-of-work) | 🟢 Quantum-safe | key-derivation | 3 | 6 | — |
@@ -75,14 +75,15 @@ Migration plan reference: https://optimism.io/blog/a-post-quantum-roadmap-for-th
 
 - *AES:* AES-256 keeps ~128-bit security under Grover; AES-128 drops to ~64-bit.
 - *Lattice-based homomorphic set hash (LtHash):* Security reduces to a lattice (SIS-style) problem over hash outputs; no Shor-type attack is known.
+- *BN254 / alt_bn128 pairing (EVM precompiles, Groth16):* Weak even without a quantum computer: the IRTF CFRG draft on pairing-friendly curves puts BN254 at about 100 bits instead of 128, and on December 6, 2026 the Ethereum Foundation said it should be treated as insecure against classical attackers too, so forged proofs against Groth16 or PLONK verifiers on this curve are a present risk. Ethereum L1 itself is not at risk.
 - *RIPEMD-160 / HASH160 (160-bit):* 160-bit output: quantum collision search (BHT) is ~2^53 and preimage ~2^80. Hashing a public key still hides it from Shor until it is revealed on spend, which is why unused P2PKH/P2WPKH outputs are less exposed.
 
 ## Quantum-vulnerable code by layer
 
 | Layer | Code hits |
 |---|---|
-| test | 1822 |
-| other | 870 |
+| test | 1824 |
+| other | 876 |
 | consensus | 778 |
 | p2p-transport | 109 |
 | example | 63 |
@@ -146,7 +147,7 @@ Prior art matched by what this scan found; a pointer, not a recommendation. Trad
   - [Canton: ML-DSA-65 as an opt-in signing scheme next to existing key specs](../../docs/playbook.md#canton-ml-dsa) (released in software)
   - [Cosmos SDK / CometBFT: ML-DSA account keys and in-place validator key rotation](../../docs/playbook.md#cosmos-ml-dsa) (released in software)
 - **Aggregated consensus signatures (BLS)** (found in: , L2 accounts and transaction signatures (secp256k1, EVM precompiles))
-  - [Ethereum: Hash-based multi-signatures to replace BLS in consensus](../../docs/playbook.md#ethereum-hash-based-multisig) (research)
+  - [Ethereum: Hash-based validator signatures, proven in STARKs instead of aggregated](../../docs/playbook.md#ethereum-hash-based-multisig) (specified)
   - [Research: Designing for algorithm agility](../../docs/playbook.md#crypto-agility) (research)
 - **Pairing- or curve-based proof systems** (found in: Batch submission and output proposals to L1 (ECDSA, blobs), L2 accounts and transaction signatures (secp256k1, EVM precompiles))
   - [Pearl and Ethereum research: Hash-based (FRI/STARK) proofs and commitments instead of pairings](../../docs/playbook.md#hash-based-proofs) (live on mainnet)
