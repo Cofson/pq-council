@@ -2,7 +2,7 @@
 
 Goal: a public, reproducible post-quantum readiness report for every asset in the CoinGecko top 100, refreshed automatically, with a migration plan per protocol and concrete steps for users.
 
-The classification lives in [`registry/coingecko-top100.yaml`](../registry/coingecko-top100.yaml) (snapshot of 3 Dec 2026, 99 entries, because rank 9 was missing from the fetched page). 38 entries are marked `verify: true` and still need checking against primary sources.
+The classification lives in [`registry/coingecko-top100.yaml`](../registry/coingecko-top100.yaml) (snapshot of 21 Dec 2026, 100 entries). Every entry has been checked against primary sources; none is marked `verify: true` any more. The first snapshot (3 Dec 2026) had 99 entries and 38 to verify.
 
 ## Registry fields
 
@@ -19,17 +19,17 @@ The classification lives in [`registry/coingecko-top100.yaml`](../registry/coing
 
 ## Key insight: 100 assets, about 25 things to analyse
 
-| Kind | Assets | What decides their PQ risk | How we cover it |
+| Kind | Assets (21 Dec 2026) | What decides their PQ risk | How we cover it |
 |---|---|---|---|
-| Own L1 client | 24 | Node code: signatures, consensus, p2p | One profile per client (21 planned) |
-| Fork of a covered client | 11 | Same as parent, plus local changes | `extends:` profile inheritance |
-| Token on a host chain | 42 | Host chain + issuer/admin keys + bridges | Host-chain profile + one generic contract scanner |
-| Tokenized fund / commodity | 8 | Issuer custody + host chain | Contract scanner + disclosure checklist |
-| Exchange token | 9 | The exchange's own key management | Disclosure checklist only |
-| L2 | 3 | Proof system (BN254 SNARK vs. STARK), sequencer and bridge keys | L2 profile type |
-| Closed node software | 2 | Not auditable from source | Disclosure checklist, flagged "not auditable" |
+| Own L1 client | 23 | Node code: signatures, consensus, p2p | One profile per client |
+| Fork of a covered client | 10 | Same as parent, plus local changes | `extends:` profile inheritance |
+| Token on a host chain | 44 | Host chain + issuer/admin keys + bridges | Host-chain profile + one generic contract scanner |
+| Tokenized fund / commodity | 10 | Issuer custody + host chain | Contract scanner + disclosure checklist |
+| Exchange token | 8 | The exchange's own key management | Disclosure checklist only |
+| L2 | 2 | Proof system (BN254 SNARK vs. STARK), sequencer and bridge keys | L2 profile type |
+| Closed node software | 3 | Not auditable from source | Disclosure checklist, flagged "not auditable" |
 
-Hosts are filled in for 30 of the 42 tokens so far, and all 30 live on just five chains: Ethereum (24), Solana (7), TRON (3), BNB Chain (2) and XRPL (1). Some tokens are on several chains. Getting those five host chains right covers most of the list by market cap.
+Hosts are filled in for all 44 tokens. Most live on a handful of chains: Ethereum (32), Solana (12), BNB Chain (9), TRON (6) and XRPL (2); six more chains carry one token each. Some tokens are on several chains. Getting those five host chains right covers most of the list by market cap.
 
 ## Phases
 
@@ -79,7 +79,7 @@ Hosts are filled in for 30 of the 42 tokens so far, and all 30 live on just five
 
 ### Status after M8 (v0.9)
 - Done: Canton (CC) is scanned. The scanner now reads Scala, C# and Move; Canton's code has Ed25519/ECDSA signing, ECIES/RSA view encryption and an experimental, opt-in ML-DSA-65 key spec (release 3.6.1). Canton Coin's own Daml code (Splice) is not scanned yet.
-- Done: on-chain exposure as published estimates (`rules/exposure.yaml`), each with scope, data date and source; shown on chain pages and in reports, without changing the score.
+- Done: on-chain exposure as published estimates (`pqcouncil/rules/exposure.yaml`), each with scope, data date and source; shown on chain pages and in reports, without changing the score.
 - Done: RLUSD issuer review from Ripple's own repository at a pinned commit. Account pausing now counts as a freeze lever.
 - Not done: USDT and USD1. Their deployed source is only on block explorers, which the scanner cannot fetch, and USD1's published code has been reported to differ from the deployed contract.
 - Registry: no `verify: true` entries left. HYPE and PI stay closed (no published node source); LIT, OKB, BGB, WBT, WLFI, HTX, KCS and GT hosts confirmed from issuer documents.
@@ -90,8 +90,8 @@ Hosts are filled in for 30 of the 42 tokens so far, and all 30 live on just five
 - Registry: host chains verified for BUIDL, USDY, WLD, VVV and USD1; World Chain added as an OP Stack host.
 
 ### Status after M6 (v0.7)
-- Done: migration playbook (`rules/playbook.yaml`, `docs/playbook.md`) with 17 entries, each sourced from specifications, papers, code or the project's own announcement. Problems are derived from each scan and matched to other chains' prior art on the dashboard and in every chain report.
-- Done: disclosure checklist (`rules/disclosure.yaml`, `docs/disclosure-checklist.md`) for closed, custodial and RWA assets, shown on their dashboard pages.
+- Done: migration playbook (`pqcouncil/rules/playbook.yaml`, `docs/playbook.md`) with 17 entries, each sourced from specifications, papers, code or the project's own announcement. Problems are derived from each scan and matched to other chains' prior art on the dashboard and in every chain report.
+- Done: disclosure checklist (`pqcouncil/rules/disclosure.yaml`, `docs/disclosure-checklist.md`) for closed, custodial and RWA assets, shown on their dashboard pages.
 - Done: MemeCore profile (go-ethereum fork with PoSA). Issuer reviews for USDe and ENA (Ethena's public bug-bounty sources), USDS, SKY, GHO, AAVE (BGD Labs' aave-token-v3) and USDY (Ondo). Freeze detection now recognises blocklists.
 - Checked and left out: Mina lists quantum resistance on its roadmap without a design; no entry until a primary source exists.
 - Still not covered: HYPE, CC, INJ, PI, LIT (closed or no assessable public node) and BFUSD (off-chain). Their pages carry the disclosure checklist.

@@ -140,6 +140,12 @@ def score_lock_update(reports):
     notes = {k: v.get("note", "") for k, v in load_lock()["chains"].items()} if LOCK_PATH.exists() else {}
     LOCK_PATH.write_text(json.dumps(build_lock(reports, notes=notes), indent=2) + "\n", encoding="utf-8")
     click.echo(f"wrote {LOCK_PATH}")
+    root = LOCK_PATH.resolve().parents[1]
+    if (root / "README.md").exists():
+        from pqcouncil.leaderboard import update_readme
+
+        if update_readme(root):
+            click.echo("updated the README leaderboard")
 
 
 @main.command()
