@@ -18,9 +18,13 @@ excluded:
   why: Its Argentine banking licence was approved in 2026, but the bank is not operating yet, and its Mexican application
     was still pending.
   source: https://www.fintechfutures.com/regulatory-actions/mercado-pago-banking-licence-argentina-approval
+- name: T-Bank
+  why: Meets the selection rule (54.1 million customers at the end of 2025, no branches) but is held back from the list for
+    now by the maintainer's decision of 24 December 2026; it can be added back without other changes.
+  source: https://www.intellinews.com/t-technologies-announces-ifrs-financial-results-for-4q25-and-fy-2025-432551/
 status: 'V2.2-M5 (M78, 24 December 2026): first run read 15 of 15 homepages (8 hybrid, 7 classical). Login hosts for 8 banks
   and a developer-API host for 1, each from a link on the bank''s own homepage; the other 7 carry a login_search record. Nothing
-  published.'
+  published. T-Bank held back by the maintainer on 24 December 2026, so 14 banks are listed.'
 neobanks:
 - number: 1
   name: WeBank
@@ -118,28 +122,6 @@ neobanks:
     login: https://www.revolut.com/
     api: https://www.revolut.com/
 - number: 6
-  name: T-Bank
-  kind: branchless bank
-  jurisdiction: Russia
-  customers:
-    reported: 54.1 million customers
-    as_of: 31 December 2025
-    source: https://www.intellinews.com/t-technologies-announces-ifrs-financial-results-for-4q25-and-fy-2025-432551/
-    what: T-Technologies FY 2025 IFRS results
-  sites:
-  - https://www.tbank.ru/
-  hosts:
-    homepage: www.tbank.ru
-  host_sources:
-    homepage: https://www.tbank.ru/
-  login_search:
-    date: '2026-12-24'
-    pages:
-    - https://www.tbank.ru/
-    how: first `neobanks` run and a browser (both refused the certificate)
-    result: The site's certificate chains to a national root that neither the run nor the browser trusts, so the page could
-      not be read and no login host was taken from it.
-- number: 7
   name: Inter&Co (Banco Inter)
   kind: digital bank
   jurisdiction: Brazil
@@ -156,7 +138,7 @@ neobanks:
   host_sources:
     homepage: https://inter.co/
     login: https://inter.co/
-- number: 8
+- number: 7
   name: C6 Bank
   kind: digital bank
   jurisdiction: Brazil
@@ -177,7 +159,7 @@ neobanks:
     - https://www.c6bank.com.br/
     how: checked in a browser
     result: The Web Banking page offers a desktop installer and app links, but no web login host.
-- number: 9
+- number: 8
   name: KakaoBank
   kind: internet-only bank
   jurisdiction: South Korea
@@ -194,7 +176,7 @@ neobanks:
   host_sources:
     homepage: https://www.kakaobank.com/
     login: https://www.kakaobank.com/
-- number: 10
+- number: 9
   name: Rakuten Bank
   kind: digital bank
   jurisdiction: Japan
@@ -211,7 +193,7 @@ neobanks:
   host_sources:
     homepage: https://www.rakuten-bank.co.jp/
     login: https://www.rakuten-bank.co.jp/
-- number: 11
+- number: 10
   name: SoFi
   kind: digital bank (national bank charter)
   jurisdiction: United States
@@ -232,7 +214,7 @@ neobanks:
     - https://www.sofi.com/
     how: first `neobanks` run (HTTP 403) and a browser
     result: The Log In link stays on www.sofi.com, so there is no separate login host.
-- number: 12
+- number: 11
   name: Toss Bank
   kind: internet-only bank
   jurisdiction: South Korea
@@ -253,7 +235,7 @@ neobanks:
     - https://www.tossbank.com/
     how: checked in a browser
     result: The homepage links no web login; the bank is served in the Toss app.
-- number: 13
+- number: 12
   name: K Bank
   kind: internet-only bank
   jurisdiction: South Korea
@@ -274,7 +256,7 @@ neobanks:
     - https://www.kbanknow.com/
     how: checked in a browser
     result: The homepage links no web login.
-- number: 14
+- number: 13
   name: Monzo
   kind: digital bank
   jurisdiction: United Kingdom
@@ -291,7 +273,7 @@ neobanks:
   host_sources:
     homepage: https://monzo.com/
     login: https://monzo.com/
-- number: 15
+- number: 14
   name: PayPay Bank
   kind: internet-only bank
   jurisdiction: Japan

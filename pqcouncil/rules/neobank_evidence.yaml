@@ -4,7 +4,7 @@
 # discussion at most). Reviewed 24 December 2026.
 #
 # Method: web searches for the bank with "post-quantum" and "quantum-safe" in English, plus Chinese for
-# WeBank and MYbank, Portuguese for Nubank, PicPay, Inter&Co and C6 Bank, Russian for T-Bank, Korean for
+# WeBank and MYbank, Portuguese for Nubank, PicPay, Inter&Co and C6 Bank, Korean for
 # KakaoBank, Toss Bank and K Bank, and Japanese for Rakuten Bank and PayPay Bank. "none" with `searched`
 # means nothing the bank published was found, not that nothing is happening. Regulators' guidance
 # (Japan FSA, Korea's KISA, RBI) and work by a sister company are not the bank's own words.
@@ -51,14 +51,6 @@ neobanks:
     live_beyond_tls: false
     evidence: []
     searched: Searched in English on 24 December 2026; no publication by Revolut on post-quantum migration found (third-party TLS trackers do not count).
-
-  - name: T-Bank
-    match: ["^t-bank"]
-    reviewed: 2026-12-24
-    star: none
-    live_beyond_tls: false
-    evidence: []
-    searched: Searched in English and Russian on 24 December 2026; no publication by T-Bank on post-quantum migration found.
 
   - name: Inter&Co (Banco Inter)
     match: ["^inter&co"]

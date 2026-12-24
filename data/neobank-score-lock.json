@@ -154,32 +154,6 @@
     },
     {
       "rank": 6,
-      "name": "T-Bank",
-      "country": "Russia",
-      "region": "branchless bank",
-      "gsib_bucket": null,
-      "hosts": {
-        "homepage": "classical"
-      },
-      "score": 40,
-      "grade": "C",
-      "star": null,
-      "star_url": "",
-      "reviewed": "2026-12-24",
-      "live_beyond_tls": false,
-      "breakdown": [
-        [
-          "baseline",
-          100
-        ],
-        [
-          "classical certificates on public hosts",
-          -60
-        ]
-      ]
-    },
-    {
-      "rank": 7,
       "name": "Inter&Co (Banco Inter)",
       "country": "Brazil",
       "region": "digital bank",
@@ -210,7 +184,7 @@
       ]
     },
     {
-      "rank": 8,
+      "rank": 7,
       "name": "C6 Bank",
       "country": "Brazil",
       "region": "digital bank",
@@ -240,7 +214,7 @@
       ]
     },
     {
-      "rank": 9,
+      "rank": 8,
       "name": "KakaoBank",
       "country": "South Korea",
       "region": "internet-only bank",
@@ -267,7 +241,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 9,
       "name": "Rakuten Bank",
       "country": "Japan",
       "region": "digital bank",
@@ -294,7 +268,7 @@
       ]
     },
     {
-      "rank": 11,
+      "rank": 10,
       "name": "SoFi",
       "country": "United States",
       "region": "digital bank (national bank charter)",
@@ -324,7 +298,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 11,
       "name": "Toss Bank",
       "country": "South Korea",
       "region": "internet-only bank",
@@ -350,7 +324,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 12,
       "name": "K Bank",
       "country": "South Korea",
       "region": "internet-only bank",
@@ -376,7 +350,7 @@
       ]
     },
     {
-      "rank": 14,
+      "rank": 13,
       "name": "Monzo",
       "country": "United Kingdom",
       "region": "digital bank",
@@ -407,7 +381,7 @@
       ]
     },
     {
-      "rank": 15,
+      "rank": 14,
       "name": "PayPay Bank",
       "country": "Japan",
       "region": "internet-only bank",
