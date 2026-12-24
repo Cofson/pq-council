@@ -1,0 +1,418 @@
+[
+  {
+    "number": 1,
+    "name": "Tether",
+    "pages": [
+      {
+        "url": "https://tether.to/",
+        "final_url": "https://tether.to/",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "name": "Circle",
+    "pages": [
+      {
+        "url": "https://www.circle.com/",
+        "final_url": "https://www.circle.com/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "app.circle.com",
+            "url": "https://app.circle.com/signin?_gl=1*19c5ww0*_gcl_au*NjIxNzkzNzEuMTc5MTI5MDY3MS4tLi0uMTc5MTM5NjUyNC4xNDEwNzkwNzU1LjE3OTI0MjA4ODUuMTc5MjQyMDg4NQ..*_ga*NzA1MDIwMTUuMTc5MTI5MDY3MQ..*_ga_GJDVPCQNRV*czE3OTI1MDgyNTEkbzE3JGcxJHQxNzkyNTA4MjcxJGo0MCRsMCRoMA..",
+            "text": "Already have an account? Sign in Sign up",
+            "matched": "sign in",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "name": "Paxos",
+    "pages": [
+      {
+        "url": "https://www.paxos.com/",
+        "final_url": "https://www.paxos.com/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "dashboard.paxos.com",
+            "url": "https://dashboard.paxos.com/signin",
+            "text": "Sign in",
+            "matched": "sign in",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "name": "Ripple",
+    "pages": [
+      {
+        "url": "https://ripple.com/",
+        "final_url": "https://ripple.com/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "home.ripple.com",
+            "url": "https://home.ripple.com/",
+            "text": "Customer Login",
+            "matched": "login",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 5,
+    "name": "World Liberty Financial",
+    "pages": [
+      {
+        "url": "https://worldlibertyfinancial.com/",
+        "final_url": "https://worldlibertyfinancial.com/",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 6,
+    "name": "Anchorage Digital",
+    "pages": [
+      {
+        "url": "https://www.anchorage.com/",
+        "final_url": "https://www.anchorage.com/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "anchoragelogin.com",
+            "url": "https://anchoragelogin.com/login?ref=/",
+            "text": "Log in",
+            "matched": "log in",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 7,
+    "name": "Societe Generale-FORGE",
+    "pages": [
+      {
+        "url": "https://www.sgforge.com/",
+        "final_url": "https://www.sgforge.com/",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 8,
+    "name": "TrueUSD",
+    "pages": [
+      {
+        "url": "https://tusd.io/",
+        "final_url": "https://tusd.io/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "login.tusd.io",
+            "url": "https://login.tusd.io/login",
+            "text": "Sign In",
+            "matched": "sign in",
+            "same_host_as_page": false
+          },
+          {
+            "host": "app.tusd.io",
+            "url": "https://app.tusd.io/signup-or-signin",
+            "text": "Get Started",
+            "matched": "address",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 9,
+    "name": "BlackRock",
+    "pages": [
+      {
+        "url": "https://www.blackrock.com/",
+        "final_url": "https://www.blackrock.com/us/individual",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.blackrock.com",
+            "url": "https://www.blackrock.com/us/individual/sign-on.oauth?redirectUrl=%2Fus%2Findividual%3FsignInAppWithOkta%3Dtrue",
+            "text": "Sign In Sign In",
+            "matched": "sign in",
+            "same_host_as_page": true
+          },
+          {
+            "host": "my.accessportals.com",
+            "url": "https://my.accessportals.com/app/blk/login?redirectUrl=/us/individual?signInAppWithOkta=true",
+            "text": "Mutual Fund & 529 accounts Mutual Fund & 529 accounts",
+            "matched": "address",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www.blackrock.com",
+            "url": "https://www.blackrock.com/us/individual/resources/customer-service",
+            "text": "Click to login to your account Account Access Account Access",
+            "matched": "login",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 10,
+    "name": "Ondo Finance",
+    "pages": [
+      {
+        "url": "https://ondo.finance/",
+        "final_url": "https://ondo.finance/",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 11,
+    "name": "Superstate",
+    "pages": [
+      {
+        "url": "https://superstate.com/",
+        "final_url": "https://superstate.com/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "superstate.com",
+            "url": "https://superstate.com/signin",
+            "text": "Sign In",
+            "matched": "sign in",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 12,
+    "name": "Spiko",
+    "pages": [
+      {
+        "url": "https://www.spiko.io/",
+        "final_url": "https://www.spiko.io/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "app.spiko.io",
+            "url": "https://app.spiko.io/signin?lang=en&mode=standard",
+            "text": "Log in",
+            "matched": "log in",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 13,
+    "name": "Centrifuge",
+    "pages": [
+      {
+        "url": "https://centrifuge.io/",
+        "final_url": "https://centrifuge.io/",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 14,
+    "name": "Figure",
+    "pages": [
+      {
+        "url": "https://www.figure.com/",
+        "final_url": "https://www.figure.com/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.figure.com",
+            "url": "https://www.figure.com/partner/lead-portal/",
+            "text": "Lead Portal",
+            "matched": "portal",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.figure.com",
+            "url": "https://www.figure.com/dashboard/",
+            "text": "Borrower login",
+            "matched": "login",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.figuremarkets.com",
+            "url": "https://www.figuremarkets.com/c/login",
+            "text": "Figure Markets login Opens in a new window.",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www.figure.com",
+            "url": "https://www.figure.com/leadportal/login/",
+            "text": "Broker login",
+            "matched": "login",
+            "same_host_as_page": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 15,
+    "name": "Binance",
+    "pages": [
+      {
+        "url": "https://www.binance.com/",
+        "final_url": "https://www.binance.com/",
+        "status": 202,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 16,
+    "name": "OKX",
+    "pages": [
+      {
+        "url": "https://www.okx.com/",
+        "final_url": "https://www.okx.com/en-us",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "app.okx.com",
+            "url": "https://app.okx.com/en-us/account/login",
+            "text": "Log in",
+            "matched": "log in",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 17,
+    "name": "Bitfinex",
+    "pages": [
+      {
+        "url": "https://www.bitfinex.com/",
+        "final_url": "https://www.bitfinex.com/",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 18,
+    "name": "Bitget",
+    "pages": [
+      {
+        "url": "https://www.bitget.com/",
+        "final_url": "https://www.bitget.com/",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 19,
+    "name": "Gate",
+    "pages": [
+      {
+        "url": "https://www.gate.com/",
+        "final_url": "https://www.gate.com/",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 20,
+    "name": "HTX",
+    "pages": [
+      {
+        "url": "https://www.htx.com/",
+        "final_url": "https://www.htx.com/",
+        "status": 200,
+        "error": "",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 21,
+    "name": "WhiteBIT",
+    "pages": [
+      {
+        "url": "https://whitebit.com/",
+        "final_url": "https://whitebit.com/",
+        "status": 403,
+        "error": "HTTP 403",
+        "candidates": []
+      }
+    ]
+  },
+  {
+    "number": 22,
+    "name": "Nexo",
+    "pages": [
+      {
+        "url": "https://nexo.com/",
+        "final_url": "https://nexo.com/",
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "platform.nexo.com",
+            "url": "https://platform.nexo.com/",
+            "text": "Log in",
+            "matched": "log in",
+            "same_host_as_page": false
+          }
+        ]
+      }
+    ]
+  }
+]

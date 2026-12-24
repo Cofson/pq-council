@@ -1,0 +1,658 @@
+{
+  "reviewed": "2026-12-24",
+  "probe_date": "2026-12-24",
+  "published": false,
+  "attribution": "",
+  "tracker": "",
+  "source_url": "https://github.com/Cofson/pq-council/blob/main/docs/institutions-plan.md#custodians-and-issuers-v22-m6",
+  "banks": [
+    {
+      "rank": 1,
+      "name": "Tether",
+      "country": "",
+      "region": "stablecoin issuer",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Circle",
+      "country": "",
+      "region": "stablecoin and tokenized-fund issuer",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Paxos",
+      "country": "",
+      "region": "stablecoin issuer",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "Ripple",
+      "country": "",
+      "region": "stablecoin issuer",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "World Liberty Financial",
+      "country": "",
+      "region": "stablecoin issuer",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Anchorage Digital",
+      "country": "",
+      "region": "stablecoin issuer (federally chartered digital-asset bank)",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "Societe Generale-FORGE",
+      "country": "",
+      "region": "e-money token issuer",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "TrueUSD",
+      "country": "",
+      "region": "stablecoin issuer",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "BlackRock",
+      "country": "",
+      "region": "tokenized-fund issuer",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 10,
+      "name": "Ondo Finance",
+      "country": "",
+      "region": "tokenized-fund issuer",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 11,
+      "name": "Superstate",
+      "country": "",
+      "region": "tokenized-fund issuer",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 12,
+      "name": "Spiko",
+      "country": "",
+      "region": "tokenized-fund issuer",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 13,
+      "name": "Centrifuge",
+      "country": "",
+      "region": "tokenized-fund platform",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 14,
+      "name": "Figure",
+      "country": "",
+      "region": "tokenized-loan issuer",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 15,
+      "name": "Binance",
+      "country": "",
+      "region": "exchange (custodial token)",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 16,
+      "name": "OKX",
+      "country": "",
+      "region": "exchange (custodial token)",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 17,
+      "name": "Bitfinex",
+      "country": "",
+      "region": "exchange (custodial token)",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 18,
+      "name": "Bitget",
+      "country": "",
+      "region": "exchange (custodial token)",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 19,
+      "name": "Gate",
+      "country": "",
+      "region": "exchange (custodial token)",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 20,
+      "name": "HTX",
+      "country": "",
+      "region": "exchange (custodial token)",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 21,
+      "name": "WhiteBIT",
+      "country": "",
+      "region": "exchange (custodial token)",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 22,
+      "name": "Nexo",
+      "country": "",
+      "region": "lending platform (custodial token)",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    }
+  ]
+}
