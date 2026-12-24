@@ -38,7 +38,7 @@ What v2 adds: one page per institution that combines what can be observed (TLS, 
 - **V2.0:** the 100 largest banks in the world by total assets, as ranked by S&P Global Market Intelligence (April 2026 edition, mostly year-end 2025 assets, as reported). <https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/04/the-worlds-largest-banks-by-assets-2026> This is the same population PostQuantumSecurity.org scans, so every host-level result can be cross-checked. The ranking is refreshed each April; the registry records which edition it follows.
   - Each bank also carries its G-SIB status and bucket from the FSB's 2026 list (29 banks, published 25 November 2026, unchanged from 2025) as a column and filter. <https://www.fsb.org/2026/11/2026-list-of-global-systemically-important-banks/> Any G-SIB that falls outside the asset top 100 is added so the G-SIB filter is complete.
 - **V2.1:** insurers: the 61 groups on the IAIS register of Internationally Active Insurance Groups (see [Insurers](#insurers-v21) below). Then the card schemes (Visa, Mastercard, ...), SWIFT and the large instant-payment systems.
-- **V2.2:** central securities depositories, CCPs and exchanges (started in M73, see [Market infrastructure](#market-infrastructure-v22-m1)); large neobanks; selected custodians already in v1's orbit (for example the custodians behind wrapped assets).
+- **V2.2:** central securities depositories, CCPs and exchanges (M73 to M76, see [Market infrastructure](#market-infrastructure-v22-m1)); large neobanks (started in M77, see [Neobanks](#neobanks-v22-m4)); selected custodians already in v1's orbit (for example the custodians behind wrapped assets).
 - **Later:** identity providers, governments, healthcare.
 
 ## Insurers (V2.1)
@@ -198,7 +198,27 @@ Scores: 16 groups at 50 (hybrid on every host), Euroclear and JPX at 45 (hybrid 
 - **M73 (done):** registry with 24 groups and homepage hosts; `--key fmis` for `institutions` commands; `fmi.yml`; empty evidence file; tests.
 - **M74 (done):** first `fmi` run; login, portal and API hosts reviewed by hand (38 hosts).
 - **M76 (done):** second run (37 of 38 hosts agree); browser check of the six run-only login searches; evidence for all 24 groups; published (table on the Financial system page, one page per group, compare page).
-- **Then:** large neobanks, and the custodians behind wrapped assets in v1's orbit.
+- **Then:** large neobanks (below), and the custodians behind wrapped assets in v1's orbit.
+
+## Neobanks (V2.2-M4)
+
+Started 24 December 2026 (M77).
+
+### Who
+
+Digital-only banks that meet three conditions: a banking licence of their own (a group's banking subsidiary counts), no branch network, and at least 10 million customers in the bank's own latest report. Fifteen banks qualify, in `registry/neobanks-2026.yaml` (key `neobanks`), ordered by that figure: WeBank, Nubank, MYbank, PicPay, Revolut, T-Bank, Inter&Co, C6 Bank, KakaoBank, Rakuten Bank, SoFi, Toss Bank, K Bank, Monzo, PayPay Bank. Each entry records the figure, its date and the page it was read from. Banks count differently (customers, members, deposit accounts, small businesses served), so the figures decide who is in, not an order of size.
+
+Left out, with the reason and a source in the registry: Airtel Payments Bank (a payments-bank licence and about 500,000 physical banking points) and Mercado Pago (its Argentine licence is approved but the bank is not operating yet, and the Mexican application was still pending).
+
+### Hosts and scoring
+
+One homepage host per bank, checked in a browser on 24 December 2026. Login and API hosts come from the first `neobanks` run (workflow `neobanks.yml`, the same steps as `fmi.yml`) and are reviewed by hand. Neobanks run their service mostly in apps, so the public web login may be missing or thin; the page will say so. Scoring, stars and evidence rules are the banks' (`rules/neobank_evidence.yaml`). T-Bank's homepage presents a certificate from a national root that browsers do not trust; the probe records the certificate either way.
+
+### Neobank milestones
+
+- **M77 (done):** registry with 15 banks, customer figures and homepage hosts; `--key neobanks`; `neobanks.yml`; empty evidence file; tests.
+- **Next:** first run and host review; second run and comparison; evidence; publish.
+- **Then:** the custodians and issuers behind tokens in the CoinGecko top 100.
 
 ## Signals and how each is observed
 

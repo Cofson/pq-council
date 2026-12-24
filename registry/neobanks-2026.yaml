@@ -1,0 +1,248 @@
+# v2.2 neobank registry: digital-only banks with at least 10 million customers. One entry per bank (or banking
+# group, for Nubank and Inter&Co). `customers` records the bank's own latest figure and where it was read, because
+# that figure is the selection rule. `hosts` and `host_sources` are reviewed by hand from
+# `pqcouncil institutions discover --key neobanks`.
+edition: 'PQ Council selection of neobanks: digital-only banks with at least 10 million customers reported by the bank, December
+  2026'
+source:
+  url: https://github.com/Cofson/pq-council/blob/main/docs/institutions-plan.md#neobanks-v22-m4
+  retrieved: '2026-12-24'
+  note: 'Rule: a bank licence of its own (the group''s banking subsidiary counts), no branch network, and at least 10 million
+    customers in the bank''s own latest report (customers, members or accounts, as the bank counts them). Ordered by that
+    figure; the figures are not comparable across banks because each counts differently. Not a ranking.'
+excluded:
+- name: Airtel Payments Bank
+  why: Payments-bank licence (no lending) and a network of about 500,000 physical banking points, so not branchless.
+  source: https://www.peoplematters.in/amp/news/leadership/airtel-payments-bank-appoints-shabnam-sinha-chairperson-sunil-bharti-mittal-steps-down-51495
+- name: Mercado Pago
+  why: Its Argentine banking licence was approved in 2026, but the bank is not operating yet, and its Mexican application
+    was still pending.
+  source: https://www.fintechfutures.com/regulatory-actions/mercado-pago-banking-licence-argentina-approval
+status: 'V2.2-M4 (M77, 24 December 2026): 15 neobanks with sourced customer figures and homepage hosts; login and API hosts
+  come from the first neobanks run. Nothing published.'
+neobanks:
+- number: 1
+  name: WeBank
+  kind: digital bank
+  jurisdiction: China
+  customers:
+    reported: 430 million individual customers and over 7 million small and micro enterprises
+    as_of: end of 2025
+    source: https://en.antaranews.com/news/409474/webank-wins-four-awards-from-the-asian-banker
+    what: WeBank press release (March 2026)
+  sites:
+  - https://www.webank.com/
+  hosts:
+    homepage: www.webank.com
+  host_sources:
+    homepage: https://www.webank.com/
+- number: 2
+  name: Nubank (Nu Holdings)
+  kind: digital bank
+  jurisdiction: Brazil, Mexico, Colombia
+  customers:
+    reported: 139 million customers
+    as_of: 30 June 2026
+    source: https://international.nubank.com.br/en/newsroom/company/nu-holdings-ltd-reports-second-quarter-2026-financial-results
+    what: Nu Holdings Q2 2026 results
+  sites:
+  - https://nubank.com.br/
+  hosts:
+    homepage: nubank.com.br
+  host_sources:
+    homepage: https://nubank.com.br/
+- number: 3
+  name: MYbank
+  kind: digital bank for small businesses
+  jurisdiction: China
+  customers:
+    reported: 77.22 million small-business customers served
+    as_of: end of 2025
+    source: https://m.jiemian.com/article/14306617.html
+    what: MYbank 2025 annual report, as reported by Jiemian
+  sites:
+  - https://www.mybank.cn/
+  hosts:
+    homepage: www.mybank.cn
+  host_sources:
+    homepage: https://www.mybank.cn/
+- number: 4
+  name: PicPay
+  kind: digital bank
+  jurisdiction: Brazil
+  customers:
+    reported: 70.4 million customers
+    as_of: 30 June 2026
+    source: https://neofeed.com.br/negocios/picpay-supera-guidance-alcanca-70-milhoes-de-clientes-e-avanca-na-diversificacao/
+    what: PicPay Q2 2026 results, as reported by NeoFeed
+  sites:
+  - https://picpay.com/
+  hosts:
+    homepage: picpay.com
+  host_sources:
+    homepage: https://picpay.com/
+- number: 5
+  name: Revolut
+  kind: digital bank
+  jurisdiction: United Kingdom (licensed in over 30 countries)
+  customers:
+    reported: 68.3 million retail customers
+    as_of: 31 December 2025
+    source: https://www.revolut.com/en-AT/news/revolut_reports_record_profit_of_2_3bn_for_2025_as_revenue_surges_to_6bn/
+    what: Revolut 2025 annual report announcement
+  sites:
+  - https://www.revolut.com/
+  hosts:
+    homepage: www.revolut.com
+  host_sources:
+    homepage: https://www.revolut.com/
+- number: 6
+  name: T-Bank
+  kind: branchless bank
+  jurisdiction: Russia
+  customers:
+    reported: 54.1 million customers
+    as_of: 31 December 2025
+    source: https://www.intellinews.com/t-technologies-announces-ifrs-financial-results-for-4q25-and-fy-2025-432551/
+    what: T-Technologies FY 2025 IFRS results
+  sites:
+  - https://www.tbank.ru/
+  hosts:
+    homepage: www.tbank.ru
+  host_sources:
+    homepage: https://www.tbank.ru/
+- number: 7
+  name: Inter&Co (Banco Inter)
+  kind: digital bank
+  jurisdiction: Brazil
+  customers:
+    reported: 46.8 million clients
+    as_of: 30 September 2026
+    source: https://finviz.com/news/422318/interco-delivers-record-3q26-net-income-of-us761-million-with-strong-growth-higher-margin-and-better-efficiency
+    what: Inter&Co 3Q26 results
+  sites:
+  - https://inter.co/
+  hosts:
+    homepage: inter.co
+  host_sources:
+    homepage: https://inter.co/
+- number: 8
+  name: C6 Bank
+  kind: digital bank
+  jurisdiction: Brazil
+  customers:
+    reported: more than 42 million customers
+    as_of: 30 June 2026
+    source: https://cms-assets-p.c6bank.com.br/uploads/c6-bank-registra-lucro-liquido-de-1-3-bi-no-primeiro-semestre-de-2026.pdf
+    what: C6 Bank first-half 2026 results
+  sites:
+  - https://www.c6bank.com.br/
+  hosts:
+    homepage: www.c6bank.com.br
+  host_sources:
+    homepage: https://www.c6bank.com.br/
+- number: 9
+  name: KakaoBank
+  kind: internet-only bank
+  jurisdiction: South Korea
+  customers:
+    reported: 27.94 million customers
+    as_of: 30 September 2026
+    source: https://www.khan.co.kr/en/article/202611041112007
+    what: KakaoBank Q3 2026 results, as reported by Kyunghyang Shinmun
+  sites:
+  - https://www.kakaobank.com/
+  hosts:
+    homepage: www.kakaobank.com
+  host_sources:
+    homepage: https://www.kakaobank.com/
+- number: 10
+  name: Rakuten Bank
+  kind: digital bank
+  jurisdiction: Japan
+  customers:
+    reported: more than 18 million customer accounts
+    as_of: 12 March 2026
+    source: https://global.rakuten.com/corp/news/press/2026/0313_01.html
+    what: Rakuten Bank press release
+  sites:
+  - https://www.rakuten-bank.co.jp/
+  hosts:
+    homepage: www.rakuten-bank.co.jp
+  host_sources:
+    homepage: https://www.rakuten-bank.co.jp/
+- number: 11
+  name: SoFi
+  kind: digital bank (national bank charter)
+  jurisdiction: United States
+  customers:
+    reported: 17.1 million members
+    as_of: 30 September 2026
+    source: https://www.sec.gov/Archives/edgar/data/0001818874/000181887426000065/a2026q3earningsrelease.htm
+    what: SoFi Q3 2026 results (Form 8-K)
+  sites:
+  - https://www.sofi.com/
+  hosts:
+    homepage: www.sofi.com
+  host_sources:
+    homepage: https://www.sofi.com/
+- number: 12
+  name: Toss Bank
+  kind: internet-only bank
+  jurisdiction: South Korea
+  customers:
+    reported: more than 16 million customers
+    as_of: mid-August 2026
+    source: https://en.fnnews.com/news/202608311619512394
+    what: Toss Bank first-half 2026 disclosure, as reported by The Financial News
+  sites:
+  - https://www.tossbank.com/
+  hosts:
+    homepage: www.tossbank.com
+  host_sources:
+    homepage: https://www.tossbank.com/
+- number: 13
+  name: K Bank
+  kind: internet-only bank
+  jurisdiction: South Korea
+  customers:
+    reported: 15.53 million customers
+    as_of: 31 December 2025
+    source: https://www.venturesquare.net/1037435/
+    what: K Bank listing briefing, as reported by Venture Square
+  sites:
+  - https://www.kbanknow.com/
+  hosts:
+    homepage: www.kbanknow.com
+  host_sources:
+    homepage: https://www.kbanknow.com/
+- number: 14
+  name: Monzo
+  kind: digital bank
+  jurisdiction: United Kingdom
+  customers:
+    reported: 15.2 million customers
+    as_of: 31 March 2026
+    source: https://paymentexpert.com/2026/05/19/monzo-fy2026-results-revenue-profit/
+    what: Monzo FY2026 annual report, as reported by Payment Expert
+  sites:
+  - https://monzo.com/
+  hosts:
+    homepage: monzo.com
+  host_sources:
+    homepage: https://monzo.com/
+- number: 15
+  name: PayPay Bank
+  kind: internet-only bank
+  jurisdiction: Japan
+  customers:
+    reported: more than 10 million deposit accounts
+    as_of: April 2026
+    source: https://www.paypay-bank.co.jp/company/press/2026/0424.html
+    what: PayPay Bank press release
+  sites:
+  - https://www.paypay-bank.co.jp/
+  hosts:
+    homepage: www.paypay-bank.co.jp
+  host_sources:
+    homepage: https://www.paypay-bank.co.jp/
