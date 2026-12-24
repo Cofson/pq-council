@@ -13,3 +13,12 @@ def test_institution_workflows_are_monthly_on_separate_days():
         on = wf[True] if True in wf else wf["on"]  # PyYAML reads the key `on` as True
         assert "workflow_dispatch" in on, name
         assert on["schedule"] == [{"cron": f"17 3 {day} * *"}], name
+
+
+def test_reports_workflow_is_weekly_and_copies_from_the_batch_artifact():
+    wf = yaml.safe_load((ROOT / ".github" / "workflows" / "reports.yml").read_text())
+    on = wf[True] if True in wf else wf["on"]
+    assert "workflow_dispatch" in on and on["schedule"] == [{"cron": "17 5 * * 0"}]
+    assert wf["permissions"] == {"contents": "write", "pull-requests": "write", "actions": "read"}
+    text = (ROOT / ".github" / "workflows" / "reports.yml").read_text()
+    assert "pq-readiness-reports" in text and "scripts/open_pr.sh" in text and "pqcouncil batch" not in text

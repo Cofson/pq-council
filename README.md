@@ -260,6 +260,7 @@ pqcouncil playbook                          # validate the playbook, regenerate 
 
 `banks.yml` (snapshot), `insurers.yml`, `payments.yml`, `fmi.yml`, `neobanks.yml` and `custodians.yml` open a pull request for their snapshot branch (or update it on a rerun the same day). Each runs once a month on its own day (1st banks, 2nd insurers, 3rd payment networks, 4th market infrastructure, 5th neobanks, 6th custodians and issuers), so the published scores are at most about a month old. Its description lists score and host changes against main, warns when an institution lost its score because no host answered, and includes the two-run comparison. Merge it, or ask for a review when it warns. Pull requests opened by workflows do not run CI by themselves; the data files they change are checked by the tests on main.
 | `registry.yml` | weekly and on demand | refreshes ranks from CoinGecko and opens a PR; new assets arrive as `kind: unknown` for human review |
+| `reports.yml` | weekly (Sunday, 05:17 UTC) and on demand | copies the Markdown reports of the latest successful batch run (`reports/index.md`, `reports/chains/*.md`, `reports/tokens/*.md`) into a dated branch and opens a PR; nothing is scanned again |
 
 ## Adding a chain
 

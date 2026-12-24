@@ -120,6 +120,7 @@ Highlights:
 
 - GT is now hosted on Gate Layer (OP Stack, read as the upstream OP Stack because Gate publishes binaries only) as well as Ethereum; a disclosure request for GateChain and Gate Layer is prepared in `docs/disclosures/gate.md`.
 - XRP Ledger exposure: a full-history scan by an XRPL validator (76.82B XRP exposed, 2.94% of supply exposed and dormant for 5+ years), marked indicative because its data is unpublished. Added to the XRP page and the explainer.
+- Weekly report refresh: new `reports.yml` workflow copies the Markdown reports of the latest successful batch run into the repository and opens a pull request, so `reports/index.md`, `reports/chains/*.md` and `reports/tokens/*.md` no longer stay at the early-December snapshot. It reuses the batch artifact and scans nothing again.
 
 ## 1.0.0 (2026-12-05)
 

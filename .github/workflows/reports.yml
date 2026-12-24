@@ -1,0 +1,73 @@
+name: reports
+# Weekly: copy the Markdown reports of the latest successful batch run into the repository,
+# so reports/index.md, reports/chains/*.md and reports/tokens/*.md stay current. Nothing is
+# scanned again: the reports come from the batch artifact. The run pushes a dated branch and
+# opens a pull request; nothing changes on main until that PR is merged.
+on:
+  schedule:
+    - cron: "17 5 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the reports of the latest successful batch run
+        id: batch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/batch.yml/runs?branch=main&status=success&per_page=40" \
+                  --jq '.workflow_runs[].id' | while read -r id; do
+                    n=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/$id/artifacts" --jq '[.artifacts[] | select(.name == "pq-readiness-reports" and (.expired | not))] | length')
+                    if [ "$n" -gt 0 ]; then echo "$id"; break; fi
+                  done)
+          if [ -z "$run" ]; then echo "No batch run with a reports artifact found." >> "$GITHUB_STEP_SUMMARY"; exit 1; fi
+          gh run download "$run" -n pq-readiness-reports -D /tmp/batch-reports
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "started=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/$run" --jq .run_started_at)" >> "$GITHUB_OUTPUT"
+      - name: Copy the Markdown reports
+        run: |
+          test -f /tmp/batch-reports/index.md
+          cp /tmp/batch-reports/index.md reports/index.md
+          for d in chains tokens; do
+            git rm -q --ignore-unmatch "reports/$d/*.md"
+            mkdir -p "reports/$d"
+            cp /tmp/batch-reports/$d/*.md "reports/$d/"
+          done
+      - name: Push the branch and open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ steps.batch.outputs.run }}
+          STARTED: ${{ steps.batch.outputs.started }}
+        run: |
+          git add -A reports/index.md reports/chains reports/tokens
+          if git diff --cached --quiet; then
+            echo "Reports already match batch run $RUN." >> "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          branch="chore/reports-refresh-$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -m "Refresh Markdown reports from batch run $RUN"
+          git push --force origin "$branch"
+          {
+            echo "Markdown reports copied from batch run [$RUN](https://github.com/${GITHUB_REPOSITORY}/actions/runs/$RUN) (started $STARTED)."
+            echo "Nothing was scanned again. Scores on the site come from \`data/score-lock.json\`; a score change in these reports"
+            echo "that is not in the lock shows as a warning on the site and needs its own reviewed PR."
+            echo
+            echo "## Changed files"
+            echo
+            echo '```'
+            git diff --stat HEAD~1 HEAD | tail -n 60
+            echo '```'
+          } > /tmp/pr-body.md
+          scripts/open_pr.sh "$branch" "Refresh Markdown reports ($(date -u +%Y-%m-%d))" /tmp/pr-body.md
+          cat /tmp/pr-body.md >> "$GITHUB_STEP_SUMMARY"

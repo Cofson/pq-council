@@ -7,7 +7,7 @@ name: batch
 # run whose batch job succeeded started 10 or more hours ago (runs where the gate skipped
 # the batch also end as "success" and are not counted). One dropped tick then costs a few
 # hours, not half a day. Manual runs always go through.
-# commit refreshed Markdown reports via a PR.
+# The weekly `reports` workflow copies this run's Markdown reports into the repository via a PR.
 #
 # Pages must be enabled once: Settings -> Pages -> Source: GitHub Actions.
 on:
