@@ -10,6 +10,9 @@
 name: neobanks
 
 on:
+  schedule:
+    # Monthly refresh: the run opens a pull request with the comparison against the committed snapshot.
+    - cron: "17 3 5 * *"
   workflow_dispatch:
 
 permissions:

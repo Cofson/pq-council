@@ -9,6 +9,9 @@
 name: banks
 
 on:
+  schedule:
+    # Monthly refresh: the run opens a pull request with the comparison against the committed snapshot.
+    - cron: "17 3 1 * *"
   workflow_dispatch:
     inputs:
       push_registry:
