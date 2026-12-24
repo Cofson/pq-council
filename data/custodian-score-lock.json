@@ -13,7 +13,8 @@
       "region": "stablecoin issuer",
       "gsib_bucket": null,
       "hosts": {
-        "homepage": "hybrid"
+        "homepage": "hybrid",
+        "login": "hybrid"
       },
       "score": 50,
       "grade": "C",
@@ -43,7 +44,8 @@
       "region": "stablecoin and tokenized-fund issuer",
       "gsib_bucket": null,
       "hosts": {
-        "homepage": "hybrid"
+        "homepage": "hybrid",
+        "login": "hybrid"
       },
       "score": 50,
       "grade": "C",
@@ -73,7 +75,8 @@
       "region": "stablecoin issuer",
       "gsib_bucket": null,
       "hosts": {
-        "homepage": "hybrid"
+        "homepage": "hybrid",
+        "login": "hybrid"
       },
       "score": 50,
       "grade": "C",
@@ -103,9 +106,10 @@
       "region": "stablecoin issuer",
       "gsib_bucket": null,
       "hosts": {
-        "homepage": "hybrid"
+        "homepage": "hybrid",
+        "login": "classical"
       },
-      "score": 50,
+      "score": 45,
       "grade": "C",
       "star": null,
       "star_url": "",
@@ -121,8 +125,8 @@
           -60
         ],
         [
-          "hybrid post-quantum key exchange on every observed host",
-          10
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
         ]
       ]
     },
@@ -163,7 +167,8 @@
       "region": "stablecoin issuer (federally chartered digital-asset bank)",
       "gsib_bucket": null,
       "hosts": {
-        "homepage": "hybrid"
+        "homepage": "hybrid",
+        "login": "hybrid"
       },
       "score": 50,
       "grade": "C",
@@ -219,7 +224,8 @@
       "region": "stablecoin issuer",
       "gsib_bucket": null,
       "hosts": {
-        "homepage": "classical"
+        "homepage": "classical",
+        "login": "classical"
       },
       "score": 40,
       "grade": "C",
@@ -275,7 +281,8 @@
       "region": "tokenized-fund issuer",
       "gsib_bucket": null,
       "hosts": {
-        "homepage": "hybrid"
+        "homepage": "hybrid",
+        "login": "hybrid"
       },
       "score": 50,
       "grade": "C",
@@ -335,7 +342,8 @@
       "region": "tokenized-fund issuer",
       "gsib_bucket": null,
       "hosts": {
-        "homepage": "hybrid"
+        "homepage": "hybrid",
+        "login": "hybrid"
       },
       "score": 50,
       "grade": "C",
@@ -365,7 +373,8 @@
       "region": "tokenized-fund platform",
       "gsib_bucket": null,
       "hosts": {
-        "homepage": "hybrid"
+        "homepage": "hybrid",
+        "login": "hybrid"
       },
       "score": 50,
       "grade": "C",
@@ -425,7 +434,8 @@
       "region": "exchange (custodial token)",
       "gsib_bucket": null,
       "hosts": {
-        "homepage": "hybrid"
+        "homepage": "hybrid",
+        "login": "hybrid"
       },
       "score": 50,
       "grade": "C",
@@ -455,7 +465,8 @@
       "region": "exchange (custodial token)",
       "gsib_bucket": null,
       "hosts": {
-        "homepage": "hybrid"
+        "homepage": "hybrid",
+        "login": "hybrid"
       },
       "score": 50,
       "grade": "C",
@@ -631,7 +642,8 @@
       "region": "lending platform (custodial token)",
       "gsib_bucket": null,
       "hosts": {
-        "homepage": "hybrid"
+        "homepage": "hybrid",
+        "login": "hybrid"
       },
       "score": 50,
       "grade": "C",
