@@ -507,3 +507,15 @@ def test_correction_link_is_prefilled_and_form_exists():
     form = yaml.safe_load((Path(__file__).resolve().parents[1] / ".github/ISSUE_TEMPLATE/institution-correction.yml").read_text())
     ids = {b.get("id") for b in form["body"]}
     assert {"institution", "page", "kind", "wrong", "source"} <= ids
+
+
+def test_every_page_attributes_coingecko_and_links_terms_and_privacy(tmp_path, monkeypatch):
+    out = _build(tmp_path, monkeypatch)
+    for f in out.glob("*.html"):
+        html = f.read_text()
+        assert 'powered by CoinGecko</a>' in html and "Not affiliated with" in html, f.name
+        assert 'href="method.html#sources"' in html and 'href="method.html#privacy"' in html, f.name
+    method = (out / "method.html").read_text()
+    assert 'id="sources"' in method and 'id="privacy"' in method
+    assert "Powered by Etherscan.io APIs" in method and "creativecommons.org/licenses/by/4.0/" in method
+    assert "sets no cookies" in method

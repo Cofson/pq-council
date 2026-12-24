@@ -1,0 +1,20 @@
+PQ Council
+Copyright 2026 Filip Dimitrijević
+
+The code in this repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party data in this repository keeps its own terms and is not relicensed by the Apache License:
+
+- registry/coingecko-top100.yaml: name, ticker and market-cap rank of the top 100 assets, powered by
+  CoinGecko (https://www.coingecko.com/), used under the CoinGecko API Terms of Service
+  (https://www.coingecko.com/en/api_terms). No prices are stored.
+- data/key-holders.json (role registries read from event logs on Ethereum): Powered by Etherscan.io APIs
+  (https://etherscan.io/), used under the Etherscan API Terms of Service (https://etherscan.io/apiterms).
+- registry/largest-banks-2026.yaml: bank list and first hosts adapted from PostQuantumSecurity.org's
+  bank adoption tracker (https://www.postquantumsecurity.org/trackers/bank-adoption.html), licensed under
+  CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Hosts were changed and re-probed by PQ Council.
+- Institution lists, customer figures and evidence entries link the public pages they come from; those
+  pages remain their owners' work.
+
+PQ Council is not affiliated with, sponsored or endorsed by any company, project or data provider named
+in this repository. Names and marks belong to their owners.
