@@ -2,7 +2,7 @@
   {
     "host": "tether.to",
     "addr": "tether.to:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -14,7 +14,7 @@
   {
     "host": "app.tether.to",
     "addr": "app.tether.to:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -26,7 +26,7 @@
   {
     "host": "www.circle.com",
     "addr": "www.circle.com:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -38,7 +38,7 @@
   {
     "host": "app.circle.com",
     "addr": "app.circle.com:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -50,7 +50,7 @@
   {
     "host": "www.paxos.com",
     "addr": "www.paxos.com:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -62,7 +62,7 @@
   {
     "host": "dashboard.paxos.com",
     "addr": "dashboard.paxos.com:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -74,7 +74,7 @@
   {
     "host": "ripple.com",
     "addr": "ripple.com:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -86,7 +86,7 @@
   {
     "host": "home.ripple.com",
     "addr": "home.ripple.com:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -98,7 +98,7 @@
   {
     "host": "worldlibertyfinancial.com",
     "addr": "worldlibertyfinancial.com:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -110,7 +110,7 @@
   {
     "host": "www.anchorage.com",
     "addr": "www.anchorage.com:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -122,7 +122,7 @@
   {
     "host": "anchoragelogin.com",
     "addr": "anchoragelogin.com:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -134,7 +134,7 @@
   {
     "host": "www.sgforge.com",
     "addr": "www.sgforge.com:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: protocol version not supported",
     "tls_version": "TLS 1.2",
@@ -146,7 +146,7 @@
   {
     "host": "tusd.io",
     "addr": "tusd.io:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": false,
     "hybrid_error": "EOF",
     "tls_version": "TLS 1.2",
@@ -158,7 +158,7 @@
   {
     "host": "login.tusd.io",
     "addr": "login.tusd.io:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": false,
     "hybrid_error": "EOF",
     "tls_version": "TLS 1.3",
@@ -170,7 +170,7 @@
   {
     "host": "www.blackrock.com",
     "addr": "www.blackrock.com:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -182,7 +182,7 @@
   {
     "host": "ondo.finance",
     "addr": "ondo.finance:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -194,7 +194,7 @@
   {
     "host": "app.ondo.finance",
     "addr": "app.ondo.finance:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -206,7 +206,7 @@
   {
     "host": "superstate.com",
     "addr": "superstate.com:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -218,7 +218,7 @@
   {
     "host": "www.spiko.io",
     "addr": "www.spiko.io:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -230,7 +230,7 @@
   {
     "host": "app.spiko.io",
     "addr": "app.spiko.io:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -242,7 +242,7 @@
   {
     "host": "centrifuge.io",
     "addr": "centrifuge.io:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -254,7 +254,7 @@
   {
     "host": "app.centrifuge.io",
     "addr": "app.centrifuge.io:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -266,7 +266,7 @@
   {
     "host": "www.figure.com",
     "addr": "www.figure.com:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -278,7 +278,7 @@
   {
     "host": "www.binance.com",
     "addr": "www.binance.com:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -290,7 +290,7 @@
   {
     "host": "accounts.binance.com",
     "addr": "accounts.binance.com:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -302,7 +302,7 @@
   {
     "host": "www.okx.com",
     "addr": "www.okx.com:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -314,7 +314,7 @@
   {
     "host": "app.okx.com",
     "addr": "app.okx.com:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -326,7 +326,7 @@
   {
     "host": "www.bitfinex.com",
     "addr": "www.bitfinex.com:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -338,7 +338,7 @@
   {
     "host": "www.bitget.com",
     "addr": "www.bitget.com:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -350,7 +350,7 @@
   {
     "host": "www.gate.com",
     "addr": "www.gate.com:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -362,7 +362,7 @@
   {
     "host": "www.htx.com",
     "addr": "www.htx.com:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -374,7 +374,7 @@
   {
     "host": "whitebit.com",
     "addr": "whitebit.com:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -386,7 +386,7 @@
   {
     "host": "nexo.com",
     "addr": "nexo.com:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -398,7 +398,7 @@
   {
     "host": "platform.nexo.com",
     "addr": "platform.nexo.com:443",
-    "probed_at": "2026-12-24T04:01:36Z",
+    "probed_at": "2026-12-24T14:51:31Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
