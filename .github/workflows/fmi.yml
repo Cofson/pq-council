@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   discover:
@@ -57,6 +58,8 @@ jobs:
           pqcouncil institutions lock registry/market-infrastructure-2026.yaml --key fmis --probe data/fmis-probe.json \
             --out data/fmi-score-lock.json
       - name: Push the report branch
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           branch="chore/fmi-host-discovery-$(date -u +%Y-%m-%d)"
           git config user.name "github-actions[bot]"
@@ -67,6 +70,8 @@ jobs:
           git add data/fmis-probe.json data/fmi-score-lock.json
           git commit -m "Market-infrastructure host discovery and probe ($(date -u +%Y-%m-%d)), for review"
           git push --force origin "$branch"
+          python3 scripts/pr_report.py --lock data/fmi-score-lock.json --compare reports/institutions/fmi-probe-compare.md --summary reports/institutions/fmi-probe.md > /tmp/pr-body.md
+          scripts/open_pr.sh "$branch" "Market-infrastructure host discovery and probe ($(date -u +%Y-%m-%d)), for review" /tmp/pr-body.md
           {
             echo "## Market-infrastructure host discovery"
             echo

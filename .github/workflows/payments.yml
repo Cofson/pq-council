@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   discover:
@@ -57,6 +58,8 @@ jobs:
           pqcouncil institutions lock registry/payment-networks-2026.yaml --key networks --probe data/networks-probe.json \
             --out data/network-score-lock.json
       - name: Push the report branch
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           branch="chore/network-host-discovery-$(date -u +%Y-%m-%d)"
           git config user.name "github-actions[bot]"
@@ -67,6 +70,8 @@ jobs:
           git add data/networks-probe.json data/network-score-lock.json
           git commit -m "Payment-network host discovery and probe ($(date -u +%Y-%m-%d)), for review"
           git push --force origin "$branch"
+          python3 scripts/pr_report.py --lock data/network-score-lock.json --compare reports/institutions/network-probe-compare.md --summary reports/institutions/network-probe.md > /tmp/pr-body.md
+          scripts/open_pr.sh "$branch" "Payment-network host discovery and probe ($(date -u +%Y-%m-%d)), for review" /tmp/pr-body.md
           {
             echo "## Payment-network host discovery"
             echo
