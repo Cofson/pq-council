@@ -1,7 +1,7 @@
 {
   "reviewed": "2026-12-24",
   "probe_date": "2026-12-24",
-  "published": false,
+  "published": true,
   "attribution": "",
   "tracker": "",
   "source_url": "https://github.com/Cofson/pq-council/blob/main/docs/institutions-plan.md#market-infrastructure-v22-m1",
@@ -18,9 +18,9 @@
       },
       "score": 50,
       "grade": "C",
-      "star": null,
-      "star_url": "",
-      "reviewed": "",
+      "star": "discussion",
+      "star_url": "https://www.dtcc.com/press-releases/2022/dtcc-outlines-post-quantum-security-risks-and-considerations",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -51,7 +51,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -83,7 +83,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -111,9 +111,9 @@
       },
       "score": 50,
       "grade": "C",
-      "star": null,
-      "star_url": "",
-      "reviewed": "",
+      "star": "discussion",
+      "star_url": "https://www.nasdaq.com/docs/2026/07/22/Entangled-Markets_Preparing-Exchanges-for-the-Quantum-Era.pdf",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -143,7 +143,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -174,7 +174,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -203,9 +203,9 @@
       },
       "score": 50,
       "grade": "C",
-      "star": null,
-      "star_url": "",
-      "reviewed": "",
+      "star": "discussion",
+      "star_url": "https://builtinlondon.uk/job/pqc-technical-lead/11338560",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -234,9 +234,9 @@
       },
       "score": 45,
       "grade": "C",
-      "star": null,
-      "star_url": "",
-      "reviewed": "",
+      "star": "discussion",
+      "star_url": "https://www.europol.europa.eu/cms/sites/default/files/documents/Post-quantum-cryptography-report.pdf",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -267,7 +267,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -294,7 +294,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -324,9 +324,9 @@
       },
       "score": 40,
       "grade": "C",
-      "star": null,
-      "star_url": "",
-      "reviewed": "",
+      "star": "discussion",
+      "star_url": "https://www.waterstechnology.com/node/4840891",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -353,7 +353,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -383,7 +383,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -410,7 +410,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -440,7 +440,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -466,7 +466,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -492,7 +492,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -516,9 +516,9 @@
       },
       "score": 50,
       "grade": "C",
-      "star": null,
-      "star_url": "",
-      "reviewed": "",
+      "star": "discussion",
+      "star_url": "https://the420.in/nse-chief-warns-ai-cyberattacks-brokers-security/",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -548,7 +548,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -578,7 +578,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -608,7 +608,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -638,7 +638,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -668,7 +668,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [
@@ -698,7 +698,7 @@
       "grade": "C",
       "star": null,
       "star_url": "",
-      "reviewed": "",
+      "reviewed": "2026-12-24",
       "live_beyond_tls": false,
       "breakdown": [
         [

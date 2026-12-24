@@ -256,7 +256,7 @@ pqcouncil playbook                          # validate the playbook, regenerate 
 | `banks.yml` | by hand only | v2: rebuilds `registry/largest-banks-2026.yaml` from PostQuantumSecurity.org's bank tracker CSV (CC BY 4.0) and pushes a branch if it changed; probes every bank host with `tools/tlsprobe`; cross-check report (ours vs theirs, host by host) in the run summary and as an artifact; nothing published |
 | `insurers.yml` | by hand only | Institutions (insurers): collects login and portal links from each insurer's own pages as candidates for review, probes the reviewed hosts, compares the run with the committed snapshot, and pushes the refreshed snapshot and lock to a dated branch for review |
 | `payments.yml` | by hand only | Institutions (payment networks): the same steps as `insurers.yml` for the 20 networks in `registry/payment-networks-2026.yaml` (`--key networks`); the snapshot and lock it pushes go through review before they replace the published ones |
-| `fmi.yml` | by hand only | Institutions (market infrastructure): the same steps for the 24 exchange groups, CSDs and CCPs in `registry/market-infrastructure-2026.yaml` (`--key fmis`); nothing published yet |
+| `fmi.yml` | by hand only | Institutions (market infrastructure): the same steps for the 24 exchange groups, CSDs and CCPs in `registry/market-infrastructure-2026.yaml` (`--key fmis`); published since M76 |
 
 `banks.yml` (snapshot), `insurers.yml`, `payments.yml` and `fmi.yml` open a pull request for their snapshot branch (or update it on a rerun the same day). Its description lists score and host changes against main, warns when an institution lost its score because no host answered, and includes the two-run comparison. Merge it, or ask for a review when it warns. Pull requests opened by workflows do not run CI by themselves; the data files they change are checked by the tests on main.
 | `registry.yml` | weekly and on demand | refreshes ranks from CoinGecko and opens a PR; new assets arrive as `kind: unknown` for human review |
@@ -350,7 +350,10 @@ Coverage milestones are listed in [`docs/top100-plan.md`](docs/top100-plan.md):
 | M67–M69 | Payment networks (V2-M3): 20 card schemes, messaging networks and payment systems; hosts reviewed by hand, two probe runs agree (31 of 31 hosts), evidence reviewed, table and one page per network published | ✅ |
 | M72 | V2-M4: "Your chain next to your bank" page (Learn > Chain vs bank): pick a crypto asset and an institution and see both scores and stages side by side, why the two scores measure different things, and the groups at a glance | ✅ |
 | M73 | V2.2 market infrastructure, step 1: 24 exchange groups, CSDs and CCPs with homepage hosts, `fmi.yml` workflow | ✅ |
-| Next | V2.2: market infrastructure probe, evidence and publish; then neobanks and custodians. Plan: [docs/institutions-plan.md](docs/institutions-plan.md) | next |
+| M74 | V2.2 market infrastructure, host review: login, portal and API hosts from the groups' own pages (38 hosts) | ✅ |
+| M75 | Probe workflows open their own pull requests with a change report | ✅ |
+| M76 | V2.2 market infrastructure published: evidence for all 24 groups, table on the Financial system page, one page per group | ✅ |
+| Next | V2.2: neobanks and custodians. Plan: [docs/institutions-plan.md](docs/institutions-plan.md) | next |
 
 Agents beyond the inventory:
 

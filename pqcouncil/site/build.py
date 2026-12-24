@@ -241,13 +241,13 @@ SECTIONS = [
     ("news", "News", [("news.html", "News")]),
 ]
 META_DESCRIPTION = ("Post-quantum readiness of crypto networks and financial institutions, in plain language: "
-                    "learn the basics, track the CoinGecko top 100, and follow the largest banks and insurers.")
+                    "learn the basics, track the CoinGecko top 100, and follow the largest banks, insurers, payment networks and exchanges.")
 
 
 def _section_of(current: str) -> str | None:
     if current == "index.html":
         return None
-    if current.startswith(("bank-", "insurer-", "network-")):
+    if current.startswith(("bank-", "insurer-", "network-", "fmi-")):
         return "institutions"
     for key, _, pages in SECTIONS:
         if any(h == current for h, _ in pages):
@@ -505,7 +505,12 @@ def render_home(assets: list[Asset], ctx: dict) -> str:
 <div class="grid">{latest}</div></section>""" if latest else "")
     net_pub = bool((ctx.get("network_lock") or {}).get("published"))
     n_net = len((ctx.get("network_lock") or {}).get("banks", [])) or 20
-    if ins_pub and net_pub:
+    fmi_pub = bool((ctx.get("fmi_lock") or {}).get("published"))
+    n_fmi = len((ctx.get("fmi_lock") or {}).get("banks", [])) or 24
+    if ins_pub and net_pub and fmi_pub:
+        inst_title, inst_text = "The largest in the world", (f"The {n_banks} largest banks, {n_ins} global insurance groups, {n_net} payment "
+                                                             f"networks and {n_fmi} exchange and clearing groups: public connections and published plans.")
+    elif ins_pub and net_pub:
         inst_title, inst_text = "The largest in the world", (f"The {n_banks} largest banks, {n_ins} global insurance groups and {n_net} payment "
                                                              "networks: public connections and published plans.")
     elif ins_pub:
@@ -549,6 +554,8 @@ TABLE_KINDS = {
                  "region": "All lines", "flag_label": "Jurisdiction", "flag_all": "", "flag_only": ""},
     "networks": {"id": "networks", "title": "Payment networks", "noun": "networks",
                  "region": "All kinds", "flag_label": "Jurisdiction", "flag_all": "", "flag_only": ""},
+    "fmis": {"id": "fmis", "title": "Market infrastructure: exchange groups, CSDs and CCPs", "noun": "groups",
+             "region": "All kinds", "flag_label": "Jurisdiction", "flag_all": "", "flag_only": ""},
 }
 
 # Where each institution kind lives in the build context: lock, registry (and its list key), probe,
@@ -560,6 +567,8 @@ INSTITUTION_KINDS = {
                  "noun": "group", "col": "Group"},
     "networks": {"lock": "network_lock", "reg": "networks", "list": "networks", "probe": "network_probe", "prefix": "network-",
                  "noun": "network", "col": "Network"},
+    "fmis": {"lock": "fmi_lock", "reg": "fmis", "list": "fmis", "probe": "fmi_probe", "prefix": "fmi-",
+             "noun": "group", "col": "Group"},
 }
 
 
@@ -584,7 +593,8 @@ def render_institution_page(row: dict, entry: dict, probe_by_host: dict, ev: dic
                             kind: str = "banks") -> str:
     """One bank's (or insurer's) page: per-host probe results, score breakdown and the evidence behind the star."""
     bank = kind == "banks"
-    net = kind == "networks"
+    fmi = kind == "fmis"
+    net = kind in ("networks", "fmis")
     noun = INSTITUTION_KINDS[kind]["noun"]
     back = '<a href="institutions.html" class="no-print small">← All institutions</a>'
     if bank:
@@ -652,7 +662,11 @@ programme with scope), scheduled (a dated plan with milestones). Press interview
         plans_html = f"""<section class="card stack" aria-labelledby="plans-h"><h2 id="plans-h">Published plans</h2>
 <p class="muted">Not yet reviewed.</p></section>"""
 
-    if net:
+    if fmi:
+        source = ("Group list: our own selection of the largest exchange groups, central securities depositories and central "
+                  f'counterparties (<a href="{_e(lock.get("source_url", ""))}">how it was chosen</a>). '
+                  "Hosts were taken from links on the group's own pages and reviewed by hand.")
+    elif net:
         source = ("Network list: our own selection of the largest card schemes, financial messaging and payment systems "
                   f'(<a href="{_e(lock.get("source_url", ""))}">how it was chosen</a>). '
                   "Hosts were taken from links on the network's own pages and reviewed by hand.")
@@ -676,7 +690,7 @@ programme with scope), scheduled (a dated plan with milestones). Press interview
 {hosts_html}
 <section class="grid wide">{score_html}{plans_html}</section>
 <section class="card stack"><h2>What this cannot see</h2>
-<p class="small">The score covers public endpoints and what the {noun} documents. It cannot see {"interbank messaging, card authorisation, hardware security modules" if bank else ("the settlement network itself, member links over private networks, card authorisation keys" if net else "policy administration systems, the data insurers keep")} or other internal systems, so a low score does not mean nothing is happening inside.</p>
+<p class="small">The score covers public endpoints and what the {noun} documents. It cannot see {"interbank messaging, card authorisation, hardware security modules" if bank else ("trading and clearing links to members over private networks, matching engines, settlement messaging" if fmi else ("the settlement network itself, member links over private networks, card authorisation keys" if net else "policy administration systems, the data insurers keep"))} or other internal systems, so a low score does not mean nothing is happening inside.</p>
 <p class="muted small">{source}</p>
 <p class="small no-print"><a href="{_e(correction_url(row["name"], institution_slug(row["name"], kind), ctx.get("repo_url") or REPO_URL))}">Report a correction</a>: a host, a plan or a deployment we missed or got wrong. We check every report against a public source.</p></section>
 """
@@ -742,6 +756,11 @@ def render_institution_table(lock: dict, ctx: dict, kind: str = "banks") -> tupl
         footer = (f'Bank list and hosts: {_e(lock.get("attribution", ""))} (<a href="{_e(lock.get("tracker", ""))}">tracker</a>, CC BY 4.0). '
                   "Scores cover public endpoints and what banks document; they cannot see interbank messaging, card authorisation, "
                   "hardware security modules or internal systems.")
+    elif kind == "fmis":
+        footer = ("Groups: our own selection of the largest exchange groups, CSDs and CCPs "
+                  f'(<a href="{_e(lock.get("source_url", ""))}">how it was chosen</a>). Hosts come from links on each group\'s own pages. '
+                  "Members trade, clear and settle over private networks and dedicated lines, so the score covers only the group's "
+                  "public sites, member portals and developer APIs, and what it documents.")
     elif kind == "networks":
         footer = ("Networks: our own selection of card schemes, financial messaging and payment systems "
                   f'(<a href="{_e(lock.get("source_url", ""))}">how it was chosen</a>). Hosts come from links on each network\'s own pages. '
@@ -819,18 +838,24 @@ def render_institutions(ctx: dict) -> str:
         nh, nscript = render_institution_table(nlock, ctx, "networks")
         table_html += nh
         table_script += nscript
-    corrections_html = (f'''<p class="small no-print">Something wrong for a bank, insurer or payment network? Each one's page has a
+    flock = ctx.get("fmi_lock") or {}
+    fmi_pub = bool(flock.get("published"))
+    if fmi_pub:
+        fh, fscript = render_institution_table(flock, ctx, "fmis")
+        table_html += fh
+        table_script += fscript
+    corrections_html = (f'''<p class="small no-print">Something wrong for a bank, insurer, payment network or exchange group? Each one's page has a
 <em>Report a correction</em> link, or <a href="{_e((ctx.get("repo_url") or REPO_URL).rstrip("/"))}/issues/new?template=institution-correction.yml">open the correction form</a>.
 We check every report against a public source.</p>''' if published else "")
     body = f"""
 <section class="stack" style="max-width:900px">
 <p class="eyebrow">{"Financial system" if ilock.get("published") else ("Banks" if published else "Financial system · in preparation")}</p>
-<h1>{"How ready are the largest banks, insurers and payment networks?" if net_pub else ("How ready are the largest banks and insurers?" if ilock.get("published") else "Banks, insurers and payment networks")}</h1>
-<p class="lede">The same Shor-broken cryptography protects online banking, payment messaging and the data insurers keep for decades. This part of PQ Council tracks how far the largest financial institutions have got with replacing it. {("Banks, insurers and payment networks are scored below." if net_pub else ("Banks and insurers are scored below; payment networks follow." if ilock.get("published") else "Banks are scored below; insurers and payment networks follow.")) if published else "It is being built; no results or scores are published yet."}</p>
+<h1>{"How ready are the largest banks, insurers, payment networks and market infrastructure?" if fmi_pub else ("How ready are the largest banks, insurers and payment networks?" if net_pub else ("How ready are the largest banks and insurers?" if ilock.get("published") else "Banks, insurers and payment networks"))}</h1>
+<p class="lede">The same Shor-broken cryptography protects online banking, payment messaging and the data insurers keep for decades. This part of PQ Council tracks how far the largest financial institutions have got with replacing it. {("Banks, insurers, payment networks and market infrastructure are scored below." if fmi_pub else ("Banks, insurers and payment networks are scored below." if net_pub else ("Banks and insurers are scored below; payment networks follow." if ilock.get("published") else "Banks are scored below; insurers and payment networks follow."))) if published else "It is being built; no results or scores are published yet."}</p>
 </section>
 <section class="grid wide">
 <div class="card stack"><h2>Who</h2>
-<p class="small">First the 100 largest banks in the world by total assets, as ranked by S&amp;P Global Market Intelligence (April 2026 edition). {pop} {"Insurers: the internationally active insurance groups on the IAIS register, plus three of AM Best's ten largest insurers that are not on it." if ilock.get("published") else "Insurers, card schemes, SWIFT and instant-payment systems follow."} {f"Payment networks: {len(nlock.get('banks', []))} card schemes, messaging networks and payment systems, chosen by us." if net_pub else ("Card schemes, SWIFT and instant-payment systems follow." if ilock.get("published") else "")}</p></div>
+<p class="small">First the 100 largest banks in the world by total assets, as ranked by S&amp;P Global Market Intelligence (April 2026 edition). {pop} {"Insurers: the internationally active insurance groups on the IAIS register, plus three of AM Best's ten largest insurers that are not on it." if ilock.get("published") else "Insurers, card schemes, SWIFT and instant-payment systems follow."} {f"Payment networks: {len(nlock.get('banks', []))} card schemes, messaging networks and payment systems, chosen by us." if net_pub else ("Card schemes, SWIFT and instant-payment systems follow." if ilock.get("published") else "")} {f"Market infrastructure: {len(flock.get('banks', []))} exchange groups, central securities depositories and central counterparties, chosen by us." if fmi_pub else ""}</p></div>
 <div class="card stack"><h2>What we look at</h2><ul class="plain small">
 <li>Each bank's public homepage, online-banking login and, where one is published, customer-data API: does the connection use a hybrid post-quantum key exchange (X25519MLKEM768), and what certificate does it present?</li>
 <li>What the bank itself documents: post-quantum deployments beyond its public website, and its published migration plans.</li>
@@ -838,7 +863,7 @@ We check every report against a public source.</p>''' if published else "")
 </section>
 <section class="card stack" style="max-width:900px"><h2>{"How banks are scored" if published else "How banks will be scored"}</h2>
 <p class="small">Only what is live counts. A bank starts at 100 and loses 60 while its public sites authenticate with classical certificates (today every bank, because no public certificate authority issues post-quantum certificates yet). It gains 10 when every observed host negotiates hybrid post-quantum key exchange (5 when some do), and 25 when it documents a production post-quantum deployment beyond its public website. Published plans earn a star, labelled discussion, proposal or scheduled and linked to the source, but no points until they are live: a bank's plan is a statement we cannot check against code.</p>
-<p class="small muted">{"The score covers" if published else "The score will cover"} public endpoints and what banks document. It cannot see interbank messaging, card authorisation, hardware security modules or internal systems.{(" Insurers and payment networks are scored the same way." if net_pub else " Insurers are scored the same way.") if ilock.get("published") else ""}</p></section>
+<p class="small muted">{"The score covers" if published else "The score will cover"} public endpoints and what banks document. It cannot see interbank messaging, card authorisation, hardware security modules or internal systems.{(" Insurers, payment networks and market infrastructure are scored the same way." if fmi_pub else (" Insurers and payment networks are scored the same way." if net_pub else " Insurers are scored the same way.")) if ilock.get("published") else ""}</p></section>
 <section class="grid wide">
 <div class="card stack"><h2>Why now</h2><ul class="plain small">
 <li>The G7 Cyber Expert Group published a roadmap for the financial sector's transition to post-quantum cryptography in January 2026.</li>
@@ -1570,7 +1595,7 @@ def _slug(text: str) -> str:
 INST_STAGE = {"live": ("live", "Live beyond TLS"), "scheduled": ("released", "Plan with dates"),
               "proposal": ("plan", "Plan announced"), "discussion": ("discussion", "Discussion only"),
               None: ("none", "Nothing public"), "none": ("none", "Nothing public")}
-INST_KIND_LABEL = {"banks": "Bank", "insurers": "Insurer", "networks": "Payment network"}
+INST_KIND_LABEL = {"banks": "Bank", "insurers": "Insurer", "networks": "Payment network", "fmis": "Market infrastructure"}
 
 
 def compare_rows(assets: list[Asset], ctx: dict) -> tuple[list[dict], list[dict]]:
@@ -1587,7 +1612,7 @@ def compare_rows(assets: list[Asset], ctx: dict) -> tuple[list[dict], list[dict]
                 chains.append({"name": a.name, "symbol": a.symbol, "score": h.score, "stage": h.stage,
                                "stage_label": dict(STAGES.values()).get(h.stage, ""), "page": a.slug, "via": h.name})
     inst = []
-    for kind in ("banks", "insurers", "networks"):
+    for kind in ("banks", "insurers", "networks", "fmis"):
         lock = ctx.get(INSTITUTION_KINDS[kind]["lock"]) or {}
         if not lock.get("published"):
             continue
@@ -1612,8 +1637,9 @@ def render_compare(assets: list[Asset], ctx: dict) -> str:
     chains, inst = compare_rows(assets, ctx)
     # Tokens share their host chain's score, so the summary counts each scanned network once.
     groups = [("Crypto networks (scanned directly)", [c for c in chains if not c["via"]])] + [
-        (f"{INST_KIND_LABEL[k]}s" if k != "networks" else "Payment networks", [r for r in inst if r["kind"] == INST_KIND_LABEL[k]])
-        for k in ("banks", "insurers", "networks")]
+        ({"networks": "Payment networks", "fmis": "Market infrastructure"}.get(k, f"{INST_KIND_LABEL[k]}s"),
+         [r for r in inst if r["kind"] == INST_KIND_LABEL[k]])
+        for k in ("banks", "insurers", "networks", "fmis")]
     rows = []
     for label, rs in groups:
         if not rs:
@@ -1639,7 +1665,7 @@ def render_compare(assets: list[Asset], ctx: dict) -> str:
     html = f"""<article class="stack">
 <p class="eyebrow">Learn · Chain vs bank</p>
 <h1>Your chain next to your bank</h1>
-<p class="lede">Pick a crypto network and a bank, insurer or payment network, and see both side by side. The two scores use the same 0 to 100 scale, but they look at different things, so read the stage as well as the number.</p>
+<p class="lede">Pick a crypto network and a bank, insurer, payment network or exchange group, and see both side by side. The two scores use the same 0 to 100 scale, but they look at different things, so read the stage as well as the number.</p>
 <section class="card stack" aria-labelledby="pick-h">
 <h2 id="pick-h">Compare two</h2>
 <div class="row" style="gap:16px;flex-wrap:wrap">
@@ -1776,6 +1802,10 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
     net_reg = registry_path.parent / "payment-networks-2026.yaml"
     ctx["networks"] = yaml.safe_load(net_reg.read_text(encoding="utf-8")) if net_reg.exists() else {}
     ctx["network_probe"] = _read_json(registry_path.parent.parent / "data" / "networks-probe.json") or []
+    ctx["fmi_lock"] = _read_json(registry_path.parent.parent / "data" / "fmi-score-lock.json") or {}
+    fmi_reg = registry_path.parent / "market-infrastructure-2026.yaml"
+    ctx["fmis"] = yaml.safe_load(fmi_reg.read_text(encoding="utf-8")) if fmi_reg.exists() else {}
+    ctx["fmi_probe"] = _read_json(registry_path.parent.parent / "data" / "fmis-probe.json") or []
     from pqcouncil.news import load_rules
     ctx["news_rules"] = load_rules()
     learn_md = Path(__file__).resolve().parents[2] / "docs" / "learn.md"
@@ -1803,7 +1833,7 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
     w("playbook.html", render_playbook(ctx))
     w("disclosure.html", render_disclosure_page(ctx))
     w("portfolio.html", render_portfolio(assets, ctx))
-    for kind in ("banks", "insurers", "networks"):
+    for kind in ("banks", "insurers", "networks", "fmis"):
         for name, html in institution_pages(ctx, kind).items():
             w(name, html)
     for a in assets:

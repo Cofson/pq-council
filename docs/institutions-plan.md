@@ -185,11 +185,19 @@ One homepage host per group, from the group's own site. Login, member-portal and
 
 The first `fmi` run read every homepage: 17 of 24 negotiate the hybrid key exchange; Deutsche Börse, SIX, JPX, JASDEC, the Shanghai and Shenzhen exchanges and CSDC do not. Discovery found login links for 8 groups; the rest were checked in a browser where the run could not read the page. Result: a login or member-portal host for 12 groups (DTCC MyDTCC, CME Customer Center, ICE, OCC MyOCC, LCH Portal, Euroclear Nordics portal, Deutsche Börse member section, Euronext Connect, SIX member section, JPX Client Portal, HKEX Client Connect, CSDC custody platform) and a developer-API host for 2 (ICE, SIX). The other 12 carry a `login_search` record; for 6 of them (SSE, SZSE, NSE, BSE, KRX, Saudi Tadawul) that record is from the run only and still needs a browser check before publishing.
 
+### Second run, evidence and publish (24 December 2026, M76)
+
+The second run agreed with the first on 37 of 38 hosts; CSDC's custody platform did not answer the second time and is shown as "no answer" on its page. The six run-only `login_search` records were checked in a browser: the Shanghai, Shenzhen, BSE and Korea Exchange sites link membership pages but no member login; Saudi Tadawul's site refused the browser as well (HTTP 403), and NSE redirected to another domain, so nothing was taken from either.
+
+Evidence (`rules/fmi_evidence.yaml`, all 24 reviewed): **discussion** for DTCC (its 2022 white paper on post-quantum security), Nasdaq (a staff paper on exchanges in the quantum era, July 2026), LSEG (a job posting for a PQC technical lead to run its post-quantum programme), Euroclear (contributor to the Europol Quantum Safe Financial Forum report), SIX (trade-press report that SDX is building in post-quantum encryption) and NSE (press report of its chief on a network review and the quantum threat). The other 18 have no published post-quantum plan found; each carries a `searched` note with the languages used. Regulators' frameworks (HKMA, RBI, KISA) and sector papers (WFE, SIFMA, IOSCO) are not a group's own words and are not counted.
+
+Scores: 16 groups at 50 (hybrid on every host), Euroclear and JPX at 45 (hybrid on some), Deutsche Börse, SIX, JASDEC, the Shanghai and Shenzhen exchanges and CSDC at 40 (classical only). Published as the fourth table on the Financial system page, with one page per group (`fmi-*.html`) and a row on compare.html.
+
 ### Market-infrastructure milestones
 
 - **M73 (done):** registry with 24 groups and homepage hosts; `--key fmis` for `institutions` commands; `fmi.yml`; empty evidence file; tests.
 - **M74 (done):** first `fmi` run; login, portal and API hosts reviewed by hand (38 hosts).
-- **Next:** login, portal and API hosts reviewed by hand; second run and comparison; evidence review; publish (table on the Financial system page and one page per group).
+- **M76 (done):** second run (37 of 38 hosts agree); browser check of the six run-only login searches; evidence for all 24 groups; published (table on the Financial system page, one page per group, compare page).
 - **Then:** large neobanks, and the custodians behind wrapped assets in v1's orbit.
 
 ## Signals and how each is observed
