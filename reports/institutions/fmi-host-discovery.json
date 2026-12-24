@@ -203,46 +203,10 @@
     "pages": [
       {
         "url": "https://www.euronext.com/",
-        "final_url": "https://www.euronext.com/en",
-        "status": 200,
-        "error": "",
-        "candidates": [
-          {
-            "host": "connect2.euronext.com",
-            "url": "https://connect2.euronext.com",
-            "text": "Connect - client portal",
-            "matched": "client portal",
-            "same_host_as_page": false
-          },
-          {
-            "host": "www.euronext.com",
-            "url": "https://www.euronext.com/en/csd/oslo/login",
-            "text": "Login",
-            "matched": "login",
-            "same_host_as_page": true
-          },
-          {
-            "host": "www.euronext.com",
-            "url": "https://www.euronext.com/en/csd/copenhagen/investor-services/investorportal",
-            "text": "InvestorPortal",
-            "matched": "portal",
-            "same_host_as_page": true
-          },
-          {
-            "host": "www.euronext.com",
-            "url": "https://www.euronext.com/en/csd/copenhagen/corporate-governance/articles-association",
-            "text": "Articles of Association",
-            "matched": "address",
-            "same_host_as_page": true
-          },
-          {
-            "host": "www.euronext.com",
-            "url": "https://www.euronext.com/en/csd/oslo/safekeeping-and-asset-servicing/investor-portal",
-            "text": "Investor Portal",
-            "matched": "portal",
-            "same_host_as_page": true
-          }
-        ]
+        "final_url": "https://www.euronext.com/",
+        "status": 503,
+        "error": "HTTP 503",
+        "candidates": []
       }
     ]
   },
@@ -748,7 +712,7 @@
     "pages": [
       {
         "url": "https://www.hkex.com.hk/",
-        "final_url": "https://www.hkex.com.hk/?sc_lang=zh-HK",
+        "final_url": "https://www.hkex.com.hk/?sc_lang=en",
         "status": 200,
         "error": "",
         "candidates": []
@@ -762,8 +726,8 @@
       {
         "url": "https://english.sse.com.cn/",
         "final_url": "https://english.sse.com.cn/",
-        "status": 200,
-        "error": "",
+        "status": 403,
+        "error": "HTTP 403",
         "candidates": []
       }
     ]

@@ -20,7 +20,7 @@
 | 14 | HKEX | `www.hkex.com.hk` hybrid | `connect.hkex.com.hk` hybrid | - |
 | 15 | Shanghai Stock Exchange | `english.sse.com.cn` classical | - | - |
 | 16 | Shenzhen Stock Exchange | `www.szse.cn` classical | - | - |
-| 17 | China Securities Depository and Clearing (CSDC) | `www.chinaclear.cn` classical | `custodian.chinaclear.cn` classical | - |
+| 17 | China Securities Depository and Clearing (CSDC) | `www.chinaclear.cn` classical | `custodian.chinaclear.cn` error | - |
 | 18 | National Stock Exchange of India | `www.nseindia.com` hybrid | - | - |
 | 19 | BSE | `www.bseindia.com` hybrid | - | - |
 | 20 | Korea Exchange | `global.krx.co.kr` hybrid | - | - |

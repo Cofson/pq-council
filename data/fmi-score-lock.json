@@ -486,8 +486,7 @@
       "region": "CSD and CCP",
       "gsib_bucket": null,
       "hosts": {
-        "homepage": "classical",
-        "login": "classical"
+        "homepage": "classical"
       },
       "score": 40,
       "grade": "C",

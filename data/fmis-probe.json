@@ -2,7 +2,7 @@
   {
     "host": "www.dtcc.com",
     "addr": "www.dtcc.com:443",
-    "probed_at": "2026-12-24T01:44:34Z",
+    "probed_at": "2026-12-24T02:08:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -14,7 +14,7 @@
   {
     "host": "portal.dtcc.com",
     "addr": "portal.dtcc.com:443",
-    "probed_at": "2026-12-24T01:44:34Z",
+    "probed_at": "2026-12-24T02:08:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -26,7 +26,7 @@
   {
     "host": "www.cmegroup.com",
     "addr": "www.cmegroup.com:443",
-    "probed_at": "2026-12-24T01:44:34Z",
+    "probed_at": "2026-12-24T02:08:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -38,7 +38,7 @@
   {
     "host": "login.cmegroup.com",
     "addr": "login.cmegroup.com:443",
-    "probed_at": "2026-12-24T01:44:34Z",
+    "probed_at": "2026-12-24T02:08:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -50,7 +50,7 @@
   {
     "host": "www.ice.com",
     "addr": "www.ice.com:443",
-    "probed_at": "2026-12-24T01:44:34Z",
+    "probed_at": "2026-12-24T02:08:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -62,7 +62,7 @@
   {
     "host": "sso.ice.com",
     "addr": "sso.ice.com:443",
-    "probed_at": "2026-12-24T01:44:34Z",
+    "probed_at": "2026-12-24T02:08:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -74,7 +74,7 @@
   {
     "host": "developer.ice.com",
     "addr": "developer.ice.com:443",
-    "probed_at": "2026-12-24T01:44:34Z",
+    "probed_at": "2026-12-24T02:08:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -86,7 +86,7 @@
   {
     "host": "www.nasdaq.com",
     "addr": "www.nasdaq.com:443",
-    "probed_at": "2026-12-24T01:44:34Z",
+    "probed_at": "2026-12-24T02:08:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -98,7 +98,7 @@
   {
     "host": "www.cboe.com",
     "addr": "www.cboe.com:443",
-    "probed_at": "2026-12-24T01:44:34Z",
+    "probed_at": "2026-12-24T02:08:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -110,7 +110,7 @@
   {
     "host": "www.theocc.com",
     "addr": "www.theocc.com:443",
-    "probed_at": "2026-12-24T01:44:34Z",
+    "probed_at": "2026-12-24T02:08:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -122,7 +122,7 @@
   {
     "host": "myocc.theocc.com",
     "addr": "myocc.theocc.com:443",
-    "probed_at": "2026-12-24T01:44:34Z",
+    "probed_at": "2026-12-24T02:08:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -134,7 +134,7 @@
   {
     "host": "www.lseg.com",
     "addr": "www.lseg.com:443",
-    "probed_at": "2026-12-24T01:44:34Z",
+    "probed_at": "2026-12-24T02:08:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -146,7 +146,7 @@
   {
     "host": "clearingservices.lch.com",
     "addr": "clearingservices.lch.com:443",
-    "probed_at": "2026-12-24T01:44:34Z",
+    "probed_at": "2026-12-24T02:08:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -158,7 +158,7 @@
   {
     "host": "www.euroclear.com",
     "addr": "www.euroclear.com:443",
-    "probed_at": "2026-12-24T01:44:34Z",
+    "probed_at": "2026-12-24T02:08:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -170,7 +170,7 @@
   {
     "host": "portal.euroclear.eu",
     "addr": "portal.euroclear.eu:443",
-    "probed_at": "2026-12-24T01:44:34Z",
+    "probed_at": "2026-12-24T02:08:19Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.2",
@@ -182,7 +182,7 @@
   {
     "host": "www.deutsche-boerse.com",
     "addr": "www.deutsche-boerse.com:443",
-    "probed_at": "2026-12-24T01:44:34Z",
+    "probed_at": "2026-12-24T02:08:19Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -194,7 +194,7 @@
   {
     "host": "membersection.deutsche-boerse.com",
     "addr": "membersection.deutsche-boerse.com:443",
-    "probed_at": "2026-12-24T01:44:34Z",
+    "probed_at": "2026-12-24T02:08:19Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -206,7 +206,7 @@
   {
     "host": "www.euronext.com",
     "addr": "www.euronext.com:443",
-    "probed_at": "2026-12-24T01:44:34Z",
+    "probed_at": "2026-12-24T02:08:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -218,7 +218,7 @@
   {
     "host": "connect2.euronext.com",
     "addr": "connect2.euronext.com:443",
-    "probed_at": "2026-12-24T01:44:34Z",
+    "probed_at": "2026-12-24T02:08:19Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -230,7 +230,7 @@
   {
     "host": "www.six-group.com",
     "addr": "www.six-group.com:443",
-    "probed_at": "2026-12-24T01:44:34Z",
+    "probed_at": "2026-12-24T02:08:19Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -242,7 +242,7 @@
   {
     "host": "secure.six-swiss-exchange.com",
     "addr": "secure.six-swiss-exchange.com:443",
-    "probed_at": "2026-12-24T01:44:34Z",
+    "probed_at": "2026-12-24T02:08:19Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -254,7 +254,7 @@
   {
     "host": "developer.six-group.com",
     "addr": "developer.six-group.com:443",
-    "probed_at": "2026-12-24T01:44:34Z",
+    "probed_at": "2026-12-24T02:08:19Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -266,7 +266,7 @@
   {
     "host": "www.jpx.co.jp",
     "addr": "www.jpx.co.jp:443",
-    "probed_at": "2026-12-24T01:44:34Z",
+    "probed_at": "2026-12-24T02:08:20Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: protocol version not supported",
     "tls_version": "TLS 1.2",
@@ -278,7 +278,7 @@
   {
     "host": "clientportal.jpx.co.jp",
     "addr": "clientportal.jpx.co.jp:443",
-    "probed_at": "2026-12-24T01:44:34Z",
+    "probed_at": "2026-12-24T02:08:20Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -290,7 +290,7 @@
   {
     "host": "www.jasdec.com",
     "addr": "www.jasdec.com:443",
-    "probed_at": "2026-12-24T01:44:34Z",
+    "probed_at": "2026-12-24T02:08:20Z",
     "hybrid": false,
     "hybrid_error": "EOF",
     "tls_version": "TLS 1.3",
@@ -302,7 +302,7 @@
   {
     "host": "www.hkex.com.hk",
     "addr": "www.hkex.com.hk:443",
-    "probed_at": "2026-12-24T01:44:35Z",
+    "probed_at": "2026-12-24T02:08:20Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -314,7 +314,7 @@
   {
     "host": "connect.hkex.com.hk",
     "addr": "connect.hkex.com.hk:443",
-    "probed_at": "2026-12-24T01:44:35Z",
+    "probed_at": "2026-12-24T02:08:20Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -326,7 +326,7 @@
   {
     "host": "english.sse.com.cn",
     "addr": "english.sse.com.cn:443",
-    "probed_at": "2026-12-24T01:44:35Z",
+    "probed_at": "2026-12-24T02:08:20Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: protocol version not supported",
     "tls_version": "TLS 1.2",
@@ -338,7 +338,7 @@
   {
     "host": "www.szse.cn",
     "addr": "www.szse.cn:443",
-    "probed_at": "2026-12-24T01:44:35Z",
+    "probed_at": "2026-12-24T02:08:20Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -350,7 +350,7 @@
   {
     "host": "www.chinaclear.cn",
     "addr": "www.chinaclear.cn:443",
-    "probed_at": "2026-12-24T01:44:35Z",
+    "probed_at": "2026-12-24T02:08:20Z",
     "hybrid": false,
     "hybrid_error": "remote error: tls: handshake failure",
     "tls_version": "TLS 1.3",
@@ -362,19 +362,15 @@
   {
     "host": "custodian.chinaclear.cn",
     "addr": "custodian.chinaclear.cn:443",
-    "probed_at": "2026-12-24T01:44:35Z",
+    "probed_at": "2026-12-24T02:08:20Z",
     "hybrid": false,
-    "hybrid_error": "remote error: tls: handshake failure",
-    "tls_version": "TLS 1.2",
-    "cert_signature_algorithm": "SHA256-RSA",
-    "cert_public_key": "RSA-2048",
-    "cert_issuer": "vTrus OV SSL CA G2",
-    "cert_not_after": "2027-03-19"
+    "hybrid_error": "dial tcp 219.142.65.72:443: i/o timeout",
+    "error": "dial tcp 219.142.65.72:443: i/o timeout"
   },
   {
     "host": "www.nseindia.com",
     "addr": "www.nseindia.com:443",
-    "probed_at": "2026-12-24T01:44:35Z",
+    "probed_at": "2026-12-24T02:08:20Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -386,7 +382,7 @@
   {
     "host": "www.bseindia.com",
     "addr": "www.bseindia.com:443",
-    "probed_at": "2026-12-24T01:44:35Z",
+    "probed_at": "2026-12-24T02:08:20Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -398,7 +394,7 @@
   {
     "host": "global.krx.co.kr",
     "addr": "global.krx.co.kr:443",
-    "probed_at": "2026-12-24T01:44:35Z",
+    "probed_at": "2026-12-24T02:08:20Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -410,7 +406,7 @@
   {
     "host": "www.saudiexchange.sa",
     "addr": "www.saudiexchange.sa:443",
-    "probed_at": "2026-12-24T01:44:35Z",
+    "probed_at": "2026-12-24T02:08:20Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -422,7 +418,7 @@
   {
     "host": "www.tmx.com",
     "addr": "www.tmx.com:443",
-    "probed_at": "2026-12-24T01:44:35Z",
+    "probed_at": "2026-12-24T02:08:20Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -434,7 +430,7 @@
   {
     "host": "www.asx.com.au",
     "addr": "www.asx.com.au:443",
-    "probed_at": "2026-12-24T01:44:35Z",
+    "probed_at": "2026-12-24T02:08:20Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
@@ -446,7 +442,7 @@
   {
     "host": "www.b3.com.br",
     "addr": "www.b3.com.br:443",
-    "probed_at": "2026-12-24T01:44:35Z",
+    "probed_at": "2026-12-24T02:08:20Z",
     "hybrid": true,
     "hybrid_group": "X25519MLKEM768",
     "tls_version": "TLS 1.3",
