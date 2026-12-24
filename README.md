@@ -258,7 +258,7 @@ pqcouncil playbook                          # validate the playbook, regenerate 
 | `payments.yml` | monthly (day 3, 03:17 UTC) and by hand | Institutions (payment networks): the same steps as `insurers.yml` for the 20 networks in `registry/payment-networks-2026.yaml` (`--key networks`); the snapshot and lock it pushes go through review before they replace the published ones |
 | `fmi.yml` | monthly (day 4, 03:17 UTC) and by hand | Institutions (market infrastructure): the same steps for the 24 exchange groups, CSDs and CCPs in `registry/market-infrastructure-2026.yaml` (`--key fmis`); published since M76 |
 | `neobanks.yml` | monthly (day 5, 03:17 UTC) and by hand | Institutions (neobanks): the same steps for the 14 digital-only banks in `registry/neobanks-2026.yaml` (`--key neobanks`); published since M79 |
-| `custodians.yml` | monthly (day 6, 03:17 UTC) and by hand | Institutions (custodians and issuers): the same steps for the 22 companies behind custodial, fiat-backed and RWA tokens in `registry/custodians-2026.yaml` (`--key custodians`); nothing published yet |
+| `custodians.yml` | monthly (day 6, 03:17 UTC) and by hand | Institutions (custodians and issuers): the same steps for the 22 companies behind custodial, fiat-backed and RWA tokens in `registry/custodians-2026.yaml` (`--key custodians`); published since M82 |
 
 `banks.yml` (snapshot), `insurers.yml`, `payments.yml`, `fmi.yml`, `neobanks.yml` and `custodians.yml` open a pull request for their snapshot branch (or update it on a rerun the same day). Each runs once a month on its own day (1st banks, 2nd insurers, 3rd payment networks, 4th market infrastructure, 5th neobanks, 6th custodians and issuers), so the published scores are at most about a month old. Its description lists score and host changes against main, warns when an institution lost its score because no host answered, and includes the two-run comparison. Merge it, or ask for a review when it warns. Pull requests opened by workflows do not run CI by themselves; the data files they change are checked by the tests on main.
 | `registry.yml` | weekly and on demand | refreshes ranks from CoinGecko and opens a PR; new assets arrive as `kind: unknown` for human review |
@@ -360,7 +360,8 @@ Coverage milestones are listed in [`docs/top100-plan.md`](docs/top100-plan.md):
 | M79 | V2.2 neobanks published: evidence for all 15 banks, table on the Financial system page, one page per bank | ✅ |
 | M80 | V2.2 custodians and issuers, step 1: 22 companies behind custodial, fiat-backed and RWA tokens in the top 100, homepage hosts, `custodians.yml` workflow | ✅ |
 | M81 | V2.2 custodians and issuers, host review: login and app hosts from the companies' own homepages (34 hosts) | ✅ |
-| Next | V2.2: custodian evidence and publish. Plan: [docs/institutions-plan.md](docs/institutions-plan.md) | next |
+| M82 | V2.2 custodians and issuers published: evidence for all 22 companies, table on the Financial system page, one page per company, token pages link their issuer or custodian | ✅ |
+| Next | Repository cleanup and release 1.1.0. Plan: [docs/institutions-plan.md](docs/institutions-plan.md) | next |
 
 Agents beyond the inventory:
 

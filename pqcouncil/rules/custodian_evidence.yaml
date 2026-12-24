@@ -1,6 +1,213 @@
 # Institutions (V2.2, custodians and issuers): what the companies in registry/custodians-2026.yaml themselves
-# document about post-quantum work. Same rules and fields as rules/bank_evidence.yaml (only live deployments
-# score; plans are a star; QKD earns no points; press and conference talks are discussion at most).
-# Filled in after two probe runs agree. Note: the tokens themselves are scored on their chains in the
-# Crypto section; this list scores the companies' own public services.
-custodians: []
+# document about post-quantum work. Same rules and fields as rules/bank_evidence.yaml: only live deployments
+# beyond public TLS score; plans are a star (discussion, proposal, scheduled); QKD earns no points; press,
+# interviews and executives' posts are discussion at most; a company's own sector research counts as
+# discussion at most. The tokens themselves keep their chain scores in the Crypto section; this list is
+# about the companies' own services and keys. Reviewed 24 December 2026.
+#
+# Method: web searches for the company with "post-quantum" and "quantum-safe". "none" with `searched` means
+# nothing the company published was found, not that nothing is happening. Work by partners (for example an
+# oracle signing a fund's data) and by a company's DAO or chain foundation is noted but not counted.
+
+custodians:
+  - name: Tether
+    match: ["^tether"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 24 December 2026; no Tether publication on migrating its own keys or services found.
+    notes: Its CEO has commented publicly on Bitcoin's post-quantum upgrade; press reports say he announced no separate Tether initiative, so nothing is counted.
+
+  - name: Circle
+    match: ["^circle"]
+    reviewed: 2026-12-24
+    star: scheduled
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.circle.com/blog/circles-post-quantum-readiness-targets
+        what: Circle blog (December 2026) setting 31 March 2027 as the target to harden its most sensitive keys (high-value administration, minting and custody) across USDC, EURC, Arc, CCTP, Gateway, Circle Mint, cirBTC and USYC, and announcing a post-quantum key registry.
+      - url: https://www.circle.com/blog/circles-preparations-for-the-post-quantum-era
+        what: Circle blog summarising its phased plan and its May 2026 Post-Quantum Security Roadmap whitepaper.
+    notes: A dated plan with a scope, so scheduled. No production deployment beyond TLS is documented yet, so no points.
+
+  - name: Paxos
+    match: ["^paxos"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 24 December 2026; no publication by Paxos on post-quantum migration found.
+
+  - name: Ripple
+    match: ["^ripple"]
+    reviewed: 2026-12-24
+    star: scheduled
+    live_beyond_tls: false
+    evidence:
+      - url: https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/
+        what: Ripple's four-phase roadmap (April 2026) to prepare the XRP Ledger for post-quantum cryptography, with milestones in 2026 and full transition targeted no later than 2028.
+    notes: A dated, phased plan, so scheduled. It concerns the XRP Ledger, whose own score is in the Crypto section; Ripple's own services are not separately documented.
+
+  - name: World Liberty Financial
+    match: ["^world liberty"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 24 December 2026; no publication by World Liberty Financial on post-quantum migration found.
+
+  - name: Anchorage Digital
+    match: ["^anchorage"]
+    reviewed: 2026-12-24
+    star: proposal
+    live_beyond_tls: true
+    evidence:
+      - url: https://www.anchorage.com/insights/anchorage-digital-outlines-industry-leading-post-quantum-compute-preparedness-strategy
+        what: Anchorage Digital's post-quantum preparedness strategy (July 2026), stating that it runs post-quantum cryptography within its HSM infrastructure in production and has hybrid protection on internal TLS connections, and setting out its migration approach.
+      - url: https://www.disruptionbanking.com/2026/07/30/anchorage-digital-outlines-industry-leading-post-quantum-compute-preparedness-strategy/
+        what: Copy of the same release, which lists "deploying post-quantum cryptography within its HSM infrastructure and running post-quantum algorithms in production environments today" among current measures.
+    notes: Documented production use beyond public TLS, so the +25 applies. Plans to offer post-quantum signing in 2027 are reported by the press without a dated milestone list, so the star is proposal.
+
+  - name: Societe Generale-FORGE
+    match: ["^societe generale-forge"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 24 December 2026; no publication by SG-FORGE on post-quantum migration found.
+
+  - name: TrueUSD
+    match: ["^trueusd"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 24 December 2026; no publication by the TrueUSD issuer on post-quantum migration found.
+
+  - name: BlackRock
+    match: ["^blackrock"]
+    reviewed: 2026-12-24
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.blackrock.com/us/financial-professionals/insights/quantum-computing-and-blockchains
+        what: BlackRock report Quantum Computing and Blockchains (July 2026) on the quantum risk to blockchains and the move to post-quantum cryptography; sector research, not a plan for its own systems.
+    notes: Own sector research counts as discussion at most. The December 2026 testnet trial of post-quantum signatures on BUIDL's NAV data was run by the oracle RedStone with Securitize, not by BlackRock, and is not counted.
+
+  - name: Ondo Finance
+    match: ["^ondo"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 24 December 2026; no publication by Ondo Finance on post-quantum migration found.
+
+  - name: Superstate
+    match: ["^superstate"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 24 December 2026; no publication by Superstate on post-quantum migration found.
+
+  - name: Spiko
+    match: ["^spiko"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 24 December 2026; no publication by Spiko on post-quantum migration found.
+
+  - name: Centrifuge
+    match: ["^centrifuge"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 24 December 2026; no publication by Centrifuge on post-quantum migration found.
+
+  - name: Figure
+    match: ["^figure"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 24 December 2026; no publication by Figure on post-quantum migration found.
+
+  - name: Binance
+    match: ["^binance"]
+    reviewed: 2026-12-24
+    star: proposal
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.zawya.com/en/press-release/binance-commits-us10mln-to-advance-post-quantum-security-across-the-blockchain-industry-2826063
+        what: Binance press release (December 2026) on a Post-Quantum Support Program of at least US$10 million and, as part of its long-term migration plan, consolidating cold-wallet assets into new addresses whose public keys have never appeared on-chain.
+    notes: A programme with scope, so proposal. Deadlines (infrastructure upgrades by end of January, cold-wallet migration by end of Q1) are reported by the press, not found in a Binance document; moving funds to unexposed addresses is a precaution, not post-quantum cryptography, so no points.
+
+  - name: OKX
+    match: ["^okx"]
+    reviewed: 2026-12-24
+    star: scheduled
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.okx.com/en-br/learn/x-layer-post-quantum-verifiable
+        what: OKX's four-phase roadmap (December 2026) for post-quantum signatures on its X Layer network and in OKX Wallet, with dated testnet phases; it states that production wallet signing is not enabled yet.
+    notes: Dated phases, so scheduled. Testnet only, so no points. Cold-storage moves to unexposed addresses and a US$10 million pledge are reported by the press.
+
+  - name: Bitfinex
+    match: ["^bitfinex"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 24 December 2026; Bitfinex's blog discusses quantum risk to blockchains in general, but no plan for its own systems was found.
+
+  - name: Bitget
+    match: ["^bitget"]
+    reviewed: 2026-12-24
+    star: scheduled
+    live_beyond_tls: false
+    evidence:
+      - url: https://cryptobriefing.com/bitget-unveils-post-quantum-roadmap-completing-bitcoin-cold-storage-migration-by-year-end/
+        what: Bitget press release (14 December 2026) with a dated roadmap - Bitcoin cold storage moved to unexposed addresses before the end of 2026, hybrid post-quantum key exchange on core TLS connections and a company-wide post-quantum standard in Q1 2027, then sensitive long-term key material.
+    notes: Bitget's own words in a commissioned press release, with dates, so scheduled.
+
+  - name: Gate
+    match: ["^gate"]
+    reviewed: 2026-12-24
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://en.cryptonomist.ch/2026/12/07/bitcoin-quantum-security-3/
+        what: Press report (7 December 2026) that Gate's CEO announced a redistribution of its Bitcoin cold-wallet holdings to limit exposure to quantum attacks.
+    notes: Press and an executive's statement count as discussion at most.
+
+  - name: HTX
+    match: ["^htx"]
+    reviewed: 2026-12-24
+    star: none
+    live_beyond_tls: false
+    evidence: []
+    searched: Searched in English on 24 December 2026; no plan by the HTX exchange found.
+    notes: HTX DAO hosted a roundtable on quantum threats in December 2026; the DAO is not the exchange, so it is not counted.
+
+  - name: WhiteBIT
+    match: ["^whitebit"]
+    reviewed: 2026-12-24
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://www.criptonoticias.com/tecnologia/whitebit-estamos-planea-transicion-hacia-criptografia-post-cuantica/
+        what: Interview in which WhiteBIT's CTO says the exchange is working on a migration plan to post-quantum cryptography following NIST standards; press, not a WhiteBIT document.
+    notes: Interviews count as discussion at most.
+
+  - name: Nexo
+    match: ["^nexo"]
+    reviewed: 2026-12-24
+    star: discussion
+    live_beyond_tls: false
+    evidence:
+      - url: https://nexo.com/blog/nexo-in-the-post-quantum-era
+        what: Nexo blog (December 2026) saying post-quantum system upgrades are underway and that it will work with blockchains on their migration, without a schedule or scope.
+    notes: Names post-quantum migration as its own task without scope or dates, so discussion.

@@ -17,7 +17,7 @@ PROFILE = replace(load_profile_file(FIX / "minichain-profile.yaml"), id="minicha
 
 def _build(tmp_path, monkeypatch, bank_lock=None, insurer_lock=None, bank_registry=None, bank_probe=None,
            network_lock=None, network_registry=None, fmi_lock=None, fmi_registry=None,
-           neobank_lock=None, neobank_registry=None):
+           neobank_lock=None, neobank_registry=None, custodian_lock=None, custodian_registry=None):
     work = tmp_path / "work"
     work.mkdir()
     (work / "minichain").symlink_to(ROOT.resolve(), target_is_directory=True)
@@ -41,12 +41,16 @@ def _build(tmp_path, monkeypatch, bank_lock=None, insurer_lock=None, bank_regist
         (tmp_path / "registry" / "largest-banks-2026.yaml").write_text(yaml.safe_dump(bank_registry))
     if network_registry is not None:
         (tmp_path / "registry" / "payment-networks-2026.yaml").write_text(yaml.safe_dump(network_registry))
+    if custodian_registry is not None:
+        (tmp_path / "registry" / "custodians-2026.yaml").write_text(yaml.safe_dump(custodian_registry))
     if neobank_registry is not None:
         (tmp_path / "registry" / "neobanks-2026.yaml").write_text(yaml.safe_dump(neobank_registry))
     if fmi_registry is not None:
         (tmp_path / "registry" / "market-infrastructure-2026.yaml").write_text(yaml.safe_dump(fmi_registry))
-    if bank_lock is not None or insurer_lock is not None or bank_probe is not None or network_lock is not None or fmi_lock is not None or neobank_lock is not None:
+    if bank_lock is not None or insurer_lock is not None or bank_probe is not None or network_lock is not None or fmi_lock is not None or neobank_lock is not None or custodian_lock is not None:
         (tmp_path / "data").mkdir()
+    if custodian_lock is not None:
+        (tmp_path / "data" / "custodian-score-lock.json").write_text(json.dumps(custodian_lock))
     if neobank_lock is not None:
         (tmp_path / "data" / "neobank-score-lock.json").write_text(json.dumps(neobank_lock))
     if fmi_lock is not None:
@@ -519,3 +523,29 @@ def test_every_page_attributes_coingecko_and_links_terms_and_privacy(tmp_path, m
     assert 'id="sources"' in method and 'id="privacy"' in method
     assert "Powered by Etherscan.io APIs" in method and "creativecommons.org/licenses/by/4.0/" in method
     assert "sets no cookies" in method
+
+
+def test_custodian_table_and_pages_when_published(tmp_path, monkeypatch):
+    ins = {"reviewed": "2026-12-23", "probe_date": "2026-12-23", "published": True, "source_url": "https://example.invalid/iais",
+           "banks": [{"rank": 1, "name": "Example Re", "country": "Bermuda", "region": "reinsurance", "gsib_bucket": None,
+                      "hosts": {"homepage": "hybrid"}, "score": 50, "grade": "C", "star": None, "star_url": "",
+                      "reviewed": "", "live_beyond_tls": False, "breakdown": []}]}
+    net = dict(ins, banks=[dict(ins["banks"][0], name="SWIFT", region="messaging")])
+    fmi = dict(ins, banks=[dict(ins["banks"][0], name="Euroclear", region="CSD")])
+    neo = dict(ins, banks=[dict(ins["banks"][0], name="Monzo", region="digital bank")])
+    cus = {"reviewed": "2026-12-24", "probe_date": "2026-12-24", "published": True, "source_url": "https://example.invalid/rule",
+           "banks": [{"rank": 1, "name": "Mini Issuer", "country": "", "region": "stablecoin issuer", "gsib_bucket": None,
+                      "hosts": {"homepage": "hybrid"}, "score": 50, "grade": "C", "star": "scheduled",
+                      "star_url": "https://example.invalid/plan", "reviewed": "2026-12-24", "live_beyond_tls": False,
+                      "breakdown": [["baseline", 100]]}]}
+    creg = {"custodians": [{"number": 1, "name": "Mini Issuer", "kind": "stablecoin issuer", "operator": "Mini Issuer Ltd",
+                            "tokens": ["TOK"], "hosts": {"homepage": "mini.example"}}]}
+    out = _build(tmp_path, monkeypatch, bank_lock=_lock(True), insurer_lock=ins, network_lock=net, fmi_lock=fmi,
+                 neobank_lock=neo, custodian_lock=cus, custodian_registry=creg)
+    inst = (out / "institutions.html").read_text()
+    assert 'id="custodians"' in inst and "custodian-mini-issuer.html" in inst and ">TOK<" in inst
+    page = (out / "custodian-mini-issuer.html").read_text()
+    assert "Mini Issuer Ltd" in page and 'href="asset-tok.html"' in page and "mint, freeze or move the tokens" in page
+    assert 'href="custodian-mini-issuer.html"' in (out / "asset-tok.html").read_text()
+    assert "token issuers" in (out / "index.html").read_text()
+    assert "Custodians and issuers" in (out / "compare.html").read_text()
