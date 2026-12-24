@@ -1,0 +1,720 @@
+{
+  "reviewed": "2026-12-24",
+  "probe_date": "2026-12-24",
+  "published": false,
+  "attribution": "",
+  "tracker": "",
+  "source_url": "https://github.com/Cofson/pq-council/blob/main/docs/institutions-plan.md#market-infrastructure-v22-m1",
+  "banks": [
+    {
+      "rank": 1,
+      "name": "DTCC (DTC, NSCC, FICC)",
+      "country": "United States",
+      "region": "CSD and CCP",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "CME Group (CME Clearing)",
+      "country": "United States",
+      "region": "exchange group and CCP",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Intercontinental Exchange (NYSE, ICE Clear)",
+      "country": "United States",
+      "region": "exchange group and CCPs",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid",
+        "api": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "Nasdaq",
+      "country": "United States",
+      "region": "exchange group",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "Cboe Global Markets",
+      "country": "United States",
+      "region": "exchange group",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "OCC (Options Clearing Corporation)",
+      "country": "United States",
+      "region": "CCP",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "LSEG (London Stock Exchange, LCH)",
+      "country": "United Kingdom",
+      "region": "exchange group and CCP",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "Euroclear",
+      "country": "Belgium",
+      "region": "CSD and ICSD",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "classical"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "Deutsche Börse Group (Eurex Clearing, Clearstream)",
+      "country": "Germany",
+      "region": "exchange group, CCP and CSD",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 10,
+      "name": "Euronext",
+      "country": "Netherlands",
+      "region": "exchange group, CCP and CSDs",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 11,
+      "name": "SIX Group",
+      "country": "Switzerland",
+      "region": "exchange group, CCP and CSD",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical",
+        "api": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 12,
+      "name": "Japan Exchange Group (TSE, JSCC)",
+      "country": "Japan",
+      "region": "exchange group and CCP",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "hybrid"
+      },
+      "score": 45,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on some observed hosts",
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 13,
+      "name": "JASDEC",
+      "country": "Japan",
+      "region": "CSD",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 14,
+      "name": "HKEX",
+      "country": "Hong Kong",
+      "region": "exchange group, CCPs and CSD",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid",
+        "login": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 15,
+      "name": "Shanghai Stock Exchange",
+      "country": "Mainland China",
+      "region": "exchange",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 16,
+      "name": "Shenzhen Stock Exchange",
+      "country": "Mainland China",
+      "region": "exchange",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 17,
+      "name": "China Securities Depository and Clearing (CSDC)",
+      "country": "Mainland China",
+      "region": "CSD and CCP",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "classical",
+        "login": "classical"
+      },
+      "score": 40,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ]
+      ]
+    },
+    {
+      "rank": 18,
+      "name": "National Stock Exchange of India",
+      "country": "India",
+      "region": "exchange group and CCP",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 19,
+      "name": "BSE",
+      "country": "India",
+      "region": "exchange group and CCP",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 20,
+      "name": "Korea Exchange",
+      "country": "South Korea",
+      "region": "exchange and CCP",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 21,
+      "name": "Saudi Tadawul Group",
+      "country": "Saudi Arabia",
+      "region": "exchange group, CCP and CSD",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 22,
+      "name": "TMX Group",
+      "country": "Canada",
+      "region": "exchange group, CCPs and CSD",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 23,
+      "name": "ASX",
+      "country": "Australia",
+      "region": "exchange group, CCPs and CSD",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    },
+    {
+      "rank": 24,
+      "name": "B3",
+      "country": "Brazil",
+      "region": "exchange, CCP and CSD",
+      "gsib_bucket": null,
+      "hosts": {
+        "homepage": "hybrid"
+      },
+      "score": 50,
+      "grade": "C",
+      "star": null,
+      "star_url": "",
+      "reviewed": "",
+      "live_beyond_tls": false,
+      "breakdown": [
+        [
+          "baseline",
+          100
+        ],
+        [
+          "classical certificates on public hosts",
+          -60
+        ],
+        [
+          "hybrid post-quantum key exchange on every observed host",
+          10
+        ]
+      ]
+    }
+  ]
+}
