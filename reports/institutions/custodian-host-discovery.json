@@ -260,9 +260,38 @@
       {
         "url": "https://www.figure.com/",
         "final_url": "https://www.figure.com/",
-        "status": 403,
-        "error": "HTTP 403",
-        "candidates": []
+        "status": 200,
+        "error": "",
+        "candidates": [
+          {
+            "host": "www.figure.com",
+            "url": "https://www.figure.com/partner/lead-portal/",
+            "text": "Lead Portal",
+            "matched": "portal",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.figure.com",
+            "url": "https://www.figure.com/dashboard/",
+            "text": "Borrower login",
+            "matched": "login",
+            "same_host_as_page": true
+          },
+          {
+            "host": "www.figuremarkets.com",
+            "url": "https://www.figuremarkets.com/c/login",
+            "text": "Figure Markets login Opens in a new window.",
+            "matched": "login",
+            "same_host_as_page": false
+          },
+          {
+            "host": "www.figure.com",
+            "url": "https://www.figure.com/leadportal/login/",
+            "text": "Broker login",
+            "matched": "login",
+            "same_host_as_page": true
+          }
+        ]
       }
     ]
   },

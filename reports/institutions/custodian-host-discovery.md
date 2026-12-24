@@ -1,6 +1,6 @@
 # Host discovery: login and portal links on institutions' own pages
 
-22 institutions, 22 pages fetched, 2 pages failed, 12 institutions with no candidate (JavaScript-built pages or no login link).
+22 institutions, 22 pages fetched, 1 pages failed, 11 institutions with no candidate (JavaScript-built pages or no login link).
 
 Candidates are leads for review, not hosts: a person checks each before it goes into the registry.
 
@@ -55,7 +55,11 @@ Candidates are leads for review, not hosts: a person checks each before it goes 
 - `https://centrifuge.io/` -> https://centrifuge.io/ (HTTP 200)
 
 ## 14. Figure
-- `https://www.figure.com/` -> https://www.figure.com/ (HTTP 403)
+- `https://www.figure.com/` -> https://www.figure.com/ (HTTP 200)
+  - `www.figure.com` from "Lead Portal" (https://www.figure.com/partner/lead-portal/)
+  - `www.figure.com` from "Borrower login" (https://www.figure.com/dashboard/)
+  - `www.figuremarkets.com` from "Figure Markets login Opens in a new window." (https://www.figuremarkets.com/c/login)
+  - `www.figure.com` from "Broker login" (https://www.figure.com/leadportal/login/)
 
 ## 15. Binance
 - `https://www.binance.com/` -> https://www.binance.com/ (HTTP 202)
