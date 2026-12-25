@@ -4,6 +4,7 @@ All notable changes to PQ Council. Scores are only comparable between runs of th
 
 ## Unreleased
 
+- Sample readiness review for Solana (`review-sample-solana.html`), linked from the review page: inventory, status, peers and roadmap as of 25 December 2026, built only from public sources and labelled as unsolicited.
 - Review page states independence from the scores: a paid review never changes a score or star, findings that would change a score are published by the client and scored like anyone else's, and clients are named only with permission. Same rules in `docs/legal-review.md`.
 
 ## 1.1.0 (2026-12-24)
