@@ -9,6 +9,17 @@
 # title matches the post-quantum keywords in pqcouncil/news.py (for general feeds).
 
 curated:
+  - date: 2026-12-22
+    who: Ethereum core developers (All Core Devs Consensus call)
+    topic: ethereum
+    title: "PQ Orbit chosen as the headline consensus feature of the Izar upgrade (ACDC #194)"
+    url: https://ethereum-magicians.org/t/all-core-devs-consensus-acdc-194-december-22-2026/30736
+    summary: >-
+      On December 22 the developers moved PQ Orbit, which lets validators attest with hash-based
+      post-quantum signatures, to "scheduled for inclusion" in Izar. EIP-8558 is still a draft with
+      provisional parameters, teams called the Q1 2027 target unrealistic, and small stakers may see
+      more reward variance. No mainnet date; user accounts are not covered.
+
   - date: 2026-12-23
     who: Ripple and the XRP Ledger Foundation
     topic: schemes
