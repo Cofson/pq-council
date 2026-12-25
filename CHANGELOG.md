@@ -2,8 +2,9 @@
 
 All notable changes to PQ Council. Scores are only comparable between runs of the same version: a change that moves a score names the chain here and updates the score lock (`data/score-lock.json`) in the same pull request.
 
-## Unreleased
+## 1.1.1 (2026-12-25)
 
+- Workflows moved to Node.js 24 action versions before GitHub retires Node.js 20: `actions/checkout@v5`, `actions/setup-python@v6`, `actions/setup-go@v6`, `actions/upload-artifact@v5`. A test keeps them from slipping back.
 - Sample readiness review for Solana (`review-sample-solana.html`), linked from the review page: inventory, status, peers and roadmap as of 25 December 2026, built only from public sources and labelled as unsolicited.
 - Review page states independence from the scores: a paid review never changes a score or star, findings that would change a score are published by the client and scored like anyone else's, and clients are named only with permission. Same rules in `docs/legal-review.md`.
 

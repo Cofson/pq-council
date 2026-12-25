@@ -21,8 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
         with:
           go-version-file: tools/tlsprobe/go.mod
           cache: false
@@ -43,7 +43,7 @@ jobs:
               cert = " ".join(x for x in (r.get("cert_signature_algorithm",""), r.get("cert_public_key","")) if x)
               print(f"| {r['host']} | {'yes' if r['hybrid'] else 'no'} | {r.get('tls_version','')} | {cert} | {note[:80]} |")
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: tls-probe
           path: tls-probe.json
