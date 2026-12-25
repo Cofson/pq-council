@@ -556,3 +556,10 @@ def test_review_page_states_independence_from_scores(tmp_path, monkeypatch):
     html = (out / "review.html").read_text()
     assert "Independence from the scores" in html
     assert "never changes a project&#x27;s score" in html or "never changes a project's score" in html
+
+
+def test_review_sample_page_is_built_labelled_and_linked(tmp_path, monkeypatch):
+    out = _build(tmp_path, monkeypatch)
+    sample = (out / "review-sample-solana.html").read_text()
+    assert "unsolicited sample" in sample and "never changes a score" in sample
+    assert 'href="review-sample-solana.html"' in (out / "review.html").read_text()

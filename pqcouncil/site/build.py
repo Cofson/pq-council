@@ -1914,7 +1914,7 @@ def render_review(ctx: dict) -> str:
 <h1>Post-quantum readiness review for your project</h1>
 <p>A written review of where your network, wallets and dependencies stand on replacing the cryptography a large quantum computer could break, and a prioritized plan for what to do next. Built on PQ Council's open data, with a source for every claim.</p>
 <p><strong>EUR 3,000 fixed</strong>, excluding VAT. About one to two weeks, remote.</p>
-<p><a class="btn" href="mailto:filip@pqcouncil.com?subject=Post-quantum%20readiness%20review">Email filip@pqcouncil.com</a></p>
+<p><a class="btn" href="mailto:filip@pqcouncil.com?subject=Post-quantum%20readiness%20review">Email filip@pqcouncil.com</a> <a href="review-sample-solana.html">See a sample review (Solana)</a></p>
 </section>
 <section class="card stack" style="max-width:820px" aria-labelledby="rv-what">
 <h2 id="rv-what">What you get</h2>
@@ -1942,6 +1942,84 @@ def render_review(ctx: dict) -> str:
 <p>Filip Dimitrijevi&#263;, maintainer of PQ Council: about ten years as a technical product and program manager on protocol and infrastructure teams (IOG/Cardano, Parity/Polkadot, Matter Labs/zkSync, Institute of Free Technology). The review uses the same <a href="method.html">method</a> and sources as the public tracker.</p>
 </section>"""
     return page("Readiness review", "review.html", body, ctx)
+
+
+def render_review_sample(ctx: dict) -> str:
+    """Public sample of the readiness review, built only from public sources (Solana, 25 December 2026)."""
+    rows = lambda items: "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in items)
+    inventory = rows([
+        ("Transaction signatures", "Ed25519", "Spend from any key-controlled account: the address is the public key"),
+        ("Consensus votes and certificates", "BLS (Alpenglow), Ed25519", "Forge validator votes and certificates"),
+        ("Block propagation (Turbine)", "Ed25519", "Inject fake shreds by forging the leader's signature"),
+        ("Signature precompiles and curve syscalls", "Ed25519, secp256k1, secp256r1, BN254, BLS12-381", "Break programs, bridges and ZK verifiers built on them"),
+        ("Confidential balances", "Twisted ElGamal / Ristretto", "Reveal amounts recorded today (harvest now, decrypt later)"),
+        ("Gossip", "Ed25519 node identities", "Forge cluster state for eclipse attacks"),
+        ("QUIC/TLS transport", "Ed25519, X25519", "Impersonate nodes; decrypt recorded traffic"),
+        ("Key generation, CLI, hardware wallets", "Ed25519, BLS", "Derive keys from public data"),
+        ("Validator pipeline", "follows the above", "Inherits the signature and vote exposure"),
+        ("Accounts lattice hash, Proof of History", "none (lattice hash, SHA-256)", "No change needed"),
+    ])
+    status = rows([
+        ("User accounts", "Foundation plan: pre-registered post-quantum recovery keys under several schemes, so the network can drop a scheme that breaks; mainnet target 31 March 2027"),
+        ("Signature schemes", "Anza and Firedancer have Falcon implementations; Falcon-512 already verifies inside a program at about 170,000 to 183,000 compute units (libraries not audited)"),
+        ("Native syscall", "A Falcon syscall (SIMD-0461) was closed until there is more demand"),
+        ("Consensus votes", "Anza's Quantumglow proposal (July 2026) replaces BLS votes with a hash-based XMSS-style signature; needs a change in both clients; no date"),
+        ("Stopgap today", "Optional Winternitz vault programs; the solana-winternitz 0.1 library omits the checksum, so use a vault that includes it"),
+        ("Confidential balances", "Post-quantum replacement is still research"),
+    ])
+    peers = rows([
+        ("Pearl", "90", "activated", "XMSS signature opcode in P2MR scripts since launch (April 2026)"),
+        ("Algorand", "85", "activated", "Falcon accounts, first via logic signatures, then native"),
+        ("NEAR", "80", "activated", "ML-DSA access keys since protocol 2.13"),
+        ("Bittensor", "75", "activated", "Opt-in ML-DSA-65 and Falcon accounts since runtime 488"),
+        ("Sui", "63", "proposal", "Plan published, not live"),
+        ("Ethereum", "58 (Geth)", "proposal", "Plan published, not live"),
+        ("XRP Ledger", "58", "proposal", "Plan published, not live"),
+        ("Bitcoin", "53", "proposal", "Plan published, not live"),
+        ("<strong>Solana</strong>", "<strong>51</strong>", "proposal", "Recovery-key plan, mainnet target 31 March 2027"),
+    ])
+    body = f"""<section class="stack" style="max-width:860px">
+<p class="muted small"><a href="review.html">Readiness review</a> &rsaquo; Sample</p>
+<h1>Sample readiness review: Solana</h1>
+<p class="muted small">As of 25 December 2026. An unsolicited sample built only from public sources; not commissioned or reviewed by the Solana Foundation, Anza or Jump. Current scores are on the <a href="asset-sol.html">Solana page</a>.</p>
+</section>
+<section class="card stack" style="max-width:860px" aria-labelledby="rs-sum"><h2 id="rs-sum">Summary</h2>
+<p>Solana scored <strong>51 of 100 (grade C)</strong>: a dated plan for user accounts, but every value-holding account and every consensus path still rests on elliptic curves.</p>
+<ul><li><strong>Highest exposure:</strong> a Solana address is the Ed25519 public key, so every key-controlled account is exposed from the moment it receives funds.</li>
+<li><strong>Plan:</strong> users can pre-register post-quantum recovery keys; post-quantum asset security on mainnet is targeted for 31 March 2027.</li>
+<li><strong>Gaps:</strong> consensus votes, block propagation, gossip and transport have no dated replacement; bridges, wallets and ZK programs must migrate their own verifiers.</li></ul></section>
+<section class="card stack" style="max-width:860px" aria-labelledby="rs-inv"><h2 id="rs-inv">1. Inventory</h2>
+<p>Nine of ten protocol components in the Agave validator rest on Shor-broken cryptography (Firedancer has the same exposure).</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>Component</th><th>Breakable primitive</th><th>What a quantum attacker could do</th></tr></thead><tbody>{inventory}</tbody></table></div>
+<p class="muted small">From the <a href="{_e(ctx["repo_url"])}/blob/main/reports/chains/agave.md">Agave inventory</a>: 1,299 source files scanned, 312 findings outside tests.</p></section>
+<section class="card stack" style="max-width:860px" aria-labelledby="rs-st"><h2 id="rs-st">2. Status</h2>
+<div class="table-wrap"><table class="data"><thead><tr><th>Area</th><th>Where it stands</th></tr></thead><tbody>{status}</tbody></table></div>
+<p class="small">Score: 100 &minus; 60 (Shor-broken crypto authorises spends and consensus) + 3 (vault mitigation) + 8 (plan at proposal stage) = 51.</p></section>
+<section class="card stack" style="max-width:860px" aria-labelledby="rs-peer"><h2 id="rs-peer">3. Peers</h2>
+<div class="table-wrap"><table class="data"><thead><tr><th>Network</th><th>Score</th><th>Stage</th><th>Live or planned</th></tr></thead><tbody>{peers}</tbody></table></div>
+<p class="small">Algorand's path (verify in a program first, go native later) matches where Solana is with in-program Falcon; NEAR shows how access keys let users add a post-quantum key to an existing account.</p></section>
+<section class="card stack" style="max-width:860px" aria-labelledby="rs-road"><h2 id="rs-road">4. Roadmap</h2>
+<ol><li><strong>Before March 2027:</strong> publish the recovery-key schemes and window; get wallets, exchanges and custodians to register keys for the accounts they control.</li>
+<li><strong>Now:</strong> point users to Winternitz vaults that include the checksum; warn holders of 0.1-based vaults to move funds rather than reuse keys.</li>
+<li><strong>2027:</strong> audited post-quantum verification for programs (an audited in-program Falcon library, or the syscall), so bridges, smart wallets and multisigs can migrate.</li>
+<li><strong>Upgrade authorities:</strong> move them to multisigs with a post-quantum plan, or freeze them.</li>
+<li><strong>Consensus:</strong> set a date for Quantumglow or an alternative in both clients; then post-quantum leader signatures on shred Merkle roots.</li>
+<li><strong>Gossip and transport:</strong> hybrid X25519MLKEM768 for QUIC/TLS, then post-quantum node identities.</li>
+<li><strong>Confidential balances:</strong> tell users amounts are only temporarily private.</li></ol>
+<h3>Open questions for cryptographers</h3>
+<ul><li>Which schemes should recovery keys allow at launch, and how is one that breaks retired?</li>
+<li>How is a recovery key bound to an account so the binding itself cannot be forged later?</li>
+<li>What happens to accounts whose owners never register a key?</li>
+<li>Can dropping vote aggregation keep finality times, given certificate sizes?</li>
+<li>Is Falcon's floating-point signing safe enough in wallets and hardware devices, or should wallets default to ML-DSA?</li></ul></section>
+<section class="card stack" style="max-width:860px" aria-labelledby="rs-src"><h2 id="rs-src">Sources</h2>
+<ul class="plain small"><li><a href="https://solana.com/news/solana-is-going-post-quantum">Solana Foundation: Solana is going post-quantum</a></li>
+<li><a href="https://blog.projecteleven.com/posts/the-quantum-threat-to-blockchains---2026-report">Project Eleven: The Quantum Threat to Blockchains, 2026 report</a></li>
+<li><a href="https://github.com/blueshift-gg/winterwallet">winterwallet (Blueshift): Winternitz signatures for Solana</a></li>
+<li><a href="https://github.com/deanmlittle/solana-winternitz/issues/1">solana-winternitz issue #1: signatures omit the checksum</a></li>
+<li><a href="crypto.html">PQ Council crypto overview and peer scores</a></li></ul>
+<p class="small">A paid review is the same four parts for one project, including its own programs, keys, upgrade authorities, bridges and custody. It is an inventory and planning document, not a cryptographic or code audit, and it never changes a score. <a href="review.html">About the review</a>.</p></section>"""
+    return page("Sample readiness review: Solana", "review-sample-solana.html", body, ctx)
 
 
 def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str = REPO_URL,
@@ -2006,6 +2084,7 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
     w("compare.html", render_compare(assets, ctx))
     w("news.html", render_news(ctx))
     w("review.html", render_review(ctx))
+    w("review-sample-solana.html", render_review_sample(ctx))
     w("playbook.html", render_playbook(ctx))
     w("disclosure.html", render_disclosure_page(ctx))
     w("portfolio.html", render_portfolio(assets, ctx))
