@@ -13,6 +13,7 @@ from pathlib import Path
 import yaml
 
 from pqcouncil.catalog import Profile, load_profiles, split_ref
+from pqcouncil.documented import load_documented, reviewed as documented_reviewed
 from pqcouncil.exposure import load_exposure
 from pqcouncil.playbook import STATUS_LABELS, advice, chain_problems, load_playbook
 
@@ -37,6 +38,8 @@ STAGE_HELP = {
 }
 
 from pqcouncil.batch import HOST_COINS, HOST_NAMES, HOST_PROFILES  # noqa: E402
+
+DOCUMENTED = load_documented()
 
 KIND_LABELS = {
     "client": "Layer 1", "fork": "Layer 1", "l2": "Layer 2", "token": "Token", "rwa": "Tokenized real-world asset",
@@ -169,6 +172,11 @@ def load_assets(reports: Path, registry: dict, profiles: list[Profile] | None = 
             a.stage = _stage(row.get("plan"))
         else:
             a.planned_profile = next((p for p in pids if p not in by_id), "")
+            doc = DOCUMENTED.get(sym)
+            if doc:
+                a.coverage, a.score, a.stage = "documented", doc.score, _stage(doc.plan)
+                a.headline = f"Assessed from {doc.project}'s documentation: its node source code is not published."
+                a.plan = doc.plan_note
         assets.append(a)
     # Token pages describe their hosts through the host chain's asset, or
     # through the host's chain report when it has no top-100 coin (e.g. Base).
@@ -367,6 +375,8 @@ def render_crypto(assets: list[Asset], ctx: dict) -> str:
             scored = [i for i in a.host_infos if i.score is not None]
             plan = (f"Follows {min(scored, key=lambda i: i.score).name}, its least prepared host chain."
                     if scored else a.plan)
+        elif a.coverage == "documented":
+            exposure, plan = a.headline, a.plan
         else:
             exposure, plan = "Not scanned yet.", a.note
         score = a.score if a.coverage != "none" else None
@@ -1452,6 +1462,33 @@ def render_uncovered(a: Asset, ctx: dict) -> str:
     return page(a.name, "", body, ctx)
 
 
+def render_documented(a: Asset, doc, ctx: dict) -> str:
+    """A closed-source chain, assessed from its own documentation with the same formula as scanned chains."""
+    rows = "".join(f'<tr><td>{_e(l)}</td><td class="num">{p:+d}</td></tr>' if i else f'<tr><td>{_e(l)}</td><td class="num">{p}</td></tr>'
+                   for i, (l, p) in enumerate(doc.breakdown))
+    src = "".join(f'<li><a href="{_e(s["url"])}">{_e(s["title"])}</a> <span class="muted">({_e(s["kind"])})</span></li>' for s in doc.sources)
+    body = f"""
+<a href="crypto.html" class="no-print small">&larr; Crypto overview</a>
+<section class="stack" style="max-width:820px">
+<div class="row"><h1>{_e(a.name)}</h1><span class="muted">{_e(a.symbol)} &middot; rank {a.rank} &middot; {_e(KIND_LABELS.get(a.kind, a.kind))}</span>{chip(a.stage)}</div>
+<p class="lede">Its node source code is not published, so it cannot be scanned. This assessment uses {_e(doc.project)}'s own documentation and announcements, scored with the same formula as scanned chains. Nothing here is verified in code.</p>
+{f'<p class="small muted">Note: {_e(a.note)}.</p>' if a.note else ""}
+</section>
+<section class="card stack" style="max-width:820px" aria-labelledby="dc-sig"><h2 id="dc-sig">What authorises spends and consensus</h2>
+<p>{_e(doc.signatures)}</p>
+<p class="small">{"Broken by Shor's algorithm: a large quantum computer could forge these signatures." if doc.shor_broken else "Not broken by Shor's algorithm."}</p></section>
+<section class="card stack" style="max-width:820px" aria-labelledby="dc-plan"><h2 id="dc-plan">Migration plan</h2>
+<p>{chip(a.stage)} {_e(doc.plan_note)}</p>
+{f'<p class="small muted">Searched: {_e(doc.searched)}</p>' if doc.searched else ""}</section>
+<section class="card stack" style="max-width:820px" aria-labelledby="dc-score"><h2 id="dc-score">Readiness {doc.score} / 100</h2>
+<div class="table-wrap"><table class="data"><tbody>{rows}</tbody></table></div>
+<p class="small muted">No mitigation points: nothing can be checked in code. Press reports count as discussion at most. Reviewed {_e(_fmt_date(documented_reviewed()))}.</p></section>
+<section class="card stack" style="max-width:820px" aria-labelledby="dc-src"><h2 id="dc-src">Sources</h2><ul class="plain small">{src}</ul></section>
+{render_disclosure(a.kind, ctx, "Questions to ask the project")}
+"""
+    return page(a.name, "", body, ctx)
+
+
 def render_playbook(ctx: dict) -> str:
     pb = ctx["playbook"]
     order = {"mainnet": 0, "released": 1, "testnet": 2, "spec": 3, "research": 4}
@@ -1556,7 +1593,7 @@ def render_portfolio(assets: list[Asset], ctx: dict) -> str:
     for a in sorted(assets, key=lambda a: a.rank):
         if a.coverage == "none":
             continue
-        if a.coverage == "client":
+        if a.coverage in ("client", "documented"):
             action = a.actions[0] if a.actions else f"Ask custodians when they will support {a.name}'s post-quantum keys."
         else:
             action = f"Ask {a.name}'s issuer how its admin keys will move to post-quantum keys."
@@ -1733,7 +1770,7 @@ def compare_rows(assets: list[Asset], ctx: dict) -> tuple[list[dict], list[dict]
     """The two sides of the comparison page: crypto assets with a score, and published institutions with a score."""
     chains = []
     for a in sorted(assets, key=lambda a: a.rank):
-        if a.coverage == "client" and a.score is not None:
+        if a.coverage in ("client", "documented") and a.score is not None:
             chains.append({"name": a.name, "symbol": a.symbol, "score": a.score, "stage": a.stage,
                            "stage_label": a.stage_label, "page": a.slug, "via": ""})
         elif a.coverage == "host":
@@ -2096,6 +2133,8 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
             w(a.slug, render_chain(a, ctx))
         elif a.coverage == "host":
             w(a.slug, render_hosted(a, ctx))
+        elif a.coverage == "documented":
+            w(a.slug, render_documented(a, DOCUMENTED[a.symbol], ctx))
         else:
             w(a.slug, render_uncovered(a, ctx))
     css = resources.files("pqcouncil.site").joinpath("static/style.css").read_text(encoding="utf-8")
