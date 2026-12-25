@@ -312,7 +312,7 @@ def _page_html(title: str, current: str, body: str, ctx: dict, *, scripts: str =
 </main>
 <footer><div class="wrap">
 <p>Data snapshot {_e(ctx["snapshot_h"])}, built {_e(ctx["built_h"])}{commit_html}. Open source:
-<a href="{_e(ctx["repo_url"])}">{_e(ctx["repo_url"].removeprefix("https://"))}</a> (Apache-2.0). Follow updates on X: <a href="{X_URL}">@pqcouncil</a>. Need a review for your project? <a href="review.html">Readiness review</a>.</p>
+<a href="{_e(ctx["repo_url"])}">{_e(ctx["repo_url"].removeprefix("https://"))}</a> (Apache-2.0). Follow updates on X: <a href="{X_URL}">@pqcouncil</a>. Need a review for your project? <a href="review.html">Contact the maintainer</a>.</p>
 <p>{_e(DISCLAIMER)}</p>
 <p>{FOOTER_TERMS}</p>
 </div></footer>
@@ -1911,10 +1911,10 @@ def _read_json(path: Path):
 def render_review(ctx: dict) -> str:
     """Paid post-quantum readiness review for crypto projects (offered by the maintainer)."""
     body = """<section class="stack" style="max-width:820px">
-<h1>Post-quantum readiness review for your project</h1>
+<h1>Need a readiness review for your project?</h1>
 <p>A written review of where your network, wallets and dependencies stand on replacing the cryptography a large quantum computer could break, and a prioritized plan for what to do next. Built on PQ Council's open data, with a source for every claim.</p>
-<p><strong>EUR 3,000 fixed</strong>, excluding VAT. About one to two weeks, remote.</p>
-<p><a class="btn" href="mailto:filip@pqcouncil.com?subject=Post-quantum%20readiness%20review">Email filip@pqcouncil.com</a> <a href="review-sample-solana.html">See a sample review (Solana)</a></p>
+<p>PQ Council is a non-commercial open-source project with no revenue. Reviews for individual projects are not part of it: they are offered separately by its maintainer, Filip Dimitrijevi&#263;, through his own consulting business. If you would like one, get in touch to discuss scope and timing.</p>
+<p><a class="btn" href="mailto:filip@pqcouncil.com?subject=Post-quantum%20readiness%20review">Contact filip@pqcouncil.com</a> <a href="review-sample-solana.html">See a sample review (Solana)</a></p>
 </section>
 <section class="card stack" style="max-width:820px" aria-labelledby="rv-what">
 <h2 id="rv-what">What you get</h2>
@@ -1932,7 +1932,7 @@ def render_review(ctx: dict) -> str:
 <section class="card stack" style="max-width:820px" aria-labelledby="rv-ind">
 <h2 id="rv-ind">Independence from the scores</h2>
 <ul>
-<li>A paid review never changes a project's score or star on PQ Council. Scores change only through public evidence, by the same published rules for everyone.</li>
+<li>A review never changes a project's score or star on PQ Council. Scores change only through public evidence, by the same published rules for everyone.</li>
 <li>Findings that would change a score are not kept private for a client: the client publishes the evidence (for example a dated migration plan), and it is then scored like anyone else's.</li>
 <li>Clients are named only with their permission. Being a client is never shown on a score page.</li>
 </ul>
@@ -2018,7 +2018,7 @@ def render_review_sample(ctx: dict) -> str:
 <li><a href="https://github.com/blueshift-gg/winterwallet">winterwallet (Blueshift): Winternitz signatures for Solana</a></li>
 <li><a href="https://github.com/deanmlittle/solana-winternitz/issues/1">solana-winternitz issue #1: signatures omit the checksum</a></li>
 <li><a href="crypto.html">PQ Council crypto overview and peer scores</a></li></ul>
-<p class="small">A paid review is the same four parts for one project, including its own programs, keys, upgrade authorities, bridges and custody. It is an inventory and planning document, not a cryptographic or code audit, and it never changes a score. <a href="review.html">About the review</a>.</p></section>"""
+<p class="small">A full review covers the same four parts for one project, including its own programs, keys, upgrade authorities, bridges and custody. It is an inventory and planning document, not a cryptographic or code audit, and it never changes a score. <a href="review.html">About the review</a>.</p></section>"""
     return page("Sample readiness review: Solana", "review-sample-solana.html", body, ctx)
 
 
