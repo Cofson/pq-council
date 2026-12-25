@@ -1929,6 +1929,14 @@ def render_review(ctx: dict) -> str:
 <h2 id="rv-not">What it is not</h2>
 <p>Not a cryptographic audit, a code audit or a security guarantee. The reviewer is not a cryptographer: this is an inventory, status and planning document that your security team and cryptographers can act on. These are the first reviews, so there are no past client reports to show yet.</p>
 </section>
+<section class="card stack" style="max-width:820px" aria-labelledby="rv-ind">
+<h2 id="rv-ind">Independence from the scores</h2>
+<ul>
+<li>A paid review never changes a project's score or star on PQ Council. Scores change only through public evidence, by the same published rules for everyone.</li>
+<li>Findings that would change a score are not kept private for a client: the client publishes the evidence (for example a dated migration plan), and it is then scored like anyone else's.</li>
+<li>Clients are named only with their permission. Being a client is never shown on a score page.</li>
+</ul>
+</section>
 <section class="card stack" style="max-width:820px" aria-labelledby="rv-who">
 <h2 id="rv-who">Who does it</h2>
 <p>Filip Dimitrijevi&#263;, maintainer of PQ Council: about ten years as a technical product and program manager on protocol and infrastructure teams (IOG/Cardano, Parity/Polkadot, Matter Labs/zkSync, Institute of Free Technology). The review uses the same <a href="method.html">method</a> and sources as the public tracker.</p>

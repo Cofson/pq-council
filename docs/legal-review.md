@@ -23,6 +23,16 @@ The probe makes two ordinary TLS handshakes per host and run (one offering only 
 - Added with this review: a statement on every page that the project is not affiliated with, sponsored or endorsed by anyone listed, and that names and marks belong to their owners.
 - **Open:** a lawyer's view on publishing comparative scores about named banks and companies (unfair-competition and defamation rules differ by country). The safeguards above are the usual ones.
 
+## Paid reviews and independence
+
+The maintainer offers a paid readiness review to crypto projects (`review.html`). To keep the tracker credible:
+
+- A paid review never changes a score or star. Scores change only through public evidence, by the same rules for everyone.
+- Findings that would change a score are not kept private: the client publishes the evidence, and it is scored like anyone else's.
+- Clients are named only with their permission, and being a client is never shown on a score page.
+
+These rules are stated on the review page.
+
 ## The site itself
 
 - No accounts, analytics, advertising, third-party scripts or cookies; the theme choice is kept in local storage. A privacy section is now on the method page. GitHub Pages processes visitors' IP addresses as the host.

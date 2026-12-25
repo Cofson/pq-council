@@ -2,6 +2,10 @@
 
 All notable changes to PQ Council. Scores are only comparable between runs of the same version: a change that moves a score names the chain here and updates the score lock (`data/score-lock.json`) in the same pull request.
 
+## Unreleased
+
+- Review page states independence from the scores: a paid review never changes a score or star, findings that would change a score are published by the client and scored like anyone else's, and clients are named only with permission. Same rules in `docs/legal-review.md`.
+
 ## 1.1.0 (2026-12-24)
 
 Highlights:

@@ -549,3 +549,10 @@ def test_custodian_table_and_pages_when_published(tmp_path, monkeypatch):
     assert 'href="custodian-mini-issuer.html"' in (out / "asset-tok.html").read_text()
     assert "token issuers" in (out / "index.html").read_text()
     assert "Custodians and issuers" in (out / "compare.html").read_text()
+
+
+def test_review_page_states_independence_from_scores(tmp_path, monkeypatch):
+    out = _build(tmp_path, monkeypatch)
+    html = (out / "review.html").read_text()
+    assert "Independence from the scores" in html
+    assert "never changes a project&#x27;s score" in html or "never changes a project's score" in html
