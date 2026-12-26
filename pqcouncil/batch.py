@@ -22,6 +22,7 @@ from pqcouncil.agents import contracts as contract_agent
 from pqcouncil.agents.inventory import git_revision, run_inventory
 from pqcouncil.catalog import Profile, load_primitives, load_profiles, split_ref
 from pqcouncil.documented import load_documented
+from pqcouncil.scancache import ScanCache, key as cache_key
 from pqcouncil.models import Inventory
 from pqcouncil.report.markdown import render
 from pqcouncil.scoring import Score, readiness
@@ -202,7 +203,8 @@ def _inventory_job(dest: str, profile, primitives) -> Inventory:
 
 
 class Runner:
-    def __init__(self, workdir: Path, out: Path, *, clone: bool = True, log=print, jobs: int = 1):
+    def __init__(self, workdir: Path, out: Path, *, clone: bool = True, log=print, jobs: int = 1,
+                 cache_dir: Path | None = None):
         self.workdir = workdir
         self.out = out
         self.clone = clone
@@ -212,6 +214,26 @@ class Runner:
         self.primitives = load_primitives()
         self._cache: dict[str, ScanResult | None] = {}
         self.skipped: list[dict] = []  # what could not be fetched this run, for the freshness banner
+        self.scan_cache = ScanCache(cache_dir) if cache_dir else None
+        self._keys: dict[str, str | None] = {}
+
+    def _key(self, profile_id: str) -> str | None:
+        if self.scan_cache is None:
+            return None
+        if profile_id not in self._keys:
+            self._keys[profile_id] = cache_key(self.profiles[profile_id], self.scan_cache.fingerprint)
+        return self._keys[profile_id]
+
+    def _from_cache(self, profile_id: str) -> bool:
+        """Fill the result from the scan cache when nothing changed; True on a hit."""
+        if self.scan_cache is None:
+            return False
+        inv = self.scan_cache.get(profile_id, self._key(profile_id))
+        if inv is None:
+            return False
+        self.log(f"reused {profile_id} (unchanged)")
+        self._finish(profile_id, inv)
+        return True
 
     # -- fetching and scanning ------------------------------------------------
 
@@ -239,6 +261,8 @@ class Runner:
             profile = self.profiles[profile_id]
             result = ScanResult(profile, inv, readiness(inv, profile))
             self._write_chain_report(result)
+            if self.scan_cache is not None:
+                self.scan_cache.put(profile_id, self._key(profile_id), inv)
         self._cache[profile_id] = result
         return result
 
@@ -247,6 +271,8 @@ class Runner:
             return self._cache[profile_id]
         profile = self.profiles.get(profile_id)
         inv = None
+        if profile and (profile.repo or profile.repos) and self._from_cache(profile_id):
+            return self._cache[profile_id]
         if profile and (profile.repo or profile.repos) and self._fetch(profile_id):
             dest = self.workdir / profile_id
             if dest.exists():
@@ -271,9 +297,14 @@ class Runner:
     def prefetch(self, profile_ids: list[str]) -> None:
         """Clone in parallel threads, then scan in parallel processes. Fills the cache."""
         todo = [p for p in profile_ids if p not in self._cache and self._checkouts(p)]
+        from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
+
+        if self.scan_cache is not None and todo:
+            with ThreadPoolExecutor(self.jobs * 2) as pool:
+                list(pool.map(self._key, todo))
+            todo = [p for p in todo if not self._from_cache(p)]
         if self.jobs == 1 or len(todo) < 2:
             return
-        from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
 
         with ThreadPoolExecutor(self.jobs * 2) as pool:
             ok = dict(zip(todo, pool.map(self._fetch, todo)))

@@ -88,7 +88,9 @@ def inventory(path, profile_name, exclude, skip_vendored, md_out, json_out, llm,
 @click.option("--no-clone", is_flag=True, help="Only scan checkouts already present in --workdir.")
 @click.option("--jobs", "-j", type=int, default=0,
               help="Parallel clones/scans (default: number of CPUs; 1 = sequential).")
-def batch(registry, workdir, out, only, no_clone, jobs):
+@click.option("--cache-dir", type=click.Path(file_okay=False, path_type=Path), default=None,
+              help="Reuse scan results for repositories whose commit, profile and scanner are unchanged.")
+def batch(registry, workdir, out, only, no_clone, jobs, cache_dir):
     """Scan every asset in a REGISTRY file that a built-in profile covers."""
     from datetime import datetime, timezone
 
@@ -97,8 +99,10 @@ def batch(registry, workdir, out, only, no_clone, jobs):
     started = datetime.now(timezone.utc).isoformat(timespec="seconds")
     reg = load_registry(registry)
     runner = Runner(workdir, out, clone=not no_clone, log=lambda m: click.echo(m, err=True),
-                    jobs=jobs or os.cpu_count() or 1)
+                    jobs=jobs or os.cpu_count() or 1, cache_dir=cache_dir)
     rows = runner.run(reg, only=set(only.split(",")) if only else None)
+    if runner.scan_cache is not None:
+        click.echo(f"scan cache: reused {len(runner.scan_cache.hits)} unchanged repositories", err=True)
     write_index(rows, out, str(reg.get("snapshot", "unknown")))
     write_run(out, started, datetime.now(timezone.utc).isoformat(timespec="seconds"), runner.skipped)
     covered = sum(1 for r in rows if r.coverage != "none")

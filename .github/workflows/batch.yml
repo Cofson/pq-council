@@ -68,7 +68,19 @@ jobs:
       - run: pqcouncil keyholders
         env:
           ETHERSCAN_API_KEY: ${{ secrets.ETHERSCAN_API_KEY }}
-      - run: pqcouncil batch registry/coingecko-top100.yaml --workdir /tmp/pqc --out reports --jobs 8
+      # Scan results of the previous run; a repository is rescanned only if its commit, its
+      # profile or the scanner changed (pqcouncil/scancache.py). Saved under a new key every run.
+      - uses: actions/cache/restore@v5
+        with:
+          path: /tmp/pqc-cache
+          key: scan-cache-${{ github.run_id }}
+          restore-keys: scan-cache-
+      - run: pqcouncil batch registry/coingecko-top100.yaml --workdir /tmp/pqc --out reports --jobs 8 --cache-dir /tmp/pqc-cache
+      - uses: actions/cache/save@v5
+        if: always()
+        with:
+          path: /tmp/pqc-cache
+          key: scan-cache-${{ github.run_id }}
       # Researcher news: titles and links from the feeds in rules/research_news.yaml (a failed feed is skipped).
       - run: pqcouncil news --out reports/news.json
         continue-on-error: true
