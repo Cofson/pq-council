@@ -43,3 +43,8 @@ def test_publish_workflow_rebuilds_from_the_batch_artifact_without_scanning():
 
 def test_batch_scans_with_eight_jobs():
     assert "--jobs 8" in (ROOT / ".github" / "workflows" / "batch.yml").read_text()
+
+
+def test_publish_downloads_outside_the_committed_reports_folder():
+    text = (ROOT / ".github" / "workflows" / "publish.yml").read_text()
+    assert "-D /tmp/batch-reports" in text and "-D reports" not in text

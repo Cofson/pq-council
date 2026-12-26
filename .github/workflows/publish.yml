@@ -43,7 +43,11 @@ jobs:
                     if [ "$n" -gt 0 ]; then echo "$id"; break; fi
                   done)
           if [ -z "$run" ]; then echo "No batch run with a reports artifact found." >> "$GITHUB_STEP_SUMMARY"; exit 1; fi
-          gh run download "$run" -n pq-readiness-reports -D reports
+          # The repository already has committed Markdown reports under reports/, and gh refuses to
+          # overwrite files, so download elsewhere and replace the folder with the batch's reports.
+          gh run download "$run" -n pq-readiness-reports -D /tmp/batch-reports
+          rm -rf reports
+          mv /tmp/batch-reports reports
           echo "Site rebuilt from the reports of batch run [$run](https://github.com/${GITHUB_REPOSITORY}/actions/runs/$run)." >> "$GITHUB_STEP_SUMMARY"
       # The lock may have changed since that batch run; compare again so the site's warnings are current.
       - run: pqcouncil score-lock check --reports reports --out reports/score-diff.json
