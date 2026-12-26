@@ -2,6 +2,11 @@
 
 All notable changes to PQ Council. Scores are only comparable between runs of the same version: a change that moves a score names the chain here and updates the score lock (`data/score-lock.json`) in the same pull request.
 
+## Unreleased
+
+- Faster publishing: a new `publish` workflow rebuilds the site from the latest batch reports and deploys it on every relevant merge to main (about two minutes, no cloning or scanning). The batch scan runs with 8 parallel jobs instead of 4.
+- Batch reuses unchanged scans: `pqcouncil batch --cache-dir` keeps each repository's last scan keyed by its commit (pinned, or the remote HEAD from `git ls-remote`), its profile and a fingerprint of the whole scanner; any change means a normal clone and scan. The batch workflow restores and saves this cache with `actions/cache@v5`. Tests check that a reused result equals a full scan and that a new commit, an unresolved commit or a scanner change forces a rescan.
+
 ## 1.2.0 (2026-12-26)
 
 - Closed-source chains are covered (M84): Hyperliquid (48, proposal), Injective (43, discussion) and Pi Network (40, no plan found) are scored from their own documentation in `pqcouncil/rules/documented_chains.yaml`, with the same formula as scanned chains and no mitigation points. Press-only evidence stays at discussion. Each has its own page saying nothing is verified in code; `reports/index.md` gets an "Assessed from documentation" section and the README leaderboard lists them as "closed source, scored from documentation". Coverage: 99 of 100 (BFUSD is a Binance-internal balance and stays linked to Binance's custodian page).
