@@ -23,8 +23,8 @@ jobs:
     continue-on-error: true
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install -e .
@@ -33,7 +33,7 @@ jobs:
           # Optional: lets role registries be listed from event logs. Without it only getters are used.
           ETHERSCAN_API_KEY: ${{ secrets.ETHERSCAN_API_KEY }}
       - run: cat /tmp/kh/*.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: key-holders
           path: /tmp/kh/

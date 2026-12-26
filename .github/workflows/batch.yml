@@ -59,8 +59,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install -e .
@@ -78,7 +78,7 @@ jobs:
       # Scores vs the reviewed lock (data/score-lock.json); a change is a warning here and on the site.
       - run: pqcouncil score-lock check --reports reports --out reports/score-diff.json
       - run: pqcouncil site registry/coingecko-top100.yaml --reports reports --out site
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: pq-readiness-reports
           path: reports/

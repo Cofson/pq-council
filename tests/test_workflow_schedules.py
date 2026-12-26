@@ -22,3 +22,11 @@ def test_reports_workflow_is_weekly_and_copies_from_the_batch_artifact():
     assert wf["permissions"] == {"contents": "write", "pull-requests": "write", "actions": "read"}
     text = (ROOT / ".github" / "workflows" / "reports.yml").read_text()
     assert "pq-readiness-reports" in text and "scripts/open_pr.sh" in text and "pqcouncil batch" not in text
+
+
+def test_workflows_use_node24_action_versions():
+    old = ("actions/checkout@v4", "actions/setup-python@v5", "actions/setup-go@v5", "actions/upload-artifact@v4")
+    for wf in (ROOT / ".github" / "workflows").glob("*.yml"):
+        text = wf.read_text()
+        for ref in old:
+            assert ref not in text, f"{wf.name} still uses {ref} (Node.js 20)"

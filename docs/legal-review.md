@@ -25,9 +25,9 @@ The probe makes two ordinary TLS handshakes per host and run (one offering only 
 
 ## Paid reviews and independence
 
-The maintainer offers a paid readiness review to crypto projects (`review.html`). To keep the tracker credible:
+PQ Council is non-commercial and has no revenue. Its maintainer separately offers readiness reviews to crypto projects through his own consulting business; the review page (`review.html`) says so and carries no price. To keep the tracker credible:
 
-- A paid review never changes a score or star. Scores change only through public evidence, by the same rules for everyone.
+- A review never changes a score or star. Scores change only through public evidence, by the same rules for everyone.
 - Findings that would change a score are not kept private: the client publishes the evidence, and it is scored like anyone else's.
 - Clients are named only with their permission, and being a client is never shown on a score page.
 
