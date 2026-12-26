@@ -7,6 +7,10 @@
 
 **Post-quantum readiness of crypto networks and financial institutions: who is replacing the cryptography a quantum computer would break, how far each has got, and where every claim comes from.**
 
+> **The question it answers:** Who is ready for quantum computers, and what is the evidence?
+>
+> Part of a [set of open-source tools](https://github.com/Cofson) for checking the work before you trust it.
+
 PQ Council has three parts, each a section of the [dashboard](https://pqcouncil.com/):
 
 | Part | What it covers | On the dashboard | In this repository |
@@ -196,7 +200,7 @@ Each profile carries a two-sentence `briefing:` (headline and plan) that the das
 
 ## Disclosure checklist
 
-Six top-100 assets cannot be assessed from public code (closed node software, an off-chain exchange balance), and tokenized funds and exchange tokens depend on keys nobody can see. [`docs/disclosure-checklist.md`](docs/disclosure-checklist.md) lists the questions to ask their issuers (who holds mint, freeze and upgrade keys and under which schemes, whether a dated plan names NIST standards and a hybrid phase, what happens on an early Q-Day, which ledger is legally authoritative), each with the reason it matters. The dashboard shows the relevant questions on those assets' pages.
+Four top-100 assets cannot be assessed from public code: Hyperliquid, Injective and Pi Network run closed node software and are scored from their own documentation, and BFUSD is an exchange balance. In addition, tokenized funds and exchange tokens depend on keys nobody can see. [`docs/disclosure-checklist.md`](docs/disclosure-checklist.md) lists the questions to ask their issuers (who holds mint, freeze and upgrade keys and under which schemes, whether a dated plan names NIST standards and a hybrid phase, what happens on an early Q-Day, which ledger is legally authoritative), each with the reason it matters. The dashboard shows the relevant questions on those assets' pages.
 
 ## Who holds the keys
 
@@ -260,10 +264,10 @@ pqcouncil playbook                          # validate the playbook, regenerate 
 | `fmi.yml` | monthly (day 4, 03:17 UTC) and by hand | Institutions (market infrastructure): the same steps for the 24 exchange groups, CSDs and CCPs in `registry/market-infrastructure-2026.yaml` (`--key fmis`); published since M76 |
 | `neobanks.yml` | monthly (day 5, 03:17 UTC) and by hand | Institutions (neobanks): the same steps for the 14 digital-only banks in `registry/neobanks-2026.yaml` (`--key neobanks`); published since M79 |
 | `custodians.yml` | monthly (day 6, 03:17 UTC) and by hand | Institutions (custodians and issuers): the same steps for the 22 companies behind custodial, fiat-backed and RWA tokens in `registry/custodians-2026.yaml` (`--key custodians`); published since M82 |
-
-`banks.yml` (snapshot), `insurers.yml`, `payments.yml`, `fmi.yml`, `neobanks.yml` and `custodians.yml` open a pull request for their snapshot branch (or update it on a rerun the same day). Each runs once a month on its own day (1st banks, 2nd insurers, 3rd payment networks, 4th market infrastructure, 5th neobanks, 6th custodians and issuers), so the published scores are at most about a month old. Its description lists score and host changes against main, warns when an institution lost its score because no host answered, and includes the two-run comparison. Merge it, or ask for a review when it warns. Pull requests opened by workflows do not run CI by themselves; the data files they change are checked by the tests on main.
 | `registry.yml` | weekly and on demand | refreshes ranks from CoinGecko and opens a PR; new assets arrive as `kind: unknown` for human review |
 | `reports.yml` | weekly (Sunday, 05:17 UTC) and on demand | copies the Markdown reports of the latest successful batch run (`reports/index.md`, `reports/chains/*.md`, `reports/tokens/*.md`) into a dated branch and opens a PR; nothing is scanned again |
+
+`banks.yml` (snapshot), `insurers.yml`, `payments.yml`, `fmi.yml`, `neobanks.yml` and `custodians.yml` open a pull request for their snapshot branch (or update it on a rerun the same day). Each runs once a month on its own day (1st banks, 2nd insurers, 3rd payment networks, 4th market infrastructure, 5th neobanks, 6th custodians and issuers), so the published scores are at most about a month old. Its description lists score and host changes against main, warns when an institution lost its score because no host answered, and includes the two-run comparison. Merge it, or ask for a review when it warns. Pull requests opened by workflows do not run CI by themselves; the data files they change are checked by the tests on main.
 
 ## Adding a chain
 
@@ -328,7 +332,7 @@ Next: the security track (V3): [`docs/security-plan.md`](docs/security-plan.md).
 
 ## Review
 
-Before v1.0 the method, the playbook and the explainer go to independent reviewers in post-quantum cryptography and chain engineering. [`docs/review.md`](docs/review.md) lists what is asked, the status of each area and how findings are handled; findings can be filed with the **Methodology review** issue template.
+The method, the playbook and the explainer are open for independent review by people who work on post-quantum cryptography and chain engineering; no area has been reviewed yet. [`docs/review.md`](docs/review.md) lists what is asked, the status of each area and how findings are handled; findings can be filed with the **Methodology review** issue template.
 
 ## Limits
 
@@ -342,6 +346,20 @@ Before v1.0 the method, the playbook and the explainer go to independent reviewe
 ## Contributing
 
 Corrections are the most useful contribution: see [CONTRIBUTING.md](CONTRIBUTING.md) for score and data corrections, [SECURITY.md](SECURITY.md) for anything sensitive, and [CHANGELOG.md](CHANGELOG.md) for what changed in each release. To cite the data or method, use [CITATION.cff](CITATION.cff).
+
+## The toolset
+
+Five separate tools with one idea behind them: check the work before you trust it. Each shows its evidence, says what it does not know, and leaves the decision to a person.
+
+| Tool | Question it answers | What it does |
+|---|---|---|
+| [spec-council](https://github.com/Cofson/spec-council) | Did we build what we meant, and what will it cost? | Turns an idea into a reviewed, locked spec, estimates the build, then checks the code against it |
+| [code-council](https://github.com/Cofson/code-council) | What is wrong with this code? | Several AI reviewers with narrow roles, one merged report |
+| [noetivus](https://github.com/Cofson/noetivus) | Where do the tokens and money go, and did a change help? | Local Claude Code cost report with before/after comparison |
+| **pq-council** (this repository) | Who is ready for quantum computers, and what is the evidence? | Post-quantum readiness of crypto networks and financial institutions |
+| [launch-risk-radar](https://github.com/Cofson/launch-risk-radar) | What is known, and not known, about this new token? | Self-hosted research scanner for token launches |
+
+spec-council and noetivus also work together: spec-council estimates a build, noetivus measures what it really cost.
 
 ## License
 
