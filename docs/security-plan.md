@@ -1,6 +1,6 @@
 # Security track plan (V3)
 
-Status: proposed, 26 December 2026. V3.0 token control summaries are built; the rest is not built yet.
+Status: proposed, 26 December 2026. V3.0 is built (token control summaries and a first bridges page); V3.1 to V3.4 are not built yet.
 
 PQ Council answers one question today: how ready is each crypto network and financial institution for post-quantum cryptography. The security track adds the questions a reader asks next: who can move or freeze the money today, what has already gone wrong, and whether the tools people hold their keys in are ready. Each part attaches to pages that already exist instead of creating a second site.
 
@@ -29,7 +29,7 @@ What a reader learns: who can mint, freeze, pause or upgrade a token or bridge t
 - **Data:** existing `data/key-holders.json` and the key-holder readers; on-chain multisig owner counts and thresholds (Safe and similar), timelock minimum delays, proxy admin addresses; bridge documentation for guardian or validator sets and their signature schemes.
 - **Output:** per token a short table (role, holder type, threshold, delay, scheme) and one line on whether every path is classical; per bridge a page with the same fields.
 - **Built (token part):** `pqcouncil/control.py` groups each token's roles into five powers (upgrade, mint, freeze or seize, pause, full control) and walks every holder tree for the path that needs the fewest distinct keys, with the timelock delay on that path. Multisig thresholds, weighted quorums, timelock proposers and separate executors are counted. A contract holder is never counted as the weakest path, because it may have its own signers; its owner's requirement is shown instead. Shown on token pages and in token reports, from the existing key-holder snapshots, with no new data source.
-- **Next (bridge part):** bridge pages with guardian or validator sets, thresholds and signature schemes, from each bridge's own documentation.
+- **Built (bridge part):** `bridges.html` from `pqcouncil/rules/bridges.yaml`: Wormhole, Circle CCTP, Chainlink CCIP and LayerZero V2, each with who attests, signatures needed, scheme, who can change the signers and the tokens its own docs say it carries. Analysts' figures are labelled; unstated fields say so. Next: read thresholds on-chain (for example CCTP's `signatureThreshold`) in the key-holder workflow, and map which top-100 tokens use which bridge.
 - **Open question:** the Etherscan Free plan decision (`docs/legal-review.md`) decides where event logs come from before this grows.
 
 ## V3.1 Past incidents

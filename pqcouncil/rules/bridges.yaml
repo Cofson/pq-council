@@ -1,0 +1,76 @@
+# Security track V3.0, bridge part: who has to sign before a bridge releases or mints
+# tokens on the destination chain, and with which signature scheme.
+#
+# Facts come from each bridge's own documentation (evidence rules in docs/security-plan.md).
+# An analyst's figure (for example L2BEAT) is shown as "per <source>, not confirmed by the
+# project" and never as the project's own statement. A field the cited sources do not state
+# is left empty and shown as "not stated in the cited sources".
+#
+# Fields:
+#   name, operator          bridge and who runs it
+#   verifiers               who attests a cross-chain message
+#   threshold               how many of them must sign (empty when not stated)
+#   threshold_source        "project" or the analyst it comes from
+#   scheme                  signature scheme as the sources name it (empty when not stated)
+#   classical               true when the named scheme is breakable by a large quantum computer
+#   who_changes             who can replace the verifiers or the threshold (empty when not stated)
+#   carries                 tokens the project's own docs say it carries (empty when not mapped)
+#   sources                 [{url, read}] read = date read
+
+bridges:
+  - id: wormhole
+    name: Wormhole
+    operator: Wormhole guardian network
+    verifiers: "19 Guardians, distributed nodes that observe source chains and sign Verifiable Action Approvals (VAAs)"
+    threshold: "13 of 19"
+    threshold_source: project
+    scheme: "t-Schnorr multisig (as the docs name it)"
+    classical: true
+    who_changes: ""
+    carries: []
+    sources:
+      - {url: "https://wormhole.com/docs/protocol/infrastructure/guardians/", read: "2026-12-26"}
+
+  - id: cctp
+    name: Circle CCTP
+    operator: Circle
+    verifiers: "Circle's off-chain attestation service (Iris) signs each burn message; the destination contract accepts only enabled attesters"
+    threshold: "m of n enabled attesters (signatureThreshold set on-chain; value not stated in the cited sources)"
+    threshold_source: project
+    scheme: "ECDSA (secp256k1): the contract recovers each attester with ECDSA.recover, and the docs verify an attestation by recovering the signer's Ethereum address"
+    classical: true
+    who_changes: "the attester manager role on the MessageTransmitter contract enables and disables attesters and sets the threshold"
+    carries: [USDC, EURC]
+    sources:
+      - {url: "https://developers.circle.com/cctp/references/technical-guide", read: "2026-12-26"}
+      - {url: "https://developers.circle.com/cctp/references/attestation-verification", read: "2026-12-26"}
+      - {url: "https://github.com/circlefin/evm-cctp-contracts/blob/master/src/roles/Attestable.sol", read: "2026-12-26"}
+
+  - id: ccip
+    name: Chainlink CCIP
+    operator: Chainlink node operators
+    verifiers: "In v1.6, a committing oracle network signs OCR reports that the destination OffRamp verifies; the Risk Management Network can curse (halt) chains. Routes are moving to v2.0 verifiers, where the Chainlink committee has 16 node operators"
+    threshold: "6 of 16 OCR signers on Ethereum (v1.6)"
+    threshold_source: L2BEAT
+    scheme: ""
+    classical: null
+    who_changes: "per L2BEAT, the OffRamp owner can replace the signer threshold, signers and transmitters"
+    carries: []
+    sources:
+      - {url: "https://docs.chain.link/ccip/concepts/architecture/offchain/overview", read: "2026-12-26"}
+      - {url: "https://docs.chain.link/ccip/concepts/architecture/offchain/risk-management-network", read: "2026-12-26"}
+      - {url: "https://l2beat.com/interop/protocols/ccip", read: "2026-12-26"}
+
+  - id: layerzero
+    name: LayerZero V2
+    operator: Chosen per application
+    verifiers: "Decentralized Verifier Networks (DVNs) chosen by each application: X required DVNs plus a threshold of optional ones (X-of-Y-of-N); a default configuration applies when the application sets none"
+    threshold: "set per application and per route"
+    threshold_source: project
+    scheme: "depends on each DVN; LayerZero is agnostic to how a DVN verifies"
+    classical: null
+    who_changes: "each application's owner configures its own security stack"
+    carries: []
+    sources:
+      - {url: "https://docs.layerzero.network/v2/concepts/modular-security/security-stack-dvns", read: "2026-12-26"}
+      - {url: "https://docs.layerzero.network/v2/workers/off-chain/dvn-overview", read: "2026-12-26"}
