@@ -1,6 +1,6 @@
 # Security track plan (V3)
 
-Status: proposed, 26 December 2026. V3.0 is built (token control summaries and a first bridges page); V3.1 to V3.4 are not built yet.
+Status: proposed, 26 December 2026. V3.0 is built (token control summaries and a first bridges page) and V3.1 has its first set of incidents; V3.2 to V3.4 are not built yet.
 
 PQ Council answers one question today: how ready is each crypto network and financial institution for post-quantum cryptography. The security track adds the questions a reader asks next: who can move or freeze the money today, what has already gone wrong, and whether the tools people hold their keys in are ready. Each part attaches to pages that already exist instead of creating a second site.
 
@@ -38,6 +38,7 @@ What a reader learns: whether the risk is theoretical, and which class of failur
 
 - **Data:** public post-mortems by the affected project first; then established incident databases used only as pointers to primary reports.
 - **Output:** a dated list per page (date, amount at the time, cause class, recovered or not, source). No speculation on attribution.
+- **Built (first set):** `pqcouncil/rules/incidents.yaml`, shown as "Past incidents" on asset pages and under each bridge on `bridges.html`. Six entries: Bitcoin value overflow (2010), Zcash counterfeiting flaw (disclosed 2019, no known exploitation), Maker zero-bid auctions (2020), Wormhole on Solana (2022), BSC Token Hub (2022) and the PYUSD mistaken mint (2025). Amounts are given in the source's own units, never converted. Each entry says whether its source is the project, an official record or a report quoting the project. Not a complete history; entries are added one source at a time.
 
 ## V3.2 Post-quantum library vulnerabilities
 

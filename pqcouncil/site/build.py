@@ -1333,7 +1333,7 @@ def render_chain(a: Asset, ctx: dict) -> str:
 {"".join(tech)}
 <p class="muted small">{_e(DISCLAIMER)}</p></section>
 """
-    return page(a.name, "", body, ctx)
+    return page(a.name, "", body + _incidents_html(a.symbol, ctx), ctx)
 
 
 def _host(url: str) -> str:
@@ -1458,7 +1458,7 @@ def render_hosted(a: Asset, ctx: dict) -> str:
 </div></section>
 {render_disclosure(a.kind, ctx) if a.kind in ("rwa", "custodial") or not a.issuer else ""}
 """
-    return page(a.name, "", body, ctx)
+    return page(a.name, "", body + _incidents_html(a.symbol, ctx), ctx)
 
 
 def render_uncovered(a: Asset, ctx: dict) -> str:
@@ -1479,7 +1479,7 @@ def render_uncovered(a: Asset, ctx: dict) -> str:
 </section>
 {render_disclosure(a.kind, ctx, "Questions to ask the project")}
 """
-    return page(a.name, "", body, ctx)
+    return page(a.name, "", body + _incidents_html(a.symbol, ctx), ctx)
 
 
 def render_documented(a: Asset, doc, ctx: dict) -> str:
@@ -1506,7 +1506,7 @@ def render_documented(a: Asset, doc, ctx: dict) -> str:
 <section class="card stack" style="max-width:820px" aria-labelledby="dc-src"><h2 id="dc-src">Sources</h2><ul class="plain small">{src}</ul></section>
 {render_disclosure(a.kind, ctx, "Questions to ask the project")}
 """
-    return page(a.name, "", body, ctx)
+    return page(a.name, "", body + _incidents_html(a.symbol, ctx), ctx)
 
 
 def render_playbook(ctx: dict) -> str:
@@ -1984,9 +1984,11 @@ def render_bridges(ctx: dict) -> str:
                 ("Who can change the signers", _e(b.get("who_changes") or "") or unstated),
                 ("Carries (per its own docs)", _e(", ".join(b.get("carries") or [])) or '<span class="muted">not mapped yet</span>')]
         body = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in rows)
+        inc = [i for i in _incidents(ctx) if b["id"] in (i.get("bridges") or [])]
         cards.append(f'<section class="card stack" id="{_e(b["id"])}"><h2>{_e(b["name"])}</h2>'
                      f'<div class="table"><table><tbody>{body}</tbody></table></div>'
-                     f'<p class="small"><b>{_e(verdict)}</b></p><p class="small muted">Sources: {srcs}</p></section>')
+                     f'<p class="small"><b>{_e(verdict)}</b></p><p class="small muted">Sources: {srcs}</p>'
+                     + (f'<h3>Past incidents</h3>{_incident_list(inc)}' if inc else "") + '</section>')
     body = ('<section class="stack" style="max-width:860px"><h1>Bridges</h1>'
             '<p>A bridge releases or mints a token on one chain because someone signed that it was locked or burned on '
             'another. Whoever holds those signing keys can mint or release tokens. This page lists who signs for the '
@@ -1996,6 +1998,39 @@ def render_bridges(ctx: dict) -> str:
             '<a href="https://github.com/Cofson/pq-council/blob/main/pqcouncil/rules/bridges.yaml">Data file</a>.</p></section>'
             + "".join(cards))
     return page("Bridges", "bridges.html", body, ctx)
+
+
+CLASS_LABELS = {"key compromise": "Key compromise", "bridge": "Bridge", "protocol or contract bug": "Protocol or contract bug",
+                "operational": "Operational"}
+
+
+def _incidents(ctx: dict) -> list[dict]:
+    if ctx.get("incidents") is None:
+        ctx["incidents"] = sorted(_load_rule("incidents.yaml").get("incidents") or [], key=lambda i: i["date"], reverse=True)
+    return ctx["incidents"]
+
+
+def _incident_list(items: list[dict]) -> str:
+    lis = []
+    for i in items:
+        srcs = " · ".join(f'<a href="{_e(s["url"])}">{_e(s["kind"])}</a>' for s in i.get("sources") or [])
+        state = "exploited" if i.get("exploited") else "no known exploitation"
+        lis.append(f'<li><b>{_e(_fmt_date(i["date"]))}: {_e(i["title"])}</b> '
+                   f'<span class="muted">({_e(CLASS_LABELS.get(i["class"], i["class"]))}, {state})</span>'
+                   f'<div class="small">{_e(i["what"])} Amount: {_e(i["amount"])}.</div>'
+                   f'<div class="small muted">Sources: {srcs}</div></li>')
+    return f'<ul class="plain stack">{"".join(lis)}</ul>'
+
+
+def _incidents_html(symbol: str, ctx: dict) -> str:
+    """Security track V3.1: dated past incidents for one asset, from rules/incidents.yaml."""
+    items = [i for i in _incidents(ctx) if symbol in (i.get("assets") or [])]
+    if not items:
+        return ""
+    return ('<section class="card stack" style="max-width:820px" aria-labelledby="inc-h"><h2 id="inc-h">Past incidents</h2>'
+            + _incident_list(items) +
+            '<p class="small muted">Facts only, with sources; incidents never change a readiness score. '
+            'Not a complete history: entries are added from project post-mortems and official records.</p></section>')
 
 
 def render_review(ctx: dict) -> str:
