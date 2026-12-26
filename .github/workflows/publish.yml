@@ -1,0 +1,66 @@
+name: publish
+# Fast publish: rebuild the site from the reports of the latest successful batch run and deploy it,
+# without cloning or scanning anything (about two minutes instead of half an hour).
+# Runs on every push to main that changes code, rules, data or the registry, and on demand.
+# A full rescan still happens in the scheduled `batch` workflow, which is also the only place
+# where scan results change.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "pqcouncil/**"
+      - "data/**"
+      - "registry/**"
+  workflow_dispatch:
+
+concurrency:
+  group: publish
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Download the reports of the latest successful batch run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/batch.yml/runs?branch=main&status=success&per_page=40" \
+                  --jq '.workflow_runs[].id' | while read -r id; do
+                    n=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/$id/artifacts" --jq '[.artifacts[] | select(.name == "pq-readiness-reports" and (.expired | not))] | length')
+                    if [ "$n" -gt 0 ]; then echo "$id"; break; fi
+                  done)
+          if [ -z "$run" ]; then echo "No batch run with a reports artifact found." >> "$GITHUB_STEP_SUMMARY"; exit 1; fi
+          gh run download "$run" -n pq-readiness-reports -D reports
+          echo "Site rebuilt from the reports of batch run [$run](https://github.com/${GITHUB_REPOSITORY}/actions/runs/$run)." >> "$GITHUB_STEP_SUMMARY"
+      # The lock may have changed since that batch run; compare again so the site's warnings are current.
+      - run: pqcouncil score-lock check --reports reports --out reports/score-diff.json
+      - run: pqcouncil site registry/coingecko-top100.yaml --reports reports --out site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

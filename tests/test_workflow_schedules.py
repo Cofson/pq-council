@@ -30,3 +30,16 @@ def test_workflows_use_node24_action_versions():
         text = wf.read_text()
         for ref in old:
             assert ref not in text, f"{wf.name} still uses {ref} (Node.js 20)"
+
+
+def test_publish_workflow_rebuilds_from_the_batch_artifact_without_scanning():
+    text = (ROOT / ".github" / "workflows" / "publish.yml").read_text()
+    wf = yaml.safe_load(text)
+    on = wf[True] if True in wf else wf["on"]
+    assert "workflow_dispatch" in on and on["push"]["branches"] == ["main"]
+    assert "pq-readiness-reports" in text and "pqcouncil site" in text and "deploy-pages" in text
+    assert "pqcouncil batch" not in text and "pqcouncil keyholders" not in text
+
+
+def test_batch_scans_with_eight_jobs():
+    assert "--jobs 8" in (ROOT / ".github" / "workflows" / "batch.yml").read_text()
