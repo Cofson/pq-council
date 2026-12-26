@@ -1351,6 +1351,25 @@ def _host_exposure_note(a: Asset, ctx: dict) -> str:
             'much value sits behind revealed keys are on the host chain\'s page.</p>')
 
 
+def _control_html(token: dict, chain: str, name: str) -> str:
+    """Security track V3.0: what it takes to mint, freeze, pause or upgrade, from the same snapshot."""
+    from pqcouncil.control import summarise
+
+    s = summarise(token, chain)
+    if not s:
+        return ""
+    rows = "".join(f'<tr><td class="name">{_e(r["label"])}<div class="sub">{_e(", ".join(r["roles"]))}</div></td>'
+                   f'<td>{_e(r["signatures_text"])}</td><td>{_e(r["delay"])}</td><td>{_e(r["scheme"])}</td></tr>'
+                   for r in s["rows"])
+    return (f'<h3>What it takes to control the token on {name}</h3><div class="table"><table><thead><tr>'
+            f'<th scope="col">Power</th><th scope="col">Fewest keys that can use it</th>'
+            f'<th scope="col">Delay on that path</th><th scope="col">Signature scheme</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div><p class="small">{_e(s["verdict"])}</p>'
+            '<p class="small muted">Powers are grouped by role name; the weakest path is the one that needs the fewest '
+            'distinct keys. A contract holder may have its own signers that are not enumerated here. '
+            '<a href="https://github.com/Cofson/pq-council/blob/main/docs/security-plan.md">Security track</a>.</p>')
+
+
 def _key_holders_html(symbol: str, ctx: dict) -> str:
     """Who holds the issuer's keys, per chain, from data/key-holders*.json (if present)."""
     from pqcouncil.onchain import NOTE, _holder_from_dict
@@ -1370,6 +1389,7 @@ def _key_holders_html(symbol: str, ctx: dict) -> str:
         rows = "".join(f'<tr><td class="name">{_e(r)}</td><td class="small">{_e(_holder_from_dict(h).summary())}</td></tr>'
                        for r, h in t["roles"].items())
         parts.append(render_freshness(ctx, (f"keys:{snap.get('chain', 'ethereum')}",)))
+        parts.append(_control_html(t, snap.get("chain", "ethereum"), name))
         parts.append(f'<h3>Who holds the keys on {name}</h3><div class="table"><table><thead><tr><th scope="col">Role</th>'
                      f'<th scope="col">Held by</th></tr></thead><tbody>{rows}</tbody></table></div>'
                      f'<p class="small muted">Read from chain state at {where} ({_e(snap["read_at"])}).'

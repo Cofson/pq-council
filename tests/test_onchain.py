@@ -78,6 +78,7 @@ def test_markdown_section():
     snap = {"block": 16, "read_at": "2026-12-04", "tokens": {"USDT": asdict(tk)}}
     md = render_markdown_section(snap, "USDT")
     assert "## Who holds the keys on Ethereum" in md and "Safe multisig, 2 of 2" in md
+    assert "### What it takes to use each power" in md and "| Pause all transfers | pauser | 1 key | none |" in md
     assert render_markdown_section(snap, "USDC") == "" and render_markdown_section(None, "USDT") == ""
     assert Holder(EOA1, "eoa", revealed=True).summary().startswith("single key")
 
@@ -91,6 +92,7 @@ def test_site_shows_key_holders():
     ctx = {"key_holders": {"block": 16, "read_at": "2026-12-04", "tokens": {"USDT": asdict(tk)}}}
     html = _key_holders_html("USDT", ctx)
     assert "Who holds the keys on Ethereum" in html and "timelock (delay 2 d)" in html
+    assert "What it takes to control the token on Ethereum" in html and "Pause all transfers" in html
     assert _key_holders_html("USDC", ctx) == ""
 
 

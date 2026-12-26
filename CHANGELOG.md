@@ -4,6 +4,7 @@ All notable changes to PQ Council. Scores are only comparable between runs of th
 
 ## Unreleased
 
+- Security track V3.0, token part: every token with key-holder data gets a "What it takes to control the token" table: for upgrading, minting, freezing, pausing and full control, the fewest distinct keys that can use the power, the timelock delay on that path and the signature scheme, plus one line saying every path ends in classical keys. Built from the existing key-holder snapshots (`pqcouncil/control.py`).
 - Faster publishing: a new `publish` workflow rebuilds the site from the latest batch reports and deploys it on every relevant merge to main (about two minutes, no cloning or scanning). The batch scan runs with 8 parallel jobs instead of 4.
 - Batch reuses unchanged scans: `pqcouncil batch --cache-dir` keeps each repository's last scan keyed by its commit (pinned, or the remote HEAD from `git ls-remote`), its profile and a fingerprint of the whole scanner; any change means a normal clone and scan. The batch workflow restores and saves this cache with `actions/cache@v5`. Tests check that a reused result equals a full scan and that a new commit, an unresolved commit or a scanner change forces a rescan.
 
