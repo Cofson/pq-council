@@ -567,6 +567,14 @@ def test_review_sample_page_is_built_labelled_and_linked(tmp_path, monkeypatch):
     assert 'href="review-sample-solana.html"' in (out / "review.html").read_text()
 
 
+def test_bridges_page_is_built_linked_and_labels_analyst_figures(tmp_path, monkeypatch):
+    out = _build(tmp_path, monkeypatch)
+    html = (out / "bridges.html").read_text()
+    assert "13 of 19" in html and "per L2BEAT, not confirmed by the project" in html
+    assert "not stated in the cited sources" in html and "Classical" in html
+    assert 'href="bridges.html"' in (out / "crypto.html").read_text()
+
+
 def test_closed_chain_with_documentation_gets_a_scored_page(tmp_path, monkeypatch):
     out = _build(tmp_path, monkeypatch, extra_coins=[{"rank": 4, "symbol": "HYPE", "name": "Hyperliquid", "kind": "closed"}])
     html = next(f for f in out.glob("asset-*.html") if "Hyperliquid" in f.read_text()).read_text()

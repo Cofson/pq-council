@@ -249,7 +249,7 @@ LOGO = ('<svg width="28" height="28" viewBox="0 0 96 96" aria-hidden="true" clas
 SECTIONS = [
     ("learn", "Learn", [("explainer.html", "Explainer"), ("learn.html", "Learning path"), ("compare.html", "Chain vs bank")]),
     ("crypto", "Crypto", [("crypto.html", "Overview"), ("portfolio.html", "Portfolio report"),
-                          ("playbook.html", "Playbook"), ("method.html", "Method")]),
+                          ("playbook.html", "Playbook"), ("bridges.html", "Bridges"), ("method.html", "Method")]),
     ("institutions", "Financial system", [("institutions.html", "Overview")]),
     ("news", "News", [("news.html", "News")]),
 ]
@@ -1965,6 +1965,39 @@ def _read_json(path: Path):
         return None
 
 
+def render_bridges(ctx: dict) -> str:
+    """Security track V3.0, bridge part: who signs before a bridge releases tokens, from rules/bridges.yaml."""
+    data = ctx.get("bridges") if ctx.get("bridges") is not None else _load_rule("bridges.yaml")
+    unstated = '<span class="muted">not stated in the cited sources</span>'
+    cards = []
+    for b in data.get("bridges") or []:
+        thr = _e(b.get("threshold") or "")
+        if thr and b.get("threshold_source") not in (None, "", "project"):
+            thr += f' <span class="muted">(per {_e(b["threshold_source"])}, not confirmed by the project)</span>'
+        verdict = {True: "Classical: a large quantum computer could forge these signatures.",
+                   False: "Post-quantum scheme.",
+                   None: "Not determined: the cited sources do not name one scheme."}[b.get("classical")]
+        srcs = " · ".join(f'<a href="{_e(s["url"])}">{_e(s["url"].split("/")[2])}</a> (read {_e(_fmt_date(s["read"]))})'
+                          for s in b.get("sources") or [])
+        rows = [("Run by", _e(b.get("operator", ""))), ("Who attests", _e(b.get("verifiers", ""))),
+                ("Signatures needed", thr or unstated), ("Signature scheme", _e(b.get("scheme") or "") or unstated),
+                ("Who can change the signers", _e(b.get("who_changes") or "") or unstated),
+                ("Carries (per its own docs)", _e(", ".join(b.get("carries") or [])) or '<span class="muted">not mapped yet</span>')]
+        body = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in rows)
+        cards.append(f'<section class="card stack" id="{_e(b["id"])}"><h2>{_e(b["name"])}</h2>'
+                     f'<div class="table"><table><tbody>{body}</tbody></table></div>'
+                     f'<p class="small"><b>{_e(verdict)}</b></p><p class="small muted">Sources: {srcs}</p></section>')
+    body = ('<section class="stack" style="max-width:860px"><h1>Bridges</h1>'
+            '<p>A bridge releases or mints a token on one chain because someone signed that it was locked or burned on '
+            'another. Whoever holds those signing keys can mint or release tokens. This page lists who signs for the '
+            'major bridges, how many signatures are needed and with which scheme, from each bridge\'s own documentation.</p>'
+            '<p class="small muted">Part of the security track (V3.0). Facts only, no score, and nothing here changes a '
+            'readiness score. An analyst\'s figure is labelled as such. '
+            '<a href="https://github.com/Cofson/pq-council/blob/main/pqcouncil/rules/bridges.yaml">Data file</a>.</p></section>'
+            + "".join(cards))
+    return page("Bridges", "bridges.html", body, ctx)
+
+
 def render_review(ctx: dict) -> str:
     """Paid post-quantum readiness review for crypto projects (offered by the maintainer)."""
     body = """<section class="stack" style="max-width:820px">
@@ -2143,6 +2176,7 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
     w("review.html", render_review(ctx))
     w("review-sample-solana.html", render_review_sample(ctx))
     w("playbook.html", render_playbook(ctx))
+    w("bridges.html", render_bridges(ctx))
     w("disclosure.html", render_disclosure_page(ctx))
     w("portfolio.html", render_portfolio(assets, ctx))
     for kind in ("banks", "insurers", "networks", "fmis", "neobanks", "custodians"):

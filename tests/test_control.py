@@ -57,3 +57,12 @@ def test_verdict_names_the_chain_scheme_and_empty_tokens_have_no_summary():
 def test_token_with_no_followable_path_says_so():
     s = summarise({"roles": {"ward": {"kind": "contract"}}}, "ethereum")
     assert s["verdict"].startswith("No path could be followed") and s["rows"][0]["scheme"] == "–"
+
+
+def test_bridges_page_labels_analyst_figures_and_unstated_fields():
+    from pqcouncil.site.build import _load_rule, render_bridges
+
+    data = _load_rule("bridges.yaml")
+    for b in data["bridges"]:
+        assert b["sources"] and all(s["url"].startswith("https://") and s["read"] for s in b["sources"])
+        assert b["classical"] in (True, False, None)
