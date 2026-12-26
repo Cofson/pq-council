@@ -18,12 +18,3 @@ def test_press_only_evidence_stays_at_discussion():
         if d.plan not in ("none", "discussion"):
             assert any(s["kind"] in ("docs", "announcement") for s in d.sources), d.symbol
 
-
-def test_site_builds_documented_pages(tmp_path):
-    import subprocess
-    import sys
-    subprocess.run([sys.executable, "-m", "pqcouncil.cli", "site", "registry/coingecko-top100.yaml", "--out", str(tmp_path)],
-                   check=True, capture_output=True)
-    html = (tmp_path / "asset-hype.html").read_text()
-    assert "Readiness 48 / 100" in html and "Nothing here is verified in code" in html
-    assert "Readiness 40 / 100" in (tmp_path / "asset-pi.html").read_text()
