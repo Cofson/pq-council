@@ -21,3 +21,12 @@ def test_rows_take_the_weakest_client_and_sort_by_score():
     rows = leaderboard.rows(lock, reg)
     assert [(r["symbol"], r["score"], r["plan"]) for r in rows] == [("ONE", 80, "none found"), ("TWO", 45, "discussion")]
     assert "[a](reports/chains/a.md) + [b](reports/chains/b.md)" in leaderboard.render(lock, reg)
+
+
+def test_documented_chains_are_listed_and_marked():
+    from pqcouncil.documented import load_documented
+    lock = {"chains": {}}
+    reg = {"coins": [{"rank": 10, "symbol": "HYPE"}, {"rank": 86, "symbol": "PI"}]}
+    out = leaderboard.render(lock, reg, load_documented())
+    assert "| HYPE | closed source, scored from documentation | 48 | proposal |" in out
+    assert "| PI | closed source, scored from documentation | 40 | none found |" in out

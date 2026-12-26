@@ -29,7 +29,7 @@ PQ Council scans the source code of blockchain clients and produces, for each ch
 
 It runs across the **CoinGecko top 100** from a reviewed registry and publishes a leaderboard, plus a **dashboard for business readers**: a plain-language briefing per asset and a portfolio exposure report that exports to PDF.
 
-> **Status: v1.1.1.** Every score is reviewed and locked ([changelog](CHANGELOG.md)); the method is open for [independent review](docs/review.md). 35 top-100 chains are scanned directly (Ethereum with four clients, Solana with two; plus the OP Stack as host for Base, OP Mainnet and World Chain tokens), from 58 repositories, plus host chains for exchange tokens (X Layer, Whitechain, Morph, KCC). 95 of the 100 tracked assets are covered: 35 directly and 60 through their host chains, 18 of which also have an issuer contract review. Every chain report links prior art from the [migration playbook](docs/playbook.md), and Bitcoin, Ethereum and Solana show published estimates of the value behind already-revealed keys. See the [roadmap](#roadmap).
+> **Status: v1.2.** Every score is reviewed and locked ([changelog](CHANGELOG.md)); the method is open for [independent review](docs/review.md). 35 top-100 chains are scanned directly (Ethereum with four clients, Solana with two; plus the OP Stack as host for Base, OP Mainnet and World Chain tokens), from 58 repositories, plus host chains for exchange tokens (X Layer, Whitechain, Morph, KCC). 99 of the 100 tracked assets are covered: 35 directly, 61 through their host chains, and 3 closed-source chains (Hyperliquid, Injective, Pi Network) scored from their own documentation; 18 hosted assets also have an issuer contract review. Every chain report links prior art from the [migration playbook](docs/playbook.md), and Bitcoin, Ethereum and Solana show published estimates of the value behind already-revealed keys. See the [roadmap](#roadmap).
 
 ---
 
@@ -67,6 +67,7 @@ Generated from the score lock and the registry, so it always matches the dashboa
 | ADA | [cardano](reports/chains/cardano.md) | 51 | discussion |
 | M | [memecore](reports/chains/memecore.md) | 50 | none found |
 | ETH | [go-ethereum](reports/chains/go-ethereum.md) + [reth](reports/chains/reth.md) + [lighthouse](reports/chains/lighthouse.md) + [prysm](reports/chains/prysm.md) | 48 | proposal |
+| HYPE | closed source, scored from documentation | 48 | proposal |
 | ZEC | [zebra](reports/chains/zebra.md) | 48 | proposal |
 | DOT | [polkadot-sdk](reports/chains/polkadot-sdk.md) | 48 | proposal |
 | ICP | [ic](reports/chains/ic.md) | 48 | proposal |
@@ -80,7 +81,9 @@ Generated from the score lock and the registry, so it always matches the dashboa
 | NIGHT | [midnight](reports/chains/midnight.md) | 43 | discussion |
 | KAS | [rusty-kaspa](reports/chains/rusty-kaspa.md) | 43 | discussion |
 | BDX | [beldex](reports/chains/beldex.md) | 43 | discussion |
+| INJ | closed source, scored from documentation | 43 | discussion |
 | GRAM | [ton](reports/chains/ton.md) | 40 | none found |
+| PI | closed source, scored from documentation | 40 | none found |
 <!-- leaderboard:end -->
 
 **How to read it.** Every chain loses the same 60 points, because some Shor-broken primitive authorises spends or consensus on all of them. The spread comes from post-quantum code that is already live, from mitigations (key rotation, hash-hidden keys, account abstraction) and from how far each migration plan has got. **Algorand** (native Falcon-1024 transactions since consensus v42), **NEAR** (ML-DSA access keys since protocol 2.13), **Pearl** (an XMSS signature opcode in P2MR scripts since its April 2026 launch) and **Bittensor** (opt-in ML-DSA-65 and Falcon accounts since runtime 488) are the scanned chains with PQ signatures activated on mainnet. Bitcoin Cash users can already opt into hash-based Quantumroot vaults in script. The **Cosmos stack** has shipped ML-DSA for accounts and consensus keys; the Hub runs an earlier SDK and verifies ML-DSA only for counterparty chains. A chain with several clients takes its weakest client's score; Ethereum is scanned as go-ethereum, reth, Lighthouse and Prysm, and Solana as Agave and Firedancer. Tokens score as their weakest host chain.

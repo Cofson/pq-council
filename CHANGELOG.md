@@ -9,6 +9,10 @@ All notable changes to PQ Council. Scores are only comparable between runs of th
 - Sample readiness review for Solana (`review-sample-solana.html`), linked from the review page: inventory, status, peers and roadmap as of 25 December 2026, built only from public sources and labelled as unsolicited.
 - Review page states independence from the scores: a paid review never changes a score or star, findings that would change a score are published by the client and scored like anyone else's, and clients are named only with permission. Same rules in `docs/legal-review.md`.
 
+## Unreleased
+
+- Closed-source chains are covered (M84): Hyperliquid (48, proposal), Injective (43, discussion) and Pi Network (40, no plan found) are scored from their own documentation in `pqcouncil/rules/documented_chains.yaml`, with the same formula as scanned chains and no mitigation points. Press-only evidence stays at discussion. Each has its own page saying nothing is verified in code; `reports/index.md` gets an "Assessed from documentation" section and the README leaderboard lists them as "closed source, scored from documentation". Coverage: 99 of 100 (BFUSD is a Binance-internal balance and stays linked to Binance's custodian page).
+
 ## 1.1.0 (2026-12-24)
 
 Highlights:
