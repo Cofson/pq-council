@@ -21,9 +21,12 @@ import yaml
 from pqcouncil.agents import contracts as contract_agent
 from pqcouncil.agents.inventory import git_revision, run_inventory
 from pqcouncil.catalog import Profile, load_primitives, load_profiles, split_ref
+from pqcouncil.documented import load_documented
 from pqcouncil.models import Inventory
 from pqcouncil.report.markdown import render
 from pqcouncil.scoring import Score, readiness
+
+DOCUMENTED = load_documented()
 
 # Host chain name used in the registry -> profiles that cover that chain. A
 # chain with several clients (execution + consensus) is as ready as its weakest.
@@ -87,7 +90,7 @@ class CoinRow:
     symbol: str
     name: str
     kind: str
-    coverage: str  # "client", "host", "none"
+    coverage: str  # "client", "host", "documented", "none"
     profile: str | None = None
     hosts: list[str] = field(default_factory=list)
     score: int | None = None
@@ -400,6 +403,10 @@ class Runner:
                     row.profile = worst.profile.id
                     row.score, row.grade = worst.score.value, worst.score.grade
                     row.plan = worst.profile.migration_plan_status
+            if row.coverage == "none" and sym in DOCUMENTED:
+                doc = DOCUMENTED[sym]
+                row.coverage, row.score, row.plan = "documented", doc.score, doc.plan
+                row.grade = Score(doc.score).grade
             if coin["kind"] in HOSTED_KINDS:
                 row.issuer = self.scan_issuer(coin)
             rows.append(row)
@@ -409,6 +416,7 @@ class Runner:
 def write_index(rows: list[CoinRow], out: Path, snapshot: str) -> None:
     direct = [r for r in rows if r.coverage == "client"]
     hosted = [r for r in rows if r.coverage == "host"]
+    documented = [r for r in rows if r.coverage == "documented"]
     lines = [
         "# PQ readiness: CoinGecko top 100",
         "",
@@ -417,7 +425,8 @@ def write_index(rows: list[CoinRow], out: Path, snapshot: str) -> None:
         f"- **Scanned directly (own client):** {len(direct)}",
         f"- **Covered through host chain:** {len(hosted)} "
         f"({sum(1 for r in hosted if r.issuer)} of them also have an issuer contract review)",
-        f"- **Not covered yet:** {len(rows) - len(direct) - len(hosted)}",
+        f"- **Assessed from documentation (closed source):** {len(documented)}",
+        f"- **Not covered yet:** {len(rows) - len(direct) - len(hosted) - len(documented)}",
         "",
         "Scores are a transparent heuristic (see `pqcouncil/scoring.py` and each chain report), "
         "not a security rating or investment advice. For hosted assets the score is the "
@@ -466,6 +475,12 @@ def write_index(rows: list[CoinRow], out: Path, snapshot: str) -> None:
                 f"| {r.rank} | {r.symbol} ({r.name}) | {i['admin_roles']} | {i['signature_paths']} | {yn[i['erc1271']]} | "
                 f"{yn[i['upgradeable']]} | {yn[i['freeze']]} | [tokens/{r.symbol}.md](tokens/{r.symbol}.md) |"
             )
+    lines += ["", "## Assessed from documentation", "",
+              "Node source code is not published, so these chains are scored from their own documentation with the "
+              "same formula and no mitigation points (`pqcouncil/rules/documented_chains.yaml`).", "",
+              "| Rank | Asset | Score | Grade | Migration plan |", "|---|---|---|---|---|"]
+    for r in sorted(documented, key=lambda r: r.rank):
+        lines.append(f"| {r.rank} | {r.symbol} ({r.name}) | {r.score} | {r.grade} | {r.plan} |")
     lines += ["", "## Not covered yet", "", "| Rank | Asset | Kind | Note |", "|---|---|---|---|"]
     for r in sorted((r for r in rows if r.coverage == "none"), key=lambda r: r.rank):
         lines.append(f"| {r.rank} | {r.symbol} ({r.name}) | {r.kind} | {'classification to verify' if r.verify else ''} |")

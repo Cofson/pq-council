@@ -1,0 +1,69 @@
+# Chains in the CoinGecko top 100 whose node source code is not published (kind: closed).
+# They cannot be scanned, so they are assessed from the project's own documentation and
+# announcements, with the same formula as scanned chains (pqcouncil/scoring.py): baseline 100,
+# -60 when Shor-broken cryptography authorises spends or consensus, plus migration-plan points.
+# No mitigation points are given, because nothing can be verified in code.
+#
+# Rules for evidence (same as for institutions): the project's own publications decide the
+# plan stage; press reports count as discussion at most and are listed only as context.
+#
+# Fields:
+#   symbol, project
+#   signatures      what authorises spends and consensus, as the project documents it
+#   shor_broken     true when that scheme is broken by Shor's algorithm
+#   plan            none | discussion | proposal | scheduled | activated
+#   plan_note       one or two sentences for readers
+#   searched        what was looked for when plan is none
+#   sources         [{title, url, kind: docs|announcement|press}]
+#   reviewed        date the entry was checked
+reviewed: 2026-12-25
+chains:
+  - symbol: HYPE
+    project: Hyperliquid
+    signatures: >-
+      secp256k1 ECDSA for both user actions (EIP-712 signatures on Ethereum-style addresses)
+      and validator signatures in HyperBFT, which does not aggregate signatures.
+    shor_broken: true
+    plan: proposal
+    plan_note: >-
+      Hyperliquid named post-quantum signatures its top priority on 4 December 2026, with a
+      technical proposal due in Q1 2027. Since 20 December 2026 its HyperCore testnet lets an
+      address register an extra SLH-DSA-SHA2-128s key, after which every action needs both
+      signatures. Mainnet and HyperEVM are unchanged.
+    sources:
+      - {kind: docs, title: "Hyperliquid documentation (HyperCore API, testnet post-quantum signatures)", url: "https://hyperliquid.gitbook.io/hyperliquid-docs"}
+      - {kind: press, title: "CryptoSlate: Hyperliquid targets Q1 2027 for a post-quantum signature proposal", url: "https://cryptoslate.com/hyperliquid-says-its-blockchain-architecture-could-make-quantum-security-migration-easier/"}
+      - {kind: press, title: "The Defiant via cryptonews.net: Hyperliquid tests post-quantum signatures on HyperCore", url: "https://cryptonews.net/news/market/33926541/"}
+  - symbol: INJ
+    project: Injective
+    signatures: >-
+      secp256k1 ECDSA account keys (Cosmos SDK with Ethereum-style keys) and elliptic-curve
+      validator keys; the node source has been private since 9 September 2026.
+    shor_broken: true
+    plan: discussion
+    plan_note: >-
+      Injective announced on 3 December 2026 that it is building post-quantum security with
+      NIST lattice-based cryptography, and on 22 December 2026 named ML-DSA-65 with a Q1 2027
+      target, both on its X account. Only press reports of those posts were found, so under our
+      evidence rules this counts as discussion until a primary document is linked. With the
+      source private, neither the current keys nor the upgrade can be checked in code.
+    sources:
+      - {kind: press, title: "Crypto Briefing: Injective says it is bringing post-quantum cryptography to onchain assets (22 Dec 2026)", url: "https://cryptobriefing.com/injective-post-quantum-cryptography-onchain-assets/"}
+      - {kind: press, title: "OurCryptoTalk: Injective quantum-resistant infrastructure announcement (3 Dec 2026)", url: "https://ourcryptotalk.com/news/injective-quantum-resistant-rwa-security"}
+      - {kind: docs, title: "Cosmos SDK documentation: post-quantum keys (ML-DSA-65)", url: "https://docs.cosmos.network/sdk/latest/keys/post-quantum-keys.md"}
+  - symbol: PI
+    project: Pi Network
+    signatures: >-
+      Ed25519, inherited from Stellar Core; account addresses encode the public key, so every
+      funded account is exposed.
+    shor_broken: true
+    plan: none
+    plan_note: >-
+      No post-quantum plan of its own was found. Stellar, whose code Pi Network adapted,
+      published a Quantum Preparedness Plan in June 2026; whether Pi Network will adopt it is
+      not stated by Pi Network.
+    searched: >-
+      Pi Network's site, blog and developer pages for post-quantum, quantum, ML-DSA and Stellar
+      QPP (25 December 2026); only third-party commentary was found.
+    sources:
+      - {kind: announcement, title: "Stellar Development Foundation: Introducing the Quantum Preparedness Plan", url: "https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan"}

@@ -17,7 +17,8 @@ PROFILE = replace(load_profile_file(FIX / "minichain-profile.yaml"), id="minicha
 
 def _build(tmp_path, monkeypatch, bank_lock=None, insurer_lock=None, bank_registry=None, bank_probe=None,
            network_lock=None, network_registry=None, fmi_lock=None, fmi_registry=None,
-           neobank_lock=None, neobank_registry=None, custodian_lock=None, custodian_registry=None):
+           neobank_lock=None, neobank_registry=None, custodian_lock=None, custodian_registry=None,
+           extra_coins=None):
     work = tmp_path / "work"
     work.mkdir()
     (work / "minichain").symlink_to(ROOT.resolve(), target_is_directory=True)
@@ -32,6 +33,7 @@ def _build(tmp_path, monkeypatch, bank_lock=None, insurer_lock=None, bank_regist
             {"rank": 3, "symbol": "SHUT", "name": "Closed", "kind": "closed"},
         ],
     }
+    registry["coins"] += extra_coins or []
     rows = runner.run(registry)
     batch_mod.write_index(rows, tmp_path / "reports", "2026-12-03")
     (tmp_path / "registry").mkdir()
@@ -563,3 +565,9 @@ def test_review_sample_page_is_built_labelled_and_linked(tmp_path, monkeypatch):
     sample = (out / "review-sample-solana.html").read_text()
     assert "unsolicited sample" in sample and "never changes a score" in sample
     assert 'href="review-sample-solana.html"' in (out / "review.html").read_text()
+
+
+def test_closed_chain_with_documentation_gets_a_scored_page(tmp_path, monkeypatch):
+    out = _build(tmp_path, monkeypatch, extra_coins=[{"rank": 4, "symbol": "HYPE", "name": "Hyperliquid", "kind": "closed"}])
+    html = next(f for f in out.glob("asset-*.html") if "Hyperliquid" in f.read_text()).read_text()
+    assert "Readiness 48 / 100" in html and "Nothing here is verified in code" in html

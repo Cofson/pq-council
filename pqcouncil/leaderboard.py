@@ -17,10 +17,16 @@ def _plan(entry: dict) -> str:
     return "none found"
 
 
-def rows(lock: dict, registry: dict) -> list[dict]:
+def rows(lock: dict, registry: dict, documented: dict | None = None) -> list[dict]:
     chains = lock["chains"]
+    documented = documented or {}
     out = []
     for coin in registry["coins"]:
+        doc = documented.get(coin["symbol"])
+        if doc and not (coin.get("profiles") or coin.get("profile")):
+            out.append({"rank": coin["rank"], "symbol": coin["symbol"], "clients": [], "score": doc.score,
+                        "plan": doc.plan if doc.plan != "none" else "none found"})
+            continue
         profiles = coin.get("profiles") or ([coin["profile"]] if coin.get("profile") else [])
         scored = [p for p in profiles if p in chains]
         if not scored:
@@ -31,10 +37,11 @@ def rows(lock: dict, registry: dict) -> list[dict]:
     return sorted(out, key=lambda r: (-r["score"], r["rank"]))
 
 
-def render(lock: dict, registry: dict) -> str:
+def render(lock: dict, registry: dict, documented: dict | None = None) -> str:
     lines = ["| Asset | Client(s) | Score | Migration plan |", "|---|---|---|---|"]
-    for r in rows(lock, registry):
-        clients = " + ".join(f"[{p}](reports/chains/{p}.md)" for p in r["clients"])
+    for r in rows(lock, registry, documented):
+        clients = (" + ".join(f"[{p}](reports/chains/{p}.md)" for p in r["clients"])
+                   or "closed source, scored from documentation")
         lines.append(f"| {r['symbol']} | {clients} | {r['score']} | {r['plan']} |")
     return "\n".join(lines)
 
@@ -42,7 +49,9 @@ def render(lock: dict, registry: dict) -> str:
 def section(root: Path) -> str:
     lock = json.loads((root / "data" / "score-lock.json").read_text(encoding="utf-8"))
     registry = yaml.safe_load((root / "registry" / "coingecko-top100.yaml").read_text(encoding="utf-8"))
-    return f"{START}\n{render(lock, registry)}\n{END}"
+    from pqcouncil.documented import load_documented
+
+    return f"{START}\n{render(lock, registry, load_documented())}\n{END}"
 
 
 def update_readme(root: Path) -> bool:
