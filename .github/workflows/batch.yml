@@ -68,7 +68,7 @@ jobs:
       - run: pqcouncil keyholders
         env:
           ETHERSCAN_API_KEY: ${{ secrets.ETHERSCAN_API_KEY }}
-      - run: pqcouncil batch registry/coingecko-top100.yaml --workdir /tmp/pqc --out reports --jobs 4
+      - run: pqcouncil batch registry/coingecko-top100.yaml --workdir /tmp/pqc --out reports --jobs 8
       # Researcher news: titles and links from the feeds in rules/research_news.yaml (a failed feed is skipped).
       - run: pqcouncil news --out reports/news.json
         continue-on-error: true
