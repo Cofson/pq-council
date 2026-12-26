@@ -1,14 +1,17 @@
 import json
+from dataclasses import replace
 from pathlib import Path
 
 from pqcouncil import batch as batch_mod
 from pqcouncil import scancache
+from pqcouncil.catalog import load_profile_file
 
-ROOT = Path(__file__).resolve().parents[1]
+FIX = Path(__file__).parent / "fixtures"
+ROOT = FIX / "minichain"
+PROFILE = replace(load_profile_file(FIX / "minichain-profile.yaml"), id="minichain")
 
 
 def _runner(tmp_path, monkeypatch, cache_dir, resolver):
-    from tests.test_site import PROFILE
     work = tmp_path / "work"
     work.mkdir(exist_ok=True)
     if not (work / "minichain").exists():
@@ -41,6 +44,5 @@ def test_new_commit_or_unresolved_commit_means_a_fresh_scan(tmp_path, monkeypatc
 
 
 def test_key_changes_with_scanner_fingerprint():
-    from tests.test_site import PROFILE
     assert scancache.key(PROFILE, "x", resolver=lambda r: "c" * 40) != scancache.key(PROFILE, "y", resolver=lambda r: "c" * 40)
     assert scancache.key(PROFILE, "x", resolver=lambda r: "c" * 40) == scancache.key(PROFILE, "x", resolver=lambda r: "c" * 40)
