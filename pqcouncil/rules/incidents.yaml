@@ -1,0 +1,86 @@
+# Security track V3.1: past incidents for top-100 assets and the bridges on bridges.html.
+#
+# Each entry is a dated incident with its root-cause class and a source. The project's own
+# statement or post-mortem is preferred; where only a report quoting the project or an
+# official vulnerability record was read, source kind says so. Amounts are as the source
+# states them, in the units it uses, never converted.
+#
+# class: key compromise | bridge | protocol or contract bug | operational
+# exploited: true when funds or supply were actually created or taken; false for a flaw
+#            fixed before any known use.
+# assets: registry symbols whose page shows the incident; bridges: ids from bridges.yaml.
+
+incidents:
+  - id: btc-2010-value-overflow
+    date: "2010-08-15"
+    title: Value overflow incident
+    assets: [BTC]
+    bridges: []
+    class: protocol or contract bug
+    exploited: true
+    amount: "about 184 billion BTC created in one transaction"
+    what: "An integer overflow in transaction checks let a crafted transaction create far more than the supply limit. A fixed client (0.3.11 and later per the CVE record) rejected it and the chain was rolled back to before that block."
+    sources:
+      - {url: "https://nvd.nist.gov/vuln/detail/CVE-2010-5139", kind: official vulnerability record, read: "2026-12-26"}
+      - {url: "https://dbugs.ptsecurity.com/vulnerability/PT-2012-1351", kind: vulnerability database, read: "2026-12-26"}
+
+  - id: zec-2019-counterfeiting
+    date: "2019-02-05"
+    title: Counterfeiting vulnerability disclosed (found March 2018, fixed October 2018)
+    assets: [ZEC]
+    bridges: []
+    class: protocol or contract bug
+    exploited: false
+    amount: "none known; the flaw could have allowed unlimited counterfeit ZEC"
+    what: "A flaw in the zk-SNARK parameter setup let a cheating prover pass a consistency check. It was fixed in the Sapling upgrade in October 2018 and disclosed in February 2019; the Zcash company reported no evidence that it was exploited."
+    sources:
+      - {url: "https://www.theblock.co/post/10410/zcash-company-discloses-fixes-to-counterfeit-vulnerability-on-the-zcash-network", kind: report quoting the project, read: "2026-12-26"}
+
+  - id: dai-2020-black-thursday
+    date: "2020-03-12"
+    title: Zero-bid collateral auctions ("Black Thursday")
+    assets: [DAI]
+    bridges: []
+    class: operational
+    exploited: true
+    amount: "collateral auction shortfall of about 5.4 million Dai (Maker's figure)"
+    what: "During a sharp ETH price fall and network congestion, collateral auctions were won with zero bids. Per the protocol's design, MKR holders covered the shortfall through MKR dilution."
+    sources:
+      - {url: "https://blog.makerdao.com/?p=6249", kind: project post-mortem, read: "2026-12-26"}
+
+  - id: wormhole-2022-solana-verification
+    date: "2022-02-02"
+    title: Wormhole bridge exploit on Solana
+    assets: []
+    bridges: [wormhole]
+    class: bridge
+    exploited: true
+    amount: "120,000 wETH minted on Solana (Wormhole's figure)"
+    what: "A flaw in signature verification on Wormhole's Solana side let an attacker mint wrapped ETH without a deposit; part of it was redeemed for ETH on Ethereum. The ETH was replaced so wETH stayed backed one to one."
+    sources:
+      - {url: "https://techcrunch.com/2022/02/03/blockchain-bridge-wormhole-confirms-that-exploiter-stole-320-million-worth-of-crypto-assets", kind: report quoting the project, read: "2026-12-26"}
+
+  - id: bnb-2022-token-hub
+    date: "2022-10-06"
+    title: BSC Token Hub bridge exploit
+    assets: [BNB]
+    bridges: []
+    class: bridge
+    exploited: true
+    amount: "2 million BNB minted (BNB Chain's figure); most could not be moved after validators paused the chain"
+    what: "The native bridge between BNB Beacon Chain and BNB Smart Chain accepted forged messages, minting new BNB. Validators suspended the chain while the issue was contained."
+    sources:
+      - {url: "https://www.bnbchain.org/en/blog/bnb-chain-ecosystem-update", kind: project statement, read: "2026-12-26"}
+      - {url: "https://techcrunch.com/?p=2420818", kind: report, read: "2026-12-26"}
+
+  - id: pyusd-2025-mistaken-mint
+    date: "2025-10-15"
+    title: 300 trillion PYUSD minted by mistake
+    assets: [PYUSD]
+    bridges: []
+    class: operational
+    exploited: false
+    amount: "300 trillion PYUSD minted and burned within about 30 minutes"
+    what: "Paxos said it mistakenly minted excess PYUSD during an internal transfer, burned it, reported no security breach and said customer funds were safe."
+    sources:
+      - {url: "https://www.theblock.co/news/ecosystems/2025-10-15-paxos-mistakely-mints-300-trillion-374870", kind: report quoting the project, read: "2026-12-26"}

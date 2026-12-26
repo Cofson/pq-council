@@ -573,6 +573,16 @@ def test_bridges_page_is_built_linked_and_labels_analyst_figures(tmp_path, monke
     assert "13 of 19" in html and "per L2BEAT, not confirmed by the project" in html
     assert "not stated in the cited sources" in html and "Classical" in html
     assert 'href="bridges.html"' in (out / "crypto.html").read_text()
+    assert "Wormhole bridge exploit on Solana" in html
+
+
+def test_asset_page_lists_its_past_incidents_with_sources(tmp_path, monkeypatch):
+    out = _build(tmp_path, monkeypatch, extra_coins=[{"rank": 4, "symbol": "ZEC", "name": "Zcash", "kind": "closed"}])
+    pages = {f: f.read_text() for f in out.glob("asset-*.html")}
+    zec = next(h for h in pages.values() if "Zcash" in h)
+    assert "Past incidents" in zec and "Counterfeiting vulnerability" in zec
+    assert "no known exploitation" in zec and "report quoting the project" in zec
+    assert not any("Past incidents" in h for h in pages.values() if "Zcash" not in h)
 
 
 def test_closed_chain_with_documentation_gets_a_scored_page(tmp_path, monkeypatch):

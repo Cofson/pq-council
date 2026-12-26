@@ -4,6 +4,7 @@ All notable changes to PQ Council. Scores are only comparable between runs of th
 
 ## Unreleased
 
+- Security track V3.1: "Past incidents" on asset pages and under bridges (`pqcouncil/rules/incidents.yaml`): dated entries with root-cause class (key compromise, bridge, protocol or contract bug, operational), whether it was exploited, the amount in the source's own units and the source kind. First set: BTC 2010, ZEC 2019, DAI 2020, Wormhole 2022, BNB 2022, PYUSD 2025.
 - Security track V3.0, bridge part: a Bridges page (Crypto section) for Wormhole, Circle CCTP, Chainlink CCIP and LayerZero V2: who attests a cross-chain message, how many signatures are needed, the signature scheme, who can change the signers and the tokens each bridge's own docs say it carries, with sources and read dates (`pqcouncil/rules/bridges.yaml`).
 - Security track V3.0, token part: every token with key-holder data gets a "What it takes to control the token" table: for upgrading, minting, freezing, pausing and full control, the fewest distinct keys that can use the power, the timelock delay on that path and the signature scheme, plus one line saying every path ends in classical keys. Built from the existing key-holder snapshots (`pqcouncil/control.py`).
 - Faster publishing: a new `publish` workflow rebuilds the site from the latest batch reports and deploys it on every relevant merge to main (about two minutes, no cloning or scanning). The batch scan runs with 8 parallel jobs instead of 4.
