@@ -43,10 +43,11 @@ incidents:
     bridges: []
     class: operational
     exploited: true
-    amount: "collateral auction shortfall of about 5.4 million Dai (Maker's figure)"
-    what: "During a sharp ETH price fall and network congestion, collateral auctions were won with zero bids. Per the protocol's design, MKR holders covered the shortfall through MKR dilution."
+    amount: "a Dai shortfall in the system; reported figures differ and the project's own post-mortem could not be re-read, so none is given here"
+    what: "During a sharp ETH price fall and network congestion, collateral auctions were won with bids of zero. Maker recapitalised the system through debt auctions that minted new MKR for Dai."
     sources:
-      - {url: "https://blog.makerdao.com/?p=6249", kind: project post-mortem, read: "2026-12-26"}
+      - {url: "https://forum.makerdao.com/t/black-thursday-response-thread/1433", kind: project forum thread, read: "2026-12-27"}
+      - {url: "https://cointelegraph.com/news/maker-debt-crisis-post-mortem-recommends-new-safeguards", kind: report on the project's post-mortem, read: "2026-12-27"}
 
   - id: wormhole-2022-solana-verification
     date: "2022-02-02"

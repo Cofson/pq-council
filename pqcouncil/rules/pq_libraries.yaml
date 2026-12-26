@@ -1,0 +1,106 @@
+# Security track V3.2: known flaws in post-quantum and related cryptography libraries.
+#
+# A library is listed when a tracked chain's scanned code uses it (used_by: scan profile
+# ids, with what the scan found), or when it is named in a playbook entry. Advisories
+# come from the library's own security advisories, RustSec, the Go vulnerability
+# database or NVD; an issue tracker entry is shown as such. "component" says which part
+# of the library an advisory concerns, so a reader can see whether it touches the
+# post-quantum code a chain uses. advisories: [] means none was found in the databases
+# searched on the read date, not that none exists.
+
+libraries:
+  - id: circl
+    name: CIRCL (Cloudflare)
+    language: Go
+    package: github.com/cloudflare/circl
+    used_by:
+      - {profile: cosmos-hub, what: "ML-DSA-65 (sign/mldsa/mldsa65) in the scanned code"}
+    playbook: []
+    advisories:
+      - id: GHSA-2q89-485c-9j2x
+        aliases: [CVE-2023-1732]
+        component: Kyber and FrodoKEM (key encapsulation)
+        summary: "When sampling randomness for a shared secret, the error from crypto/rand.Read() was not checked."
+        fixed: "1.3.3"
+        url: "https://osv.dev/vulnerability/GHSA-2q89-485c-9j2x"
+      - id: GHSA-9763-4f94-gfch
+        aliases: [GO-2024-2453]
+        component: Kyber (key encapsulation)
+        summary: "Timing side channel in Kyber (KyberSlash2)."
+        fixed: "1.3.7"
+        url: "https://go.googlesource.com/vulndb/+/3d2d68b4edcb5626c931b77f3a26068a6d80846c/data/reports/GO-2024-2453.yaml"
+      - id: GHSA-2x5j-vhc8-9cwm
+        aliases: [GO-2025-3754, CVE-2025-8556]
+        component: FourQ elliptic curve (classical)
+        summary: "Missing and wrong point validation can lead to incorrect results."
+        fixed: "1.6.1"
+        url: "https://advisories.gitlab.com/pkg/golang/github.com/cloudflare/circl/GHSA-2x5j-vhc8-9cwm/"
+      - id: GHSA-q9hv-hpm4-hj6x
+        aliases: [GO-2026-4550, CVE-2026-1229]
+        component: secp384r1 (classical)
+        summary: "Incorrect calculation in CombinedMult."
+        fixed: "1.6.3"
+        url: "https://go.googlesource.com/vulndb/+/7336c194943cd5efe8930f0ce768c503ce34d328/data/reports/GO-2026-4550.yaml"
+    read: "2026-12-27"
+
+  - id: fips204
+    name: fips204 (IntegrityChain)
+    language: Rust
+    package: fips204 (crates.io)
+    used_by:
+      - {profile: subtensor, what: "vendored copy under vendor/fips204 in the scanned code"}
+    playbook: []
+    advisories: []
+    searched: "RustSec and GitHub advisories via web search"
+    read: "2026-12-27"
+
+  - id: solana-winternitz
+    name: solana-winternitz
+    language: Rust
+    package: solana-winternitz (crates.io)
+    used_by: []
+    playbook: [solana-winternitz-vault]
+    advisories:
+      - id: "solana-winternitz issue #1"
+        aliases: []
+        component: Winternitz one-time signatures
+        summary: "Version 0.1 signs without the Winternitz checksum, so one observed signature lets anyone forge another. Reported publicly in an issue opened on 2026-10-24."
+        fixed: ""
+        url: "https://github.com/deanmlittle/solana-winternitz/issues/1"
+    read: "2026-12-27"
+
+  - id: libcrux-ml-dsa
+    name: libcrux-ml-dsa (Cryspen)
+    language: Rust
+    package: libcrux-ml-dsa (crates.io)
+    used_by: []
+    playbook: []
+    advisories:
+      - id: RUSTSEC-2026-0077
+        aliases: [GHSA-cp57-fq8g-qh6v]
+        component: ML-DSA verification
+        summary: "Verification did not check the signer response norm correctly and accepted signatures above the allowed bound."
+        fixed: "0.0.8"
+        url: "https://rustsec.org/advisories/RUSTSEC-2026-0077"
+      - id: RUSTSEC-2026-0076
+        aliases: []
+        component: ML-DSA verification
+        summary: "Hint decoding did not bound the cumulative hint counter of the last row, which could panic during verification."
+        fixed: "0.0.8"
+        url: "https://rustsec.org/advisories/RUSTSEC-2026-0076"
+    read: "2026-12-27"
+
+  - id: pqcrypto-mldsa
+    name: pqcrypto-mldsa
+    language: Rust
+    package: pqcrypto-mldsa (crates.io)
+    used_by: []
+    playbook: []
+    advisories:
+      - id: RUSTSEC-2026-0166
+        aliases: []
+        component: whole crate (unmaintained)
+        summary: "Unmaintained because the upstream PQClean project is being archived; RustSec suggests moving to the ml-dsa crate."
+        fixed: ""
+        url: "https://rustsec.org/advisories/RUSTSEC-2026-0166"
+    read: "2026-12-27"
