@@ -476,5 +476,7 @@ def render_markdown_section(snap: dict | None, symbol: str) -> str:
     lines += ["| Role | Holder | What controls it |", "|---|---|---|"]
     for role, h in t["roles"].items():
         lines.append(f"| {role} | `{h['address']}` | {_holder_from_dict(h).summary()} |")
-    lines += ["", NOTE, ""]
+    from pqcouncil.control import render_markdown
+
+    lines += [""] + render_markdown(t, chain) + [NOTE, ""]
     return "\n".join(lines) + "\n"

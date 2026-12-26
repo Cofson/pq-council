@@ -304,6 +304,7 @@ pqcouncil/
   agents/inventory.py      deterministic Crypto Inventory agent
   leaderboard.py           README leaderboard from the score lock (scripts/update_readme_leaderboard.py)
   scancache.py             reuses unchanged scan results between batch runs (--cache-dir)
+  control.py               what it takes to mint, freeze, pause or upgrade a token (security track V3.0)
   agents/classifier.py     optional LLM call-site classifier
   agents/contracts.py      Issuer Contract agent (Solidity)
   rules/primitives.yaml    primitive catalogue (patterns, status, replacements)
