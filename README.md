@@ -321,7 +321,7 @@ tests/                           fixtures and tests
 
 Done so far: milestones M1 to M83, from the scanning engine to six published sectors of the financial system. The full list is in [`docs/roadmap.md`](docs/roadmap.md); the plans are [`docs/top100-plan.md`](docs/top100-plan.md) and [`docs/institutions-plan.md`](docs/institutions-plan.md).
 
-Next: release 1.1.0.
+Next: closed-source coverage (M84), then the security track: [`docs/security-plan.md`](docs/security-plan.md).
 
 ## Review
 

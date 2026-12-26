@@ -1,0 +1,65 @@
+# Security track plan (V3)
+
+Status: proposed, 26 December 2026. Nothing here is built yet.
+
+PQ Council answers one question today: how ready is each crypto network and financial institution for post-quantum cryptography. The security track adds the questions a reader asks next: who can move or freeze the money today, what has already gone wrong, and whether the tools people hold their keys in are ready. Each part attaches to pages that already exist instead of creating a second site.
+
+## Principles
+
+- **Same evidence rules as the rest of PQ Council.** A project's own publications, code and on-chain state count; press counts as discussion at most; work by partners or sister companies is noted but not counted. Every fact links its source and the date it was read.
+- **Facts, not a second score at first.** Each part starts as sourced facts on the existing pages. A combined security score is considered only after the facts have been public for a release and reviewed.
+- **No new private data.** Only public code, chain state, documentation and incident reports. Nothing about individuals beyond the public role of a key holder (for example "Circle multisig signer"), as the key-holder pages already do.
+- **Separate from the post-quantum score.** Nothing in this track changes the readiness score unless the method document is updated and reviewed first.
+- **Independent.** As with readiness scores, no project can pay to change what is shown.
+
+## Order
+
+| Milestone | Part | Attaches to | First scope |
+|---|---|---|---|
+| V3.0 | Admin keys and bridges | Token pages, key-holder sections, chain pages | Multisig thresholds, timelocks and upgrade authorities for the ~18 tokens with key-holder data; signature schemes of the bridges that carry top-100 tokens |
+| V3.1 | Past incidents | Token, chain and institution pages | Dated incidents with amount, root cause class (key compromise, bridge, contract bug, operational) and source; top-100 assets and the bridges above first |
+| V3.2 | Post-quantum library vulnerabilities | Playbook entries and chain pages | Known flaws in the post-quantum libraries chains depend on (for example the missing checksum in solana-winternitz 0.1) with status: open, fixed, version |
+| V3.3 | Wallets and hardware wallets | New "Wallets" section linked from asset pages | Post-quantum signing support in the major software wallets, hardware wallets and custody HSMs, by chain, with status from their own releases |
+| V3.4 | Deeper TLS for institutions | Institution pages and the probe | Certificate signature algorithm and key size, certificate lifetime, HSTS, protocol versions; "harvest now, decrypt later" exposure explained per host |
+
+## V3.0 Admin keys and bridges
+
+What a reader learns: who can mint, freeze, pause or upgrade a token or bridge today, how many signatures that takes, and whether a delay protects users.
+
+- **Data:** existing `data/key-holders.json` and the key-holder readers; on-chain multisig owner counts and thresholds (Safe and similar), timelock minimum delays, proxy admin addresses; bridge documentation for guardian or validator sets and their signature schemes.
+- **Output:** per token a short table (role, holder type, threshold, delay, scheme) and one line on whether every path is classical; per bridge a page with the same fields.
+- **Open question:** the Etherscan Free plan decision (`docs/legal-review.md`) decides where event logs come from before this grows.
+
+## V3.1 Past incidents
+
+What a reader learns: whether the risk is theoretical, and which class of failure has already happened to this asset or its bridges.
+
+- **Data:** public post-mortems by the affected project first; then established incident databases used only as pointers to primary reports.
+- **Output:** a dated list per page (date, amount at the time, cause class, recovered or not, source). No speculation on attribution.
+
+## V3.2 Post-quantum library vulnerabilities
+
+What a reader learns: whether the post-quantum code a chain relies on has known flaws.
+
+- **Data:** security advisories, issue trackers and audit reports of the libraries named in chain profiles and playbook entries.
+- **Output:** per library: advisory, affected versions, fixed version, which chains use it.
+
+## V3.3 Wallets and hardware wallets
+
+What a reader learns: whether they can hold a post-quantum key for a given chain today, and where.
+
+- **Data:** release notes and documentation of each wallet and device maker; testnet-only support is marked as such.
+- **Output:** a matrix wallet by chain (supported, testnet, announced, none) with sources and dates.
+
+## V3.4 Deeper TLS for institutions
+
+What a reader learns: beyond the hybrid key exchange, how strong and current each public host's TLS set-up is.
+
+- **Data:** the existing probe, extended to record certificate signature algorithm and key size, validity period, HSTS header and protocol versions. Same handshake-only approach: no pages requested beyond what the browser-equivalent connection needs.
+- **Output:** extra columns on institution pages; the score changes only after a method update.
+
+## Not in scope
+
+- Scanning private systems, penetration testing or anything beyond public handshakes, code and chain state.
+- Rating the security of individual people or wallets.
+- Investment advice.
