@@ -48,3 +48,9 @@ def test_batch_scans_with_eight_jobs():
 def test_publish_downloads_outside_the_committed_reports_folder():
     text = (ROOT / ".github" / "workflows" / "publish.yml").read_text()
     assert "-D /tmp/batch-reports" in text and "-D reports" not in text
+
+
+def test_batch_restores_and_saves_the_scan_cache():
+    text = (ROOT / ".github" / "workflows" / "batch.yml").read_text()
+    assert "actions/cache/restore@v5" in text and "actions/cache/save@v5" in text
+    assert "--cache-dir /tmp/pqc-cache" in text
