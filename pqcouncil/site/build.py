@@ -1966,6 +1966,32 @@ def _read_json(path: Path):
         return None
 
 
+def _bridge_onchain(bridge_id: str, ctx: dict) -> str:
+    """The latest on-chain reading for a bridge (data/key-holders.json "bridges"), as one line of HTML."""
+    from pqcouncil.onchain import _holder_from_dict
+
+    for snap in ctx.get("key_holders") or []:
+        r = (snap.get("bridges") or {}).get(bridge_id)
+        if not r:
+            continue
+        thr, n = r.get("signature_threshold"), r.get("enabled_attesters")
+        if thr is None and n is None:
+            return ""
+        what = (f"<strong>{_e(thr)} of {_e(n)}</strong> enabled attesters must sign" if thr is not None and n is not None
+                else f"threshold {_e(thr if thr is not None else '?')}, enabled attesters {_e(n if n is not None else '?')}")
+        mgr = r.get("attester_manager")
+        mgr_s = f"; attester manager: {_e(_holder_from_dict(mgr).summary())}" if mgr else ""
+        return (f'{what}{mgr_s} <span class="muted small">({_e(snap.get("chain", ""))}, contract '
+                f'<span class="mono">{_e(r["contract"][:10])}…</span>, block {_e(snap.get("block", ""))}, read '
+                f'{_e(_fmt_date(snap.get("read_at", "")))})</span>')
+    return ""
+
+
+def _bridges_for(symbol: str, ctx: dict) -> list[dict]:
+    data = ctx.get("bridges") if ctx.get("bridges") is not None else _load_rule("bridges.yaml")
+    return [b for b in data.get("bridges") or [] if symbol in {c["symbol"] for c in b.get("carries") or []}]
+
+
 def render_bridges(ctx: dict) -> str:
     """Security track V3.0, bridge part: who signs before a bridge releases tokens, from rules/bridges.yaml."""
     data = ctx.get("bridges") if ctx.get("bridges") is not None else _load_rule("bridges.yaml")
@@ -1983,7 +2009,12 @@ def render_bridges(ctx: dict) -> str:
         rows = [("Run by", _e(b.get("operator", ""))), ("Who attests", _e(b.get("verifiers", ""))),
                 ("Signatures needed", thr or unstated), ("Signature scheme", _e(b.get("scheme") or "") or unstated),
                 ("Who can change the signers", _e(b.get("who_changes") or "") or unstated),
-                ("Carries (per its own docs)", _e(", ".join(b.get("carries") or [])) or '<span class="muted">not mapped yet</span>')]
+                ("Carries (per bridge or issuer docs)", "; ".join(
+                    f'<a href="{_e(c["source"])}">{_e(c["symbol"])}</a>' + (f' <span class="muted">({_e(c["note"])})</span>' if c.get("note") else "")
+                    for c in b.get("carries") or []) or '<span class="muted">not mapped yet</span>')]
+        oc = _bridge_onchain(b["id"], ctx)
+        if oc:
+            rows.insert(3, ("Read from the chain", oc))
         body = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in rows)
         inc = [i for i in _incidents(ctx) if b["id"] in (i.get("bridges") or [])]
         cards.append(f'<section class="card stack" id="{_e(b["id"])}"><h2>{_e(b["name"])}</h2>'
@@ -2070,7 +2101,11 @@ def _libraries_html(a: Asset, ctx: dict) -> str:
 def _security_extra(a: Asset, ctx: dict) -> str:
     wallets = ('<p class="small muted no-print" style="max-width:820px">Hardware wallets and custody HSMs: '
                '<a href="wallets.html">post-quantum support by vendor</a>.</p>')
-    return _libraries_html(a, ctx) + _incidents_html(a.symbol, ctx) + wallets
+    bridges = _bridges_for(a.symbol, ctx)
+    moves = ('<p class="small" style="max-width:820px">Moves between chains over '
+             + ", ".join(f'<a href="bridges.html#{_e(b["id"])}">{_e(b["name"])}</a>' for b in bridges)
+             + ': whoever controls that bridge\'s signers can mint or release it on the other side.</p>') if bridges else ""
+    return moves + _libraries_html(a, ctx) + _incidents_html(a.symbol, ctx) + wallets
 
 
 def render_libraries(ctx: dict) -> str:

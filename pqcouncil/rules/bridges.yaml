@@ -14,7 +14,10 @@
 #   scheme                  signature scheme as the sources name it (empty when not stated)
 #   classical               true when the named scheme is breakable by a large quantum computer
 #   who_changes             who can replace the verifiers or the threshold (empty when not stated)
-#   carries                 tokens the project's own docs say it carries (empty when not mapped)
+#   carries                 [{symbol, source}] top-100 tokens that move over this bridge, each with a link
+#                           to the bridge's or the issuer's own page saying so (empty when not mapped)
+#   onchain                 optional {chain, contract, reader}: values the key-holder job reads from the
+#                           chain (reader cctp-attestable: signatureThreshold, enabled attesters, manager)
 #   sources                 [{url, read}] read = date read
 
 bridges:
@@ -40,11 +43,15 @@ bridges:
     scheme: "ECDSA (secp256k1): the contract recovers each attester with ECDSA.recover, and the docs verify an attestation by recovering the signer's Ethereum address"
     classical: true
     who_changes: "the attester manager role on the MessageTransmitter contract enables and disables attesters and sets the threshold"
-    carries: [USDC, EURC]
+    carries:
+      - {symbol: USDC, source: "https://developers.circle.com/cctp/references/technical-guide"}
+      - {symbol: EURC, source: "https://developers.circle.com/cctp/references/technical-guide"}
+    onchain: {chain: ethereum, contract: "0x81D40F21F12A8F0E3252Bccb954D722d4c464B64", reader: cctp-attestable}
     sources:
       - {url: "https://developers.circle.com/cctp/references/technical-guide", read: "2026-12-26"}
       - {url: "https://developers.circle.com/cctp/references/attestation-verification", read: "2026-12-26"}
       - {url: "https://github.com/circlefin/evm-cctp-contracts/blob/master/src/roles/Attestable.sol", read: "2026-12-26"}
+      - {url: "https://developers.circle.com/cctp/references/contract-addresses", read: "2026-12-27"}
 
   - id: ccip
     name: Chainlink CCIP
@@ -70,7 +77,11 @@ bridges:
     scheme: "depends on each DVN; LayerZero is agnostic to how a DVN verifies"
     classical: null
     who_changes: "each application's owner configures its own security stack"
-    carries: []
+    carries:
+      - {symbol: USDE, source: "https://docs.layerzero.network/crosschain/issue-asset/overview"}
+      - {symbol: PYUSD, source: "https://layerzero.network/blog/paypal-usd-pyusd-integrates-layerzero", note: "at launch in November 2024 its verifiers were the Paxos, Google Cloud and LayerZero Labs DVNs"}
     sources:
       - {url: "https://docs.layerzero.network/v2/concepts/modular-security/security-stack-dvns", read: "2026-12-26"}
       - {url: "https://docs.layerzero.network/v2/workers/off-chain/dvn-overview", read: "2026-12-26"}
+      - {url: "https://docs.layerzero.network/crosschain/issue-asset/overview", read: "2026-12-27"}
+      - {url: "https://layerzero.network/blog/paypal-usd-pyusd-integrates-layerzero", read: "2026-12-27"}

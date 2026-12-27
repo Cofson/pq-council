@@ -443,6 +443,40 @@ def snapshot(rpc_url: str, targets: list[dict] | None = None, chain: str = "ethe
         except (RpcError, OSError, ValueError) as e:  # one bad token must not lose the rest
             tk = TokenKeys(t["symbol"], chain, t["address"], error=f"read failed: {e}")
         out["tokens"][tk.symbol] = asdict(tk)
+    bridges = read_bridges(rpc, block, chain)
+    if bridges:
+        out["bridges"] = bridges
+    return out
+
+
+def _uint(word: str | None) -> int | None:
+    return int(word, 16) if _is_word(word) else None
+
+
+def read_bridges(rpc: Rpc, block: str, chain: str = "ethereum", entries: list[dict] | None = None) -> dict:
+    """Security track V3.0: signer thresholds that bridges keep on-chain (rules/bridges.yaml `onchain`).
+
+    Only `cctp-attestable` is read today: Circle's MessageTransmitter exposes signatureThreshold(),
+    getNumEnabledAttesters() and attesterManager() (Attestable.sol). A failed call leaves the field empty.
+    """
+    if entries is None:
+        from importlib import resources
+
+        import yaml
+        entries = yaml.safe_load(resources.files("pqcouncil.rules").joinpath("bridges.yaml").read_text())["bridges"]
+    out: dict = {}
+    for b in entries:
+        oc = b.get("onchain") or {}
+        if oc.get("chain") != chain or oc.get("reader") != "cctp-attestable":
+            continue
+        to = oc["contract"]
+        mgr = _addr_from_word(_call(rpc, to, selector("attesterManager()"), block) or "")
+        out[b["id"]] = {
+            "contract": to,
+            "signature_threshold": _uint(_call(rpc, to, selector("signatureThreshold()"), block)),
+            "enabled_attesters": _uint(_call(rpc, to, selector("getNumEnabledAttesters()"), block)),
+            "attester_manager": asdict(classify(rpc, mgr, block)) if mgr else None,
+        }
     return out
 
 
