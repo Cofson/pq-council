@@ -67,6 +67,8 @@ bridges:
     classical: true
     who_changes: "per L2BEAT, the OffRamp owner can replace the signer threshold, signers and transmitters (v1.6); in v2.0 the verifier's owner applies signature configs (applySignatureConfigs)"
     carries: []
+    # The listed address is a VersionedVerifierResolver (VersionedVerifierResolver.sol); the reader follows
+    # getAllInboundImplementations() to the committee verifier contracts and reads their signature configs.
     onchain: {chain: ethereum, contract: "0x2CaAfd3B4Cf606220580c885Bd2B448FB93dC03b", reader: ccip-committee}
     sources:
       - {url: "https://docs.chain.link/ccip/concepts/architecture/offchain/overview", read: "2026-12-26"}

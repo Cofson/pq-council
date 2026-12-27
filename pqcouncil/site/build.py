@@ -1980,9 +1980,10 @@ def _bridge_onchain(bridge_id: str, ctx: dict) -> str:
             tr, sr = r.get("threshold_range") or [None, None], r.get("signers_range") or [None, None]
             t_s = f"{tr[0]}" if tr[0] == tr[1] else f"{tr[0]}–{tr[1]}"
             n_s = f"{sr[0]}" if sr[0] == sr[1] else f"{sr[0]}–{sr[1]}"
+            label = "verifier resolver" if r.get("implementations") else "committee verifier"
             return (f'<strong>{_e(t_s)} of {_e(n_s)}</strong> committee signers must sign, for messages from each of '
                     f'{_e(r["source_chains"])} source chains ({_e(r.get("distinct_signers"))} distinct signer keys) '
-                    f'<span class="muted small">({_e(snap.get("chain", ""))}, committee verifier '
+                    f'<span class="muted small">({_e(snap.get("chain", ""))}, {label} '
                     f'<span class="mono">{_e(r["contract"][:10])}…</span>, block {_e(snap.get("block", ""))}, read '
                     f'{_e(_fmt_date(snap.get("read_at", "")))})</span>')
         thr = r.get("signature_threshold")

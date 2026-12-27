@@ -1,5 +1,5 @@
 from pqcouncil.keccak import keccak256, selector
-from pqcouncil.onchain import ADMIN_SLOTS, Holder, read_token, render_markdown_section
+from pqcouncil.onchain import ADMIN_SLOTS, Holder, RpcError, read_token, render_markdown_section
 
 
 def test_keccak_vectors():
@@ -361,3 +361,31 @@ def test_bridges_page_shows_the_ccip_committee_reading():
     assert "<strong>5–6 of 16</strong> committee signers must sign" in html and "40 source chains" in html
     empty = {"chain": "ethereum", "bridges": {"ccip": {"contract": "0x2C", "source_chains": None}}}
     assert _bridge_onchain("ccip", {"key_holders": [empty]}) == ""
+
+
+def test_ccip_reader_follows_the_versioned_verifier_resolver():
+    from pqcouncil.onchain import _inbound_implementations, read_bridges
+
+    impl = "0x" + "ab" * 20
+    w = lambda x: x.to_bytes(32, "big").hex()
+    resolver_ret = "0x" + w(32) + w(1) + ("49ff34ed" + "0" * 56) + ("0" * 24 + impl[2:])
+    assert _inbound_implementations(resolver_ret) == [impl] and _inbound_implementations("0x") is None
+    signers = ["0x" + f"{i:040x}" for i in range(1, 17)]
+    cfg_ret = _encode_signature_configs([(1, 6, signers), (2, 6, signers)])
+
+    class ResolverRpc(FakeRpc):
+        def call(self, method, params):
+            if method == "eth_call":
+                to, data = params[0]["to"], params[0]["data"]
+                if to == TOKEN and data == selector("getAllSignatureConfigs()"):
+                    raise RpcError("execution reverted")
+                if to == TOKEN and data == selector("getAllInboundImplementations()"):
+                    return resolver_ret
+                if to == impl and data == selector("getAllSignatureConfigs()"):
+                    return cfg_ret
+            return super().call(method, params)
+
+    out = read_bridges(ResolverRpc(), "0x10", "ethereum",
+                       [{"id": "ccip", "onchain": {"chain": "ethereum", "contract": TOKEN, "reader": "ccip-committee"}}])["ccip"]
+    assert out["implementations"] == [impl]
+    assert (out["source_chains"], out["signature_threshold"], out["signers"]) == (2, 6, 16)
