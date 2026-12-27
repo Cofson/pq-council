@@ -1,6 +1,6 @@
 # Post-quantum crypto inventory: Monero
 
-- **Revision:** `1a773913a61514983f3b08005a3b8619e657dcdd`
+- **Revision:** `2137e0fb6a1653cefb0c418b3b00856efa406f79`
 - **Profile:** monero
 - **Source files scanned:** 999
 - **Findings:** 291 total, 172 outside tests/benchmarks

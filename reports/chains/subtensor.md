@@ -1,6 +1,6 @@
 # Post-quantum crypto inventory: Subtensor (Bittensor)
 
-- **Revision:** `ee1d28f7eff803d0dedc43e2d48a6b9079b1ca04`
+- **Revision:** `2e576278b0119f3d7dd2596228895d2b04681122`
 - **Profile:** subtensor
 - **Source files scanned:** 7090
 - **Findings:** 1647 total, 1145 outside tests/benchmarks

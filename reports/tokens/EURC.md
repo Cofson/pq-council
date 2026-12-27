@@ -95,7 +95,7 @@
 
 ## Who holds the keys on Ethereum
 
-Read from Ethereum at block 26,701,260 (2026-12-24), token `0x1aBaEA1f7C830bD89Acc67eC4af516284b1bC33c`.
+Read from Ethereum at block 26,717,607 (2026-12-26), token `0x1aBaEA1f7C830bD89Acc67eC4af516284b1bC33c`.
 
 | Role | Holder | What controls it |
 |---|---|---|
@@ -111,7 +111,7 @@ A single key, or a multisig of single keys, is broken by a quantum attacker once
 
 ## Who holds the keys on Solana
 
-Read from Solana at slot 485,458,016 (2026-12-24), mint `HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr`.
+Read from Solana at slot 486,370,828 (2026-12-26), mint `HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr`.
 
 | Role | Holder | What controls it |
 |---|---|---|

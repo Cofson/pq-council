@@ -1,6 +1,6 @@
 # Post-quantum crypto inventory: Litecoin Core
 
-- **Revision:** `1d639849d0e88e0b0f971d0bdaab9035ff0d4160`
+- **Revision:** `1b59293a19fddbfabbdc918319393065dfc09b0f`
 - **Profile:** litecoin
 - **Source files scanned:** 1938
 - **Findings:** 370 total, 216 outside tests/benchmarks
