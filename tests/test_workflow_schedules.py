@@ -52,5 +52,6 @@ def test_publish_downloads_outside_the_committed_reports_folder():
 
 def test_batch_restores_and_saves_the_scan_cache():
     text = (ROOT / ".github" / "workflows" / "batch.yml").read_text()
-    assert "actions/cache/restore@v5" in text and "actions/cache/save@v5" in text
+    # Any version: Dependabot keeps the actions current.
+    assert "actions/cache/restore@v" in text and "actions/cache/save@v" in text
     assert "--cache-dir /tmp/pqc-cache" in text
