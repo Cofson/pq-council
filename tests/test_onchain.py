@@ -284,3 +284,35 @@ def test_bridges_page_shows_the_on_chain_reading_and_asset_pages_link_their_brid
     assert [b["id"] for b in _bridges_for("USDC", {})] == ["cctp"]
     assert [b["id"] for b in _bridges_for("PYUSD", {})] == ["layerzero"]
     assert _bridges_for("BTC", {}) == []
+
+
+def test_read_bridges_reads_the_wormhole_guardian_set_and_quorum():
+    from pqcouncil.onchain import _guardian_keys, read_bridges
+
+    keys = ["0x" + f"{i:040x}" for i in range(1, 20)]
+    ret = "0x" + "".join(x.to_bytes(32, "big").hex() for x in (32, 64, 0, len(keys))) + "".join("0" * 24 + k[2:] for k in keys)
+    assert _guardian_keys(ret) == keys and _guardian_keys("0x") is None
+
+    class WormholeRpc(FakeRpc):
+        def call(self, method, params):
+            if method == "eth_call" and params[0]["to"] == TOKEN:
+                data = params[0]["data"]
+                if data == selector("getCurrentGuardianSetIndex()"):
+                    return "0x" + (4).to_bytes(32, "big").hex()
+                if data == selector("getGuardianSet(uint32)") + (4).to_bytes(32, "big").hex():
+                    return ret
+            return super().call(method, params)
+
+    out = read_bridges(WormholeRpc(), "0x10", "ethereum",
+                       [{"id": "wormhole", "onchain": {"chain": "ethereum", "contract": TOKEN, "reader": "wormhole-core"}}])
+    w = out["wormhole"]
+    assert (w["guardian_set_index"], w["guardians"], w["signature_threshold"]) == (4, 19, 13)
+
+
+def test_bridges_page_shows_the_wormhole_reading():
+    from pqcouncil.site.build import _bridge_onchain
+
+    snap = {"chain": "ethereum", "block": 9, "read_at": "2026-12-27", "tokens": {},
+            "bridges": {"wormhole": {"contract": "0x98f3c9e6E3fAce36bAAd05FE09d375Ef1464288B", "guardian_set_index": 4,
+                                     "guardians": 19, "signature_threshold": 13, "guardian_keys": []}}}
+    assert "<strong>13 of 19</strong> guardians in set 4 must sign" in _bridge_onchain("wormhole", {"key_holders": [snap]})

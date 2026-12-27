@@ -17,7 +17,8 @@
 #   carries                 [{symbol, source}] top-100 tokens that move over this bridge, each with a link
 #                           to the bridge's or the issuer's own page saying so (empty when not mapped)
 #   onchain                 optional {chain, contract, reader}: values the key-holder job reads from the
-#                           chain (reader cctp-attestable: signatureThreshold, enabled attesters, manager)
+#                           chain (reader cctp-attestable: signatureThreshold, enabled attesters, manager;
+#                           reader wormhole-core: current guardian set and its quorum)
 #   sources                 [{url, read}] read = date read
 
 bridges:
@@ -31,8 +32,10 @@ bridges:
     classical: true
     who_changes: ""
     carries: []
+    onchain: {chain: ethereum, contract: "0x98f3c9e6E3fAce36bAAd05FE09d375Ef1464288B", reader: wormhole-core}
     sources:
       - {url: "https://wormhole.com/docs/protocol/infrastructure/guardians/", read: "2026-12-26"}
+      - {url: "https://wormhole.com/docs/reference/contract-addresses/", read: "2026-12-27"}
 
   - id: cctp
     name: Circle CCTP

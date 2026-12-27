@@ -1,0 +1,1 @@
+- Wormhole read from the chain: the key-holder job reads the current guardian set from the Wormhole core contract on Ethereum (`getCurrentGuardianSetIndex`, `getGuardianSet`) and shows "N of M guardians in set K must sign" on the Bridges page, with the quorum computed as floor(2M/3) + 1.
