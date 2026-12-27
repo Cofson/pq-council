@@ -2,11 +2,16 @@
 
 All notable changes to PQ Council. Scores are only comparable between runs of the same version: a change that moves a score names the chain here and updates the score lock (`data/score-lock.json`) in the same pull request.
 
-## Unreleased
+## 1.4.0 (2026-12-27)
+
+Security track, second release: V3.4 and follow-ups to V3.0–V3.3. Facts only; no score changed in this release.
 
 - Past incidents, second set: SOL 2021 (17-hour outage), HBAR 2023 (Smart Contract Service exploit), SUI 2025 (Cetus exploit; validators froze and reclaimed the attacker's funds) and ADA 2025 (chain partition), from the projects' own pages. The incident state now reads "funds taken or minted" or "no funds taken".
 - Security track V3.3, software wallets: QRL Wallet, the QRL 2.0 Zond web3 wallet, Tectonic PQ Wallet, Phantom and Trust Wallet on the Wallets and custody page, from vendor pages and store listings only.
 - Security track V3.4: the TLS probe also records the certificate's issue date and lifetime, whether the host still accepts TLS 1.0 or 1.1, and its HSTS header (one `HEAD /` request, no redirects, no body; `-no-hsts` turns it off). Institution pages show these per host in a "TLS set-up details" table; scores are unchanged.
+- Bridges read from the chain: the key-holder job reads Circle CCTP's attester threshold, number of enabled attesters and attester manager from MessageTransmitterV2 on Ethereum, shown on the Bridges page with block and date. Bridges now list the top-100 tokens they carry with a source each (USDC and EURC over CCTP, USDe and PYUSD over LayerZero), and those asset pages link their bridge.
+- Library versions: a new batch step, `pqcouncil libversions`, reads which version of each listed post-quantum library the chains' code uses (CIRCL from CometBFT's go.mod at the pinned commit, fips204 from Subtensor's vendored Cargo.toml) and compares it with each advisory's fixed version. Chain pages and the Post-quantum libraries page show the version, the commit it was read at and whether every fix is included (`reports/library-versions.json`).
+- Maintenance: minimum setuptools raised to 77 (#151), Dependabot now watches GitHub Actions, and the workflows moved to its first batch of action updates: checkout, setup-python, setup-go and upload-artifact v7, cache v6, upload-pages-artifact and deploy-pages v5 (#152).
 
 ## 1.3.0 (2026-12-27)
 
