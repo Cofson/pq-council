@@ -316,3 +316,48 @@ def test_bridges_page_shows_the_wormhole_reading():
             "bridges": {"wormhole": {"contract": "0x98f3c9e6E3fAce36bAAd05FE09d375Ef1464288B", "guardian_set_index": 4,
                                      "guardians": 19, "signature_threshold": 13, "guardian_keys": []}}}
     assert "<strong>13 of 19</strong> guardians in set 4 must sign" in _bridge_onchain("wormhole", {"key_holders": [snap]})
+
+
+def _encode_signature_configs(cfgs):
+    w = lambda x: x.to_bytes(32, "big").hex()
+    structs = [w(sel) + w(thr) + w(96) + w(len(signers)) + "".join("0" * 24 + s[2:] for s in signers)
+               for sel, thr, signers in cfgs]
+    offsets, pos = [], 32 * len(structs)
+    for s in structs:
+        offsets.append(pos)
+        pos += len(s) // 2
+    return "0x" + w(32) + w(len(structs)) + "".join(w(o) for o in offsets) + "".join(structs)
+
+
+def test_read_bridges_reads_ccip_committee_signature_configs():
+    from pqcouncil.onchain import _signature_configs, read_bridges
+
+    signers = ["0x" + f"{i:040x}" for i in range(1, 17)]
+    ret = _encode_signature_configs([(4949039107694359620, 6, signers), (5009297550715157269, 6, signers[:16])])
+    cfgs = _signature_configs(ret)
+    assert len(cfgs) == 2 and cfgs[0]["threshold"] == 6 and cfgs[0]["signers"] == signers
+    assert cfgs[0]["source_chain_selector"] == "4949039107694359620"
+    assert _signature_configs("0x") is None
+
+    class CcipRpc(FakeRpc):
+        def call(self, method, params):
+            if method == "eth_call" and params[0]["to"] == TOKEN and params[0]["data"] == selector("getAllSignatureConfigs()"):
+                return ret
+            return super().call(method, params)
+
+    out = read_bridges(CcipRpc(), "0x10", "ethereum",
+                       [{"id": "ccip", "onchain": {"chain": "ethereum", "contract": TOKEN, "reader": "ccip-committee"}}])["ccip"]
+    assert (out["source_chains"], out["signature_threshold"], out["signers"], out["distinct_signers"]) == (2, 6, 16, 16)
+
+
+def test_bridges_page_shows_the_ccip_committee_reading():
+    from pqcouncil.site.build import _bridge_onchain
+
+    snap = {"chain": "ethereum", "block": 7, "read_at": "2026-12-27", "tokens": {},
+            "bridges": {"ccip": {"contract": "0x2CaAfd3B4Cf606220580c885Bd2B448FB93dC03b", "source_chains": 40,
+                                 "signature_threshold": None, "threshold_range": [5, 6], "signers": 16,
+                                 "signers_range": [16, 16], "distinct_signers": 16}}}
+    html = _bridge_onchain("ccip", {"key_holders": [snap]})
+    assert "<strong>5–6 of 16</strong> committee signers must sign" in html and "40 source chains" in html
+    empty = {"chain": "ethereum", "bridges": {"ccip": {"contract": "0x2C", "source_chains": None}}}
+    assert _bridge_onchain("ccip", {"key_holders": [empty]}) == ""

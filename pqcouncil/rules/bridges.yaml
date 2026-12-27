@@ -18,7 +18,8 @@
 #                           to the bridge's or the issuer's own page saying so (empty when not mapped)
 #   onchain                 optional {chain, contract, reader}: values the key-holder job reads from the
 #                           chain (reader cctp-attestable: signatureThreshold, enabled attesters, manager;
-#                           reader wormhole-core: current guardian set and its quorum)
+#                           reader wormhole-core: current guardian set and its quorum;
+#                           reader ccip-committee: CCIP v2.0 committee verifier signature configs)
 #   sources                 [{url, read}] read = date read
 
 bridges:
@@ -59,17 +60,20 @@ bridges:
   - id: ccip
     name: Chainlink CCIP
     operator: Chainlink node operators
-    verifiers: "In v1.6, a committing oracle network signs OCR reports that the destination OffRamp verifies; the Risk Management Network can curse (halt) chains. Routes are moving to v2.0 verifiers, where the Chainlink committee has 16 node operators"
-    threshold: "6 of 16 OCR signers on Ethereum (v1.6)"
+    verifiers: "In v2.0, a committee verifier on the destination chain checks signatures from the Chainlink committee (16 independent node operators per Chainlink); in v1.6, a committing oracle network signs OCR reports that the OffRamp verifies. The Risk Management Network can curse (halt) chains."
+    threshold: "v2.0: read from the chain below; v1.6: 6 of 16 OCR signers on Ethereum"
     threshold_source: L2BEAT
-    scheme: ""
-    classical: null
-    who_changes: "per L2BEAT, the OffRamp owner can replace the signer threshold, signers and transmitters"
+    scheme: "ECDSA (secp256k1): the v2.0 committee verifier recovers each signer with ecrecover (SignatureQuorumValidator.sol)"
+    classical: true
+    who_changes: "per L2BEAT, the OffRamp owner can replace the signer threshold, signers and transmitters (v1.6); in v2.0 the verifier's owner applies signature configs (applySignatureConfigs)"
     carries: []
+    onchain: {chain: ethereum, contract: "0x2CaAfd3B4Cf606220580c885Bd2B448FB93dC03b", reader: ccip-committee}
     sources:
       - {url: "https://docs.chain.link/ccip/concepts/architecture/offchain/overview", read: "2026-12-26"}
       - {url: "https://docs.chain.link/ccip/concepts/architecture/offchain/risk-management-network", read: "2026-12-26"}
       - {url: "https://l2beat.com/interop/protocols/ccip", read: "2026-12-26"}
+      - {url: "https://github.com/smartcontractkit/chainlink-ccip/blob/main/chains/evm/contracts/ccvs/components/SignatureQuorumValidator.sol", read: "2026-12-27"}
+      - {url: "https://github.com/smartcontractkit/documentation/blob/main/src/config/data/ccip/v1_2_0/mainnet/verifiers.json", read: "2026-12-27"}
 
   - id: layerzero
     name: LayerZero V2
