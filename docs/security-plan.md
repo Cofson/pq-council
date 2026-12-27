@@ -1,6 +1,6 @@
 # Security track plan (V3)
 
-Status: proposed, 26 December 2026. V3.0 is built (token control summaries and a first bridges page); V3.1 and V3.2 have their first sets of entries; V3.3 and V3.4 are not built yet.
+Status: proposed, 26 December 2026. V3.0 is built (token control summaries and a first bridges page); V3.1, V3.2 and V3.3 have their first sets of entries; V3.4 is not built yet.
 
 PQ Council answers one question today: how ready is each crypto network and financial institution for post-quantum cryptography. The security track adds the questions a reader asks next: who can move or freeze the money today, what has already gone wrong, and whether the tools people hold their keys in are ready. Each part attaches to pages that already exist instead of creating a second site.
 
@@ -54,6 +54,7 @@ What a reader learns: whether they can hold a post-quantum key for a given chain
 
 - **Data:** release notes and documentation of each wallet and device maker; testnet-only support is marked as such.
 - **Output:** a matrix wallet by chain (supported, testnet, announced, none) with sources and dates.
+- **Built (first set):** `pqcouncil/rules/wallets.yaml`, shown on `wallets.html` (Crypto section) and linked from every asset page. Four entries from vendor sources only: Trezor Safe 7, Ledger signers, Thales Luna HSM and Entrust nShield HSM. Each answers three separate questions: does the device protect itself with post-quantum signatures, can it sign transactions with post-quantum keys today, and which algorithms are named. The wallet-by-chain matrix is not built yet: none of these vendors documents post-quantum transaction signing for any chain, so every cell would read "none"; it becomes useful once a vendor ships chain support. Software wallets are next.
 
 ## V3.4 Deeper TLS for institutions
 

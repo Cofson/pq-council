@@ -249,7 +249,7 @@ LOGO = ('<svg width="28" height="28" viewBox="0 0 96 96" aria-hidden="true" clas
 SECTIONS = [
     ("learn", "Learn", [("explainer.html", "Explainer"), ("learn.html", "Learning path"), ("compare.html", "Chain vs bank")]),
     ("crypto", "Crypto", [("crypto.html", "Overview"), ("portfolio.html", "Portfolio report"),
-                          ("playbook.html", "Playbook"), ("bridges.html", "Bridges"), ("libraries.html", "PQ libraries"),
+                          ("playbook.html", "Playbook"), ("bridges.html", "Bridges"), ("libraries.html", "PQ libraries"), ("wallets.html", "Wallets"),
                           ("method.html", "Method")]),
     ("institutions", "Financial system", [("institutions.html", "Overview")]),
     ("news", "News", [("news.html", "News")]),
@@ -2068,7 +2068,9 @@ def _libraries_html(a: Asset, ctx: dict) -> str:
 
 
 def _security_extra(a: Asset, ctx: dict) -> str:
-    return _libraries_html(a, ctx) + _incidents_html(a.symbol, ctx)
+    wallets = ('<p class="small muted no-print" style="max-width:820px">Hardware wallets and custody HSMs: '
+               '<a href="wallets.html">post-quantum support by vendor</a>.</p>')
+    return _libraries_html(a, ctx) + _incidents_html(a.symbol, ctx) + wallets
 
 
 def render_libraries(ctx: dict) -> str:
@@ -2090,6 +2092,30 @@ def render_libraries(ctx: dict) -> str:
             '<a href="https://github.com/Cofson/pq-council/blob/main/pqcouncil/rules/pq_libraries.yaml">Data file</a>.</p></section>'
             + "".join(cards))
     return page("Post-quantum libraries", "libraries.html", body, ctx)
+
+
+def render_wallets(ctx: dict) -> str:
+    """Security track V3.3: post-quantum support in hardware wallets and custody HSMs, from rules/wallets.yaml."""
+    data = ctx.get("wallets") if ctx.get("wallets") is not None else _load_rule("wallets.yaml").get("wallets") or []
+    cards = []
+    for w in data:
+        srcs = " · ".join(f'<a href="{_e(s["url"])}">{_e(s["kind"])}</a> (read {_e(_fmt_date(s["read"]))})' for s in w["sources"])
+        rows = [("Protects the device itself", w["device"]), ("Signs blockchain transactions with post-quantum keys", w["signing"]),
+                ("Post-quantum algorithms named", ", ".join(w.get("algorithms") or []) or "none")]
+        body = "".join(f'<tr><th scope="row">{_e(k)}</th><td>{_e(v)}</td></tr>' for k, v in rows)
+        cards.append(f'<section class="card stack" id="{_e(w["id"])}"><h2>{_e(w["name"])}</h2>'
+                     f'<p class="small muted">{_e(w["kind"])} · {_e(w["vendor"])}</p>'
+                     f'<div class="table"><table><tbody>{body}</tbody></table></div><p class="small muted">Sources: {srcs}</p></section>')
+    body = ('<section class="stack" style="max-width:860px"><h1>Wallets and custody</h1>'
+            '<p>"Quantum-ready" can mean three different things: the device protects its own boot and updates with '
+            'post-quantum signatures, it can sign transactions with post-quantum keys, or post-quantum algorithms are '
+            'available to developers. This page keeps them apart, from each vendor\'s own statements.</p>'
+            '<p>A wallet or HSM that supports ML-DSA does not make any chain post-quantum. The chain has to accept that '
+            'signature first; until then, coins are still moved with classical keys.</p>'
+            '<p class="small muted">Part of the security track (V3.3). Facts only; nothing here changes a readiness score. '
+            '<a href="https://github.com/Cofson/pq-council/blob/main/pqcouncil/rules/wallets.yaml">Data file</a>.</p></section>'
+            + "".join(cards))
+    return page("Wallets and custody", "wallets.html", body, ctx)
 
 
 def render_review(ctx: dict) -> str:
@@ -2272,6 +2298,7 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
     w("playbook.html", render_playbook(ctx))
     w("bridges.html", render_bridges(ctx))
     w("libraries.html", render_libraries(ctx))
+    w("wallets.html", render_wallets(ctx))
     w("disclosure.html", render_disclosure_page(ctx))
     w("portfolio.html", render_portfolio(assets, ctx))
     for kind in ("banks", "insurers", "networks", "fmis", "neobanks", "custodians"):
