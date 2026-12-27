@@ -463,7 +463,9 @@ def read_bridges(rpc: Rpc, block: str, chain: str = "ethereum", entries: list[di
       getGuardianSet(index); a VAA needs signatures from a quorum of the set, computed as
       floor(2n/3) + 1 (13 of 19).
     - `ccip-committee`: a Chainlink CCIP v2.0 CommitteeVerifier exposes getAllSignatureConfigs(), one
-      (source chain, threshold, signers) entry per source chain (SignatureQuorumValidator.sol).
+      (source chain, threshold, signers) entry per source chain (SignatureQuorumValidator.sol). When
+      the listed address is a VersionedVerifierResolver, its getAllInboundImplementations() gives the
+      verifier contracts, which are read instead.
     A failed call leaves the field empty.
     """
     if entries is None:
@@ -534,15 +536,41 @@ def _signature_configs(ret: str | None) -> list[dict] | None:
         return None
 
 
+def _inbound_implementations(ret: str | None) -> list[str] | None:
+    """Decode VersionedVerifierResolver.getAllInboundImplementations(): (bytes4 version, address verifier)[]."""
+    if not ret or len(ret) < 2 + 64 * 2:
+        return None
+    hexw = [ret[2 + i:2 + i + 64] for i in range(0, len(ret) - 2, 64)]
+    try:
+        a = int(hexw[0], 16) // 32
+        n = int(hexw[a], 16)
+        if n > 64:
+            return None
+        return ["0x" + hexw[a + 1 + 2 * i + 1][24:] for i in range(n)]
+    except (ValueError, IndexError):
+        return None
+
+
 def _read_ccip_committee(rpc: Rpc, to: str, block: str) -> dict:
+    """The address Chainlink lists may be a VersionedVerifierResolver that points to the committee
+    verifier per message version; follow it to every inbound implementation and read those."""
     cfgs = _signature_configs(_call(rpc, to, selector("getAllSignatureConfigs()"), block))
+    implementations: list[str] = []
     if not cfgs:
-        return {"contract": to, "source_chains": None, "signature_threshold": None, "signers": None}
+        implementations = _inbound_implementations(
+            _call(rpc, to, selector("getAllInboundImplementations()"), block)) or []
+        cfgs = []
+        for impl in implementations:
+            cfgs += _signature_configs(_call(rpc, impl, selector("getAllSignatureConfigs()"), block)) or []
+    if not cfgs:
+        return {"contract": to, "implementations": implementations, "source_chains": None,
+                "signature_threshold": None, "signers": None}
     thresholds = sorted({c["threshold"] for c in cfgs})
     sizes = sorted({len(c["signers"]) for c in cfgs})
     return {
         "contract": to,
-        "source_chains": len(cfgs),
+        "implementations": implementations,
+        "source_chains": len({c["source_chain_selector"] for c in cfgs}),
         "signature_threshold": thresholds[0] if len(thresholds) == 1 else None,
         "threshold_range": [thresholds[0], thresholds[-1]],
         "signers": sizes[0] if len(sizes) == 1 else None,
