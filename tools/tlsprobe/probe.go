@@ -8,11 +8,17 @@
 //     client offered nothing else.
 //  2. Offering only classical groups, to record the TLS version and the leaf
 //     certificate's algorithms (still classical everywhere today).
+//  3. Allowing only TLS 1.0 and 1.1, to record whether the host still accepts
+//     protocol versions that browsers have retired.
+//
+// On the classical connection it sends one HEAD request for "/" to read the
+// Strict-Transport-Security header; it follows no redirects and reads no body.
 //
 // Results are printed as a JSON array.
 package main
 
 import (
+	"bufio"
 	"context"
 	"crypto/ecdsa"
 	"crypto/ed25519"
@@ -22,6 +28,9 @@ import (
 	"errors"
 	"fmt"
 	"net"
+	"net/http"
+	"strconv"
+	"strings"
 	"time"
 )
 
@@ -41,6 +50,16 @@ type Result struct {
 	CertKey     string `json:"cert_public_key,omitempty"`
 	CertIssuer  string `json:"cert_issuer,omitempty"`
 	CertExpires string `json:"cert_not_after,omitempty"`
+	CertIssued  string `json:"cert_not_before,omitempty"`
+	CertDays    int    `json:"cert_validity_days,omitempty"`
+	// LegacyTLS is true when a handshake allowing only TLS 1.0/1.1 succeeded.
+	LegacyTLS     bool   `json:"legacy_tls"`
+	LegacyVersion string `json:"legacy_tls_version,omitempty"`
+	// HSTS is the Strict-Transport-Security header of a HEAD / response ("" if absent).
+	HSTS        string `json:"hsts,omitempty"`
+	HSTSMaxAge  int64  `json:"hsts_max_age,omitempty"`
+	HSTSChecked bool   `json:"hsts_checked"`
+	HSTSError   string `json:"hsts_error,omitempty"`
 	CertError   string `json:"cert_error,omitempty"`
 	// ClientCertRequested is set when the server asked for a client certificate
 	// (typical of PSD2/open-banking API gateways). We never send one, so such hosts
@@ -51,8 +70,9 @@ type Result struct {
 
 // Options controls one probe.
 type Options struct {
-	Timeout time.Duration
-	Roots   *x509.CertPool // nil = system roots
+	Timeout  time.Duration
+	SkipHSTS bool           // do not send the HEAD request
+	Roots    *x509.CertPool // nil = system roots
 }
 
 func dial(ctx context.Context, addr string, cfg *tls.Config, timeout time.Duration) (*tls.Conn, error) {
@@ -156,7 +176,6 @@ func Probe(ctx context.Context, serverName, addr string, o Options) Result {
 			return r
 		}
 	}
-	defer c.Close()
 	st := c.ConnectionState()
 	r.TLSVersion = versionName(st.Version)
 	if len(st.PeerCertificates) > 0 {
@@ -165,6 +184,58 @@ func Probe(ctx context.Context, serverName, addr string, o Options) Result {
 		r.CertKey = keyName(leaf)
 		r.CertIssuer = leaf.Issuer.CommonName
 		r.CertExpires = leaf.NotAfter.UTC().Format("2006-01-02")
+		r.CertIssued = leaf.NotBefore.UTC().Format("2006-01-02")
+		r.CertDays = int(leaf.NotAfter.Sub(leaf.NotBefore).Hours() / 24)
+	}
+	if !o.SkipHSTS {
+		r.HSTSChecked = true
+		r.HSTS, r.HSTSMaxAge, r.HSTSError = hsts(c, serverName, o.Timeout)
+	}
+	c.Close()
+
+	legacy := &tls.Config{
+		ServerName:         serverName,
+		InsecureSkipVerify: true, // only the protocol version is recorded here
+		MinVersion:         tls.VersionTLS10,
+		MaxVersion:         tls.VersionTLS11,
+		GetClientCertificate: func(*tls.CertificateRequestInfo) (*tls.Certificate, error) {
+			return &tls.Certificate{}, nil
+		},
+	}
+	if lc, err := dial(ctx, addr, legacy, o.Timeout); err == nil {
+		r.LegacyTLS, r.LegacyVersion = true, versionName(lc.ConnectionState().Version)
+		lc.Close()
 	}
 	return r
+}
+
+// hsts sends one HEAD request for "/" on an open connection and returns the
+// Strict-Transport-Security header and its max-age. Redirects are not followed.
+func hsts(c *tls.Conn, host string, timeout time.Duration) (string, int64, string) {
+	_ = c.SetDeadline(time.Now().Add(timeout))
+	req := "HEAD / HTTP/1.1\r\nHost: " + host + "\r\nUser-Agent: pq-council-tlsprobe (+https://pqcouncil.com/method.html)\r\nConnection: close\r\n\r\n"
+	if _, err := c.Write([]byte(req)); err != nil {
+		return "", 0, err.Error()
+	}
+	resp, err := http.ReadResponse(bufio.NewReader(c), &http.Request{Method: "HEAD"})
+	if err != nil {
+		return "", 0, err.Error()
+	}
+	resp.Body.Close()
+	v := strings.TrimSpace(resp.Header.Get("Strict-Transport-Security"))
+	return v, maxAge(v), ""
+}
+
+// maxAge parses the max-age directive of an HSTS header (0 if missing or invalid).
+func maxAge(v string) int64 {
+	for _, d := range strings.Split(v, ";") {
+		k, val, ok := strings.Cut(strings.TrimSpace(d), "=")
+		if ok && strings.EqualFold(strings.TrimSpace(k), "max-age") {
+			n, err := strconv.ParseInt(strings.Trim(strings.TrimSpace(val), `"`), 10, 64)
+			if err == nil {
+				return n
+			}
+		}
+	}
+	return 0
 }

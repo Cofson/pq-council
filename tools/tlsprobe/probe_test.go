@@ -97,3 +97,52 @@ func TestClassicalServerRequestingClientCert(t *testing.T) {
 		t.Fatalf("want classical with client_cert_requested, got %+v", r)
 	}
 }
+
+func TestHSTSAndValidityAreRecorded(t *testing.T) {
+	s := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
+	}))
+	s.StartTLS()
+	t.Cleanup(s.Close)
+	pool := x509.NewCertPool()
+	pool.AddCert(s.Certificate())
+	r := Probe(context.Background(), "example.com", addr(s), Options{Timeout: 5 * time.Second, Roots: pool})
+	if !r.HSTSChecked || r.HSTSMaxAge != 31536000 || r.HSTSError != "" {
+		t.Fatalf("want HSTS max-age 31536000, got %+v", r)
+	}
+	if r.CertIssued == "" || r.CertDays <= 0 {
+		t.Fatalf("want validity period, got %+v", r)
+	}
+	if r.LegacyTLS {
+		t.Fatalf("Go test servers refuse TLS 1.1: %+v", r)
+	}
+}
+
+func TestNoHSTSHeaderAndSkip(t *testing.T) {
+	s, pool := server(t, nil, 0)
+	r := Probe(context.Background(), "example.com", addr(s), Options{Timeout: 5 * time.Second, Roots: pool})
+	if !r.HSTSChecked || r.HSTS != "" || r.HSTSMaxAge != 0 {
+		t.Fatalf("want no HSTS, got %+v", r)
+	}
+	r = Probe(context.Background(), "example.com", addr(s), Options{Timeout: 5 * time.Second, Roots: pool, SkipHSTS: true})
+	if r.HSTSChecked {
+		t.Fatalf("SkipHSTS must not send a request: %+v", r)
+	}
+}
+
+func TestLegacyServerIsFlagged(t *testing.T) {
+	s, pool := server(t, nil, tls.VersionTLS11)
+	s.TLS.MinVersion = tls.VersionTLS10
+	r := Probe(context.Background(), "example.com", addr(s), Options{Timeout: 5 * time.Second, Roots: pool})
+	if !r.LegacyTLS || r.LegacyVersion != "TLS 1.1" {
+		t.Fatalf("want legacy TLS 1.1 accepted, got %+v", r)
+	}
+}
+
+func TestMaxAge(t *testing.T) {
+	for v, want := range map[string]int64{"max-age=63072000; preload": 63072000, `max-age="300"`: 300, "includeSubDomains": 0, "": 0} {
+		if got := maxAge(v); got != want {
+			t.Fatalf("maxAge(%q) = %d, want %d", v, got, want)
+		}
+	}
+}
