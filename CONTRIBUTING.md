@@ -24,7 +24,7 @@ pqcouncil site registry/coingecko-top100.yaml                 # build the dashbo
 ```
 
 - One topic per pull request. Describe what changed and why, with sources.
-- A change that moves a score must update the lock in the same PR: run the batch for the affected chains, then `pqcouncil score-lock update --reports reports`, and explain each changed line in the PR description and in `CHANGELOG.md`. CI fails if a profile's plan or mitigations change without the lock.
+- A change that moves a score must update the lock in the same PR: run the batch for the affected chains, then `pqcouncil score-lock update --reports reports`, and explain each changed line in the PR description and in the PR's changelog fragment. CI fails if a profile's plan or mitigations change without the lock.
 - Pin a dependency (`url@commit`) only to the version the chain actually runs, and add it to `pqcouncil/rules/pins.yaml` with its source of truth.
 - Every migration-plan stage, exposure figure and playbook entry needs a primary source link.
 - Keep text plain: the dashboard is read by people who are not cryptographers.
@@ -36,3 +36,7 @@ See [Adding a chain](README.md#adding-a-chain) in the README.
 ## Conduct
 
 Be precise and kind. Disagreements about scores are expected; argue from evidence.
+
+## Changelog
+
+Do not edit `CHANGELOG.md` in a feature pull request. Add the entry as its own file, `changelog.d/<branch-name>.md` (see `changelog.d/README.md`); the release pull request moves all fragments into `CHANGELOG.md`. This keeps open pull requests from conflicting with each other.

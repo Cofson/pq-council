@@ -7,6 +7,8 @@
 # of the library an advisory concerns, so a reader can see whether it touches the
 # post-quantum code a chain uses. advisories: [] means none was found in the databases
 # searched on the read date, not that none exists.
+# version_from (optional, per used_by): where the batch reads which version the chain uses:
+# {repo: <name in the profile's repos>, file: go.mod, module: <Go module>} or {file: <Cargo.toml>}.
 
 libraries:
   - id: circl
@@ -14,7 +16,9 @@ libraries:
     language: Go
     package: github.com/cloudflare/circl
     used_by:
-      - {profile: cosmos-hub, what: "ML-DSA-65 (sign/mldsa/mldsa65) in the scanned code"}
+      - profile: cosmos-hub
+        what: "ML-DSA-65 (sign/mldsa/mldsa65), imported by CometBFT's crypto/mldsa65 in the scanned code"
+        version_from: {repo: cometbft, file: go.mod, module: github.com/cloudflare/circl}
     playbook: []
     advisories:
       - id: GHSA-2q89-485c-9j2x
@@ -48,7 +52,9 @@ libraries:
     language: Rust
     package: fips204 (crates.io)
     used_by:
-      - {profile: subtensor, what: "vendored copy under vendor/fips204 in the scanned code"}
+      - profile: subtensor
+        what: "vendored copy under vendor/fips204 in the scanned code"
+        version_from: {file: vendor/fips204/Cargo.toml}
     playbook: []
     advisories: []
     searched: "RustSec and GitHub advisories via web search"
