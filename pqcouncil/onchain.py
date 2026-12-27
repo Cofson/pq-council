@@ -462,6 +462,8 @@ def read_bridges(rpc: Rpc, block: str, chain: str = "ethereum", entries: list[di
     - `wormhole-core`: the Wormhole core contract exposes getCurrentGuardianSetIndex() and
       getGuardianSet(index); a VAA needs signatures from a quorum of the set, computed as
       floor(2n/3) + 1 (13 of 19).
+    - `ccip-committee`: a Chainlink CCIP v2.0 CommitteeVerifier exposes getAllSignatureConfigs(), one
+      (source chain, threshold, signers) entry per source chain (SignatureQuorumValidator.sol).
     A failed call leaves the field empty.
     """
     if entries is None:
@@ -472,11 +474,14 @@ def read_bridges(rpc: Rpc, block: str, chain: str = "ethereum", entries: list[di
     out: dict = {}
     for b in entries:
         oc = b.get("onchain") or {}
-        if oc.get("chain") != chain or oc.get("reader") not in ("cctp-attestable", "wormhole-core"):
+        if oc.get("chain") != chain or oc.get("reader") not in ("cctp-attestable", "wormhole-core", "ccip-committee"):
             continue
         to = oc["contract"]
         if oc["reader"] == "wormhole-core":
             out[b["id"]] = _read_wormhole(rpc, to, block)
+            continue
+        if oc["reader"] == "ccip-committee":
+            out[b["id"]] = _read_ccip_committee(rpc, to, block)
             continue
         mgr = _addr_from_word(_call(rpc, to, selector("attesterManager()"), block) or "")
         out[b["id"]] = {
@@ -502,6 +507,48 @@ def _guardian_keys(ret: str | None) -> list[str] | None:
         return ["0x" + w[24:] for w in words[k + 1:k + 1 + n]]
     except (ValueError, IndexError):
         return None
+
+
+def _signature_configs(ret: str | None) -> list[dict] | None:
+    """Decode getAllSignatureConfigs(): (uint64 sourceChainSelector, uint8 threshold, address[] signers)[]."""
+    if not ret or len(ret) < 2 + 64 * 2:
+        return None
+    w = [int(ret[2 + i:2 + i + 64], 16) for i in range(0, len(ret) - 2, 64)]
+    hexw = [ret[2 + i:2 + i + 64] for i in range(0, len(ret) - 2, 64)]
+    try:
+        a = w[0] // 32
+        n = w[a]
+        if n > 1024:
+            return None
+        out = []
+        for i in range(n):
+            s = a + 1 + w[a + 1 + i] // 32                  # struct start (offsets relative to the array body)
+            k = s + w[s + 2] // 32                          # signers, relative to the struct start
+            m = w[k]
+            if m > 256:
+                return None
+            out.append({"source_chain_selector": str(w[s]), "threshold": w[s + 1],
+                        "signers": ["0x" + x[24:] for x in hexw[k + 1:k + 1 + m]]})
+        return out
+    except IndexError:
+        return None
+
+
+def _read_ccip_committee(rpc: Rpc, to: str, block: str) -> dict:
+    cfgs = _signature_configs(_call(rpc, to, selector("getAllSignatureConfigs()"), block))
+    if not cfgs:
+        return {"contract": to, "source_chains": None, "signature_threshold": None, "signers": None}
+    thresholds = sorted({c["threshold"] for c in cfgs})
+    sizes = sorted({len(c["signers"]) for c in cfgs})
+    return {
+        "contract": to,
+        "source_chains": len(cfgs),
+        "signature_threshold": thresholds[0] if len(thresholds) == 1 else None,
+        "threshold_range": [thresholds[0], thresholds[-1]],
+        "signers": sizes[0] if len(sizes) == 1 else None,
+        "signers_range": [sizes[0], sizes[-1]],
+        "distinct_signers": len({s for c in cfgs for s in c["signers"]}),
+    }
 
 
 def _read_wormhole(rpc: Rpc, to: str, block: str) -> dict:
