@@ -2111,7 +2111,8 @@ def render_wallets(ctx: dict) -> str:
             'post-quantum signatures, it can sign transactions with post-quantum keys, or post-quantum algorithms are '
             'available to developers. This page keeps them apart, from each vendor\'s own statements.</p>'
             '<p>A wallet or HSM that supports ML-DSA does not make any chain post-quantum. The chain has to accept that '
-            'signature first; until then, coins are still moved with classical keys.</p>'
+            'signature first; until then, coins are still moved with classical keys. The exceptions are chains built on '
+            'post-quantum signatures (QRL) and smart-contract accounts that check a post-quantum signature themselves.</p>'
             '<p class="small muted">Part of the security track (V3.3). Facts only; nothing here changes a readiness score. '
             '<a href="https://github.com/Cofson/pq-council/blob/main/pqcouncil/rules/wallets.yaml">Data file</a>.</p></section>'
             + "".join(cards))

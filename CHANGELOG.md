@@ -4,6 +4,7 @@ All notable changes to PQ Council. Scores are only comparable between runs of th
 
 ## Unreleased
 
+- Security track V3.3, software wallets: QRL Wallet, the QRL 2.0 Zond web3 wallet, Tectonic PQ Wallet, Phantom and Trust Wallet on the Wallets and custody page, from vendor pages and store listings only.
 - Security track V3.4: the TLS probe also records the certificate's issue date and lifetime, whether the host still accepts TLS 1.0 or 1.1, and its HSTS header (one `HEAD /` request, no redirects, no body; `-no-hsts` turns it off). Institution pages show these per host in a "TLS set-up details" table; scores are unchanged.
 
 ## 1.3.0 (2026-12-27)
