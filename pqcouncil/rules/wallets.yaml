@@ -51,3 +51,58 @@ wallets:
     algorithms: [ML-DSA, ML-KEM, SLH-DSA]
     sources:
       - {url: "https://www.entrust.com/company/newsroom/entrust-nshield-hsms-achieve-validation-from-nist-cryptographic-algorithm-validation-program", kind: vendor press release, read: "2026-12-27"}
+
+  # Software wallets (second set). Only wallets with a vendor page or store listing
+  # that says something concrete are listed; a wallet known only from press reports
+  # (for example MetaMask's December 2026 announcement on X) waits for a vendor page.
+
+  - id: qrl-wallet
+    name: QRL Wallet (QRL mainnet)
+    kind: software wallet
+    vendor: The QRL Foundation
+    device: "Not applicable (software wallet)."
+    signing: "Yes, on the QRL chain: QRL accounts sign with XMSS, a hash-based scheme, instead of ECDSA. The listing advises treating the mobile app as a hot wallet."
+    algorithms: [XMSS]
+    sources:
+      - {url: "https://apps.apple.com/gb/app/qrl-wallet/id1458620542", kind: vendor store listing, read: "2026-12-27"}
+      - {url: "https://www.theqrl.org/", kind: vendor site, read: "2026-12-27"}
+
+  - id: qrl-zond-wallet
+    name: QRL 2.0 (Zond) web3 wallet
+    kind: software wallet
+    vendor: The QRL Foundation
+    device: "Not applicable (software wallet)."
+    signing: "Testnet only: QRL 2.0 uses ML-DSA, and the roadmap lists the Zond web3 wallet (account creation, import and transaction signing) as complete for the public testnet."
+    algorithms: [ML-DSA]
+    sources:
+      - {url: "https://theqrl.org/roadmap", kind: vendor roadmap, read: "2026-12-27"}
+
+  - id: tectonic-pq-wallet
+    name: Tectonic PQ Wallet
+    kind: software wallet
+    vendor: Tectonic Labs
+    device: "Not applicable (browser extension)."
+    signing: "Yes, at the account level on EVM chains with ERC-4337 support: each account is a smart contract wallet and, in its quantum-secure mode, every transaction needs both a classical and a post-quantum signature. The chain itself still runs on classical keys."
+    algorithms: []
+    sources:
+      - {url: "https://chromewebstore.google.com/detail/cfhmbpgaihlljmcgedjbfljkeifpihmf", kind: vendor store listing, read: "2026-12-27"}
+
+  - id: phantom
+    name: Phantom
+    kind: software wallet
+    vendor: Phantom
+    device: "Post-quantum encryption already protects most connections to Phantom's own services (transport, not transaction signing)."
+    signing: "Not yet. Phantom is an initial member of the Solana Post-Quantum Working Group and says it will add support for Solana's post-quantum backup keys when they go live."
+    algorithms: []
+    sources:
+      - {url: "https://phantom.com/learn/blog/phantoms-plan-for-post-quantum-security", kind: vendor blog, read: "2026-12-27"}
+
+  - id: trust-wallet
+    name: Trust Wallet
+    kind: software wallet
+    vendor: Trust Wallet
+    device: "Not stated in the cited sources."
+    signing: "Not yet. A joint statement of 10 December 2026 commits to assessing cryptographic dependencies, crypto-agility and collaboration on protocol upgrades; it names no shipped feature."
+    algorithms: []
+    sources:
+      - {url: "https://trustwallet.com/blog/company/joint-post-quantum-readiness-statement", kind: vendor blog, read: "2026-12-27"}
