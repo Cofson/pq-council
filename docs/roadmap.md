@@ -46,7 +46,8 @@ Coverage milestones are listed in [`top100-plan.md`](top100-plan.md):
 | M82 | V2.2 custodians and issuers published: evidence for all 22 companies, table on the Financial system page, one page per company, token pages link their issuer or custodian | ✅ |
 | M83 | Repository cleanup: README leaderboard generated from the score lock, roadmap moved to `docs/roadmap.md`, stale status lines refreshed | ✅ |
 | M84 | Closed-source chains (Hyperliquid, Injective, Pi Network) scored from their own documentation with the same formula and no mitigation points; BFUSD stays linked to Binance's custodian page | ✅ |
-| Next | Security track (V3): admin keys and bridges, past incidents, PQ library vulnerabilities, wallets and hardware wallets, deeper TLS for institutions | next |
+| V3.0–V3.3 | Security track, first sets: what it takes to control each token and a bridges page (V3.0), past incidents (V3.1), post-quantum library advisories (V3.2), hardware wallets and custody HSMs (V3.3); facts only, no score | ✅ |
+| Next | Security track: deeper TLS for institutions (V3.4), software wallets, on-chain bridge thresholds, library version checks | next |
 
 Agents beyond the inventory:
 
