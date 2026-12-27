@@ -1974,11 +1974,13 @@ def _bridge_onchain(bridge_id: str, ctx: dict) -> str:
         r = (snap.get("bridges") or {}).get(bridge_id)
         if not r:
             continue
-        thr, n = r.get("signature_threshold"), r.get("enabled_attesters")
+        thr = r.get("signature_threshold")
+        n = r.get("enabled_attesters") if "guardians" not in r else r.get("guardians")
+        who = "guardians in set " + str(r.get("guardian_set_index")) if "guardians" in r else "enabled attesters"
         if thr is None and n is None:
             return ""
-        what = (f"<strong>{_e(thr)} of {_e(n)}</strong> enabled attesters must sign" if thr is not None and n is not None
-                else f"threshold {_e(thr if thr is not None else '?')}, enabled attesters {_e(n if n is not None else '?')}")
+        what = (f"<strong>{_e(thr)} of {_e(n)}</strong> {_e(who)} must sign" if thr is not None and n is not None
+                else f"threshold {_e(thr if thr is not None else '?')}, {_e(who)} {_e(n if n is not None else '?')}")
         mgr = r.get("attester_manager")
         mgr_s = f"; attester manager: {_e(_holder_from_dict(mgr).summary())}" if mgr else ""
         return (f'{what}{mgr_s} <span class="muted small">({_e(snap.get("chain", ""))}, contract '

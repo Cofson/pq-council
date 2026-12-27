@@ -456,8 +456,13 @@ def _uint(word: str | None) -> int | None:
 def read_bridges(rpc: Rpc, block: str, chain: str = "ethereum", entries: list[dict] | None = None) -> dict:
     """Security track V3.0: signer thresholds that bridges keep on-chain (rules/bridges.yaml `onchain`).
 
-    Only `cctp-attestable` is read today: Circle's MessageTransmitter exposes signatureThreshold(),
-    getNumEnabledAttesters() and attesterManager() (Attestable.sol). A failed call leaves the field empty.
+    Readers:
+    - `cctp-attestable`: Circle's MessageTransmitter exposes signatureThreshold(),
+      getNumEnabledAttesters() and attesterManager() (Attestable.sol).
+    - `wormhole-core`: the Wormhole core contract exposes getCurrentGuardianSetIndex() and
+      getGuardianSet(index); a VAA needs signatures from a quorum of the set, computed as
+      floor(2n/3) + 1 (13 of 19).
+    A failed call leaves the field empty.
     """
     if entries is None:
         from importlib import resources
@@ -467,9 +472,12 @@ def read_bridges(rpc: Rpc, block: str, chain: str = "ethereum", entries: list[di
     out: dict = {}
     for b in entries:
         oc = b.get("onchain") or {}
-        if oc.get("chain") != chain or oc.get("reader") != "cctp-attestable":
+        if oc.get("chain") != chain or oc.get("reader") not in ("cctp-attestable", "wormhole-core"):
             continue
         to = oc["contract"]
+        if oc["reader"] == "wormhole-core":
+            out[b["id"]] = _read_wormhole(rpc, to, block)
+            continue
         mgr = _addr_from_word(_call(rpc, to, selector("attesterManager()"), block) or "")
         out[b["id"]] = {
             "contract": to,
@@ -478,6 +486,37 @@ def read_bridges(rpc: Rpc, block: str, chain: str = "ethereum", entries: list[di
             "attester_manager": asdict(classify(rpc, mgr, block)) if mgr else None,
         }
     return out
+
+
+def _guardian_keys(ret: str | None) -> list[str] | None:
+    """Decode getGuardianSet's return value: a tuple (address[] keys, uint32 expirationTime)."""
+    if not ret or len(ret) < 2 + 64 * 4:
+        return None
+    words = [ret[2 + i:2 + i + 64] for i in range(0, len(ret) - 2, 64)]
+    try:
+        t = int(words[0], 16) // 32                 # offset of the tuple
+        k = t + int(words[t], 16) // 32             # offset of keys, relative to the tuple
+        n = int(words[k], 16)
+        if n > 256 or k + n >= len(words):
+            return None
+        return ["0x" + w[24:] for w in words[k + 1:k + 1 + n]]
+    except (ValueError, IndexError):
+        return None
+
+
+def _read_wormhole(rpc: Rpc, to: str, block: str) -> dict:
+    index = _uint(_call(rpc, to, selector("getCurrentGuardianSetIndex()"), block))
+    keys = None
+    if index is not None:
+        keys = _guardian_keys(_call(rpc, to, selector("getGuardianSet(uint32)") + index.to_bytes(32, "big").hex(), block))
+    n = len(keys) if keys is not None else None
+    return {
+        "contract": to,
+        "guardian_set_index": index,
+        "guardians": n,
+        "signature_threshold": (n * 2) // 3 + 1 if n else None,
+        "guardian_keys": keys,
+    }
 
 
 def _holder_from_dict(d: dict) -> Holder:
