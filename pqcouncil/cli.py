@@ -253,6 +253,23 @@ def keyholders(chain, rpc, bnb_rpc, solana_rpc, tron_rpc, out_dir):
 
 
 @main.command()
+@click.option("--out", type=click.Path(dir_okay=False, path_type=Path), default=Path("reports/library-versions.json"),
+              show_default=True)
+def libversions(out):
+    """Read which version of each listed post-quantum library the chains use (rules/pq_libraries.yaml)."""
+    import json
+
+    from pqcouncil.libversions import run
+
+    data = run()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    for lib, uses in data["libraries"].items():
+        for prof, rec in uses.items():
+            click.echo(f"{lib} in {prof}: {rec.get('version') or 'error: ' + rec.get('error', '')}", err=True)
+
+
+@main.command()
 @click.option("--markdown", "markdown_out", type=click.Path(dir_okay=False, path_type=Path),
               default=Path("docs/playbook.md"), show_default=True)
 def playbook(markdown_out):

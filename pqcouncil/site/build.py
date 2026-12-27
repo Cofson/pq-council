@@ -2054,6 +2054,33 @@ def _advisory_rows(lib: dict) -> str:
             f'<th scope="col">What</th><th scope="col">Fixed in</th></tr></thead><tbody>{rows}</tbody></table></div>')
 
 
+def _version_line(lib: dict, profile_id: str, ctx: dict) -> str:
+    """Which version the chain's code uses (reports/library-versions.json) and whether it has each fix."""
+    lv = ctx.get("library_versions") or {}
+    rec = ((lv.get("libraries") or {}).get(lib["id"]) or {}).get(profile_id)
+    if not rec:
+        return ""
+    where = f'{_e(rec.get("file", ""))}'
+    if rec.get("commit"):
+        where += (f' at <a href="{_e(rec["repo"])}/commit/{_e(rec["commit"])}" class="mono">{_e(rec["commit"][:10])}</a>')
+    read = f'read {_e(_fmt_date(lv.get("read_at", "")))}'
+    if rec.get("error"):
+        return f'<p class="small muted">Version not read ({_e(rec["error"])}); {read}.</p>'
+    adv = rec.get("advisories") or {}
+    missing = [k for k, ok in adv.items() if ok is False]
+    unknown = [k for k, ok in adv.items() if ok is None]
+    if not adv:
+        verdict = "no advisories to compare against"
+    elif missing:
+        verdict = "<strong>older than the fix for " + _e(", ".join(missing)) + "</strong>"
+    else:
+        verdict = "includes the fix for every listed advisory"
+    if unknown:
+        verdict += f'; no fixed release to compare for {_e(", ".join(unknown))}'
+    return (f'<p class="small">Version in the scanned code: <strong>{_e(rec["version"])}</strong> ({where}, {read}): '
+            f'{verdict}.</p>')
+
+
 def _libraries_html(a: Asset, ctx: dict) -> str:
     """Security track V3.2: post-quantum libraries this chain's scanned code uses, with their advisories."""
     ids = {p.id for p in a.profiles}
@@ -2061,9 +2088,10 @@ def _libraries_html(a: Asset, ctx: dict) -> str:
     if not libs:
         return ""
     parts = "".join(f'<h3>{_e(l["name"])} <span class="muted small">({_e(l["language"])})</span></h3>'
-                    f'<p class="small">Found: {_e(u["what"])}.</p>{_advisory_rows(l)}' for l, u in libs)
+                    f'<p class="small">Found: {_e(u["what"])}.</p>{_version_line(l, u["profile"], ctx)}{_advisory_rows(l)}' for l, u in libs)
     return ('<section class="card stack" style="max-width:820px" aria-labelledby="lib-h"><h2 id="lib-h">Post-quantum libraries in use</h2>'
-            + parts + '<p class="small muted">Whether the chain runs an affected version is not checked here. '
+            + parts + '<p class="small muted">The version is read from the repository at the commit the scan uses; '
+            'nodes in the field may run other versions. '
             '<a href="libraries.html">All libraries</a>.</p></section>')
 
 
@@ -2078,17 +2106,19 @@ def render_libraries(ctx: dict) -> str:
     cards = []
     for l in _libraries(ctx):
         used = "; ".join(f'{_e(u["profile"])}: {_e(u["what"])}' for u in l.get("used_by") or [])
+        versions = "".join(_version_line(l, u["profile"], ctx).replace("Version in the scanned code", f'{_e(u["profile"])}: version in the scanned code')
+                           for u in l.get("used_by") or [])
         pb = ", ".join(f'<a href="playbook.html#{_e(p)}">{_e(p)}</a>' for p in l.get("playbook") or [])
         where = used or (f"named in the playbook ({pb})" if pb else '<span class="muted">not found in tracked chains\' scanned code</span>')
         cards.append(f'<section class="card stack" id="{_e(l["id"])}"><h2>{_e(l["name"])}</h2>'
                      f'<p class="small">{_e(l["language"])} · <code>{_e(l["package"])}</code> · Used by: {where}</p>'
-                     f'{_advisory_rows(l)}<p class="small muted">Read {_e(_fmt_date(l["read"]))}.</p></section>')
+                     f'{versions}{_advisory_rows(l)}<p class="small muted">Read {_e(_fmt_date(l["read"]))}.</p></section>')
     body = ('<section class="stack" style="max-width:860px"><h1>Post-quantum libraries</h1>'
             '<p>Post-quantum code is new, and new code has bugs. This page lists known flaws in the post-quantum '
             'libraries that tracked chains use or the playbook names, with the part of the library each flaw concerns '
             'and the version that fixed it.</p>'
             '<p class="small muted">Part of the security track (V3.2). Facts only; nothing here changes a readiness '
-            'score. Which version a chain runs is not checked yet. '
+            'score. The version each chain\'s code uses is read on every batch run. '
             '<a href="https://github.com/Cofson/pq-council/blob/main/pqcouncil/rules/pq_libraries.yaml">Data file</a>.</p></section>'
             + "".join(cards))
     return page("Post-quantum libraries", "libraries.html", body, ctx)
@@ -2283,6 +2313,7 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
            "snapshot_h": _fmt_date(str(registry.get("snapshot", ""))), "built_h": now.strftime("%-d %b %Y %H:%M UTC")}
     ctx["run"] = _read_json(reports / "run.json") or {}
     ctx["pins"] = _read_json(reports / "pins.json") or []
+    ctx["library_versions"] = _read_json(reports / "library-versions.json") or {}
     ctx["score_diff"] = _read_json(reports / "score-diff.json") or []
     ctx["news"] = _read_json(reports / "news.json") or {}
     bank_reg = registry_path.parent / "largest-banks-2026.yaml"

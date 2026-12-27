@@ -84,6 +84,9 @@ jobs:
       # Researcher news: titles and links from the feeds in rules/research_news.yaml (a failed feed is skipped).
       - run: pqcouncil news --out reports/news.json
         continue-on-error: true
+      # Which version of each listed post-quantum library the chains use (rules/pq_libraries.yaml).
+      - run: pqcouncil libversions --out reports/library-versions.json
+        continue-on-error: true
       # Pinned repositories vs what the chains run; drift shows as a warning here and on the site.
       - run: pqcouncil pins --out reports/pins.json
         continue-on-error: true
