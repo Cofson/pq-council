@@ -2,7 +2,9 @@
 
 All notable changes to PQ Council. Scores are only comparable between runs of the same version: a change that moves a score names the chain here and updates the score lock (`data/score-lock.json`) in the same pull request.
 
-## Unreleased
+## 1.3.0 (2026-12-27)
+
+Security track (V3), first release: facts only, with sources; nothing in it changes a readiness score. No score changed in this release.
 
 - Security track V3.3: a Wallets and custody page (Crypto section), linked from every asset page (`pqcouncil/rules/wallets.yaml`): Trezor Safe 7, Ledger, Thales Luna and Entrust nShield, each separating device protection, transaction signing and the algorithms named, from vendor sources only.
 - Security track V3.2: a Post-quantum libraries page (Crypto section) and a "Post-quantum libraries in use" section on chain pages (`pqcouncil/rules/pq_libraries.yaml`): CIRCL, fips204, solana-winternitz, libcrux-ml-dsa and pqcrypto-mldsa, each advisory with the part of the library it concerns and the fixed version.
