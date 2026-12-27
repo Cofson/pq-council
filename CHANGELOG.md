@@ -2,6 +2,10 @@
 
 All notable changes to PQ Council. Scores are only comparable between runs of the same version: a change that moves a score names the chain here and updates the score lock (`data/score-lock.json`) in the same pull request.
 
+## Unreleased
+
+- Security track V3.4: the TLS probe also records the certificate's issue date and lifetime, whether the host still accepts TLS 1.0 or 1.1, and its HSTS header (one `HEAD /` request, no redirects, no body; `-no-hsts` turns it off). Institution pages show these per host in a "TLS set-up details" table; scores are unchanged.
+
 ## 1.3.0 (2026-12-27)
 
 Security track (V3), first release: facts only, with sources; nothing in it changes a readiness score. No score changed in this release.

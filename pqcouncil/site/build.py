@@ -678,7 +678,7 @@ Hybrid key exchange protects traffic recorded today against later decryption; th
 quantum computer could forge. Probed {_e(", ".join(_fmt_date(d) for d in probed) or "–")}.</p>
 <div class="table"><table class="min-1000"><thead><tr><th scope="col">Host</th><th scope="col">TLS</th><th scope="col">Key exchange</th>
 <th scope="col">Certificate key</th><th scope="col">Issuer</th><th scope="col">Valid until</th></tr></thead>
-<tbody>{"".join(host_rows) or '<tr><td colspan="6" class="muted">No hosts on file.</td></tr>'}</tbody></table></div>{no_login}</section>"""
+<tbody>{"".join(host_rows) or '<tr><td colspan="6" class="muted">No hosts on file.</td></tr>'}</tbody></table></div>{no_login}{_tls_detail_html(entry, probe_by_host)}</section>"""
 
     bd = "".join(f'<tr><td>{_e(label)}</td><td class="num">{"+" if pts > 0 and label != "baseline" else ""}{pts}</td></tr>'
                  for label, pts in row.get("breakdown", []))
@@ -2116,6 +2116,45 @@ def render_wallets(ctx: dict) -> str:
             '<a href="https://github.com/Cofson/pq-council/blob/main/pqcouncil/rules/wallets.yaml">Data file</a>.</p></section>'
             + "".join(cards))
     return page("Wallets and custody", "wallets.html", body, ctx)
+
+
+def _hsts_text(pr: dict) -> str:
+    if pr.get("hsts_error"):
+        return "not read (no HTTP answer)"
+    age = pr.get("hsts_max_age") or 0
+    if not pr.get("hsts"):
+        return "none"
+    if age <= 0:
+        return "header without max-age"
+    days = age // 86400
+    return f"{days} days" + (" + preload" if "preload" in pr["hsts"].lower() else "")
+
+
+def _tls_detail_html(entry: dict, probe_by_host: dict) -> str:
+    """Security track V3.4: certificate signature, validity, retired protocol versions and HSTS per host."""
+    rows = []
+    for role, host in (entry.get("hosts") or {}).items():
+        pr = probe_by_host.get(host) or {} if host else {}
+        if not pr or pr.get("error"):
+            continue
+        if "hsts_checked" not in pr:
+            cells = '<td colspan="4" class="muted">not recorded yet; the next monthly probe adds it</td>'
+        else:
+            legacy = (f'<strong>accepts {_e(pr.get("legacy_tls_version", "TLS 1.1 or lower"))}</strong>'
+                      if pr.get("legacy_tls") else "refused")
+            days = pr.get("cert_validity_days")
+            cells = (f'<td>{_e(pr.get("cert_signature_algorithm", ""))}</td>'
+                     f'<td class="num">{_e(days) if days else "–"}</td><td>{legacy}</td><td>{_e(_hsts_text(pr) if pr.get("hsts_checked") else "not checked")}</td>')
+        rows.append(f'<tr><td class="mono small">{_e(host)}</td>{cells}</tr>')
+    if not rows:
+        return ""
+    return ('<h3>TLS set-up details</h3><div class="table"><table><thead><tr><th scope="col">Host</th>'
+            '<th scope="col">Certificate signature</th><th scope="col">Certificate lifetime (days)</th>'
+            '<th scope="col">TLS 1.0 / 1.1</th><th scope="col">HSTS</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div>'
+            '<p class="small muted">Security track V3.4. Recorded from the same ordinary handshakes plus one HEAD request '
+            'for "/" (no redirects followed). Shown for context only: these columns do not change the score until a '
+            'method update says so.</p>')
 
 
 def render_review(ctx: dict) -> str:

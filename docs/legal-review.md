@@ -13,7 +13,7 @@ Reviewed 24 December 2026. This is a checklist of what the project uses and what
 
 ## TLS probing
 
-The probe makes two ordinary TLS handshakes per host and run (one offering only the hybrid group, one ordinary), requests no page, signs in nowhere and submits nothing. Since the monthly schedule (one run per sector per month, plus manual runs) each host sees a handful of handshakes a month. Website terms of banks and companies typically restrict automated access to content (scraping, crawling, framing), not connection set-up, and PostQuantumSecurity.org and academic scans publish the same kind of measurement. **Open:** nobody has read every listed company's terms; a lawyer can confirm the general position once rather than per site.
+The probe makes three ordinary TLS handshakes per host and run (one offering only the hybrid group, one ordinary, one allowing only TLS 1.0 and 1.1) and, since security track V3.4, one `HEAD /` request on the ordinary connection to read the HSTS header: headers only, no body, no redirects followed, a User-Agent that names PQ Council. It signs in nowhere and submits nothing. The HEAD request can be turned off with `-no-hsts` if a reviewer prefers handshakes only. Since the monthly schedule (one run per sector per month, plus manual runs) each host sees a handful of handshakes a month. Website terms of banks and companies typically restrict automated access to content (scraping, crawling, framing), not connection set-up, and PostQuantumSecurity.org and academic scans publish the same kind of measurement. **Open:** nobody has read every listed company's terms; a lawyer can confirm the general position once rather than per site.
 
 ## Publishing scores about named companies
 

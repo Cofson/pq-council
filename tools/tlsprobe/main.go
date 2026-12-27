@@ -16,9 +16,10 @@ import (
 func main() {
 	timeout := flag.Duration("timeout", 10*time.Second, "per-handshake timeout")
 	file := flag.String("f", "", "file with one host per line (# comments allowed)")
+	noHSTS := flag.Bool("no-hsts", false, "do not send the HEAD request that reads the Strict-Transport-Security header")
 	parallel := flag.Int("parallel", 1, "hosts probed at the same time (each host still gets its handshakes one after another)")
 	flag.Usage = func() {
-		fmt.Fprintln(os.Stderr, "usage: tlsprobe [-timeout 10s] [-f hosts.txt] [host ...]")
+		fmt.Fprintln(os.Stderr, "usage: tlsprobe [-timeout 10s] [-no-hsts] [-f hosts.txt] [host ...]")
 		flag.PrintDefaults()
 	}
 	flag.Parse()
@@ -58,7 +59,7 @@ func main() {
 		go func(i int, h string) {
 			defer wg.Done()
 			defer func() { <-sem }()
-			out[i] = Probe(context.Background(), h, net.JoinHostPort(h, "443"), Options{Timeout: *timeout})
+			out[i] = Probe(context.Background(), h, net.JoinHostPort(h, "443"), Options{Timeout: *timeout, SkipHSTS: *noHSTS})
 		}(i, h)
 	}
 	wg.Wait()

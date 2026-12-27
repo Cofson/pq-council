@@ -447,6 +447,23 @@ def test_every_published_bank_has_its_own_page(tmp_path, monkeypatch):
     assert "no answer (timeout)" in quiet and "Not yet reviewed" in quiet
 
 
+def test_bank_page_shows_tls_details_when_the_probe_recorded_them(tmp_path, monkeypatch):
+    reg = {"banks": [{"rank": 1, "name": "Example Bank <b>", "hosts": {"homepage": "www.example.com", "login": "login.example.com"}}]}
+    probe = [{"host": "www.example.com", "probed_at": "2026-12-23T03:00:00Z", "hybrid": True, "tls_version": "TLS 1.3",
+              "cert_signature_algorithm": "ECDSA-SHA256", "cert_public_key": "ECDSA-P256", "cert_issuer": "Example CA",
+              "cert_not_after": "2027-03-01", "cert_not_before": "2026-12-01", "cert_validity_days": 90,
+              "legacy_tls": True, "legacy_tls_version": "TLS 1.0", "hsts_checked": True,
+              "hsts": "max-age=63072000; includeSubDomains; preload", "hsts_max_age": 63072000},
+             {"host": "login.example.com", "probed_at": "2026-12-23T03:00:01Z", "hybrid": False, "tls_version": "TLS 1.2",
+              "cert_public_key": "RSA-2048", "cert_issuer": "Other CA", "cert_not_after": "2027-04-01"}]
+    out = _build(tmp_path, monkeypatch, bank_lock=_lock(True), bank_registry=reg, bank_probe=probe)
+    page = (out / "bank-example-bank-b.html").read_text()
+    detail = page.split("TLS set-up details")[1].split("</table>")[0]
+    assert "ECDSA-SHA256" in detail and ">90<" in detail and "accepts TLS 1.0" in detail and "730 days + preload" in detail
+    assert "not recorded yet; the next monthly probe adds it" in detail
+    assert "do not change the score" in page
+
+
 def test_no_bank_pages_until_published(tmp_path, monkeypatch):
     out = _build(tmp_path, monkeypatch, bank_lock=_lock(False))
     assert not list(out.glob("bank-*.html"))

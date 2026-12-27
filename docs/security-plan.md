@@ -1,6 +1,6 @@
 # Security track plan (V3)
 
-Status: proposed, 26 December 2026. V3.0 is built (token control summaries and a first bridges page); V3.1, V3.2 and V3.3 have their first sets of entries; V3.4 is not built yet.
+Status: proposed, 26 December 2026. V3.0 is built (token control summaries and a first bridges page); V3.1, V3.2 and V3.3 have their first sets of entries; V3.4 is built.
 
 PQ Council answers one question today: how ready is each crypto network and financial institution for post-quantum cryptography. The security track adds the questions a reader asks next: who can move or freeze the money today, what has already gone wrong, and whether the tools people hold their keys in are ready. Each part attaches to pages that already exist instead of creating a second site.
 
@@ -62,6 +62,7 @@ What a reader learns: beyond the hybrid key exchange, how strong and current eac
 
 - **Data:** the existing probe, extended to record certificate signature algorithm and key size, validity period, HSTS header and protocol versions. Same handshake-only approach: no pages requested beyond what the browser-equivalent connection needs.
 - **Output:** extra columns on institution pages; the score changes only after a method update.
+- **Built:** `tools/tlsprobe` records the certificate's issue date and lifetime, whether a handshake allowing only TLS 1.0/1.1 succeeds, and the HSTS header from one `HEAD /` request (no redirects, no body; `-no-hsts` turns it off). Institution pages show a "TLS set-up details" table per host (certificate signature, lifetime, TLS 1.0/1.1, HSTS). Hosts probed before this change say "not recorded yet" until the next monthly run. No score changes.
 
 ## Not in scope
 
