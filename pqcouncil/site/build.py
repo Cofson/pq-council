@@ -249,7 +249,8 @@ LOGO = ('<svg width="28" height="28" viewBox="0 0 96 96" aria-hidden="true" clas
 SECTIONS = [
     ("learn", "Learn", [("explainer.html", "Explainer"), ("learn.html", "Learning path"), ("compare.html", "Chain vs bank")]),
     ("crypto", "Crypto", [("crypto.html", "Overview"), ("portfolio.html", "Portfolio report"),
-                          ("playbook.html", "Playbook"), ("bridges.html", "Bridges"), ("method.html", "Method")]),
+                          ("playbook.html", "Playbook"), ("bridges.html", "Bridges"), ("libraries.html", "PQ libraries"),
+                          ("method.html", "Method")]),
     ("institutions", "Financial system", [("institutions.html", "Overview")]),
     ("news", "News", [("news.html", "News")]),
 ]
@@ -1333,7 +1334,7 @@ def render_chain(a: Asset, ctx: dict) -> str:
 {"".join(tech)}
 <p class="muted small">{_e(DISCLAIMER)}</p></section>
 """
-    return page(a.name, "", body + _incidents_html(a.symbol, ctx), ctx)
+    return page(a.name, "", body + _security_extra(a, ctx), ctx)
 
 
 def _host(url: str) -> str:
@@ -1458,7 +1459,7 @@ def render_hosted(a: Asset, ctx: dict) -> str:
 </div></section>
 {render_disclosure(a.kind, ctx) if a.kind in ("rwa", "custodial") or not a.issuer else ""}
 """
-    return page(a.name, "", body + _incidents_html(a.symbol, ctx), ctx)
+    return page(a.name, "", body + _security_extra(a, ctx), ctx)
 
 
 def render_uncovered(a: Asset, ctx: dict) -> str:
@@ -1479,7 +1480,7 @@ def render_uncovered(a: Asset, ctx: dict) -> str:
 </section>
 {render_disclosure(a.kind, ctx, "Questions to ask the project")}
 """
-    return page(a.name, "", body + _incidents_html(a.symbol, ctx), ctx)
+    return page(a.name, "", body + _security_extra(a, ctx), ctx)
 
 
 def render_documented(a: Asset, doc, ctx: dict) -> str:
@@ -1506,7 +1507,7 @@ def render_documented(a: Asset, doc, ctx: dict) -> str:
 <section class="card stack" style="max-width:820px" aria-labelledby="dc-src"><h2 id="dc-src">Sources</h2><ul class="plain small">{src}</ul></section>
 {render_disclosure(a.kind, ctx, "Questions to ask the project")}
 """
-    return page(a.name, "", body + _incidents_html(a.symbol, ctx), ctx)
+    return page(a.name, "", body + _security_extra(a, ctx), ctx)
 
 
 def render_playbook(ctx: dict) -> str:
@@ -2033,6 +2034,64 @@ def _incidents_html(symbol: str, ctx: dict) -> str:
             'Not a complete history: entries are added from project post-mortems and official records.</p></section>')
 
 
+def _libraries(ctx: dict) -> list[dict]:
+    if ctx.get("pq_libraries") is None:
+        ctx["pq_libraries"] = _load_rule("pq_libraries.yaml").get("libraries") or []
+    return ctx["pq_libraries"]
+
+
+def _advisory_rows(lib: dict) -> str:
+    if not lib.get("advisories"):
+        return (f'<p class="small">No advisory found in the databases searched ({_e(lib.get("searched", "advisory databases"))}) '
+                f'on {_e(_fmt_date(lib["read"]))}. That is not proof that none exists.</p>')
+    rows = "".join(
+        f'<tr><td class="name"><a href="{_e(v["url"])}">{_e(v["id"])}</a>'
+        + (f'<div class="sub">{_e(", ".join(v["aliases"]))}</div>' if v.get("aliases") else "")
+        + f'</td><td>{_e(v["component"])}</td><td class="small">{_e(v["summary"])}</td>'
+        f'<td>{_e(v["fixed"]) if v.get("fixed") else "<span class=muted>no fixed release recorded</span>"}</td></tr>'
+        for v in lib["advisories"])
+    return ('<div class="table"><table><thead><tr><th scope="col">Advisory</th><th scope="col">Part of the library</th>'
+            f'<th scope="col">What</th><th scope="col">Fixed in</th></tr></thead><tbody>{rows}</tbody></table></div>')
+
+
+def _libraries_html(a: Asset, ctx: dict) -> str:
+    """Security track V3.2: post-quantum libraries this chain's scanned code uses, with their advisories."""
+    ids = {p.id for p in a.profiles}
+    libs = [(l, u) for l in _libraries(ctx) for u in l.get("used_by") or [] if u["profile"] in ids]
+    if not libs:
+        return ""
+    parts = "".join(f'<h3>{_e(l["name"])} <span class="muted small">({_e(l["language"])})</span></h3>'
+                    f'<p class="small">Found: {_e(u["what"])}.</p>{_advisory_rows(l)}' for l, u in libs)
+    return ('<section class="card stack" style="max-width:820px" aria-labelledby="lib-h"><h2 id="lib-h">Post-quantum libraries in use</h2>'
+            + parts + '<p class="small muted">Whether the chain runs an affected version is not checked here. '
+            '<a href="libraries.html">All libraries</a>.</p></section>')
+
+
+def _security_extra(a: Asset, ctx: dict) -> str:
+    return _libraries_html(a, ctx) + _incidents_html(a.symbol, ctx)
+
+
+def render_libraries(ctx: dict) -> str:
+    """Security track V3.2: known flaws in post-quantum libraries that tracked chains use or the playbook names."""
+    cards = []
+    for l in _libraries(ctx):
+        used = "; ".join(f'{_e(u["profile"])}: {_e(u["what"])}' for u in l.get("used_by") or [])
+        pb = ", ".join(f'<a href="playbook.html#{_e(p)}">{_e(p)}</a>' for p in l.get("playbook") or [])
+        where = used or (f"named in the playbook ({pb})" if pb else '<span class="muted">not found in tracked chains\' scanned code</span>')
+        cards.append(f'<section class="card stack" id="{_e(l["id"])}"><h2>{_e(l["name"])}</h2>'
+                     f'<p class="small">{_e(l["language"])} · <code>{_e(l["package"])}</code> · Used by: {where}</p>'
+                     f'{_advisory_rows(l)}<p class="small muted">Read {_e(_fmt_date(l["read"]))}.</p></section>')
+    body = ('<section class="stack" style="max-width:860px"><h1>Post-quantum libraries</h1>'
+            '<p>Post-quantum code is new, and new code has bugs. This page lists known flaws in the post-quantum '
+            'libraries that tracked chains use or the playbook names, with the part of the library each flaw concerns '
+            'and the version that fixed it.</p>'
+            '<p class="small muted">Part of the security track (V3.2). Facts only; nothing here changes a readiness '
+            'score. Which version a chain runs is not checked yet. '
+            '<a href="https://github.com/Cofson/pq-council/blob/main/pqcouncil/rules/pq_libraries.yaml">Data file</a>.</p></section>'
+            + "".join(cards))
+    return page("Post-quantum libraries", "libraries.html", body, ctx)
+
+
 def render_review(ctx: dict) -> str:
     """Paid post-quantum readiness review for crypto projects (offered by the maintainer)."""
     body = """<section class="stack" style="max-width:820px">
@@ -2212,6 +2271,7 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
     w("review-sample-solana.html", render_review_sample(ctx))
     w("playbook.html", render_playbook(ctx))
     w("bridges.html", render_bridges(ctx))
+    w("libraries.html", render_libraries(ctx))
     w("disclosure.html", render_disclosure_page(ctx))
     w("portfolio.html", render_portfolio(assets, ctx))
     for kind in ("banks", "insurers", "networks", "fmis", "neobanks", "custodians"):

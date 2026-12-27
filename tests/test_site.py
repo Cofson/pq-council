@@ -576,6 +576,13 @@ def test_bridges_page_is_built_linked_and_labels_analyst_figures(tmp_path, monke
     assert "Wormhole bridge exploit on Solana" in html
 
 
+def test_libraries_page_is_built_and_linked(tmp_path, monkeypatch):
+    out = _build(tmp_path, monkeypatch)
+    html = (out / "libraries.html").read_text()
+    assert "solana-winternitz" in html and "no fixed release recorded" in html and "RUSTSEC-2026-0077" in html
+    assert 'href="libraries.html"' in (out / "crypto.html").read_text()
+
+
 def test_asset_page_lists_its_past_incidents_with_sources(tmp_path, monkeypatch):
     out = _build(tmp_path, monkeypatch, extra_coins=[{"rank": 4, "symbol": "ZEC", "name": "Zcash", "kind": "closed"}])
     pages = {f: f.read_text() for f in out.glob("asset-*.html")}

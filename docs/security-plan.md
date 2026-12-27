@@ -1,6 +1,6 @@
 # Security track plan (V3)
 
-Status: proposed, 26 December 2026. V3.0 is built (token control summaries and a first bridges page) and V3.1 has its first set of incidents; V3.2 to V3.4 are not built yet.
+Status: proposed, 26 December 2026. V3.0 is built (token control summaries and a first bridges page); V3.1 and V3.2 have their first sets of entries; V3.3 and V3.4 are not built yet.
 
 PQ Council answers one question today: how ready is each crypto network and financial institution for post-quantum cryptography. The security track adds the questions a reader asks next: who can move or freeze the money today, what has already gone wrong, and whether the tools people hold their keys in are ready. Each part attaches to pages that already exist instead of creating a second site.
 
@@ -46,6 +46,7 @@ What a reader learns: whether the post-quantum code a chain relies on has known 
 
 - **Data:** security advisories, issue trackers and audit reports of the libraries named in chain profiles and playbook entries.
 - **Output:** per library: advisory, affected versions, fixed version, which chains use it.
+- **Built (first set):** `pqcouncil/rules/pq_libraries.yaml`, shown on `libraries.html` (Crypto section) and as "Post-quantum libraries in use" on the pages of chains whose scanned code uses a listed library. Five libraries: CIRCL (used by Cosmos Hub for ML-DSA-65; four advisories, none in its ML-DSA package), fips204 (vendored by Subtensor; no advisory found in the databases searched), solana-winternitz (playbook; 0.1 signs without the checksum, no fixed release recorded), libcrux-ml-dsa (two verification advisories, fixed in 0.0.8) and pqcrypto-mldsa (unmaintained). Each advisory names the part of the library it concerns. Which version a chain runs is not checked yet; that needs the lock files read by the scanner.
 
 ## V3.3 Wallets and hardware wallets
 
