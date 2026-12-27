@@ -39,6 +39,7 @@ What a reader learns: whether the risk is theoretical, and which class of failur
 - **Data:** public post-mortems by the affected project first; then established incident databases used only as pointers to primary reports.
 - **Output:** a dated list per page (date, amount at the time, cause class, recovered or not, source). No speculation on attribution.
 - **Built (first set):** `pqcouncil/rules/incidents.yaml`, shown as "Past incidents" on asset pages and under each bridge on `bridges.html`. Six entries: Bitcoin value overflow (2010), Zcash counterfeiting flaw (disclosed 2019, no known exploitation), Maker zero-bid auctions (2020), Wormhole on Solana (2022), BSC Token Hub (2022) and the PYUSD mistaken mint (2025). Amounts are given in the source's own units, never converted. Each entry says whether its source is the project, an official record or a report quoting the project. Not a complete history; entries are added one source at a time.
+- **Second set:** Solana's 17-hour outage (2021), the Hedera Smart Contract Service exploit (2023), the Cetus exploit and Sui validators freezing and reclaiming the attacker's funds (2025) and the Cardano chain partition (2025), each from the project's own post-mortem, status page or statement. The state label now reads "funds taken or minted" or "no funds taken", which fits outages and chain splits better than "exploited".
 
 ## V3.2 Post-quantum library vulnerabilities
 

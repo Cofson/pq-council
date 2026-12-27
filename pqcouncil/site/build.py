@@ -2015,7 +2015,7 @@ def _incident_list(items: list[dict]) -> str:
     lis = []
     for i in items:
         srcs = " · ".join(f'<a href="{_e(s["url"])}">{_e(s["kind"])}</a>' for s in i.get("sources") or [])
-        state = "exploited" if i.get("exploited") else "no known exploitation"
+        state = "funds taken or minted" if i.get("exploited") else "no funds taken"
         lis.append(f'<li><b>{_e(_fmt_date(i["date"]))}: {_e(i["title"])}</b> '
                    f'<span class="muted">({_e(CLASS_LABELS.get(i["class"], i["class"]))}, {state})</span>'
                    f'<div class="small">{_e(i["what"])} Amount: {_e(i["amount"])}.</div>'

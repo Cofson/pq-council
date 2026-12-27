@@ -4,6 +4,7 @@ All notable changes to PQ Council. Scores are only comparable between runs of th
 
 ## Unreleased
 
+- Past incidents, second set: SOL 2021 (17-hour outage), HBAR 2023 (Smart Contract Service exploit), SUI 2025 (Cetus exploit; validators froze and reclaimed the attacker's funds) and ADA 2025 (chain partition), from the projects' own pages. The incident state now reads "funds taken or minted" or "no funds taken".
 - Security track V3.3, software wallets: QRL Wallet, the QRL 2.0 Zond web3 wallet, Tectonic PQ Wallet, Phantom and Trust Wallet on the Wallets and custody page, from vendor pages and store listings only.
 - Security track V3.4: the TLS probe also records the certificate's issue date and lifetime, whether the host still accepts TLS 1.0 or 1.1, and its HSTS header (one `HEAD /` request, no redirects, no body; `-no-hsts` turns it off). Institution pages show these per host in a "TLS set-up details" table; scores are unchanged.
 

@@ -615,7 +615,7 @@ def test_asset_page_lists_its_past_incidents_with_sources(tmp_path, monkeypatch)
     pages = {f: f.read_text() for f in out.glob("asset-*.html")}
     zec = next(h for h in pages.values() if "Zcash" in h)
     assert "Past incidents" in zec and "Counterfeiting vulnerability" in zec
-    assert "no known exploitation" in zec and "report quoting the project" in zec
+    assert "no funds taken" in zec and "report quoting the project" in zec
     assert not any("Past incidents" in h for h in pages.values() if "Zcash" not in h)
 
 

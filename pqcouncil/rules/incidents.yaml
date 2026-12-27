@@ -6,8 +6,8 @@
 # states them, in the units it uses, never converted.
 #
 # class: key compromise | bridge | protocol or contract bug | operational
-# exploited: true when funds or supply were actually created or taken; false for a flaw
-#            fixed before any known use.
+# exploited: true when funds were taken or supply was minted without authority; false when no
+#            funds were taken (a flaw fixed before use, an outage, a chain split, a mint reversed).
 # assets: registry symbols whose page shows the incident; bridges: ids from bridges.yaml.
 
 incidents:
@@ -85,3 +85,53 @@ incidents:
     what: "Paxos said it mistakenly minted excess PYUSD during an internal transfer, burned it, reported no security breach and said customer funds were safe."
     sources:
       - {url: "https://www.theblock.co/news/ecosystems/2025-10-15-paxos-mistakely-mints-300-trillion-374870", kind: report quoting the project, read: "2026-12-26"}
+
+  - id: sol-2021-outage
+    date: "2021-09-14"
+    title: Solana network offline for 17 hours
+    assets: [SOL]
+    bridges: []
+    class: operational
+    exploited: false
+    amount: "none; no funds were lost (Solana Foundation)"
+    what: "Bot transactions around a token launch flooded the network; an unbounded forwarder queue and resource-heavy blocks made validators run out of memory and fail to agree on state, so no new blocks were confirmed. Validators coordinated a patched upgrade and restart. The Foundation called the cause, in effect, a denial-of-service attack."
+    sources:
+      - {url: "https://solana.com/news/9-14-network-outage-initial-overview", kind: project post-mortem, read: "2026-12-27"}
+
+  - id: hbar-2023-precompile
+    date: "2023-03-09"
+    title: Smart Contract Service exploit on Hedera mainnet
+    assets: [HBAR]
+    bridges: []
+    class: protocol or contract bug
+    exploited: true
+    amount: "Hedera Token Service tokens held by certain DEX accounts; Hedera's own posts give no total"
+    what: "An attacker used the mainnet Smart Contract Service code to move HTS tokens from DEX accounts to their own. Hedera turned off mainnet proxies, making the network inaccessible to users while consensus continued, then upgraded mainnet to patch the flaw."
+    sources:
+      - {url: "https://status.hedera.com/incidents/j27rmgv4plcl", kind: project status page, read: "2026-12-27"}
+      - {url: "https://hedera.com/blog/analysis-remediation-of-the-precompile-attack-on-the-hedera-network", kind: project post-mortem, read: "2026-12-27"}
+
+  - id: sui-2025-cetus-freeze
+    date: "2025-05-22"
+    title: Cetus exploit; Sui validators freeze and later reclaim the attacker's funds
+    assets: [SUI]
+    bridges: []
+    class: protocol or contract bug
+    exploited: true
+    amount: "funds drained from the Cetus DEX; the part still on Sui was frozen in two attacker accounts (no figure taken from the Foundation's post)"
+    what: "A flaw in the Cetus DEX on Sui was exploited. Validators froze the attacker's funds still on Sui, and an on-chain validator vote then approved a protocol upgrade that moved them out of the two attacker accounts without the attacker's signature, to be held in trust for affected users."
+    sources:
+      - {url: "https://www.sui.io/blog/cetus-incident-response-onchain-community-vote", kind: project statement, read: "2026-12-27"}
+
+  - id: ada-2025-chain-partition
+    date: "2025-11-21"
+    title: Malformed transaction splits Cardano into two chains
+    assets: [ADA]
+    bridges: []
+    class: protocol or contract bug
+    exploited: false
+    amount: "none; the network stayed online and funds were safe (Intersect)"
+    what: "A malformed delegation transaction triggered a deserialization bug: newer node versions accepted it and older ones rejected it, so two ledger histories ran in parallel until patched nodes rejoined the canonical chain."
+    sources:
+      - {url: "https://cardano.org/news/2025-11-23-cardano-mainnet-incident/", kind: project statement, read: "2026-12-27"}
+      - {url: "https://cardanofoundation.org/blog/november-2025-cardano-shows-resilience", kind: project post-mortem, read: "2026-12-27"}
