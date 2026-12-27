@@ -246,3 +246,41 @@ def test_deep_multisig_owners_are_not_called_contracts():
     h = Holder("0x" + "77" * 20, "safe", threshold=7, owners=[Holder("0x" + "01" * 20, "unknown")] * 11, weights=[2] * 11)
     h.label = "Ripple MultiSign (weighted)"
     assert "across 11 signers (not classified this deep)" in h.summary()
+
+
+def test_read_bridges_reads_the_cctp_attester_threshold_and_manager():
+    from pqcouncil.onchain import read_bridges
+
+    class BridgeRpc(FakeRpc):
+        def call(self, method, params):
+            if method == "eth_call" and params[0]["to"] == TOKEN:
+                data = params[0]["data"]
+                if data == selector("signatureThreshold()"):
+                    return "0x" + (2).to_bytes(32, "big").hex()
+                if data == selector("getNumEnabledAttesters()"):
+                    return "0x" + (3).to_bytes(32, "big").hex()
+                if data == selector("attesterManager()"):
+                    return word(SAFE)
+            return super().call(method, params)
+
+    entries = [{"id": "cctp", "onchain": {"chain": "ethereum", "contract": TOKEN, "reader": "cctp-attestable"}},
+               {"id": "other", "onchain": {"chain": "bnb", "contract": TOKEN, "reader": "cctp-attestable"}},
+               {"id": "none"}]
+    out = read_bridges(BridgeRpc(), "0x10", "ethereum", entries)
+    assert set(out) == {"cctp"}
+    assert out["cctp"]["signature_threshold"] == 2 and out["cctp"]["enabled_attesters"] == 3
+    assert out["cctp"]["attester_manager"]["kind"] == "safe"
+
+
+def test_bridges_page_shows_the_on_chain_reading_and_asset_pages_link_their_bridge():
+    from pqcouncil.site.build import _bridge_onchain, _bridges_for
+
+    snap = {"chain": "ethereum", "block": 123, "read_at": "2026-12-27", "tokens": {},
+            "bridges": {"cctp": {"contract": "0x81D40F21F12A8F0E3252Bccb954D722d4c464B64", "signature_threshold": 2,
+                                 "enabled_attesters": 3, "attester_manager": {"address": EOA1, "kind": "eoa"}}}}
+    html = _bridge_onchain("cctp", {"key_holders": [snap]})
+    assert "<strong>2 of 3</strong> enabled attesters must sign" in html and "block 123" in html
+    assert _bridge_onchain("cctp", {"key_holders": []}) == ""
+    assert [b["id"] for b in _bridges_for("USDC", {})] == ["cctp"]
+    assert [b["id"] for b in _bridges_for("PYUSD", {})] == ["layerzero"]
+    assert _bridges_for("BTC", {}) == []

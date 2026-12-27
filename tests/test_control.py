@@ -66,3 +66,5 @@ def test_bridges_page_labels_analyst_figures_and_unstated_fields():
     for b in data["bridges"]:
         assert b["sources"] and all(s["url"].startswith("https://") and s["read"] for s in b["sources"])
         assert b["classical"] in (True, False, None)
+        for c in b.get("carries") or []:
+            assert c["symbol"] and c["source"].startswith("https://")
