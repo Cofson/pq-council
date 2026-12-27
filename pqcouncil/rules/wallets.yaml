@@ -1,0 +1,53 @@
+# Security track V3.3: post-quantum support in hardware wallets and custody HSMs.
+#
+# Status comes only from each vendor's own pages, release notes or validation records.
+# Three questions are kept apart, because "quantum-ready" marketing often blurs them:
+#   device:  does the device protect itself (boot, firmware updates, attestation) with PQ signatures?
+#   signing: can it sign blockchain transactions with a PQ scheme today?
+#   algorithms: which PQ algorithms are available to developers or in firmware?
+# An HSM supporting ML-DSA does not make any chain post-quantum: the chain must accept
+# that signature first.
+
+wallets:
+  - id: trezor-safe-7
+    name: Trezor Safe 7
+    kind: hardware wallet
+    vendor: Trezor
+    device: "Boot chain verified with a hybrid SLH-DSA-128 plus ECDSA (secp256r1) signature; device certificate signed with ML-DSA-44 for authenticity checks."
+    signing: "Classical. Transaction signing stays on today's schemes until a chain adopts post-quantum signatures; Trezor says the device can then receive firmware that supports them."
+    algorithms: [SLH-DSA-128, ML-DSA-44]
+    sources:
+      - {url: "https://trezor.io/guides/trezor-devices/trezor-safe-7/going-quantum", kind: vendor guide, read: "2026-12-27"}
+      - {url: "https://trezor.io/guides/trezor-devices/trezor-fundamentals/what-does-quantum-ready-mean", kind: vendor guide, read: "2026-12-27"}
+
+  - id: ledger
+    name: Ledger signers (Ledger OS)
+    kind: hardware wallet
+    vendor: Ledger
+    device: "Not stated in the cited sources."
+    signing: "Not native yet. ML-KEM and ML-DSA were added to the Ledger SDK as experimental APIs in June 2026, implemented in software because current secure elements have no post-quantum accelerator; Ledger plans hardware accelerators in Ledger Atom in 2027 and recommends hybrid classical plus post-quantum schemes to chains."
+    algorithms: [ML-KEM, ML-DSA]
+    sources:
+      - {url: "https://www.ledger.com/blog-preparing-post-quantum-cryptography", kind: vendor blog, read: "2026-12-27"}
+      - {url: "https://www.ledger.com/blog-post-quantum-cryptography-ledger-sdk", kind: vendor implementation guide, read: "2026-12-27"}
+
+  - id: thales-luna
+    name: Thales Luna HSM
+    kind: custody HSM
+    vendor: Thales
+    device: "Not applicable (enterprise HSM)."
+    signing: "ML-KEM and ML-DSA are in Luna 7 firmware from v7.9. Thales TCT's Luna T-Series 7.15.1 (August 2026) is FIPS 140-3 validated and passed NIST testing for ML-DSA, ML-KEM and LMS. Whether a custodian uses these for blockchain keys depends on the chain accepting such signatures."
+    algorithms: [ML-KEM, ML-DSA, LMS/HSS]
+    sources:
+      - {url: "https://cpl.thalesgroup.com/blog/encryption/luna-hsm-pqc-quantum-safe-encryption", kind: vendor blog, read: "2026-12-27"}
+      - {url: "https://www.thalestct.com/?p=7295", kind: vendor announcement, read: "2026-12-27"}
+
+  - id: entrust-nshield
+    name: Entrust nShield HSM
+    kind: custody HSM
+    vendor: Entrust
+    device: "Not applicable (enterprise HSM)."
+    signing: "Firmware v13.8.0 (released 22 August 2025) supports ML-DSA, ML-KEM and SLH-DSA natively, validated by NIST's CAVP; nShield 5 firmware with them was submitted for FIPS 140-3 Level 3. Use for blockchain keys depends on the chain accepting such signatures."
+    algorithms: [ML-DSA, ML-KEM, SLH-DSA]
+    sources:
+      - {url: "https://www.entrust.com/company/newsroom/entrust-nshield-hsms-achieve-validation-from-nist-cryptographic-algorithm-validation-program", kind: vendor press release, read: "2026-12-27"}

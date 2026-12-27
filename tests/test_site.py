@@ -576,6 +576,16 @@ def test_bridges_page_is_built_linked_and_labels_analyst_figures(tmp_path, monke
     assert "Wormhole bridge exploit on Solana" in html
 
 
+def test_wallets_page_keeps_device_signing_and_algorithms_apart(tmp_path, monkeypatch):
+    out = _build(tmp_path, monkeypatch, extra_coins=[{"rank": 4, "symbol": "ZEC", "name": "Zcash", "kind": "closed"}])
+    html = (out / "wallets.html").read_text()
+    assert "Protects the device itself" in html and "Signs blockchain transactions with post-quantum keys" in html
+    assert "Trezor Safe 7" in html and "Entrust nShield HSM" in html and "does not make any chain post-quantum" in html
+    assert 'href="wallets.html"' in (out / "crypto.html").read_text()
+    zec = next(f for f in out.glob("asset-*.html") if "Zcash" in f.read_text()).read_text()
+    assert 'href="wallets.html"' in zec
+
+
 def test_libraries_page_is_built_and_linked(tmp_path, monkeypatch):
     out = _build(tmp_path, monkeypatch)
     html = (out / "libraries.html").read_text()

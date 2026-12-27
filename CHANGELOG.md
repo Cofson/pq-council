@@ -4,6 +4,7 @@ All notable changes to PQ Council. Scores are only comparable between runs of th
 
 ## Unreleased
 
+- Security track V3.3: a Wallets and custody page (Crypto section), linked from every asset page (`pqcouncil/rules/wallets.yaml`): Trezor Safe 7, Ledger, Thales Luna and Entrust nShield, each separating device protection, transaction signing and the algorithms named, from vendor sources only.
 - Security track V3.2: a Post-quantum libraries page (Crypto section) and a "Post-quantum libraries in use" section on chain pages (`pqcouncil/rules/pq_libraries.yaml`): CIRCL, fips204, solana-winternitz, libcrux-ml-dsa and pqcrypto-mldsa, each advisory with the part of the library it concerns and the fixed version.
 - The DAI "Black Thursday" incident now cites Maker's forum thread and a report on its post-mortem; the old Maker blog link redirects to sky.money, so no shortfall figure is given.
 - Security track V3.1: "Past incidents" on asset pages and under bridges (`pqcouncil/rules/incidents.yaml`): dated entries with root-cause class (key compromise, bridge, protocol or contract bug, operational), whether it was exploited, the amount in the source's own units and the source kind. First set: BTC 2010, ZEC 2019, DAI 2020, Wormhole 2022, BNB 2022, PYUSD 2025.
