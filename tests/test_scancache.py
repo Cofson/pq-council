@@ -46,3 +46,29 @@ def test_new_commit_or_unresolved_commit_means_a_fresh_scan(tmp_path, monkeypatc
 def test_key_changes_with_scanner_fingerprint():
     assert scancache.key(PROFILE, "x", resolver=lambda r: "c" * 40) != scancache.key(PROFILE, "y", resolver=lambda r: "c" * 40)
     assert scancache.key(PROFILE, "x", resolver=lambda r: "c" * 40) == scancache.key(PROFILE, "x", resolver=lambda r: "c" * 40)
+
+
+def test_fingerprint_covers_the_scanner_but_not_code_that_only_reads_results():
+    files = {str(p.relative_to(scancache.PACKAGE)) for p in scancache.scanner_files()}
+    for must in ("agents/inventory.py", "catalog.py", "models.py", "rules/primitives.yaml", "rules/layers.yaml"):
+        assert must in files, must
+    assert any(f.startswith("profiles/") for f in files)
+    for never in ("site/build.py", "onchain.py", "scoring.py", "control.py", "libversions.py",
+                  "rules/bridges.yaml", "rules/incidents.yaml", "scancache.py", "batch.py"):
+        assert never not in files, never
+
+
+def test_relative_imports_are_followed(tmp_path, monkeypatch):
+    pkg = tmp_path / "pqcouncil"
+    (pkg / "agents").mkdir(parents=True)
+    (pkg / "rules").mkdir()
+    (pkg / "__init__.py").write_text("")
+    (pkg / "agents" / "__init__.py").write_text("")
+    (pkg / "agents" / "inventory.py").write_text("from .helper import x\nfrom ..models import M\n")
+    (pkg / "agents" / "helper.py").write_text("NAME = 'extra.yaml'\nx = 1\n")
+    (pkg / "models.py").write_text("M = 1\n")
+    (pkg / "unrelated.py").write_text("")
+    (pkg / "rules" / "extra.yaml").write_text("a: 1\n")
+    monkeypatch.setattr(scancache, "PACKAGE", pkg)
+    files = {str(p.relative_to(pkg)) for p in scancache.scanner_files()}
+    assert files == {"agents/inventory.py", "agents/helper.py", "models.py", "rules/extra.yaml"}
