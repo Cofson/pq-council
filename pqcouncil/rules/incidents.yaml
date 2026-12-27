@@ -5,9 +5,10 @@
 # official vulnerability record was read, source kind says so. Amounts are as the source
 # states them, in the units it uses, never converted.
 #
-# class: key compromise | bridge | protocol or contract bug | operational
+# class: key compromise | bridge | protocol or contract bug | operational | consensus attack | supply chain
 # exploited: true when funds were taken or supply was minted without authority; false when no
-#            funds were taken (a flaw fixed before use, an outage, a chain split, a mint reversed).
+#            funds were taken (a flaw fixed before use, an outage, a chain split, a mint reversed);
+#            null when the sources do not say whether funds were taken.
 # assets: registry symbols whose page shows the incident; bridges: ids from bridges.yaml.
 
 incidents:
@@ -135,3 +136,56 @@ incidents:
     sources:
       - {url: "https://cardano.org/news/2025-11-23-cardano-mainnet-incident/", kind: project statement, read: "2026-12-27"}
       - {url: "https://cardanofoundation.org/blog/november-2025-cardano-shows-resilience", kind: project post-mortem, read: "2026-12-27"}
+
+  - id: eth-2016-shanghai-dos
+    date: "2016-09-22"
+    title: Transaction spam attacks on underpriced opcodes ("Shanghai attacks")
+    assets: [ETH]
+    bridges: []
+    class: protocol or contract bug
+    exploited: false
+    amount: "none; blocks took about 20 to 60 seconds to validate during the attacks"
+    what: "Attack transactions repeatedly called underpriced opcodes such as EXTCODESIZE, forcing tens of thousands of disk reads per block. The Tangerine Whistle hard fork (EIP-150) at block 2,463,000 in October 2016 raised the gas cost of IO-heavy operations."
+    sources:
+      - {url: "https://blog.ethereum.org/2016/09/22/transaction-spam-attack-next-steps/", kind: project statement, read: "2026-12-27"}
+      - {url: "https://blog.ethereum.org/2016/10/18/faq-upcoming-ethereum-hard-fork/", kind: project statement, read: "2026-12-27"}
+      - {url: "https://eips.ethereum.org/EIPS/eip-150", kind: protocol specification, read: "2026-12-27"}
+
+  - id: etc-2020-51-percent
+    date: "2020-08-01"
+    title: Three 51% attacks on Ethereum Classic in one month
+    assets: [ETC]
+    bridges: []
+    class: consensus attack
+    exploited: true
+    amount: "double spends; ETC Labs put the theft in the second attack at about $1.7 million"
+    what: "Attackers with rented hash power reorganised the chain three times in August 2020 (about 3,700, 4,000 and more than 7,000 blocks) and double-spent coins. ETC Labs proposed a multi-stage plan against further 51% attacks."
+    sources:
+      - {url: "https://medium.com/ethereum-classic-labs/edcon-2020-ethereum-classic-resilience-734ff9c3c499", kind: project statement, read: "2026-12-27"}
+      - {url: "https://www.theblock.co/news/ecosystems/2020-08-31-ethereum-classic-etc-third-51-attack-76431", kind: report, read: "2026-12-27"}
+
+  - id: pol-2021-mrc20
+    date: "2021-12-04"
+    title: Polygon PoS genesis contract (MRC20) exploit
+    assets: [POL]
+    bridges: []
+    class: protocol or contract bug
+    exploited: true
+    amount: "801,601 MATIC stolen before the upgrade (Polygon's figure)"
+    what: "White hats reported a missing balance check in the MRC20 genesis contract that held the network's native token on 3 December 2021. An attacker used it on 4 December before validators applied an emergency upgrade on 5 December; Polygon said it would bear the cost."
+    sources:
+      - {url: "https://polygon.technology/blog/all-you-need-to-know-about-the-recent-network-upgrade", kind: project post-mortem, read: "2026-12-27"}
+      - {url: "https://immunefi.com/blog/bug-fix-reviews/polygon-lack-of-balance-check-bugfix-review-2-2m-bounty/", kind: bug bounty review, read: "2026-12-27"}
+
+  - id: xrp-2025-xrpl-js
+    date: "2025-04-21"
+    title: Malicious xrpl.js versions published to npm
+    assets: [XRP]
+    bridges: []
+    class: supply chain
+    exploited: null
+    amount: "not stated in the cited sources; the network itself was not affected"
+    what: "Versions 4.2.1 to 4.2.4 and 2.14.2 of xrpl.js, the XRP Ledger JavaScript library, were published with code that sent secret keys to an attacker's site. The XRP Ledger Foundation resolved it the next day with 4.2.5 and 2.14.3; the XRP Ledger network and codebase were not affected (CVE-2025-32965)."
+    sources:
+      - {url: "https://xrpl.org/blog/2025/vulnerabilitydisclosurereport-bug-apr2025", kind: project post-mortem, read: "2026-12-27"}
+      - {url: "https://nvd.nist.gov/vuln/detail/CVE-2025-32965", kind: official vulnerability record, read: "2026-12-27"}

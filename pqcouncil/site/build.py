@@ -2035,7 +2035,7 @@ def render_bridges(ctx: dict) -> str:
 
 
 CLASS_LABELS = {"key compromise": "Key compromise", "bridge": "Bridge", "protocol or contract bug": "Protocol or contract bug",
-                "operational": "Operational"}
+                "operational": "Operational", "consensus attack": "Consensus attack", "supply chain": "Supply chain"}
 
 
 def _incidents(ctx: dict) -> list[dict]:
@@ -2048,7 +2048,7 @@ def _incident_list(items: list[dict]) -> str:
     lis = []
     for i in items:
         srcs = " · ".join(f'<a href="{_e(s["url"])}">{_e(s["kind"])}</a>' for s in i.get("sources") or [])
-        state = "funds taken or minted" if i.get("exploited") else "no funds taken"
+        state = {True: "funds taken or minted", False: "no funds taken"}.get(i.get("exploited"), "losses not stated")
         lis.append(f'<li><b>{_e(_fmt_date(i["date"]))}: {_e(i["title"])}</b> '
                    f'<span class="muted">({_e(CLASS_LABELS.get(i["class"], i["class"]))}, {state})</span>'
                    f'<div class="small">{_e(i["what"])} Amount: {_e(i["amount"])}.</div>'
