@@ -504,14 +504,122 @@ def home_news(ctx: dict, n: int = 4) -> list[dict]:
     return out[:n]
 
 
+HOME_SECTORS = [("bank_lock", "Banks"), ("insurer_lock", "Insurers"), ("fmi_lock", "Exchanges and clearing"),
+                ("custodian_lock", "Token issuers"), ("network_lock", "Payment networks"), ("neobank_lock", "Neobanks")]
+HOME_BANDS = [("80", "b3", "80–100"), ("60", "b2", "60–79"), ("40", "b1", "40–59"), ("0", "b0", "0–39")]
+
+
+def _home_lattice() -> str:
+    """Decorative hero picture: a 6 by 6 lattice with one highlighted path, drawn in theme colours."""
+    xs = [60 + 64 * i for i in range(6)]
+    lines = "".join(f'<line x1="{x}" y1="60" x2="{x}" y2="380"/><line x1="60" y1="{x}" x2="380" y2="{x}"/>' for x in xs)
+    dots = "".join(f'<circle cx="{x}" cy="{y}" r="5"/>' for x in xs for y in xs)
+    path = [(60, 380), (124, 316), (188, 316), (188, 252), (252, 188), (316, 124), (380, 60)]
+    d = "M" + " L".join(f"{x} {y}" for x, y in path)
+    on = "".join(f'<circle cx="{x}" cy="{y}" r="{10 if i == len(path) - 1 else 7}"/>' for i, (x, y) in enumerate(path))
+    return (f'<svg class="lattice" viewBox="0 0 440 440" aria-hidden="true">'
+            f'<g class="grid-l">{lines}</g><g class="grid-d">{dots}</g>'
+            f'<path class="hot" d="{d}"/><g class="hot-d">{on}</g>'
+            f'<circle class="ring" cx="380" cy="60" r="22"/></svg>')
+
+
+def _home_bridges(ctx: dict) -> list[dict]:
+    """Latest on-chain signer readings (data/key-holders.json "bridges"), one card per bridge."""
+    names = {b["id"]: b["name"] for b in (ctx.get("bridges") or [])}
+    out, seen = [], set()
+    for snap in ctx.get("key_holders") or []:
+        for bid, r in (snap.get("bridges") or {}).items():
+            if bid in seen or not r:
+                continue
+            if "source_chains" in r:
+                tr, sr = r.get("threshold_range") or [None, None], r.get("signers_range") or [None, None]
+                if not r.get("source_chains") or None in tr + sr:
+                    continue
+                need, total = tr[1], sr[1]
+                label = (f"{tr[0]}" if tr[0] == tr[1] else f"{tr[0]}–{tr[1]}") + " of " + (
+                    f"{sr[0]}" if sr[0] == sr[1] else f"{sr[0]}–{sr[1]}")
+            elif "guardians" in r:
+                need, total = r.get("signature_threshold"), r.get("guardians")
+                label = f"{need} of {total}"
+            else:
+                need, total = r.get("signature_threshold"), r.get("enabled_attesters")
+                label = f"{need} of {total}"
+            if not need or not total:
+                continue
+            seen.add(bid)
+            out.append({"id": bid, "name": names.get(bid, bid), "need": need, "total": total, "label": label,
+                        "block": snap.get("block", ""), "chain": snap.get("chain", "")})
+    order = {b["id"]: i for i, b in enumerate(ctx.get("bridges") or [])}
+    return sorted(out, key=lambda b: order.get(b["id"], 99))
+
+
+def _home_finance(ctx: dict) -> dict | None:
+    """Counts for the Financial system view, over the institution groups whose scores are published; None when none is."""
+    rows, plan, hyb, neither, pq = [], 0, 0, 0, 0
+    for key, label in HOME_SECTORS:
+        lock = ctx.get(key) or {}
+        if not lock.get("published"):
+            continue
+        insts = lock.get("banks") or []
+        p = sum(1 for b in insts if b.get("star") not in (None, "", "none"))
+        h = sum(1 for b in insts if b.get("star") in (None, "", "none") and "hybrid" in (b.get("hosts") or {}).values())
+        pq += sum(1 for b in insts if "hybrid" in (b.get("hosts") or {}).values())
+        rows.append({"label": label, "n": len(insts), "plan": p, "hybrid": h})
+        plan, hyb, neither = plan + p, hyb + h, neither + len(insts) - p - h
+    total = plan + hyb + neither
+    return {"rows": rows, "plan": plan, "hybrid": hyb, "neither": neither, "total": total,
+            "pq": pq} if total else None
+
+
 def render_home(assets: list[Asset], ctx: dict) -> str:
     chains = [a for a in assets if a.coverage == "client"]
-    live = sum(1 for a in chains if a.stage == "live")
-    planned = sum(1 for a in chains if a.stage in ("live", "released", "plan"))
-    n_banks = len([b for b in (ctx.get("banks") or {}).get("banks", []) if not b.get("added_by_hand")]) or 100
-    bank_pub = bool((ctx.get("bank_lock") or {}).get("published"))
-    ins_pub = bool((ctx.get("insurer_lock") or {}).get("published"))
-    n_ins = len((ctx.get("insurer_lock") or {}).get("banks", [])) or 64
+    scored = sorted((a for a in chains if a.score is not None), key=lambda a: -a.score)
+    band_n = {k: sum(1 for a in scored if _band(a.score) == k) for k, _, _ in HOME_BANDS}
+    cls = {k: c for k, c, _ in HOME_BANDS}
+    waffle = "".join(f'<i class="{cls[_band(a.score)]}" title="{_e(a.name)}: {_e(a.score)} / 100"></i>' for a in scored)
+    legend = "".join(f'<span><i class="{c}"></i>{_e(l)} · {band_n[k]}</span>' for k, c, l in HOME_BANDS if band_n[k])
+    early = sum(band_n[k] for k in ("40", "0")) * 2 > len(scored)
+    bridges = _home_bridges(ctx)
+    fin = _home_finance(ctx)
+
+    def stat(n, label):
+        return f'<div class="stat"><b>{_e(n)}</b><span>{_e(label)}</span></div>'
+
+    def btn(href, text, ghost=False):
+        return f'<a class="btn-home{" ghost" if ghost else ""}" href="{_e(href)}">{_e(text)}</a>'
+
+    bridge_cards = "".join(
+        f'<a class="card stack bridge" href="bridges.html#{_e(b["id"])}"><h3>{_e(b["name"])}</h3>'
+        f'<span class="dots" role="img" aria-label="{_e(b["label"])} signers">'
+        + "".join(f'<i{" class=on" if i < b["need"] else ""}></i>' for i in range(b["total"]))
+        + f'</span><p class="big">{_e(b["label"])}</p></a>' for b in bridges)
+    bridges_html = (f'<section class="stack-l"><div class="row between"><h2>Keys behind a bridge</h2>'
+                    f'<a class="small" href="bridges.html">All bridges →</a></div>'
+                    f'<div class="grid">{bridge_cards}</div></section>') if bridges else ""
+    web3 = f"""<div class="home-view stack-xl" data-view="web3" id="view-web3">
+<div class="card stats">{stat("Top 100", "coins tracked")}{stat(len(scored), "chains scored")}{stat(len(bridges), "bridges read on-chain")}</div>
+<section class="split"><div class="stack"><h2>{"Barely started." if early else "On the move."}</h2><a class="small" href="crypto.html">All chains →</a></div>
+<div class="stack"><div class="waffle" style="grid-template-columns:repeat({min(14, max(len(scored), 1))},minmax(0,1fr))">{waffle}</div>
+<div class="legend">{legend}</div></div></section>
+{bridges_html}
+</div>"""
+    if fin:
+        sq = ['<i class="b3"></i>'] * fin["plan"] + ['<i class="b2"></i>'] * fin["hybrid"] + ['<i class="b1"></i>'] * fin["neither"]
+        sectors = "".join(
+            f'<div class="sector"><p>{_e(r["label"])} <span class="muted">· {r["n"]}</span></p>'
+            f'<span class="bar" role="img" aria-label="{r["plan"]} with a plan, {r["hybrid"]} with PQ key exchange only, of {r["n"]}">'
+            f'<i class="b3" style="width:{r["plan"] / r["n"] * 100:.1f}%"></i><i class="b2" style="width:{r["hybrid"] / r["n"] * 100:.1f}%"></i></span>'
+            f'<span class="n">{r["plan"]}</span></div>' for r in fin["rows"] if r["n"])
+        fin_body = f"""<div class="card stats">{stat(fin["total"], "institutions")}{stat(fin["pq"], "with PQ key exchange")}{stat(fin["plan"], "with a published plan")}</div>
+<section class="split"><div class="stack"><h2>{"Websites moved. Plans lag." if fin["hybrid"] > fin["plan"] else "Plans are in."}</h2><a class="small" href="institutions.html">All institutions →</a></div>
+<div class="stack"><div class="waffle fine">{"".join(sq)}</div>
+<div class="legend"><span><i class="b3"></i>Plan · {fin["plan"]}</span><span><i class="b2"></i>PQ key exchange only · {fin["hybrid"]}</span><span><i class="b1"></i>Neither · {fin["neither"]}</span></div></div></section>
+<section class="stack-l"><h2>Who has a plan?</h2><div class="stack">{sectors}</div>
+<div class="legend"><span><i class="b3"></i>Plan</span><span><i class="b2"></i>PQ key exchange only</span></div></section>"""
+    else:
+        fin_body = ('<div class="card stack"><h2>The largest institutions</h2><p class="muted">In preparation; no scores yet.</p>'
+                    '<a class="small" href="institutions.html">See the plan →</a></div>')
+    finance = f'<div class="home-view stack-xl" data-view="fin" id="view-fin" hidden>\n{fin_body}\n</div>'
     latest = "".join(f"""<article class="card stack news-item" style="gap:6px">
 <p class="small muted">{_e(_news_date(i["date"]))} · {_e(NEWS_TOPICS.get(i["topic"], i["topic"]))}</p>
 <h3 style="margin:0;font-size:1.05rem"><a href="{_e(i["url"])}">{_e(i["title"])}</a></h3>
@@ -520,57 +628,28 @@ def render_home(assets: list[Asset], ctx: dict) -> str:
     news_html = (f"""<section class="stack" aria-labelledby="home-news-h">
 <div class="row between"><h2 id="home-news-h">Latest news</h2><a class="small" href="news.html">All news →</a></div>
 <div class="grid">{latest}</div></section>""" if latest else "")
-    net_pub = bool((ctx.get("network_lock") or {}).get("published"))
-    n_net = len((ctx.get("network_lock") or {}).get("banks", [])) or 20
-    fmi_pub = bool((ctx.get("fmi_lock") or {}).get("published"))
-    n_fmi = len((ctx.get("fmi_lock") or {}).get("banks", [])) or 24
-    neo_pub = bool((ctx.get("neobank_lock") or {}).get("published"))
-    n_neo = len((ctx.get("neobank_lock") or {}).get("banks", [])) or 15
-    cus_pub = bool((ctx.get("custodian_lock") or {}).get("published"))
-    n_cus = len((ctx.get("custodian_lock") or {}).get("banks", [])) or 22
-    if ins_pub and net_pub and fmi_pub and neo_pub and cus_pub:
-        inst_title, inst_text = "The largest in the world", (f"The {n_banks} largest banks, {n_neo} neobanks, {n_ins} insurance groups, {n_net} payment "
-                                                             f"networks, {n_fmi} exchange and clearing groups and {n_cus} token issuers: public connections and published plans.")
-    elif ins_pub and net_pub and fmi_pub and neo_pub:
-        inst_title, inst_text = "The largest in the world", (f"The {n_banks} largest banks, {n_neo} neobanks, {n_ins} insurance groups, {n_net} payment "
-                                                             f"networks and {n_fmi} exchange and clearing groups: public connections and published plans.")
-    elif ins_pub and net_pub and fmi_pub:
-        inst_title, inst_text = "The largest in the world", (f"The {n_banks} largest banks, {n_ins} global insurance groups, {n_net} payment "
-                                                             f"networks and {n_fmi} exchange and clearing groups: public connections and published plans.")
-    elif ins_pub and net_pub:
-        inst_title, inst_text = "The largest in the world", (f"The {n_banks} largest banks, {n_ins} global insurance groups and {n_net} payment "
-                                                             "networks: public connections and published plans.")
-    elif ins_pub:
-        inst_title, inst_text = "The largest in the world", f"The {n_banks} largest banks and {n_ins} global insurance groups: public connections and published plans."
-    elif bank_pub:
-        inst_title, inst_text = f"The {n_banks} largest banks", "Public connections and published plans."
-    else:
-        inst_title, inst_text = f"The {n_banks} largest banks", "In preparation; no scores yet."
-    body = f"""
-<section class="stack" style="max-width:820px">
-<h1>How ready are crypto networks and the financial system for quantum computers?</h1>
-<p class="lede">A large quantum computer would break the cryptography that blockchains, banks and insurers use today. PQ Council tracks who is replacing it and how far they have got.</p>
-</section>
-<section class="grid" aria-label="Parts of PQ Council">
-<a class="card stack part" href="explainer.html">
-<p class="eyebrow">Learn</p>
-<h2>Start here</h2>
-<p class="small">What breaks, what replaces it, and how much time is left.</p>
-<span class="small">Read the explainer →</span></a>
-<a class="card stack part" href="crypto.html">
-<p class="eyebrow">Crypto</p>
-<h2>CoinGecko top 100</h2>
-<p class="small">{len(chains)} chains scanned from source: {live} live on mainnet, {planned} with a plan or code.</p>
-<span class="small">Open the overview →</span></a>
-<a class="card stack part" href="institutions.html">
-<p class="eyebrow">Financial system</p>
-<h2>{inst_title}</h2>
-<p class="small">{inst_text}</p>
-<span class="small">{"Open the scores →" if bank_pub else "See the plan →"}</span></a>
-</section>
+    body = f"""<div class="home stack-xl">
+<section class="home-hero"><div class="stack-l">
+<h1>Who is ready for quantum computers?</h1>
+<div class="seg no-print" role="group" aria-label="Choose a view" data-on="web3"><span class="thumb" aria-hidden="true"></span>
+<button type="button" aria-pressed="true" aria-controls="view-web3" data-show="web3">Web3</button>
+<button type="button" aria-pressed="false" aria-controls="view-fin" data-show="fin">Financial system</button></div>
+<div class="row">{btn("crypto.html", "Open the tracker")}</div>
+</div>{_home_lattice()}</section>
+{web3}
+{finance}
+<section class="card row between cta"><h2>Every claim links to its source.</h2>
+<div class="row">{btn("method.html", "Method")}{btn(ctx.get("repo_url") or "https://github.com/Cofson/pq-council", "GitHub", ghost=True)}</div></section>
 {news_html}
-"""
-    script = """<script>if(location.hash&&location.hash.length>1)location.replace("crypto.html"+location.search+location.hash);</script>"""
+</div>"""
+    script = """<script>if(location.hash&&location.hash.length>1)location.replace("crypto.html"+location.search+location.hash);</script>
+<script>(function(){var seg=document.querySelector(".seg");if(!seg)return;
+var tracker=document.querySelector(".home-hero .btn-home");
+function show(v){seg.dataset.on=v;
+seg.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.show===v));});
+document.querySelectorAll(".home-view").forEach(function(d){d.hidden=d.dataset.view!==v;});
+if(tracker)tracker.setAttribute("href",v==="fin"?"institutions.html":"crypto.html");}
+seg.addEventListener("click",function(e){var b=e.target.closest("button[data-show]");if(b)show(b.dataset.show);});})();</script>"""
     return page("Post-quantum readiness", "index.html", body, ctx, scripts=script)
 
 

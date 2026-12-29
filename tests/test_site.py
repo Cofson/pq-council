@@ -230,8 +230,11 @@ def test_three_parts_home_nav_and_institutions(tmp_path, monkeypatch):
     import re
     out = _build(tmp_path, monkeypatch)
     home = (out / "index.html").read_text()
-    for href in ["explainer.html", "crypto.html", "institutions.html"]:
-        assert f'class="card stack part" href="{href}"' in home, href
+    # Landing page: one hero, a Web3 / Financial system switch and a view for each.
+    assert "Who is ready for quantum computers?" in home and 'class="seg no-print"' in home
+    assert 'data-view="web3" id="view-web3">' in home and 'data-view="fin" id="view-fin" hidden>' in home
+    for href in ["crypto.html", "institutions.html", "method.html"]:
+        assert f'href="{href}"' in home, href
     assert "<table" not in home and 'location.replace("crypto.html"' in home
     main_nav = re.search(r'<nav aria-label="Main">(.*?)</nav>', home).group(1)
     assert [t for t in re.findall(r">([^<]+)</a>", main_nav)] == ["Learn", "Crypto", "Financial system", "News"]
@@ -296,7 +299,8 @@ def test_bank_table_when_published(tmp_path, monkeypatch):
     assert "Example Bank &lt;b&gt;" in inst and "<b>" not in inst.split('id="banks"')[1].split("</table>")[0]
     assert '<a target="_blank" rel="noopener noreferrer" href="https://example.com/plan">★ proposal</a>' in inst and "bucket 2" in inst
     assert "not yet reviewed" in inst and "CC BY 4.0" in inst
-    assert "Open the scores →" in (out / "index.html").read_text()
+    home = (out / "index.html").read_text()
+    assert "Who has a plan?" in home and "Banks <span class=\"muted\">· 2</span>" in home
 
 
 def test_insurer_table_only_when_published(tmp_path, monkeypatch):
@@ -376,7 +380,7 @@ def test_fmi_table_and_pages_when_published(tmp_path, monkeypatch):
     assert "fmi-euroclear.html" in inst
     page = (out / "fmi-euroclear.html").read_text()
     assert "Euroclear SA/NV" in page and "★ discussion" in page and "matching engines" in page
-    assert "exchange and clearing groups" in (out / "index.html").read_text()
+    assert "Exchanges and clearing" in (out / "index.html").read_text()
     assert "Market infrastructure" in (out / "compare.html").read_text()
 
 
@@ -623,3 +627,29 @@ def test_closed_chain_with_documentation_gets_a_scored_page(tmp_path, monkeypatc
     out = _build(tmp_path, monkeypatch, extra_coins=[{"rank": 4, "symbol": "HYPE", "name": "Hyperliquid", "kind": "closed"}])
     html = next(f for f in out.glob("asset-*.html") if "Hyperliquid" in f.read_text()).read_text()
     assert "Readiness 48 / 100" in html and "Nothing here is verified in code" in html
+
+
+def test_home_landing_counts_bridges_and_institutions():
+    from pqcouncil.site.build import _home_bridges, _home_finance
+
+    ctx = {"bridges": [{"id": "wormhole", "name": "Wormhole"}, {"id": "cctp", "name": "Circle CCTP"},
+                       {"id": "ccip", "name": "Chainlink CCIP"}],
+           "key_holders": [{"chain": "ethereum", "block": "0x1", "bridges": {
+               "ccip": {"source_chains": 70, "threshold_range": [9, 9], "signers_range": [14, 16]},
+               "wormhole": {"guardians": 19, "signature_threshold": 13},
+               "cctp": {"signature_threshold": 2, "enabled_attesters": 2}}}]}
+    got = _home_bridges(ctx)
+    assert [(b["name"], b["need"], b["total"], b["label"]) for b in got] == [
+        ("Wormhole", 13, 19, "13 of 19"), ("Circle CCTP", 2, 2, "2 of 2"), ("Chainlink CCIP", 9, 16, "9 of 14–16")]
+    # A reading with empty fields is left out, not drawn as zero dots.
+    ctx["key_holders"][0]["bridges"]["ccip"] = {"source_chains": None, "threshold_range": None, "signers_range": None}
+    assert [b["id"] for b in _home_bridges(ctx)] == ["wormhole", "cctp"]
+
+    def inst(star, hosts):
+        return {"star": star, "hosts": hosts}
+    fin = _home_finance({"bank_lock": {"published": True, "banks": [
+        inst("proposal", {"homepage": "classical"}), inst(None, {"homepage": "hybrid"}), inst(None, {"homepage": "classical"})]},
+        "insurer_lock": {"published": False, "banks": [inst(None, {"homepage": "hybrid"})]}})
+    assert (fin["total"], fin["plan"], fin["hybrid"], fin["neither"], fin["pq"]) == (3, 1, 1, 1, 1)
+    assert [r["label"] for r in fin["rows"]] == ["Banks"]
+    assert _home_finance({}) is None
