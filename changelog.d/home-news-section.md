@@ -1,2 +1,0 @@
-- Home page news restyled to match the landing page: a "Check the news" section with one row per item (date, topic, title, source) in a single card, instead of four small cards.
-- Home page bridge cards show the bridge names (Wormhole, Circle CCTP, Chainlink CCIP) instead of their ids.

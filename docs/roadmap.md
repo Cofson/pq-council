@@ -48,7 +48,8 @@ Coverage milestones are listed in [`top100-plan.md`](top100-plan.md):
 | M84 | Closed-source chains (Hyperliquid, Injective, Pi Network) scored from their own documentation with the same formula and no mitigation points; BFUSD stays linked to Binance's custodian page | ✅ |
 | V3.0–V3.3 | Security track, first sets: what it takes to control each token and a bridges page (V3.0), past incidents (V3.1), post-quantum library advisories (V3.2), hardware wallets and custody HSMs (V3.3); facts only, no score | ✅ |
 | V3.4 and follow-ups | Deeper TLS for institutions (V3.4), software wallets, CCTP threshold read on-chain, tokens mapped to bridges, library versions read from each chain's code, second set of incidents | ✅ |
-| Next | More incidents and bridges read on-chain, the wallet-by-chain matrix once a vendor ships chain support, and a decision on whether security facts ever feed a score | next |
+| Bridges on-chain and new home page | Wormhole and Chainlink CCIP read on-chain (CCTP since V3.4), third set of incidents, landing page with a Web3 / Financial system switch, faster batch cache | ✅ |
+| Next | More token-to-bridge mappings, the wallet-by-chain matrix once a vendor ships chain support, and a decision on whether security facts ever feed a score | next |
 
 Agents beyond the inventory:
 

@@ -1,1 +1,0 @@
-- CCIP reading fixed: the address Chainlink lists for Ethereum is a VersionedVerifierResolver, not the committee verifier itself, so the first live reading came back empty. The reader now follows `getAllInboundImplementations()` to the committee verifier contracts and reads their signature configs; the page names the resolver.
