@@ -597,7 +597,7 @@ def render_home(assets: list[Asset], ctx: dict) -> str:
                     f'<a class="small" href="bridges.html">All bridges →</a></div>'
                     f'<div class="grid">{bridge_cards}</div></section>') if bridges else ""
     web3 = f"""<div class="home-view stack-xl" data-view="web3" id="view-web3">
-<div class="card stats">{stat("Top 100", "coins tracked")}{stat(len(scored), "chains scored")}{stat(len(bridges), "bridges read on-chain")}</div>
+<div class="card stats">{stat("Top 100", "coins tracked")}{stat(len(scored), "chains scored")}{stat(len(bridges), "bridges read on-chain") if bridges else ""}</div>
 <section class="split"><div class="stack"><h2>{"Barely started." if early else "On the move."}</h2><a class="small" href="crypto.html">All chains →</a></div>
 <div class="stack"><div class="waffle" style="grid-template-columns:repeat({min(14, max(len(scored), 1))},minmax(0,1fr))">{waffle}</div>
 <div class="legend">{legend}</div></div></section>
