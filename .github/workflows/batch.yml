@@ -93,6 +93,9 @@ jobs:
       # Scores vs the reviewed lock (data/score-lock.json); a change is a warning here and on the site.
       - run: pqcouncil score-lock check --reports reports --out reports/score-diff.json
       - run: pqcouncil site registry/coingecko-top100.yaml --reports reports --out site
+      # Keep this run's on-chain readings with the reports, so the fast `publish` workflow can
+      # rebuild the site with them instead of the older snapshots committed under data/.
+      - run: mkdir -p reports/key-holders && cp data/key-holders*.json reports/key-holders/
       - uses: actions/upload-artifact@v7
         with:
           name: pq-readiness-reports

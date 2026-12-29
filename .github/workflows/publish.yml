@@ -49,6 +49,9 @@ jobs:
           rm -rf reports
           mv /tmp/batch-reports reports
           echo "Site rebuilt from the reports of batch run [$run](https://github.com/${GITHUB_REPOSITORY}/actions/runs/$run)." >> "$GITHUB_STEP_SUMMARY"
+      # On-chain readings (signers, bridges) of that batch run; older runs have none, and the
+      # snapshots committed under data/ are used then.
+      - run: if [ -d reports/key-holders ]; then cp reports/key-holders/key-holders*.json data/; fi
       # The lock may have changed since that batch run; compare again so the site's warnings are current.
       - run: pqcouncil score-lock check --reports reports --out reports/score-diff.json
       - run: pqcouncil site registry/coingecko-top100.yaml --reports reports --out site
