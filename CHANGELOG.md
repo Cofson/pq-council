@@ -2,6 +2,19 @@
 
 All notable changes to PQ Council. Scores are only comparable between runs of the same version: a change that moves a score names the chain here and updates the score lock (`data/score-lock.json`) in the same pull request.
 
+## 1.5.0 (2026-12-29)
+
+A new home page and bridges read on-chain. Facts only; no score changed in this release.
+
+- New home page: a short landing page with one headline, a Web3 / Financial system switch and graphics in place of text. Web3 shows the scored chains as one square each, coloured by progress band, and the signer thresholds read on-chain for Wormhole, Circle CCTP and Chainlink CCIP. Financial system shows every published institution as one square (published plan, post-quantum key exchange only, neither) and a bar per sector. All numbers are computed at build time from the scan, the institution score locks and `data/key-holders.json`.
+- Home page news restyled to match the landing page: a "Check the news" section with one row per item (date, topic, title, source) in a single card, instead of four small cards.
+- Home page bridge cards show the bridge names (Wormhole, Circle CCTP, Chainlink CCIP) instead of their ids.
+- Wormhole read from the chain: the key-holder job reads the current guardian set from the Wormhole core contract on Ethereum (`getCurrentGuardianSetIndex`, `getGuardianSet`) and shows "N of M guardians in set K must sign" on the Bridges page, with the quorum computed as floor(2M/3) + 1.
+- Chainlink CCIP read from the chain: the key-holder job reads the v2.0 committee verifier on Ethereum (`getAllSignatureConfigs`) and shows how many committee signers must sign for messages from each source chain. The CCIP entry now names the signature scheme, ECDSA secp256k1 (`ecrecover` in `SignatureQuorumValidator.sol`), and is marked classical; the v1.6 figure of 6 of 16 stays labelled as L2BEAT's. The address Chainlink lists for Ethereum turned out to be a VersionedVerifierResolver, so the reader follows `getAllInboundImplementations()` to the committee verifier contracts behind it; the page names the resolver.
+- Past incidents, third set: ETH 2016 (transaction spam attacks, answered by EIP-150), ETC 2020 (three 51% attacks), POL 2021 (MRC20 genesis contract exploit, 801,601 MATIC) and XRP 2025 (malicious xrpl.js versions on npm). Two new root-cause classes, "consensus attack" and "supply chain", and a third state, "losses not stated", for sources that do not say whether funds were taken.
+- The fast `publish` workflow now rebuilds the site with the on-chain readings of the latest batch run (the batch keeps `data/key-holders*.json` in its reports artifact). Before, a push to main rebuilt the site from the older snapshots committed in the repository, so the Bridges page and the home page lost the bridge readings until the next batch. The home page also no longer shows "0 bridges read on-chain" when there is no reading.
+- Scan cache fingerprint narrowed to the scanner: it now covers only the modules the scan step imports (from `pqcouncil.agents.inventory`, relative imports followed), the data files they name (`primitives.yaml`, `layers.yaml`) and the profiles. Changes to scoring, the site, key holders, bridges or the security data no longer force a full rescan; the batch recomputes scores and pages from the cached inventories as before.
+
 ## 1.4.0 (2026-12-27)
 
 Security track, second release: V3.4 and follow-ups to V3.0–V3.3. Facts only; no score changed in this release.
