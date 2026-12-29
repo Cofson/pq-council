@@ -1,0 +1,1 @@
+- Home page news restyled to match the landing page: a "Check the news" section with one row per item (date, topic, title, source) in a single card, instead of four small cards.

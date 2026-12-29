@@ -620,14 +620,14 @@ def render_home(assets: list[Asset], ctx: dict) -> str:
         fin_body = ('<div class="card stack"><h2>The largest institutions</h2><p class="muted">In preparation; no scores yet.</p>'
                     '<a class="small" href="institutions.html">See the plan →</a></div>')
     finance = f'<div class="home-view stack-xl" data-view="fin" id="view-fin" hidden>\n{fin_body}\n</div>'
-    latest = "".join(f"""<article class="card stack news-item" style="gap:6px">
-<p class="small muted">{_e(_news_date(i["date"]))} · {_e(NEWS_TOPICS.get(i["topic"], i["topic"]))}</p>
-<h3 style="margin:0;font-size:1.05rem"><a href="{_e(i["url"])}">{_e(i["title"])}</a></h3>
-<p class="small"><strong>{_e(i["who"])}</strong>{"" if i["curated"] else ' <span class="muted">· from their feed</span>'}</p>
-</article>""" for i in home_news(ctx))
-    news_html = (f"""<section class="stack" aria-labelledby="home-news-h">
-<div class="row between"><h2 id="home-news-h">Latest news</h2><a class="small" href="news.html">All news →</a></div>
-<div class="grid">{latest}</div></section>""" if latest else "")
+    latest = "".join(
+        f'<a class="news-row" href="{_e(i["url"])}"><span class="d">{_e(_news_date(i["date"]))}</span>'
+        f'<span class="t"><span class="topic">{_e(NEWS_TOPICS.get(i["topic"], i["topic"]))}</span>'
+        f'<strong>{_e(i["title"])}</strong><span class="who">{_e(i["who"])}</span></span>'
+        f'<span class="arr" aria-hidden="true">→</span></a>' for i in home_news(ctx))
+    news_html = (f"""<section class="stack-l" aria-labelledby="home-news-h">
+<div class="row between"><h2 id="home-news-h">Check the news</h2><a class="small" href="news.html">All news →</a></div>
+<div class="card news-list">{latest}</div></section>""" if latest else "")
     body = f"""<div class="home stack-xl">
 <section class="home-hero"><div class="stack-l">
 <h1>Who is ready for quantum computers?</h1>

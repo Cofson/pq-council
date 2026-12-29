@@ -239,8 +239,8 @@ def test_three_parts_home_nav_and_institutions(tmp_path, monkeypatch):
     main_nav = re.search(r'<nav aria-label="Main">(.*?)</nav>', home).group(1)
     assert [t for t in re.findall(r">([^<]+)</a>", main_nav)] == ["Learn", "Crypto", "Financial system", "News"]
     # News: its own tab, the latest curated items on the home page.
-    assert 'id="home-news-h"' in home and 'href="news.html">All news →' in home
-    assert len(re.findall(r'class="card stack news-item"', home)) == 4
+    assert 'id="home-news-h">Check the news<' in home and 'href="news.html">All news →' in home
+    assert len(re.findall(r'class="news-row"', home)) == 4
     news = (out / "news.html").read_text()
     assert '<a href="news.html" aria-current="page">News</a>' in news and '<nav aria-label="Learn">' not in news
     # Crypto pages: Crypto tab current, section sub-navigation with the overview first.
