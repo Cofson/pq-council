@@ -68,3 +68,10 @@ def test_bridges_page_labels_analyst_figures_and_unstated_fields():
         assert b["classical"] in (True, False, None)
         for c in b.get("carries") or []:
             assert c["symbol"] and c["source"].startswith("https://")
+    # Every mapped token is one of the tracked top-100 assets, so its asset page can link the bridge.
+    import re
+    from pathlib import Path
+    reg = (Path(__file__).parents[1] / "registry" / "coingecko-top100.yaml").read_text()
+    tracked = set(re.findall(r"symbol: ([A-Z0-9.]+)", reg))
+    mapped = {c["symbol"] for b in data["bridges"] for c in b.get("carries") or []}
+    assert mapped <= tracked, mapped - tracked

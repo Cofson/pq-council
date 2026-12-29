@@ -66,7 +66,9 @@ bridges:
     scheme: "ECDSA (secp256k1): the v2.0 committee verifier recovers each signer with ecrecover (SignatureQuorumValidator.sol)"
     classical: true
     who_changes: "per L2BEAT, the OffRamp owner can replace the signer threshold, signers and transmitters (v1.6); in v2.0 the verifier's owner applies signature configs (applySignatureConfigs)"
-    carries: []
+    carries:
+      - {symbol: GHO, source: "https://aave.com/help/gho-stablecoin/bridging-gho", note: "lock-and-mint: GHO is locked on Ethereum and minted on the other network"}
+      - {symbol: USD1, source: "https://www.prnewswire.com/news-releases/record-breaking-world-liberty-financial-usd1-stablecoin-unlocks-cross-chain-capabilities-with-chainlink-302458003.html", note: "joint announcement by World Liberty Financial and Chainlink, May 2025; Ethereum and BNB Chain at launch"}
     # The listed address is a VersionedVerifierResolver (VersionedVerifierResolver.sol); the reader follows
     # getAllInboundImplementations() to the committee verifier contracts and reads their signature configs.
     onchain: {chain: ethereum, contract: "0x2CaAfd3B4Cf606220580c885Bd2B448FB93dC03b", reader: ccip-committee}
@@ -89,6 +91,10 @@ bridges:
     carries:
       - {symbol: USDE, source: "https://docs.layerzero.network/crosschain/issue-asset/overview"}
       - {symbol: PYUSD, source: "https://layerzero.network/blog/paypal-usd-pyusd-integrates-layerzero", note: "at launch in November 2024 its verifiers were the Paxos, Google Cloud and LayerZero Labs DVNs"}
+      - {symbol: ENA, source: "https://layerzero.network/ecosystem", note: "Ethena's USDe, sUSDe and ENA are all OFTs"}
+      - {symbol: USDT, source: "https://docs.tenet.network/", note: "as USDT0: USDT locked on Ethereum and minted as an OFT on other chains (TENET Network docs, formerly USDT0); Tether issues USDT itself, not USDT0"}
+      - {symbol: XAUT, source: "https://docs.tenet.network/", note: "as XAUT0: XAUT locked on Ethereum and minted as an OFT on 15+ chains (TENET Network docs); Tether issues XAUT itself, not XAUT0"}
+      - {symbol: USDS, source: "https://developers.skyeco.com/guides/skylink/usds-ethereum-solana-bridge", note: "Sky's Ethereum to Solana bridge; moved from Wormhole NTT to LayerZero in November 2025, and the Wormhole route will not be re-enabled"}
     sources:
       - {url: "https://docs.layerzero.network/v2/concepts/modular-security/security-stack-dvns", read: "2026-12-26"}
       - {url: "https://docs.layerzero.network/v2/workers/off-chain/dvn-overview", read: "2026-12-26"}
