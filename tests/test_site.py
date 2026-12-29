@@ -239,8 +239,8 @@ def test_three_parts_home_nav_and_institutions(tmp_path, monkeypatch):
     main_nav = re.search(r'<nav aria-label="Main">(.*?)</nav>', home).group(1)
     assert [t for t in re.findall(r">([^<]+)</a>", main_nav)] == ["Learn", "Crypto", "Financial system", "News"]
     # News: its own tab, the latest curated items on the home page.
-    assert 'id="home-news-h"' in home and 'href="news.html">All news →' in home
-    assert len(re.findall(r'class="card stack news-item"', home)) == 4
+    assert 'id="home-news-h">Check the news<' in home and 'href="news.html">All news →' in home
+    assert len(re.findall(r'class="news-row"', home)) == 4
     news = (out / "news.html").read_text()
     assert '<a href="news.html" aria-current="page">News</a>' in news and '<nav aria-label="Learn">' not in news
     # Crypto pages: Crypto tab current, section sub-navigation with the overview first.
@@ -632,8 +632,8 @@ def test_closed_chain_with_documentation_gets_a_scored_page(tmp_path, monkeypatc
 def test_home_landing_counts_bridges_and_institutions():
     from pqcouncil.site.build import _home_bridges, _home_finance
 
-    ctx = {"bridges": [{"id": "wormhole", "name": "Wormhole"}, {"id": "cctp", "name": "Circle CCTP"},
-                       {"id": "ccip", "name": "Chainlink CCIP"}],
+    ctx = {"bridges": {"bridges": [{"id": "wormhole", "name": "Wormhole"}, {"id": "cctp", "name": "Circle CCTP"},
+                                   {"id": "ccip", "name": "Chainlink CCIP"}]},
            "key_holders": [{"chain": "ethereum", "block": "0x1", "bridges": {
                "ccip": {"source_chains": 70, "threshold_range": [9, 9], "signers_range": [14, 16]},
                "wormhole": {"guardians": 19, "signature_threshold": 13},
@@ -653,3 +653,6 @@ def test_home_landing_counts_bridges_and_institutions():
     assert (fin["total"], fin["plan"], fin["hybrid"], fin["neither"], fin["pq"]) == (3, 1, 1, 1, 1)
     assert [r["label"] for r in fin["rows"]] == ["Banks"]
     assert _home_finance({}) is None
+    # Without a bridges entry in the context, names come from rules/bridges.yaml.
+    del ctx["bridges"]
+    assert [b["name"] for b in _home_bridges(ctx)] == ["Wormhole", "Circle CCTP"]
