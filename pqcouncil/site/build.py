@@ -525,7 +525,9 @@ def _home_lattice() -> str:
 
 def _home_bridges(ctx: dict) -> list[dict]:
     """Latest on-chain signer readings (data/key-holders.json "bridges"), one card per bridge."""
-    names = {b["id"]: b["name"] for b in (ctx.get("bridges") or [])}
+    data = ctx.get("bridges") if ctx.get("bridges") is not None else _load_rule("bridges.yaml")
+    rules = data.get("bridges") or [] if isinstance(data, dict) else data
+    names = {b["id"]: b["name"] for b in rules}
     out, seen = [], set()
     for snap in ctx.get("key_holders") or []:
         for bid, r in (snap.get("bridges") or {}).items():
@@ -549,7 +551,7 @@ def _home_bridges(ctx: dict) -> list[dict]:
             seen.add(bid)
             out.append({"id": bid, "name": names.get(bid, bid), "need": need, "total": total, "label": label,
                         "block": snap.get("block", ""), "chain": snap.get("chain", "")})
-    order = {b["id"]: i for i, b in enumerate(ctx.get("bridges") or [])}
+    order = {b["id"]: i for i, b in enumerate(rules)}
     return sorted(out, key=lambda b: order.get(b["id"], 99))
 
 
