@@ -1669,7 +1669,8 @@ def render_method(ctx: dict) -> str:
 <li>Only the main client of each chain is scanned; second clients may differ.</li>
 <li>Tokens inherit their least prepared host chain. Issuer contracts are reviewed for a subset.</li>
 <li>Plans can change after the snapshot date. Each page links its sources.</li>
-<li>Nothing here predicts when a quantum computer able to break these keys will exist.</li></ul></div>
+<li>Nothing here predicts when a quantum computer able to break these keys will exist.</li>
+<li>The security facts (bridges, incidents, libraries, wallets, token control, TLS set-up) are shown with sources and never change a score.</li></ul></div>
 </section>
 <section class="card stack"><h2>Data</h2>
 <p class="small">The data behind these pages is in <a href="data.json">data.json</a>. Full technical reports, profiles and the scanner are on <a href="{_e(ctx["repo_url"])}">GitHub</a>. Corrections are welcome as issues or pull requests.</p>
