@@ -2068,6 +2068,23 @@ def _bridge_onchain(bridge_id: str, ctx: dict) -> str:
                     f'<span class="muted small">({_e(snap.get("chain", ""))}, {label} '
                     f'<span class="mono">{_e(r["contract"][:10])}…</span>, block {_e(snap.get("block", ""))}, read '
                     f'{_e(_fmt_date(snap.get("read_at", "")))})</span>')
+        if "apps" in r:
+            rows = []
+            for a in r["apps"]:
+                req = a.get("required_dvns")
+                if req is None:
+                    continue
+                opt = a.get("optional_dvns") or []
+                dv = f"{len(req)} required DVN{'s' if len(req) != 1 else ''}" + (
+                    f" plus {a.get('optional_threshold')} of {len(opt)} optional" if opt else "")
+                rows.append(f'{_e(a.get("route") or a.get("symbol"))}: <strong>{_e(dv)}</strong> must attest, after '
+                            f'{_e(a.get("confirmations"))} block confirmations'
+                            + (" (LayerZero's default library)" if a.get("default_library") else ""))
+            if not rows:
+                return ""
+            return ("; ".join(rows) + f' <span class="muted small">({_e(snap.get("chain", ""))}, EndpointV2 '
+                    f'<span class="mono">{_e(r["endpoint"][:10])}…</span>, block {_e(snap.get("block", ""))}, read '
+                    f'{_e(_fmt_date(snap.get("read_at", "")))})</span>')
         thr = r.get("signature_threshold")
         n = r.get("enabled_attesters") if "guardians" not in r else r.get("guardians")
         who = "guardians in set " + str(r.get("guardian_set_index")) if "guardians" in r else "enabled attesters"

@@ -389,3 +389,42 @@ def test_ccip_reader_follows_the_versioned_verifier_resolver():
                        [{"id": "ccip", "onchain": {"chain": "ethereum", "contract": TOKEN, "reader": "ccip-committee"}}])["ccip"]
     assert out["implementations"] == [impl]
     assert (out["source_chains"], out["signature_threshold"], out["signers"]) == (2, 6, 16)
+
+
+def test_layerzero_reader_decodes_the_uln_config_of_an_app():
+    from pqcouncil.onchain import _uln_config, read_bridges
+    from pqcouncil.site.build import _bridge_onchain
+
+    w = lambda x: x.to_bytes(32, "big").hex()
+    a = lambda s: "0" * 24 + s[2:]
+    lib, oapp, endpoint = "0x" + "11" * 20, "0x" + "22" * 20, "0x" + "33" * 20
+    req = ["0x" + "a1" * 20, "0x" + "a2" * 20]
+    opt = ["0x" + "b1" * 20, "0x" + "b2" * 20, "0x" + "b3" * 20]
+    # UlnConfig tuple: 6 head words, then required array (len + 2), then optional array (len + 3).
+    tup = (w(15) + w(2) + w(3) + w(2) + w(6 * 32) + w((6 + 3) * 32)
+           + w(2) + "".join(a(x) for x in req) + w(3) + "".join(a(x) for x in opt))
+    payload = w(32) + tup
+    cfg_ret = "0x" + w(32) + w(len(payload) // 2) + payload
+    got = _uln_config(cfg_ret)
+    assert got == {"confirmations": 15, "required_dvns": req, "optional_dvns": opt, "optional_threshold": 2}
+    assert _uln_config("0x") is None
+
+    class LzRpc(FakeRpc):
+        def call(self, method, params):
+            if method == "eth_call" and params[0]["to"] == endpoint:
+                data = params[0]["data"]
+                if data.startswith(selector("getReceiveLibrary(address,uint32)")):
+                    return "0x" + a(lib) + w(1)
+                if data.startswith(selector("getConfig(address,address,uint32,uint32)")):
+                    assert data.endswith(w(30110) + w(2))
+                    return cfg_ret
+            return super().call(method, params)
+
+    entry = {"id": "layerzero", "onchain": {"chain": "ethereum", "contract": endpoint, "reader": "layerzero-oft",
+             "apps": [{"symbol": "USDT", "oapp": oapp, "eid": 30110, "route": "USDT0, Arbitrum to Ethereum"}]}}
+    out = read_bridges(LzRpc(), "0x10", "ethereum", [entry])["layerzero"]
+    app = out["apps"][0]
+    assert (app["receive_library"], app["default_library"], app["confirmations"]) == (lib, True, 15)
+    assert app["required_dvns"] == req and app["optional_threshold"] == 2
+    line = _bridge_onchain("layerzero", {"key_holders": [{"chain": "ethereum", "block": "0x10", "bridges": {"layerzero": out}}]})
+    assert "USDT0, Arbitrum to Ethereum: <strong>2 required DVNs plus 2 of 3 optional</strong> must attest" in line
