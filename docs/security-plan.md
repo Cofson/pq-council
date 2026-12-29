@@ -1,15 +1,15 @@
 # Security track plan (V3)
 
-Status: proposed, 26 December 2026. V3.0 is built (token control summaries and a first bridges page); V3.1, V3.2 and V3.3 have their first sets of entries; V3.4 is built.
+Status: in force; principles decided 29 December 2026. V3.0 is built (token control summaries and a first bridges page); V3.1, V3.2 and V3.3 have their first sets of entries; V3.4 is built.
 
 PQ Council answers one question today: how ready is each crypto network and financial institution for post-quantum cryptography. The security track adds the questions a reader asks next: who can move or freeze the money today, what has already gone wrong, and whether the tools people hold their keys in are ready. Each part attaches to pages that already exist instead of creating a second site.
 
 ## Principles
 
 - **Same evidence rules as the rest of PQ Council.** A project's own publications, code and on-chain state count; press counts as discussion at most; work by partners or sister companies is noted but not counted. Every fact links its source and the date it was read.
-- **Facts, not a second score at first.** Each part starts as sourced facts on the existing pages. A combined security score is considered only after the facts have been public for a release and reviewed.
+- **Facts, not a score.** Every part is sourced facts on the existing pages. Decided on 29 December 2026, after the facts had been public for two releases (1.3.0 and 1.4.0): the security track gets no score of its own and feeds no readiness score. The facts differ too much in kind (signer thresholds, incidents, library versions, wallet support, TLS set-up) to add up to one number without hiding what each means.
 - **No new private data.** Only public code, chain state, documentation and incident reports. Nothing about individuals beyond the public role of a key holder (for example "Circle multisig signer"), as the key-holder pages already do.
-- **Separate from the post-quantum score.** Nothing in this track changes the readiness score unless the method document is updated and reviewed first.
+- **Separate from the post-quantum score.** Nothing in this track changes the readiness score. Reopening that decision needs a method update and an independent review first.
 - **Independent.** As with readiness scores, no project can pay to change what is shown.
 
 ## Order
@@ -66,6 +66,7 @@ What a reader learns: beyond the hybrid key exchange, how strong and current eac
 - **Data:** the existing probe, extended to record certificate signature algorithm and key size, validity period, HSTS header and protocol versions. Same handshake-only approach: no pages requested beyond what the browser-equivalent connection needs.
 - **Output:** extra columns on institution pages; the score changes only after a method update.
 - **Built:** `tools/tlsprobe` records the certificate's issue date and lifetime, whether a handshake allowing only TLS 1.0/1.1 succeeds, and the HSTS header from one `HEAD /` request (no redirects, no body; `-no-hsts` turns it off). Institution pages show a "TLS set-up details" table per host (certificate signature, lifetime, TLS 1.0/1.1, HSTS). Hosts probed before this change say "not recorded yet" until the next monthly run. No score changes.
+- **Cadence (decided 29 December 2026):** monthly. Each institution group's workflow probes all its hosts on its own day early in the month (banks on the 1st, insurers the 2nd, payment networks the 3rd, market infrastructure the 4th, neobanks the 5th, token issuers the 6th) and opens a pull request with the new snapshot; the hand-run `tls-probe` workflow stays for spot checks of single hosts.
 
 ## Not in scope
 

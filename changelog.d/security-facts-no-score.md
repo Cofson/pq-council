@@ -1,0 +1,1 @@
+- Decision recorded: the security track stays facts only. It gets no score of its own and never changes a readiness score (`docs/security-plan.md`, Method page under Limits). TLS set-up details refresh monthly with each institution group's probe run.
