@@ -316,12 +316,13 @@ EIP-8530 (draft, December 2026) replaces validator BLS signatures with hash-base
 
 **Status:** Specified (since 2026-01) · **Addresses:** transaction signatures in an account model, rollup sequencer, bridge and admin keys
 
-Instead of one protocol-wide signature swap, users move to smart accounts that can verify any scheme; the protocol later stops accepting raw ECDSA transactions. OP Labs set a ten-year window for OP Stack chains; the Ethereum Foundation favours the Hegota fork in Q1 2027 to give accounts hash-based signatures through frame transactions (EIP-8141).
+Instead of one protocol-wide signature swap, users move to smart accounts that can verify any scheme; the protocol later stops accepting raw ECDSA transactions. OP Labs set a ten-year window for OP Stack chains; the Ethereum Foundation favours the Hegota fork in Q1 2027 to give accounts hash-based signatures through frame transactions (EIP-8141). A second, codeless path was proposed in December 2026 as EIP-8585 (draft): an account keeps its address, stores a post-quantum key in a protocol keystore with one ECDSA-signed frame transaction, and from then on ECDSA no longer works for it, without any contract code.
 
 **Trade-offs and limits**
 
 - Verifying PQ signatures in contracts costs far more gas than ecrecover; EIP-8141's protocol verifier only covers its own frame transactions.
 - Admin keys of bridges and contracts must migrate separately.
+- EIP-8585's switch is one-way (the key record can be replaced, never removed) and per chain; losing the new key loses the account, so wallets must warn before the first switch.
 
 **What others can take from it:** Account abstraction gives every user a path without choosing one scheme for everyone; a published sunset date gives wallets a deadline.
 
@@ -330,6 +331,8 @@ Instead of one protocol-wide signature swap, users move to smart accounts that c
 - [OP Labs: A Post-Quantum Roadmap for the Superchain](https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain) (announcement)
 - [ethereum.org: Post-quantum cryptography on Ethereum](https://ethereum.org/en/roadmap/security/quantum-resistance/) (announcement)
 - [EIP-8141: Frame transactions (draft, Scheduled for Inclusion in Hegota)](https://eips.ethereum.org/EIPS/eip-8141) (spec)
+- [EIP-8585: Codeless Post-Quantum EOAs (draft, 2026-12-20)](https://eips.ethereum.org/EIPS/eip-8585) (spec)
+- [ethresear.ch: Post-quantum codeless EOAs and a simple, clean migration path for existing accounts (Babel, Camenisch)](https://ethresear.ch/t/post-quantum-codeless-eoas-and-a-simple-clean-migration-path-for-existing-accounts/26508) (paper)
 - [Ethereum Foundation: PQAI #2, Cryptographic War Mode (2026-12-08)](https://blog.ethereum.org/2026/12/08/pqai-2) (announcement)
 
 <a id="stellar-qpp"></a>

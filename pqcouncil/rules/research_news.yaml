@@ -9,6 +9,16 @@
 # title matches the post-quantum keywords in pqcouncil/news.py (for general feeds).
 
 curated:
+  - date: 2026-12-29
+    who: Kushal Babel and Jan Camenisch (Category Labs)
+    topic: ethereum
+    title: "EIP-8585: Codeless Post-Quantum EOAs"
+    url: https://eips.ethereum.org/EIPS/eip-8585
+    summary: >-
+      A draft that gives ordinary Ethereum accounts post-quantum keys without smart-account code: an
+      account keeps its address, registers a new key in a protocol keystore through an EIP-8141 frame
+      transaction, and ECDSA then stops working for it. One-way and per chain; not scheduled for any fork.
+
   - date: 2026-12-28
     who: South Korea's Financial Services Commission (as reported by The Korea Herald; the commission's own release was not reachable)
     topic: timelines
