@@ -212,10 +212,14 @@ def test_overview_is_one_table_by_market_cap(tmp_path, monkeypatch):
     assert html.count("<table") == 1 and 'id="all"' in html
     ranks = [int(r) for r in __import__("re").findall(r'<tr data-rank="(\d+)"', html)]
     assert ranks == sorted(ranks) and len(ranks) == 3  # chain, token and uncovered asset, by market cap
-    for f in ["asset", "type", "stage", "exposure", "plan", "band"]:
-        assert f'data-filter="{f}"' in html, f
-    for k in ["rank", "asset", "type", "stage", "exposure", "plan", "score"]:
+    # Search by name, stage chips, sortable columns, three tiles and the next-step buttons.
+    assert 'data-filter="asset"' in html and html.count('<button type="button" data-stage=') == 5
+    for k in ["rank", "asset", "type", "stage", "score"]:
         assert f'data-sort="{k}"' in html, k
+    assert "<h1>Who has started?</h1>" in html and html.count('class="card tile"') == 3
+    for label in ["Check my portfolio", "How we score", "Build report", "Submit correction", "Show all 3"]:
+        assert f">{label}</" in html, label
+    assert "template=score-correction.yml" in html and 'class="scorebar"' in html
 
 
 def test_news_page_lists_digest_and_feed(tmp_path, monkeypatch):
