@@ -230,25 +230,30 @@ def test_three_parts_home_nav_and_institutions(tmp_path, monkeypatch):
     import re
     out = _build(tmp_path, monkeypatch)
     home = (out / "index.html").read_text()
-    # Landing page: one hero, a Web3 / Financial system switch and a view for each.
-    assert "Who is ready for quantum computers?" in home and 'class="seg no-print"' in home
-    assert 'data-view="web3" id="view-web3">' in home and 'data-view="fin" id="view-fin" hidden>' in home
-    for href in ["crypto.html", "institutions.html", "method.html"]:
+    # Landing page: one hero with two buttons, then a Blockchain block and a Traditional finance block.
+    assert "Who is ready for quantum computers?" in home and 'class="seg' not in home and "→</a>" not in home
+    assert '<a class="btn primary" href="crypto.html">Blockchain</a>' in home
+    assert '<a class="btn light" href="institutions.html">Traditional finance</a>' in home
+    assert 'aria-label="Blockchain"' in home and 'href="portfolio.html">Check my portfolio</a>' in home
+    for href in ["crypto.html", "institutions.html", "method.html", "portfolio.html"]:
         assert f'href="{href}"' in home, href
     assert "<table" not in home and 'location.replace("crypto.html"' in home
     main_nav = re.search(r'<nav aria-label="Main">(.*?)</nav>', home).group(1)
-    assert [t for t in re.findall(r">([^<]+)</a>", main_nav)] == ["Learn", "Crypto", "Financial system", "News"]
+    assert [t for t in re.findall(r">([^<]+)</a>", main_nav)] == ["Blockchain", "Traditional finance", "Security", "News", "Learn"]
+    assert 'id="menu-toggle" aria-expanded="false" aria-controls="top-menu"' in home
+    assert '<a href="method.html">Method</a>' in home  # footer
     # News: its own tab, the latest curated items on the home page.
-    assert 'id="home-news-h">Check the news<' in home and 'href="news.html">All news →' in home
+    assert 'id="home-news-h">Check the news<' in home and '<a class="btn" href="news.html">All news</a>' in home
     assert len(re.findall(r'class="news-row"', home)) == 4
     news = (out / "news.html").read_text()
     assert '<a href="news.html" aria-current="page">News</a>' in news and '<nav aria-label="Learn">' not in news
-    # Crypto pages: Crypto tab current, section sub-navigation with the overview first.
+    # Blockchain pages: Blockchain tab current, section sub-navigation with the overview first.
     crypto = (out / "crypto.html").read_text()
-    assert re.search(r'<a href="crypto.html" aria-current="page">Crypto</a>', crypto)
-    assert '<nav aria-label="Crypto"><a href="crypto.html" aria-current="page">Overview</a>' in crypto
+    assert re.search(r'<a href="crypto.html" aria-current="page">Blockchain</a>', crypto)
+    assert '<nav aria-label="Blockchain"><a href="crypto.html" aria-current="page">Overview</a>' in crypto
+    assert 'href="bridges.html"' not in re.search(r'<nav aria-label="Blockchain">(.*?)</nav>', crypto).group(1)
     asset = (out / "asset-mini.html").read_text()
-    assert '<a href="crypto.html" aria-current="page">Crypto</a>' in asset and "← All chains" in asset
+    assert '<a href="crypto.html" aria-current="page">Blockchain</a>' in asset and "← All chains" in asset
     # Learn: explainer and learning path (rendered from docs/learn.md); news is its own tab.
     learn = (out / "learn.html").read_text()
     assert '<nav aria-label="Learn">' in learn and "Learning path" in learn and "Hash-based signatures" in learn
@@ -602,7 +607,8 @@ def test_wallets_page_keeps_device_signing_and_algorithms_apart(tmp_path, monkey
     html = (out / "wallets.html").read_text()
     assert "Protects the device itself" in html and "Signs blockchain transactions with post-quantum keys" in html
     assert "Trezor Safe 7" in html and "Entrust nShield HSM" in html and "does not make any chain post-quantum" in html
-    assert 'href="wallets.html"' in (out / "crypto.html").read_text()
+    bridges = (out / "bridges.html").read_text()
+    assert '<nav aria-label="Security">' in bridges and 'href="wallets.html"' in bridges  # Security sub-navigation
     zec = next(f for f in out.glob("asset-*.html") if "Zcash" in f.read_text()).read_text()
     assert 'href="wallets.html"' in zec
 
@@ -611,7 +617,7 @@ def test_libraries_page_is_built_and_linked(tmp_path, monkeypatch):
     out = _build(tmp_path, monkeypatch)
     html = (out / "libraries.html").read_text()
     assert "solana-winternitz" in html and "no fixed release recorded" in html and "RUSTSEC-2026-0077" in html
-    assert 'href="libraries.html"' in (out / "crypto.html").read_text()
+    assert 'href="libraries.html"' in (out / "bridges.html").read_text()  # Security sub-navigation
 
 
 def test_asset_page_lists_its_past_incidents_with_sources(tmp_path, monkeypatch):
