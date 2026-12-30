@@ -88,6 +88,15 @@ bridges:
     scheme: "depends on each DVN; LayerZero is agnostic to how a DVN verifies"
     classical: null
     who_changes: "each application's owner configures its own security stack"
+    # No protocol-wide signer set to read: the key-holder job reads the DVN set of named applications
+    # instead, through the EndpointV2 (verified on Etherscan, 2026-12-29: "LayerZero: Endpoint V2";
+    # the USDT0 adapter is "USDT0: OAdapterUpgradeable"). eid 30110 is Arbitrum One.
+    onchain:
+      chain: ethereum
+      contract: "0x1a44076050125825900e736c501f859c50fE728c"
+      reader: layerzero-oft
+      apps:
+        - {symbol: USDT, oapp: "0x6C96dE32CEa08842dcc4058c14d3aaAD7Fa41dee", eid: 30110, route: "USDT0, Arbitrum to Ethereum"}
     carries:
       - {symbol: USDE, source: "https://docs.layerzero.network/crosschain/issue-asset/overview"}
       - {symbol: PYUSD, source: "https://layerzero.network/blog/paypal-usd-pyusd-integrates-layerzero", note: "at launch in November 2024 its verifiers were the Paxos, Google Cloud and LayerZero Labs DVNs"}

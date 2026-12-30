@@ -466,6 +466,11 @@ def read_bridges(rpc: Rpc, block: str, chain: str = "ethereum", entries: list[di
       (source chain, threshold, signers) entry per source chain (SignatureQuorumValidator.sol). When
       the listed address is a VersionedVerifierResolver, its getAllInboundImplementations() gives the
       verifier contracts, which are read instead.
+    - `layerzero-oft`: LayerZero V2 has no protocol-wide signer set; each application (OApp) picks
+      its own DVNs per route. For each application listed under `apps`, the EndpointV2 gives the
+      receive library for the route (getReceiveLibrary) and the effective ULN config
+      (getConfig(oapp, lib, eid, 2)): block confirmations, the required DVNs and a threshold of
+      optional DVNs. All of them must or may attest before a message is delivered.
     A failed call leaves the field empty.
     """
     if entries is None:
@@ -476,7 +481,7 @@ def read_bridges(rpc: Rpc, block: str, chain: str = "ethereum", entries: list[di
     out: dict = {}
     for b in entries:
         oc = b.get("onchain") or {}
-        if oc.get("chain") != chain or oc.get("reader") not in ("cctp-attestable", "wormhole-core", "ccip-committee"):
+        if oc.get("chain") != chain or oc.get("reader") not in ("cctp-attestable", "wormhole-core", "ccip-committee", "layerzero-oft"):
             continue
         to = oc["contract"]
         if oc["reader"] == "wormhole-core":
@@ -484,6 +489,9 @@ def read_bridges(rpc: Rpc, block: str, chain: str = "ethereum", entries: list[di
             continue
         if oc["reader"] == "ccip-committee":
             out[b["id"]] = _read_ccip_committee(rpc, to, block)
+            continue
+        if oc["reader"] == "layerzero-oft":
+            out[b["id"]] = {"endpoint": to, "apps": [_read_layerzero_app(rpc, to, a, block) for a in oc.get("apps") or []]}
             continue
         mgr = _addr_from_word(_call(rpc, to, selector("attesterManager()"), block) or "")
         out[b["id"]] = {
@@ -577,6 +585,50 @@ def _read_ccip_committee(rpc: Rpc, to: str, block: str) -> dict:
         "signers_range": [sizes[0], sizes[-1]],
         "distinct_signers": len({s for c in cfgs for s in c["signers"]}),
     }
+
+
+def _uln_config(ret: str | None) -> dict | None:
+    """Decode EndpointV2.getConfig(..., CONFIG_TYPE_ULN): bytes holding abi.encode(UlnConfig), where
+    UlnConfig = (uint64 confirmations, uint8 requiredDVNCount, uint8 optionalDVNCount,
+    uint8 optionalDVNThreshold, address[] requiredDVNs, address[] optionalDVNs)."""
+    if not ret or len(ret) < 2 + 64 * 4:
+        return None
+    hexw = [ret[2 + i:2 + i + 64] for i in range(0, len(ret) - 2, 64)]
+    try:
+        d = int(hexw[0], 16) // 32 + 1              # first word of the bytes payload
+        t = d + int(hexw[d], 16) // 32              # the tuple (dynamic, so behind an offset)
+        conf, req_n, opt_n, opt_t = (int(hexw[t + i], 16) for i in range(4))
+
+        def arr(rel: int) -> list[str]:
+            k = t + rel // 32
+            n = int(hexw[k], 16)
+            if n > 64:
+                raise ValueError("too many DVNs")
+            return ["0x" + w[24:] for w in hexw[k + 1:k + 1 + n]]
+        req, opt = arr(int(hexw[t + 4], 16)), arr(int(hexw[t + 5], 16))
+    except (ValueError, IndexError):
+        return None
+    if len(req) != req_n or len(opt) != opt_n:
+        return None
+    return {"confirmations": conf, "required_dvns": req, "optional_dvns": opt, "optional_threshold": opt_t}
+
+
+def _read_layerzero_app(rpc: Rpc, endpoint: str, app: dict, block: str) -> dict:
+    oapp, eid = app["oapp"], int(app["eid"])
+    pad = lambda a: "0" * 24 + a[2:].lower()
+    out = {"symbol": app.get("symbol"), "oapp": oapp, "eid": eid, "route": app.get("route"),
+           "receive_library": None, "default_library": None, "confirmations": None,
+           "required_dvns": None, "optional_dvns": None, "optional_threshold": None}
+    ret = _call(rpc, endpoint, selector("getReceiveLibrary(address,uint32)") + pad(oapp) + eid.to_bytes(32, "big").hex(), block)
+    lib = _addr_from_word("0x" + ret[2:66]) if ret and len(ret) >= 130 else None
+    if not lib:
+        return out
+    out["receive_library"], out["default_library"] = lib, int(ret[66:130], 16) == 1
+    cfg = _uln_config(_call(rpc, endpoint, selector("getConfig(address,address,uint32,uint32)") + pad(oapp) + pad(lib)
+                            + eid.to_bytes(32, "big").hex() + (2).to_bytes(32, "big").hex(), block))
+    if cfg:
+        out.update(cfg)
+    return out
 
 
 def _read_wormhole(rpc: Rpc, to: str, block: str) -> dict:
