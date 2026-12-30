@@ -1,1 +1,0 @@
-- More tokens mapped to their bridges, each with the bridge's or issuer's own page: GHO and USD1 over Chainlink CCIP; ENA, USDT (as USDT0), XAUT (as XAUT0) and USDS (Sky's Solana bridge, which moved from Wormhole to LayerZero in November 2025) over LayerZero V2. Their asset pages now link the bridge. A test checks that every mapped token is a tracked top-100 asset.

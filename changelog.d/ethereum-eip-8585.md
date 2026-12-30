@@ -1,1 +1,0 @@
-- Playbook, Ethereum: EIP-8585 (Codeless Post-Quantum EOAs, draft, 2026-12-20) added as a second account migration path next to smart accounts, with its trade-offs (one-way, per chain, key loss loses the account) and the ethresear.ch thread as a source. News item for it. Ethereum's score does not change: nothing is on mainnet.

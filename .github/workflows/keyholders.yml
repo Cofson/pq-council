@@ -8,12 +8,14 @@ on:
     paths:
       - "pqcouncil/onchain*.py"
       - "pqcouncil/rules/key_holders*.yaml"
+      - "pqcouncil/rules/bridges.yaml"
       - ".github/workflows/keyholders.yml"
   push:
     branches: [main]
     paths:
       - "pqcouncil/onchain*.py"
       - "pqcouncil/rules/key_holders*.yaml"
+      - "pqcouncil/rules/bridges.yaml"
       - ".github/workflows/keyholders.yml"
   workflow_dispatch:
 
