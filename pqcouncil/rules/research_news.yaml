@@ -9,6 +9,17 @@
 # title matches the post-quantum keywords in pqcouncil/news.py (for general feeds).
 
 curated:
+  - date: 2026-12-25
+    who: Japan's Prime Minister and the Cybersecurity Strategic Headquarters (as reported by Innovatopia; the Prime Minister's Office release was not reachable)
+    topic: timelines
+    title: "Japan tells ministries to push priority government systems to post-quantum cryptography by 2031"
+    url: https://innovatopia.jp/cyber-security/cyber-security-news/124146/
+    summary: >-
+      On December 25 the Prime Minister asked ministries to push their highest-priority systems onto
+      post-quantum cryptography by 2031 and to draft a government roadmap by March 2027; the 2035 goal
+      for all systems stays. An instruction to the public sector, not a binding rule, and it does not
+      say whether 2031 means finished. No deadline for banks or other private firms.
+
   - date: 2026-12-29
     who: Kushal Babel and Jan Camenisch (Category Labs)
     topic: ethereum
