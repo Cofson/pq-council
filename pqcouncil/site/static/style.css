@@ -303,3 +303,23 @@ table.list td.go { width: 40px; color: var(--q2); text-align: right; font-size: 
   .cta-cards { grid-template-columns: minmax(0, 1fr); }
   .cta-cards .btn { align-self: stretch; }
 }
+.small-h { font-size: 18px; }
+.hostdots { display: inline-flex; gap: 4px; vertical-align: middle; margin-right: 8px; }
+.hostdots i, .legend i.hd { display: inline-block; width: 14px; height: 14px; border-radius: 4px; background: var(--mid); }
+.hostdots i.on, .legend i.hd.on { background: var(--q2); }
+.chips button span { opacity: .75; margin-left: 2px; }
+table.list td.pq, table.list td.type { white-space: nowrap; }
+table.list td.plan { font-size: 14px; white-space: nowrap; }
+.sector-table[hidden] { display: none; }
+details.how summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; }
+details.how summary::-webkit-details-marker { display: none; }
+details.how summary::before { content: "▸"; color: var(--accent); }
+details.how[open] summary::before { content: "▾"; }
+details.how summary h2 { font-size: 18px; }
+details.how > .stack { margin-top: 14px; max-width: 900px; }
+@media print { details.how > .stack { display: flex; } .sector-table[hidden] { display: flex !important; } }
+@media (max-width: 760px) {
+  .sector-table .row.between { flex-direction: column; align-items: stretch; }
+  .sector-table select { width: 100%; }
+  table.list td.pq { display: none; } table.list td.plan { grid-area: stage; justify-self: end; }
+}

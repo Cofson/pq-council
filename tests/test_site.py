@@ -305,7 +305,9 @@ def test_bank_table_when_published(tmp_path, monkeypatch):
     out = _build(tmp_path, monkeypatch, bank_lock=_lock(True))
     inst = (out / "institutions.html").read_text()
     assert 'id="banks"' in inst and '<p class="eyebrow">Banks</p>' in inst
-    assert "Example Bank &lt;b&gt;" in inst and "<b>" not in inst.split('id="banks"')[1].split("</table>")[0]
+    assert "Example Bank &lt;b&gt;" in inst and "Example Bank <b>" not in inst
+    assert "<h1>Is your bank ready?</h1>" in inst and 'id="find"' in inst and 'data-tab="banks"' in inst
+    assert 'class="hostdots"' in inst and "1 of 2" in inst and 'class="scorebar"' in inst and "Show all 2 banks" in inst
     assert '<a target="_blank" rel="noopener noreferrer" href="https://example.com/plan">★ proposal</a>' in inst and "bucket 2" in inst
     assert "not yet reviewed" in inst and "CC BY 4.0" in inst
     home = (out / "index.html").read_text()
@@ -324,7 +326,7 @@ def test_insurer_table_only_when_published(tmp_path, monkeypatch):
     ins["published"] = True
     out = _build(tmp_path / "b", monkeypatch, bank_lock=_lock(True), insurer_lock=ins)
     inst = (out / "institutions.html").read_text()
-    assert 'id="insurers"' in inst and 'id="banks"' in inst and "Banks and insurers are scored below" in inst
+    assert 'id="insurers"' in inst and 'id="banks"' in inst and "Banks and insurers are scored here" in inst
     assert "Example Re" in inst and "Bermuda" in inst and "iais.org/register-of-iaigs" in inst
 
 
@@ -363,8 +365,8 @@ def test_network_table_and_pages_when_published(tmp_path, monkeypatch):
                           "kind": "messaging", "hosts": {"homepage": "www.swift.com"}}]}
     out = _build(tmp_path, monkeypatch, bank_lock=_lock(True), insurer_lock=ins, network_lock=net, network_registry=nreg)
     inst = (out / "institutions.html").read_text()
-    assert 'id="networks"' in inst and "Banks, insurers and payment networks are scored below." in inst
-    assert "How ready are the largest banks, insurers and payment networks?" in inst and "network-swift.html" in inst
+    assert 'id="networks"' in inst and "Banks, insurers and payment networks are scored here." in inst
+    assert '<button type="button" data-tab="networks" aria-pressed="false">Payment networks <span>1</span></button>' in inst and "network-swift.html" in inst
     page = (out / "network-swift.html").read_text()
     assert "S.W.I.F.T. SC" in page and "★ proposal" in page and "settlement network itself" in page
     assert "payment networks" in (out / "index.html").read_text()
@@ -385,7 +387,7 @@ def test_fmi_table_and_pages_when_published(tmp_path, monkeypatch):
                       "kind": "CSD", "hosts": {"homepage": "www.euroclear.com"}}]}
     out = _build(tmp_path, monkeypatch, bank_lock=_lock(True), insurer_lock=ins, network_lock=net, fmi_lock=fmi, fmi_registry=freg)
     inst = (out / "institutions.html").read_text()
-    assert 'id="fmis"' in inst and "payment networks and market infrastructure are scored below." in inst
+    assert 'id="fmis"' in inst and "payment networks and market infrastructure are scored here." in inst
     assert "fmi-euroclear.html" in inst
     page = (out / "fmi-euroclear.html").read_text()
     assert "Euroclear SA/NV" in page and "★ discussion" in page and "matching engines" in page
@@ -411,7 +413,7 @@ def test_neobank_table_and_pages_when_published(tmp_path, monkeypatch):
     out = _build(tmp_path, monkeypatch, bank_lock=_lock(True), insurer_lock=ins, network_lock=net, fmi_lock=fmi,
                  neobank_lock=neo, neobank_registry=nreg)
     inst = (out / "institutions.html").read_text()
-    assert 'id="neobanks"' in inst and "market infrastructure and neobanks are scored below." in inst
+    assert 'id="neobanks"' in inst and "market infrastructure and neobanks are scored here." in inst
     assert "neobank-monzo.html" in inst
     page = (out / "neobank-monzo.html").read_text()
     assert "15.2 million customers (31 March 2026)" in page and "the mobile app" in page and "Monzo FY2026 annual report" in page
@@ -434,7 +436,7 @@ def test_external_links_open_in_new_tab_and_explanation_comes_first(tmp_path, mo
         for tag in re.findall(r'<a [^>]*href="(?!https?://)[^"]*"[^>]*>', f.read_text()):
             assert 'target="_blank"' not in tag, (f.name, tag)
     inst = (site / "institutions.html").read_text()
-    assert inst.index("How banks are scored") < inst.index('id="banks"') < inst.index("Plan and progress")
+    assert inst.index('id="find"') < inst.index('id="banks"') < inst.index('id="how"')  # find, then the tables, then the method
 
 
 def test_every_published_bank_has_its_own_page(tmp_path, monkeypatch):

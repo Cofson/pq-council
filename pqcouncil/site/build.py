@@ -586,7 +586,7 @@ def render_home(assets: list[Asset], ctx: dict) -> str:
             f'<i class="b3" style="width:{r["plan"] / r["n"] * 100:.1f}%"></i><i class="b2" style="width:{r["hybrid"] / r["n"] * 100:.1f}%"></i></span>'
             f'<span class="n">{r["plan"]}</span></div>' for r in fin["rows"] if r["n"])
         fin_body = f"""<section class="split" aria-label="Traditional finance"><div class="stack-l"><h2>{"Websites moved. Plans lag." if fin["hybrid"] > fin["plan"] else "Plans are in."}</h2>
-<div class="row">{btn("institutions.html", "Find my bank")}</div></div>
+<div class="row">{btn("institutions.html#find", "Find my bank")}</div></div>
 <div class="stack"><div class="waffle fine">{"".join(sq)}</div>
 <div class="legend"><span><i class="b3"></i>Plan · {fin["plan"]}</span><span><i class="b2"></i>PQ key exchange only · {fin["hybrid"]}</span><span><i class="b1"></i>Neither · {fin["neither"]}</span></div></div></section>
 <section class="stack-l"><h2>Who has a plan?</h2><div class="stack">{sectors}</div>
@@ -894,11 +894,17 @@ def render_institution_table(lock: dict, ctx: dict, kind: str = "banks") -> tupl
             second = b.get("country", "")
             name_sub = b.get("region", "")
         rank_cell = b["rank"] if b.get("rank") is not None else "–"
+        hv = list(b["hosts"].values())
+        hyb = sum(1 for v in hv if v == "hybrid")
+        pq = (f'<span class="hostdots" role="img" aria-label="{hyb} of {len(hv)} hosts with post-quantum key exchange">'
+              + "".join(f'<i class="{"on" if v == "hybrid" else ""}"></i>' for v in hv) + f'</span><span class="muted small">{hyb} of {len(hv)}</span>'
+              if hv else f'<span class="muted small">{_e(hosts)}</span>')
         rows.append(f'<tr data-rank="{b["rank"] if b.get("rank") is not None else 999}" data-name="{_e(b["name"].lower())}" data-region="{_e(b.get("region", ""))}" '
                     f'data-gsib="{"y" if b.get("gsib_bucket") else "n"}" data-star="{_e(b["star"] or "")}" '
                     f'data-score="{b["score"] if b["score"] is not None else -1}">'
-                    f'<td class="num">{rank_cell}</td><td><a href="{institution_slug(b["name"], kind)}">{_e(b["name"])}</a><br><span class="muted small">{_e(name_sub)}</span></td>'
-                    f'<td>{_e(second)}</td><td class="small">{_e(hosts)}</td><td class="num">{score}</td><td>{star}</td></tr>')
+                    f'<td class="num rank">{rank_cell}</td><td class="name"><a href="{institution_slug(b["name"], kind)}">{_e(b["name"])}</a><div class="sub">{_e(name_sub)}</div></td>'
+                    f'<td class="type">{_e(second)}</td><td class="pq" title="{_e(hosts)}">{pq}</td><td class="plan">{star}</td>'
+                    f'<td class="score">{_scorebar(b["score"])}</td><td class="go" aria-hidden="true">→</td></tr>')
     reg_opts = f'<option value="">{k["region"]}</option>' + "".join(f'<option value="{_e(r)}">{_e(r)}</option>' for r in regions)
     flag_sel = (f'<select id="{tid}-gsib" aria-label="Filter by {k["flag_label"]} status"><option value="">{k["flag_all"]}</option>'
                 f'<option value="y">{k["flag_only"]}</option></select>') if k["flag_only"] else ""
@@ -928,42 +934,20 @@ def render_institution_table(lock: dict, ctx: dict, kind: str = "banks") -> tupl
         footer = (f'Groups: the IAIS register of internationally active insurance groups (<a href="{_e(lock.get("source_url", ""))}">source</a>), '
                   "plus three of AM Best's ten largest insurers that are not on it. Hosts were found on each group's own site and reviewed by hand. "
                   "Scores cover public endpoints and what groups document; they cannot see internal systems or the data insurers keep.")
+    filters = f'<select id="{tid}-region" aria-label="Filter {k["noun"]}">{reg_opts}</select>{flag_sel}'
     html = f"""
-<section class="card stack" aria-labelledby="{tid}-h">
-<div class="row between">
-<div class="stack" style="gap:4px"><h2 id="{tid}-h">{k["title"]}</h2>
-<p class="muted small">Probe of {_e(_fmt_date(lock.get("probe_date", "")))}, reviewed {_e(_fmt_date(lock.get("reviewed", "")))}. Select a column heading to sort. The star is the stage of published plans and adds no points.</p></div>
-<div class="row no-print" style="gap:8px">
-<select id="{tid}-region" aria-label="Filter">{reg_opts}</select>
-{flag_sel}
-<span class="muted small" id="{tid}-shown" aria-live="polite"></span></div>
-</div>
-<div class="table"><table class="min-1000" id="{tid}">
+<section class="stack sector-table" data-sector="{tid}" aria-labelledby="{tid}-h">
+<div class="row between"><h2 id="{tid}-h" class="small-h">{k["title"]}</h2><div class="row no-print">{filters}</div></div>
+<div class="card flush"><table class="list" id="{tid}">
 <thead><tr><th scope="col" class="num"><button type="button" class="sort" data-sort="rank">#</button></th>
 <th scope="col"><button type="button" class="sort" data-sort="name">{INSTITUTION_KINDS[kind]["col"]}</button></th><th scope="col">{k["flag_label"]}</th>
-<th scope="col">Hosts (our probe)</th><th scope="col" class="num"><button type="button" class="sort" data-sort="score">Score</button></th>
-<th scope="col"><button type="button" class="sort" data-sort="star">Published plans</button></th></tr></thead>
-<tbody>{"".join(rows)}</tbody></table></div>
-<p class="muted small">{footer}</p>
+<th scope="col">PQ key exchange</th><th scope="col"><button type="button" class="sort" data-sort="star">Plan</button></th>
+<th scope="col"><button type="button" class="sort" data-sort="score">Score</button></th><th scope="col"><span class="sr">Open</span></th></tr></thead>
+<tbody>{"".join(rows)}</tbody></table>
+<div class="list-foot no-print"><button type="button" class="btn more">Show all {len(rows)} {k["noun"]}</button><span class="muted small shown" aria-live="polite"></span></div></div>
+<p class="muted small">Probe of {_e(_fmt_date(lock.get("probe_date", "")))}, reviewed {_e(_fmt_date(lock.get("reviewed", "")))}. {footer}</p>
 </section>"""
-    script = """<script>
-(function(){
-  var t=document.getElementById('TID'); if(!t) return;
-  var tb=t.tBodies[0], rows=[].slice.call(tb.rows), reg=document.getElementById('TID-region'),
-      gs=document.getElementById('TID-gsib'), shown=document.getElementById('TID-shown'), k='rank', d=1;
-  var order={'scheduled':3,'proposal':2,'discussion':1,'':0};
-  function v(r){ if(k==='rank'||k==='score') return +r.dataset[k]; if(k==='star') return order[r.dataset.star]; return r.dataset.name; }
-  function apply(){
-    var n=0;
-    rows.forEach(function(r){ var ok=(!reg.value||r.dataset.region===reg.value)&&(!gs||!gs.value||r.dataset.gsib===gs.value); r.hidden=!ok; if(ok) n++; });
-    rows.slice().sort(function(a,b){ var x=v(a), y=v(b); return x<y?-d:x>y?d:(+a.dataset.rank)-(+b.dataset.rank); }).forEach(function(r){ tb.appendChild(r); });
-    shown.textContent=n+' of '+rows.length+' NOUN';
-  }
-  t.querySelectorAll('button.sort').forEach(function(b){ b.addEventListener('click', function(){
-    if(b.dataset.sort===k){ d=-d; } else { k=b.dataset.sort; d=(k==='score'||k==='star')?-1:1; } apply(); }); });
-  reg.addEventListener('change', apply); if(gs) gs.addEventListener('change', apply); apply();
-})();
-</script>""".replace("TID", tid).replace("NOUN", k["noun"])
+    script = ""
     return html, script
 
 
@@ -1014,39 +998,94 @@ def render_institutions(ctx: dict) -> str:
         ch, cscript = render_institution_table(clock, ctx, "custodians")
         table_html += ch
         table_script += cscript
-    corrections_html = (f'''<p class="small no-print">Something wrong for a bank, insurer, payment network or exchange group? Each one's page has a
-<em>Report a correction</em> link, or <a href="{_e((ctx.get("repo_url") or REPO_URL).rstrip("/"))}/issues/new?template=institution-correction.yml">open the correction form</a>.
-We check every report against a public source.</p>''' if published else "")
-    body = f"""
-<section class="stack" style="max-width:900px">
-<p class="eyebrow">{"Traditional finance" if ilock.get("published") else ("Banks" if published else "Traditional finance · in preparation")}</p>
-<h1>{"How ready are the largest banks, neobanks, insurers, payment networks, market infrastructure and token issuers?" if cus_pub else ("How ready are the largest banks, neobanks, insurers, payment networks and market infrastructure?" if neo_pub else ("How ready are the largest banks, insurers, payment networks and market infrastructure?" if fmi_pub else ("How ready are the largest banks, insurers and payment networks?" if net_pub else ("How ready are the largest banks and insurers?" if ilock.get("published") else "Banks, insurers and payment networks"))))}</h1>
-<p class="lede">The same Shor-broken cryptography protects online banking, payment messaging and the data insurers keep for decades. This part of PQ Council tracks how far the largest financial institutions have got with replacing it. {("Banks, insurers, payment networks, market infrastructure, neobanks and the custodians and issuers behind top-100 tokens are scored below." if cus_pub else ("Banks, insurers, payment networks, market infrastructure and neobanks are scored below." if neo_pub else ("Banks, insurers, payment networks and market infrastructure are scored below." if fmi_pub else ("Banks, insurers and payment networks are scored below." if net_pub else ("Banks and insurers are scored below; payment networks follow." if ilock.get("published") else "Banks are scored below; insurers and payment networks follow."))))) if published else "It is being built; no results or scores are published yet."}</p>
-</section>
-<section class="grid wide">
-<div class="card stack"><h2>Who</h2>
-<p class="small">First the 100 largest banks in the world by total assets, as ranked by S&amp;P Global Market Intelligence (April 2026 edition). {pop} {"Insurers: the internationally active insurance groups on the IAIS register, plus three of AM Best's ten largest insurers that are not on it." if ilock.get("published") else "Insurers, card schemes, SWIFT and instant-payment systems follow."} {f"Payment networks: {len(nlock.get('banks', []))} card schemes, messaging networks and payment systems, chosen by us." if net_pub else ("Card schemes, SWIFT and instant-payment systems follow." if ilock.get("published") else "")} {f"Market infrastructure: {len(flock.get('banks', []))} exchange groups, central securities depositories and central counterparties, chosen by us." if fmi_pub else ""} {f"Neobanks: the {len(nblock.get('banks', []))} digital-only banks with their own licence and at least 10 million customers." if neo_pub else ""} {f"Custodians and issuers: the {len(clock.get('banks', []))} companies behind custodial, fiat-backed and real-world-asset tokens in the CoinGecko top 100." if cus_pub else ""}</p></div>
-<div class="card stack"><h2>What we look at</h2><ul class="plain small">
-<li>Each bank's public homepage, online-banking login and, where one is published, customer-data API: does the connection use a hybrid post-quantum key exchange (X25519MLKEM768), and what certificate does it present?</li>
-<li>What the bank itself documents: post-quantum deployments beyond its public website, and its published migration plans.</li>
-<li>Only ordinary connections, the same a browser makes, and public documents. Nothing is tested inside a bank's systems.</li></ul></div>
-</section>
-<section class="card stack" style="max-width:900px"><h2>{"How banks are scored" if published else "How banks will be scored"}</h2>
-<p class="small">Only what is live counts. A bank starts at 100 and loses 60 while its public sites authenticate with classical certificates (today every bank, because no public certificate authority issues post-quantum certificates yet). It gains 10 when every observed host negotiates hybrid post-quantum key exchange (5 when some do), and 25 when it documents a production post-quantum deployment beyond its public website. Published plans earn a star, labelled discussion, proposal or scheduled and linked to the source, but no points until they are live: a bank's plan is a statement we cannot check against code.</p>
-<p class="small muted">{"The score covers" if published else "The score will cover"} public endpoints and what banks document. It cannot see interbank messaging, card authorisation, hardware security modules or internal systems.{(" Insurers, payment networks, market infrastructure, neobanks and token issuers are scored the same way." if cus_pub else (" Insurers, payment networks, market infrastructure and neobanks are scored the same way." if neo_pub else (" Insurers, payment networks and market infrastructure are scored the same way." if fmi_pub else (" Insurers and payment networks are scored the same way." if net_pub else " Insurers are scored the same way.")))) if ilock.get("published") else ""}</p></section>
-<section class="grid wide">
-<div class="card stack"><h2>Why now</h2><ul class="plain small">
-<li>The G7 Cyber Expert Group published a roadmap for the financial sector's transition to post-quantum cryptography in January 2026.</li>
-<li>The EU's coordinated roadmap asks for national plans by the end of 2026 and for high-risk uses, finance included, to be migrated by the end of 2030.</li>
-<li>US and UK guidance targets 2030 to 2035 for retiring quantum-vulnerable algorithms.</li></ul></div>
-<div class="card stack"><h2>Others measuring this</h2>
-<p class="small"><a href="https://www.postquantumsecurity.org/trackers/bank-adoption.html">PostQuantumSecurity.org's bank adoption tracker</a> already scans the public TLS of the same 100 banks every few weeks. Our bank list and hosts come from its data (CC BY 4.0), and our own probe is checked against its results host by host{"." if published else " before anything is published."}</p></div>
-</section>
+    sectors = [(tid, label, len(lk.get("banks", []))) for tid, label, lk, on in [
+        ("banks", "Banks", lock, published), ("insurers", "Insurers", ilock, ilock.get("published")),
+        ("fmis", "Exchanges and clearing", flock, fmi_pub), ("custodians", "Token issuers", clock, cus_pub),
+        ("networks", "Payment networks", nlock, net_pub), ("neobanks", "Neobanks", nblock, neo_pub)] if on]
+    fin = _home_finance(ctx)
+    repo = (ctx.get("repo_url") or REPO_URL).rstrip("/")
+    scope = ("Banks, insurers, payment networks, market infrastructure, neobanks and the custodians and issuers behind top-100 tokens are scored here." if cus_pub else (
+        "Banks, insurers, payment networks, market infrastructure and neobanks are scored here." if neo_pub else (
+            "Banks, insurers, payment networks and market infrastructure are scored here." if fmi_pub else (
+                "Banks, insurers and payment networks are scored here." if net_pub else (
+                    "Banks and insurers are scored here; payment networks follow." if ilock.get("published") else
+                    "Banks are scored here; insurers and payment networks follow."))))) if published else "It is being built; no results or scores are published yet."
+    chips = "".join(f'<button type="button" data-tab="{tid}" aria-pressed="{"true" if i == 0 else "false"}">{_e(label)} <span>{n}</span></button>'
+                    for i, (tid, label, n) in enumerate(sectors))
+    head = (f"""<section class="page-head">
+<div class="stack" style="gap:8px"><p class="eyebrow">{f"Traditional finance · {fin['total'] if fin else sum(n for _, _, n in sectors)} institutions" if ilock.get("published") else "Banks"}</p>
+<h1>Is your bank ready?</h1></div>
+<div class="row no-print"><a class="btn primary" href="#find">Find my bank</a><a class="btn" href="#how">How we score</a></div>
+</section>""" if published else f"""<section class="page-head">
+<div class="stack" style="gap:8px"><p class="eyebrow">Traditional finance · in preparation</p>
+<h1>Banks, insurers and payment networks</h1></div>
+<div class="row no-print"><a class="btn primary" href="{_e(plan)}">See the plan</a><a class="btn" href="#how">How we will score</a></div>
+</section>""")
+    tiles = (f"""<section class="tiles" aria-label="Key figures">
+<div class="card tile"><b>{fin["total"]}</b><span>institutions</span></div>
+<div class="card tile"><b>{fin["pq"]}</b><span>PQ key exchange</span></div>
+<div class="card tile"><b>{fin["plan"]}</b><span>published plans</span></div></section>""" if published and fin else "")
+    finder = (f"""<section class="stack" aria-label="Find an institution">
+<div class="toolbar no-print">
+<label class="search"><span class="sr">Find an institution</span><input type="search" id="find" placeholder="Find a bank, insurer, network…" autocomplete="off"></label>
+<div class="filters chips" role="group" aria-label="Sector">{chips}</div>
+</div>
 {table_html}
-{corrections_html}
-<section class="card stack" style="max-width:900px"><h2>Plan and progress</h2>
-<p class="small">The full plan, decisions and milestones are in <a href="{plan}">docs/institutions-plan.md</a>. The probe, the bank list and the cross-check are open source in the <a href="{_e(ctx["repo_url"])}">repository</a>.</p></section>
+<div class="legend"><span><i class="hd on"></i>Host with PQ key exchange</span><span><i class="hd"></i>Classical only</span><span>★ Published plan (no points)</span></div>
+</section>""" if published else "")
+    how = f"""<details class="card how" id="how"{"" if published else " open"}>
+<summary><h2>{"How we score" if published else "How we will score"}</h2></summary>
+<div class="stack">
+<p class="small">{scope} Only what is live counts. An institution starts at 100 and loses 60 while its public sites authenticate with classical certificates (today every one, because no public certificate authority issues post-quantum certificates yet). It gains 10 when every observed host negotiates hybrid post-quantum key exchange (5 when some do), and 25 when it documents a production post-quantum deployment beyond its public website. Published plans earn a star, labelled discussion, proposal or scheduled and linked to the source, but no points until they are live.</p>
+<p class="small">Who: the 100 largest banks in the world by total assets (S&amp;P Global Market Intelligence, April 2026). {pop} {"Insurers: the internationally active insurance groups on the IAIS register, plus three of AM Best's ten largest insurers that are not on it." if ilock.get("published") else ""} {f"Payment networks: {len(nlock.get('banks', []))} card schemes, messaging networks and payment systems, chosen by us." if net_pub else ""} {f"Market infrastructure: {len(flock.get('banks', []))} exchange groups, central securities depositories and central counterparties, chosen by us." if fmi_pub else ""} {f"Neobanks: the {len(nblock.get('banks', []))} digital-only banks with their own licence and at least 10 million customers." if neo_pub else ""} {f"Custodians and issuers: the {len(clock.get('banks', []))} companies behind custodial, fiat-backed and real-world-asset tokens in the CoinGecko top 100." if cus_pub else ""}</p>
+<p class="small">What we look at: each public homepage, online login and published customer-data API (does it negotiate hybrid post-quantum key exchange, X25519MLKEM768, and what certificate does it present), and what the institution itself documents. Only ordinary connections, the same a browser makes; nothing is tested inside anyone's systems. The score cannot see interbank messaging, card authorisation, hardware security modules or internal systems.</p>
+<p class="small">Cross-check: <a href="https://www.postquantumsecurity.org/trackers/bank-adoption.html">PostQuantumSecurity.org's bank adoption tracker</a> scans the public TLS of the same 100 banks; our bank list and hosts come from its data (CC BY 4.0), and our probe is checked against its results host by host{"." if published else " before anything is published."}</p>
+<p class="small">Why now: the G7 Cyber Expert Group's roadmap for the financial sector (January 2026), the EU's coordinated roadmap (national plans by the end of 2026, high-risk uses migrated by the end of 2030), and US and UK guidance targeting 2030 to 2035. Full plan and milestones: <a href="{plan}">docs/institutions-plan.md</a>.</p>
+</div></details>"""
+    cards = f"""<section class="grid cta-cards" aria-label="Next steps">
+<div class="card stack"><h3>Chain vs bank</h3><p class="muted small">Put a chain next to a bank.</p><a class="btn" href="compare.html">Compare</a></div>
+<div class="card stack"><h3>Raw data</h3><p class="muted small">Every probe and score, on GitHub.</p><a class="btn" href="{_e(repo)}/tree/main/data">Open data</a></div>
+<div class="card stack"><h3>Your institution?</h3><p class="muted small">Send a source, we fix it.</p><a class="btn" href="{_e(repo)}/issues/new?template=institution-correction.yml">Submit correction</a></div>
+</section>"""
+    body = f"""
+{head}
+{tiles}
+{finder}
+{how}
+{cards}
 """
+    table_script = """<script>
+(function(){
+  var q=document.getElementById('find'); if(!q) return;
+  var tabs=[].slice.call(document.querySelectorAll('[data-tab]')), secs=[].slice.call(document.querySelectorAll('.sector-table'));
+  var active=tabs.length?tabs[0].dataset.tab:'', LIMIT=20, order={'scheduled':3,'proposal':2,'discussion':1,'':0};
+  var st=secs.map(function(s){var t=s.querySelector('table');return {s:s,t:t,rows:[].slice.call(t.tBodies[0].rows),k:'rank',d:1,all:false,
+    reg:s.querySelector('select[id$="-region"]'),gs:s.querySelector('select[id$="-gsib"]'),more:s.querySelector('.more'),shown:s.querySelector('.shown')};});
+  function v(x,r){ if(x.k==='rank'||x.k==='score') return +r.dataset[x.k]; if(x.k==='star') return order[r.dataset.star]; return r.dataset.name; }
+  function apply(){
+    var f=q.value.trim().toLowerCase();
+    st.forEach(function(x){
+      var n=0, narrowed=!!(f||(x.reg&&x.reg.value)||(x.gs&&x.gs.value));
+      x.rows.slice().sort(function(a,b){var p=v(x,a),o=v(x,b);return p<o?-x.d:p>o?x.d:(+a.dataset.rank)-(+b.dataset.rank);}).forEach(function(r){
+        var ok=(!f||r.dataset.name.indexOf(f)>=0)&&(!x.reg||!x.reg.value||r.dataset.region===x.reg.value)&&(!x.gs||!x.gs.value||r.dataset.gsib===x.gs.value);
+        if(ok) n++; r.hidden=!ok||(!narrowed&&!x.all&&n>LIMIT); x.t.tBodies[0].appendChild(r);});
+      x.more.hidden=narrowed||x.all||n<=LIMIT;
+      x.shown.textContent=narrowed?n+' of '+x.rows.length:'';
+      x.s.hidden=f?n===0:x.s.dataset.sector!==active;
+    });
+  }
+  st.forEach(function(x){
+    x.t.querySelectorAll('button.sort').forEach(function(b){b.addEventListener('click',function(){
+      if(b.dataset.sort===x.k){x.d=-x.d;}else{x.k=b.dataset.sort;x.d=(x.k==='score'||x.k==='star')?-1:1;} apply();});});
+    if(x.reg) x.reg.addEventListener('change',apply); if(x.gs) x.gs.addEventListener('change',apply);
+    x.more.addEventListener('click',function(){x.all=true;apply();});
+  });
+  tabs.forEach(function(b){b.addEventListener('click',function(){active=b.dataset.tab;q.value='';
+    tabs.forEach(function(c){c.setAttribute('aria-pressed',String(c===b));}); apply();});});
+  q.addEventListener('input',apply);
+  apply();
+})();
+</script>""" if published else ""
     return page("Traditional finance", "institutions.html", body, ctx, scripts=table_script)
 
 
