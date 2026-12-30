@@ -345,11 +345,6 @@ def _fmt_date(d: str) -> str:
         return str(d)
 
 
-def legend() -> str:
-    return '<div class="legend">' + "".join(
-        f'<span class="row" style="gap:6px">{chip(s)}</span>' for s in STAGE_ORDER) + "</div>"
-
-
 SCORE_BANDS = [("80", "80 and above"), ("60", "60 to 79"), ("40", "40 to 59"), ("0", "Below 40"), ("none", "No score")]
 
 
@@ -359,18 +354,23 @@ def _band(score: int | None) -> str:
     return "80" if score >= 80 else "60" if score >= 60 else "40" if score >= 40 else "0"
 
 
+def _scorebar(score: int | None) -> str:
+    """A 0 to 100 bar with the number beside it; a dash when there is no score."""
+    if score is None:
+        return '<span class="muted">–</span>'
+    return f'<span class="scorebar"><span class="track"><i style="width:{max(0, min(100, score))}%"></i></span><b>{_e(score)}</b></span>'
+
+
 def render_crypto(assets: list[Asset], ctx: dict) -> str:
     chains = [a for a in assets if a.coverage == "client"]
     covered = [a for a in assets if a.coverage != "none"]
     count = {s: sum(1 for a in chains if a.stage == s) for s in STAGE_ORDER}
     with_plan = count["live"] + count["released"] + count["plan"]
     live_names = _join([a.name for a in chains if a.stage == "live"]) if count["live"] else "none yet"
-    stage_names = dict((k, v) for k, v in STAGES.values()) | {"na": "Not covered yet"}
     stage_rank = {s: i for i, s in enumerate(STAGE_ORDER + ["na"])}
-    rows, types = [], []
+    rows = []
     for a in sorted(assets, key=lambda a: a.rank):
         kind = KIND_LABELS.get(a.kind, a.kind)
-        types.append(kind)
         stage = a.stage if a.coverage != "none" else "na"
         if a.coverage == "client":
             exposure, plan = a.headline, a.plan
@@ -387,70 +387,56 @@ def render_crypto(assets: list[Asset], ctx: dict) -> str:
         rows.append(f"""<tr data-rank="{a.rank}" data-asset="{_e((a.symbol + ' ' + a.name).lower())}" data-type="{_e(kind)}" \
 data-stage="{_e(stage)}" data-stage-order="{stage_rank[stage]}" data-score="{score if score is not None else -1}" data-band="{_band(score)}" \
 data-exposure="{_e(exposure.lower())}" data-plan="{_e(plan.lower())}">
-<td class="num">{a.rank}</td>
+<td class="num rank">{a.rank}</td>
 <td class="name"><a href="{_e(a.slug)}">{_e(a.name)}</a><div class="sub">{_e(a.symbol)}</div></td>
-<td>{_e(kind)}</td>
-<td>{chip(stage) if stage != "na" else chip("na", "Not covered yet")}</td>
-<td><div class="clamp" title="{_e(exposure)}">{_e(exposure)}</div></td>
-<td>{f'<div class="clamp" title="{_e(plan)}">{_e(plan)}</div>' if plan else '<span class="muted">–</span>'}</td>
-<td class="num">{_e(score if score is not None else "–")}</td>
+<td class="type">{_e(kind)}</td>
+<td class="stage">{chip(stage) if stage != "na" else chip("na", "Not covered yet")}</td>
+<td class="score">{_scorebar(score)}</td>
+<td class="go" aria-hidden="true">→</td>
 </tr>""")
 
-    def options(pairs):
-        return '<option value="">All</option>' + "".join(f'<option value="{_e(v)}">{_e(t)}</option>' for v, t in pairs)
-
-    type_opts = options([(t, t) for t in dict.fromkeys(sorted(types))])
-    stage_opts = options([(s, stage_names[s]) for s in STAGE_ORDER + ["na"]])
-    band_opts = options(SCORE_BANDS)
-    cols = [("rank", "#", "num", "num"), ("asset", "Asset", "", "text"), ("type", "Type", "", "text"),
-            ("stage", "Stage", "", "stage"), ("exposure", "Main exposure", "", "text"),
-            ("plan", "Plan and timing", "", "text"), ("score", "Progress", "num", "num")]
+    corr = f"{(ctx.get('repo_url') or REPO_URL).rstrip('/')}/issues/new?template=score-correction.yml"
+    chips = "".join(f'<button type="button" data-stage="{s}" aria-pressed="{"true" if s == "" else "false"}">{_e(t)}</button>'
+                    for s, t in [("", "All"), ("live", "Live"), ("plan", "Plan"), ("discussion", "Discussion"), ("none", "Nothing public")])
+    cols = [("rank", "#", "num"), ("asset", "Asset", ""), ("type", "Type", ""), ("stage", "Stage", ""), ("score", "Score", "")]
     heads = "".join(
         f'<th scope="col" class="{c}" aria-sort="{"ascending" if k == "rank" else "none"}">'
-        f'<button type="button" class="sort" data-sort="{k}" data-kind="{kind}">{_e(t)}</button></th>'
-        for k, t, c, kind in cols)
-    filt = (
-        '<tr class="filters-row no-print">'
-        '<td></td>'
-        '<td><input type="search" data-filter="asset" aria-label="Filter by asset name or symbol" placeholder="Name or symbol" autocomplete="off"></td>'
-        f'<td><select data-filter="type" aria-label="Filter by type">{type_opts}</select></td>'
-        f'<td><select data-filter="stage" aria-label="Filter by stage">{stage_opts}</select></td>'
-        '<td><input type="search" data-filter="exposure" aria-label="Filter by main exposure" placeholder="e.g. secp256k1" autocomplete="off"></td>'
-        '<td><input type="search" data-filter="plan" aria-label="Filter by plan and timing" placeholder="e.g. 2027" autocomplete="off"></td>'
-        f'<td><select data-filter="band" aria-label="Filter by progress">{band_opts}</select></td>'
-        '</tr>')
+        f'<button type="button" class="sort" data-sort="{k}">{_e(h)}</button></th>' for k, h, c in cols) + '<th scope="col"><span class="sr">Open</span></th>'
     body = f"""
-<section class="stack">
-<p class="eyebrow">Crypto · CoinGecko top 100 ({len(assets)} listed, {sum(1 for a in assets if a.coverage != "none")} covered) · snapshot {_e(ctx["snapshot_h"])}</p>
-<h1>Every major chain still authorises spending with cryptography a quantum computer could break. What differs is how far each has got with replacing it.</h1>
+<section class="page-head">
+<div class="stack" style="gap:8px"><p class="eyebrow">Blockchain · CoinGecko top 100 · snapshot {_e(ctx["snapshot_h"])}</p>
+<h1>Who has started?</h1></div>
+<div class="row no-print"><a class="btn primary" href="portfolio.html">Check my portfolio</a><a class="btn" href="method.html">How we score</a></div>
 </section>{render_freshness(ctx)}
-<section class="grid" aria-label="Key figures">
-<div class="card kpi"><span class="muted small">Assets covered</span> <span class="v">{len(covered)} <small>of {len(assets)}</small></span>
-<span class="muted small">{len(chains)} chains scanned from source, {len(covered) - len(chains)} tokens through their chain</span></div>
-<div class="card kpi"><span class="muted small">Post-quantum signatures live on mainnet</span> <span class="v">{count["live"]} <small>chains</small></span>
-<span class="muted small">{_e(live_names)}</span></div>
-<div class="card kpi"><span class="muted small">With a published plan or shipped code</span> <span class="v">{with_plan} <small>chains</small></span>
-<span class="muted small">{count["discussion"]} more only discussing it, {count["none"]} with nothing public</span></div>
+<section class="tiles" aria-label="Key figures">
+<div class="card tile"><b>{len(covered)}<small> / {len(assets)}</small></b><span>covered</span></div>
+<div class="card tile" title="{_e(live_names)}"><b>{count["live"]}</b><span>PQ signatures live</span></div>
+<div class="card tile"><b>{with_plan}</b><span>published plans</span></div>
 </section>
-<section class="card stack" aria-labelledby="all-h">
-<div class="row between">
-<div class="stack" style="gap:4px"><h2 id="all-h">CoinGecko top 100 by market cap</h2>
-<p class="muted small">Ordered by market cap. Select a column heading to sort by it, or use the boxes under the headings to filter. Long text is shortened here; select an asset for the full plain-language briefing.</p></div>
-<div class="row no-print" style="gap:12px"><span class="muted small" id="shown" aria-live="polite"></span>
-<button type="button" class="btn" id="reset">Clear filters</button></div>
+<section class="stack" aria-labelledby="all-h">
+<h2 id="all-h" class="sr">CoinGecko top 100 by market cap</h2>
+<div class="toolbar no-print">
+<label class="search"><span class="sr">Find a coin</span><input type="search" data-filter="asset" placeholder="Find a coin: Bitcoin, SOL…" autocomplete="off"></label>
+<div class="filters chips" role="group" aria-label="Filter by stage">{chips}</div>
 </div>
-{legend()}
-<div class="table"><table class="min-1000" id="all">
-<thead><tr>{heads}</tr>{filt}</thead>
-<tbody>{"".join(rows)}</tbody></table></div>
-<p class="muted small">Progress is a 0 to 100 heuristic for comparing migration progress (<a href="method.html">how it is built</a>). {_e(DISCLAIMER.split(". ")[1].rstrip("."))}. Tokens take the stage and progress of their least prepared host chain; issuer keys are reviewed separately on each token's page.</p>
+<div class="card flush"><table class="list" id="all">
+<thead><tr>{heads}</tr></thead>
+<tbody>{"".join(rows)}</tbody></table>
+<div class="list-foot no-print"><button type="button" class="btn" id="more">Show all {len(assets)}</button><span class="muted small" id="shown" aria-live="polite"></span></div></div>
+<p class="muted small">Score: a 0 to 100 heuristic for comparing migration progress. {_e(DISCLAIMER.split(". ")[1].rstrip("."))}. Tokens follow their least prepared host chain.</p>
+</section>
+<section class="grid cta-cards" aria-label="Next steps">
+<div class="card stack"><h3>Portfolio report</h3><p class="muted small">Pick your coins, get a PDF.</p><a class="btn" href="portfolio.html">Build report</a></div>
+<div class="card stack"><h3>Playbook</h3><p class="muted small">How chains are migrating.</p><a class="btn" href="playbook.html">Read</a></div>
+<div class="card stack"><h3>Listed wrong?</h3><p class="muted small">Send a source, we fix it.</p><a class="btn" href="{_e(corr)}">Submit correction</a></div>
 </section>
 """
     script = """<script>
 (function(){
   var table=document.getElementById('all'), tbody=table.tBodies[0], rows=[].slice.call(tbody.rows);
-  var inputs=[].slice.call(table.querySelectorAll('[data-filter]')), shown=document.getElementById('shown');
-  var sortKey='rank', dir=1;
+  var q=document.querySelector('[data-filter="asset"]'), chips=[].slice.call(document.querySelectorAll('.chips button'));
+  var shown=document.getElementById('shown'), more=document.getElementById('more');
+  var sortKey='rank', dir=1, stage='', all=false, LIMIT=20;
   function key(r,k){
     if(k==='rank') return +r.dataset.rank;
     if(k==='score') return +r.dataset.score;
@@ -459,22 +445,19 @@ data-exposure="{_e(exposure.lower())}" data-plan="{_e(plan.lower())}">
     return (r.dataset[k]||'').toLowerCase();
   }
   function apply(){
-    var f={}; inputs.forEach(function(i){f[i.dataset.filter]=i.value.trim().toLowerCase();});
-    var n=0;
-    rows.forEach(function(r){
-      var ok=(!f.asset||r.dataset.asset.indexOf(f.asset)>=0)
-        &&(!f.type||r.dataset.type.toLowerCase()===f.type)
-        &&(!f.stage||r.dataset.stage===f.stage)
-        &&(!f.exposure||r.dataset.exposure.indexOf(f.exposure)>=0)
-        &&(!f.plan||r.dataset.plan.indexOf(f.plan)>=0)
-        &&(!f.band||r.dataset.band===f.band);
-      r.hidden=!ok; if(ok) n++;
-    });
+    var f=q.value.trim().toLowerCase(), n=0, filtered=!!(f||stage);
     rows.slice().sort(function(a,b){
       var x=key(a,sortKey), y=key(b,sortKey);
       if(x<y) return -dir; if(x>y) return dir; return (+a.dataset.rank)-(+b.dataset.rank);
-    }).forEach(function(r){tbody.appendChild(r);});
-    shown.textContent=n===rows.length?rows.length+' assets':n+' of '+rows.length+' assets';
+    }).forEach(function(r){
+      var st=r.dataset.stage==='released'?'plan':r.dataset.stage;
+      var ok=(!f||r.dataset.asset.indexOf(f)>=0)&&(!stage||st===stage);
+      if(ok) n++;
+      r.hidden=!ok||(!filtered&&!all&&n>LIMIT);
+      tbody.appendChild(r);
+    });
+    more.hidden=filtered||all||n<=LIMIT;
+    shown.textContent=filtered?n+' of '+rows.length:'';
   }
   table.querySelectorAll('button.sort').forEach(function(b){b.addEventListener('click',function(){
     var k=b.dataset.sort;
@@ -483,8 +466,10 @@ data-exposure="{_e(exposure.lower())}" data-plan="{_e(plan.lower())}">
     b.parentNode.setAttribute('aria-sort',dir>0?'ascending':'descending');
     apply();
   });});
-  inputs.forEach(function(i){i.addEventListener(i.tagName==='SELECT'?'change':'input',apply);});
-  document.getElementById('reset').addEventListener('click',function(){inputs.forEach(function(i){i.value='';}); apply();});
+  chips.forEach(function(c){c.addEventListener('click',function(){stage=c.dataset.stage;
+    chips.forEach(function(x){x.setAttribute('aria-pressed',String(x===c));}); apply();});});
+  q.addEventListener('input',apply);
+  more.addEventListener('click',function(){all=true; apply();});
   apply();
 })();
 </script>"""
