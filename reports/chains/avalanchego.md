@@ -1,6 +1,6 @@
 # Post-quantum crypto inventory: AvalancheGo (Avalanche)
 
-- **Revision:** `088d735d20a9f6b5362cfe0b2740275f8e9cc53d`
+- **Revision:** `6ff34e93b6549e444863cee8b5c0bf430b199a6d`
 - **Profile:** avalanchego
 - **Source files scanned:** 2819
 - **Findings:** 529 total, 218 outside tests/benchmarks

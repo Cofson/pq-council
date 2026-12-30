@@ -1,9 +1,9 @@
 # Post-quantum crypto inventory: Midnight node
 
-- **Revision:** `10b98ec6a167327eab52afc86c4cee65166ceb84`
+- **Revision:** `63d7db381bf8eb81462a737f394a8c3cd944a274`
 - **Profile:** midnight
-- **Source files scanned:** 746
-- **Findings:** 161 total, 149 outside tests/benchmarks
+- **Source files scanned:** 745
+- **Findings:** 160 total, 148 outside tests/benchmarks
 
 ## Summary
 
@@ -11,7 +11,7 @@ Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside
 
 | Status | Primitives | Files | Code hits |
 |---|---|---|---|
-| 🔴 Shor-broken | 8 | 100 | 490 |
+| 🔴 Shor-broken | 8 | 99 | 490 |
 | 🟢 Quantum-safe | 3 | 20 | 55 |
 
 ## PQ readiness: 43/100 (grade C)
@@ -42,7 +42,7 @@ Migration plan reference: https://lf-decentralized-trust-labs.github.io/labs/lfd
 
 | Primitive | Status | Use | Files | Code hits | Post-quantum replacement |
 |---|---|---|---|---|---|
-| Sr25519 (Schnorrkel, Schnorr over Ristretto25519) | 🔴 Shor-broken | signature | 36 | 196 | ML-DSA, SLH-DSA, FN-DSA |
+| Sr25519 (Schnorrkel, Schnorr over Ristretto25519) | 🔴 Shor-broken | signature | 35 | 196 | ML-DSA, SLH-DSA, FN-DSA |
 | Pedersen commitments and Bulletproofs (confidential amounts) | 🔴 Shor-broken | privacy | 46 | 134 | lattice-based commitments, STARK range proofs (research) |
 | Ed25519 signatures | 🔴 Shor-broken | signature | 18 | 74 | ML-DSA, SLH-DSA, FN-DSA |
 | ECDSA over secp256k1 | 🔴 Shor-broken | signature | 16 | 58 | ML-DSA, SLH-DSA, FN-DSA |

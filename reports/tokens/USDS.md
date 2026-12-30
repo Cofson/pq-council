@@ -25,12 +25,20 @@
 
 ## Who holds the keys on Ethereum
 
-Read from Ethereum at block 26,701,260 (2026-12-24), token `0xdC035D45d973E3EC169d2276DDab16f1e407384F`.
+Read from Ethereum at block 26,735,989 (2026-12-29), token `0xdC035D45d973E3EC169d2276DDab16f1e407384F`.
 
 | Role | Holder | What controls it |
 |---|---|---|
 | ward (1/2) | `0x3c0f895007ca717aa01c8693e59df1e8c3777feb` | contract |
 | ward (2/2) | `0xbe8e3e3618f7474f8cb1d074a26affef007e98fb` | contract; its owner is timelock (delay 2 d) |
+
+### What it takes to use each power
+
+| Power | Roles | Fewest keys that can use it | Delay on that path | Signature scheme |
+|---|---|---|---|---|
+| Full control (owner or admin; can usually reassign the other roles) | ward (1/2), ward (2/2) | contract, not followed | – | – |
+
+No path could be followed to a key: every role holder is a contract whose own signers or voters are not enumerated here.
 
 A single key, or a multisig of single keys, is broken by a quantum attacker once its public key is known: secp256k1 on Ethereum and TRON after the key signs, Ed25519 on Solana from the start because the address is the public key. A key may sit in an HSM or with MPC custody, but on-chain it is still one key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it. A program-derived address has no key of its own; its exposure is that of whoever controls the program.
 

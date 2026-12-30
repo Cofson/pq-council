@@ -1,9 +1,9 @@
 # Post-quantum crypto inventory: reth (Ethereum execution client)
 
-- **Revision:** `2eb3bffdc23ac8d5e7bd03cefd4a9eeac9696257`
+- **Revision:** `1bb46819cbc1905bfe4fc448bc978db898c9e15e`
 - **Profile:** reth
-- **Source files scanned:** 1482
-- **Findings:** 207 total, 168 outside tests/benchmarks
+- **Source files scanned:** 1483
+- **Findings:** 212 total, 169 outside tests/benchmarks
 
 ## Summary
 
@@ -11,7 +11,7 @@ Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside
 
 | Status | Primitives | Files | Code hits |
 |---|---|---|---|
-| 🔴 Shor-broken | 8 | 65 | 169 |
+| 🔴 Shor-broken | 8 | 66 | 172 |
 | 🟢 Quantum-safe | 3 | 91 | 497 |
 
 ## PQ readiness: 58/100 (grade C)
@@ -46,7 +46,7 @@ Migration plan reference: https://blog.ethereum.org/2026/12/08/pqai-2
 
 | Primitive | Status | Use | Files | Code hits | Post-quantum replacement |
 |---|---|---|---|---|---|
-| KZG polynomial commitments | 🔴 Shor-broken | data-availability | 22 | 74 | FRI / hash-based commitments |
+| KZG polynomial commitments | 🔴 Shor-broken | data-availability | 23 | 77 | FRI / hash-based commitments |
 | secp256k1 key generation / tweaking (incl. BIP32 derivation) | 🔴 Shor-broken | key-management | 38 | 58 | PQ HD derivation (research) |
 | ECIES over secp256k1 (ECDH + AES) | 🔴 Shor-broken | key-exchange | 3 | 18 | ML-KEM (hybrid with ECDH) |
 | ECDH over secp256k1 (incl. ElligatorSwift / BIP324) | 🔴 Shor-broken | key-exchange | 2 | 6 | ML-KEM (hybrid with ECDH) |
@@ -67,9 +67,9 @@ Migration plan reference: https://blog.ethereum.org/2026/12/08/pqai-2
 
 | Layer | Code hits |
 |---|---|
-| p2p-transport | 95 |
+| p2p-transport | 98 |
 | consensus | 63 |
-| test | 37 |
+| test | 42 |
 | other | 11 |
 | bench | 2 |
 | example | 2 |
@@ -78,31 +78,32 @@ Migration plan reference: https://blog.ethereum.org/2026/12/08/pqai-2
 
 - `crates/transaction-pool/src/validate/eth.rs` · KZG polynomial commitments · consensus · lines 105, 221, 222, 872, 881, 895, 1067, 1068, 1116, 1166, 1331, 1332 …
 - `crates/transaction-pool/src/blobstore/mod.rs` · KZG polynomial commitments · consensus · lines 226, 379, 484, 539, 543, 544, 554, 567
-- `crates/transaction-pool/src/blobstore/mem.rs` · KZG polynomial commitments · consensus · lines 431, 432, 469, 481, 494, 743
-- `crates/transaction-pool/src/traits.rs` · KZG polynomial commitments · consensus · lines 71, 805, 1686, 1697, 2074, 2085
+- `crates/transaction-pool/src/blobstore/mem.rs` · KZG polynomial commitments · consensus · lines 431, 432, 469, 481, 494, 734
+- `crates/transaction-pool/src/traits.rs` · KZG polynomial commitments · consensus · lines 71, 809, 1700, 1711, 2088, 2099
 - `crates/ethereum/node/src/node.rs` · KZG polynomial commitments · consensus · lines 714, 729, 731, 732
-- `crates/transaction-pool/src/blobstore/disk.rs` · KZG polynomial commitments · consensus · lines 615, 616, 1302, 1356
-- `crates/transaction-pool/src/validate/mod.rs` · KZG polynomial commitments · consensus · lines 252, 312, 314, 315
+- `crates/transaction-pool/src/blobstore/disk.rs` · KZG polynomial commitments · consensus · lines 620, 621, 1307, 1361
+- `crates/transaction-pool/src/validate/mod.rs` · KZG polynomial commitments · consensus · lines 258, 318, 320, 321
 - `crates/transaction-pool/src/blobstore/cells.rs` · KZG polynomial commitments · consensus · lines 5, 44, 52
 - `crates/rpc/rpc/src/eth/bundle.rs` · Ed25519 signatures · consensus · lines 463, 762
-- `crates/rpc/rpc/src/eth/core.rs` · Ed25519 signatures · consensus · lines 581, 2363
+- `crates/rpc/rpc/src/eth/core.rs` · Ed25519 signatures · consensus · lines 581, 2508
 - `crates/transaction-pool/src/lib.rs` · KZG polynomial commitments · consensus · lines 867, 868
-- `crates/transaction-pool/src/maintain.rs` · Ed25519 signatures · consensus · lines 923, 935
+- `crates/transaction-pool/src/maintain.rs` · Ed25519 signatures · consensus · lines 930, 942
 - `crates/transaction-pool/src/validate/task.rs` · KZG polynomial commitments · consensus · lines 326, 327
 - `crates/transaction-pool/src/pool/mod.rs` · KZG polynomial commitments · consensus · lines 197
 - `crates/net/ecies/src/codec.rs` · ECIES over secp256k1 (ECDH + AES) · p2p-transport · lines 81, 86, 94, 112, 115, 131, 143, 163, 176, 180, 182, 198 …
 - `crates/net/peers/src/lib.rs` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · p2p-transport · lines 95, 103, 109, 121, 187, 188, 370, 371
 - `crates/net/peers/src/node_record.rs` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · p2p-transport · lines 53, 54, 210, 213, 219, 222, 426, 438
-- `crates/net/network/src/transactions/blob/unverified.rs` · KZG polynomial commitments · p2p-transport · lines 8, 168, 195, 248, 265, 350
+- `crates/net/network/src/transactions/blob/fetcher.rs` · KZG polynomial commitments · p2p-transport · lines 148, 176, 189, 190, 706, 1119
+- `crates/net/network/src/transactions/blob/unverified.rs` · KZG polynomial commitments · p2p-transport · lines 8, 168, 195, 248, 265, 351
 - `crates/net/discv5/src/wire/crypto.rs` · ECDH over secp256k1 (incl. ElligatorSwift / BIP324) · p2p-transport · lines 124, 166, 253, 389, 403
-- `crates/net/network/src/transactions/blob/fetcher.rs` · KZG polynomial commitments · p2p-transport · lines 148, 176, 189, 190, 706
 - `crates/net/discv5/src/wire/crypto.rs` · ECDSA over secp256k1 · p2p-transport · lines 16, 163, 426, 527
 - `crates/net/network/src/transactions/blob/custody.rs` · KZG polynomial commitments · p2p-transport · lines 139, 224, 388
+- `crates/net/network/src/transactions/mod.rs` · KZG polynomial commitments · p2p-transport · lines 512, 3015, 3181
 - `crates/net/peers/src/trusted_peer.rs` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · p2p-transport · lines 36, 37, 121
-- `crates/net/discv4/src/lib.rs` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · p2p-transport · lines 49, 2737
+- `crates/net/discv4/src/lib.rs` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · p2p-transport · lines 49, 2784
 - `crates/net/discv5/src/wire/packet.rs` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · p2p-transport · lines 20, 561
 - `crates/net/ecies/src/stream.rs` · ECIES over secp256k1 (ECDH + AES) · p2p-transport · lines 81, 113
-- `crates/node/core/src/args/network.rs` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · p2p-transport · lines 50, 1212
+- `crates/node/core/src/args/network.rs` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · p2p-transport · lines 50, 1211
 - `crates/cli/commands/src/p2p/bootnode.rs` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · p2p-transport · lines 11
 - `crates/cli/commands/src/p2p/enode.rs` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · p2p-transport · lines 6
 - `crates/net/discv4/src/proto.rs` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · p2p-transport · lines 634
@@ -115,7 +116,6 @@ Migration plan reference: https://blog.ethereum.org/2026/12/08/pqai-2
 - `crates/net/discv5/src/wire/message.rs` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · p2p-transport · lines 9
 - `crates/net/dns/src/lib.rs` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · p2p-transport · lines 32
 - `crates/net/dns/src/sync.rs` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · p2p-transport · lines 5
-- `crates/net/dns/src/tree.rs` · secp256k1 key generation / tweaking (incl. BIP32 derivation) · p2p-transport · lines 27
 
 ## Value behind already-revealed keys
 

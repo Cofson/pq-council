@@ -1,6 +1,6 @@
 # Post-quantum crypto inventory: Polkadot SDK (Polkadot relay chain, Substrate, Cumulus)
 
-- **Revision:** `e7a14dc004d2ad9e4be2faea85d134503c3b04cf`
+- **Revision:** `f2dbbf01bf9111221cc0ee34d88a0d25a9c55b77`
 - **Profile:** polkadot-sdk
 - **Source files scanned:** 5324
 - **Findings:** 721 total, 519 outside tests/benchmarks

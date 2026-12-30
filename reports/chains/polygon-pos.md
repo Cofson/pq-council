@@ -1,8 +1,8 @@
 # Post-quantum crypto inventory: Polygon PoS (Bor + Heimdall v2)
 
-- **Revisions:** bor `e4c1268d92af702c1c4ac937bb38c21f4a1ae11b`, heimdall-v2 `85d41462ae1c5f71743c051d2457e161f3830c9b`
+- **Revisions:** bor `28bcce308e5b9cecd12684253f0e554434f5b092`, heimdall-v2 `46e31e0b8f18624d31410bbc348f2ddc07820ad4`
 - **Profile:** polygon-pos
-- **Source files scanned:** 2929
+- **Source files scanned:** 2930
 - **Findings:** 897 total, 409 outside tests/benchmarks
 
 ## Summary

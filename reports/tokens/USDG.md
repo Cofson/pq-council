@@ -60,7 +60,7 @@
 
 ## Who holds the keys on Ethereum
 
-Read from Ethereum at block 26,701,260 (2026-12-24), token `0xe343167631d89B6Ffc58B88d6b7fB0228795491D`.
+Read from Ethereum at block 26,735,989 (2026-12-29), token `0xe343167631d89B6Ffc58B88d6b7fB0228795491D`.
 
 | Role | Holder | What controls it |
 |---|---|---|
@@ -76,6 +76,17 @@ Read from Ethereum at block 26,701,260 (2026-12-24), token `0xe343167631d89B6Ffc
 | PAYOUT_GROUP_REGISTRAR_ROLE | `0x55f78e37adb9d1f6931c1da7314b374558ae9684` | single key (EOA, key revealed on-chain) |
 | CLAIM_OPERATOR_ROLE | `0x5fd949b0fd3a994a6d7e364c82e43be23de22e38` | single key (EOA, key revealed on-chain) |
 | CLAIM_ADMIN_ROLE | `0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b` | single key (EOA, key revealed on-chain) |
+
+### What it takes to use each power
+
+| Power | Roles | Fewest keys that can use it | Delay on that path | Signature scheme |
+|---|---|---|---|---|
+| Freeze, block or seize balances | ASSET_PROTECTION_ROLE | 1 key | none | secp256k1 ECDSA |
+| Pause all transfers | PAUSE_ROLE | 1 key | none | secp256k1 ECDSA |
+| Full control (owner or admin; can usually reassign the other roles) | owner, defaultAdmin, DEFAULT_ADMIN_ROLE | 1 key | 1 d | secp256k1 ECDSA |
+| Other roles | MULT_ADMIN_ROLE, MULT_RATE_ROLE (1/2), MULT_RATE_ROLE (2/2), PAYOUT_GROUP_ADMIN_ROLE, PAYOUT_GROUP_REGISTRAR_ROLE, CLAIM_OPERATOR_ROLE, CLAIM_ADMIN_ROLE | 1 key | none | secp256k1 ECDSA |
+
+Every path ends in secp256k1 ECDSA keys, which a large quantum computer can break. None is post-quantum.
 
 A single key, or a multisig of single keys, is broken by a quantum attacker once its public key is known: secp256k1 on Ethereum and TRON after the key signs, Ed25519 on Solana from the start because the address is the public key. A key may sit in an HSM or with MPC custody, but on-chain it is still one key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it. A program-derived address has no key of its own; its exposure is that of whoever controls the program.
 
