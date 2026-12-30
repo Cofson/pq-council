@@ -245,14 +245,14 @@ LOGO = ('<svg width="28" height="28" viewBox="0 0 96 96" aria-hidden="true" clas
         '<circle cx="30" cy="58" r="5"/><circle cx="58" cy="58" r="5"/></g></svg>')
 
 
-# The site has three parts, plus the news. Each part's first page is where its tab in the header leads.
+# The header tabs, in order. Each part's first page is where its tab leads; the rest form its sub-navigation.
+# The method page is linked from the footer and the home page, not from a tab.
 SECTIONS = [
-    ("learn", "Learn", [("explainer.html", "Explainer"), ("learn.html", "Learning path"), ("compare.html", "Chain vs bank")]),
-    ("crypto", "Crypto", [("crypto.html", "Overview"), ("portfolio.html", "Portfolio report"),
-                          ("playbook.html", "Playbook"), ("bridges.html", "Bridges"), ("libraries.html", "PQ libraries"), ("wallets.html", "Wallets"),
-                          ("method.html", "Method")]),
-    ("institutions", "Financial system", [("institutions.html", "Overview")]),
+    ("crypto", "Blockchain", [("crypto.html", "Overview"), ("portfolio.html", "Portfolio report"), ("playbook.html", "Playbook")]),
+    ("institutions", "Traditional finance", [("institutions.html", "Overview")]),
+    ("security", "Security", [("bridges.html", "Bridges"), ("wallets.html", "Wallets"), ("libraries.html", "PQ libraries")]),
     ("news", "News", [("news.html", "News")]),
+    ("learn", "Learn", [("explainer.html", "Explainer"), ("learn.html", "Learning path"), ("compare.html", "Chain vs bank")]),
 ]
 META_DESCRIPTION = ("Post-quantum readiness of crypto networks and financial institutions, in plain language: "
                     "learn the basics, track the CoinGecko top 100, and follow the largest banks, neobanks, insurers, payment networks, exchanges and token issuers.")
@@ -266,7 +266,7 @@ def _section_of(current: str) -> str | None:
     for key, _, pages in SECTIONS:
         if any(h == current for h, _ in pages):
             return key
-    return "crypto"  # asset pages and the disclosure checklist
+    return "crypto"  # asset pages, the method page and the disclosure checklist
 
 
 _EXTERNAL_A = re.compile(r'<a (?![^>]*\btarget=)([^>]*\bhref="https?://)')
@@ -313,7 +313,8 @@ def _page_html(title: str, current: str, body: str, ctx: dict, *, scripts: str =
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html">{LOGO}<span>PQ Council</span></a>
-<div class="right"><nav aria-label="Main">{links}</nav>
+<button type="button" class="menu-toggle no-print" id="menu-toggle" aria-expanded="false" aria-controls="top-menu" aria-label="Menu"><span></span><span></span><span></span></button>
+<div class="right" id="top-menu"><nav aria-label="Main">{links}</nav>
 <button type="button" class="theme-toggle no-print" id="theme-toggle" aria-pressed="false">Light mode</button></div>
 </div>{sub}</header>
 <main id="main" class="wrap">
@@ -321,14 +322,16 @@ def _page_html(title: str, current: str, body: str, ctx: dict, *, scripts: str =
 </main>
 <footer><div class="wrap">
 <p>Data snapshot {_e(ctx["snapshot_h"])}, built {_e(ctx["built_h"])}{commit_html}. Open source:
-<a href="{_e(ctx["repo_url"])}">{_e(ctx["repo_url"].removeprefix("https://"))}</a> (Apache-2.0). Follow updates on X: <a href="{X_URL}">@pqcouncil</a>. Need a review for your project? <a href="review.html">Contact the maintainer</a>.</p>
+<a href="{_e(ctx["repo_url"])}">{_e(ctx["repo_url"].removeprefix("https://"))}</a> (Apache-2.0). How we score: <a href="method.html">Method</a>. Follow updates on X: <a href="{X_URL}">@pqcouncil</a>. Need a review for your project? <a href="review.html">Contact the maintainer</a>.</p>
 <p>{_e(DISCLAIMER)}</p>
 <p>{FOOTER_TERMS}</p>
 </div></footer>
 <script>(function(){{var b=document.getElementById("theme-toggle"),r=document.documentElement;
 function sync(){{var l=r.dataset.theme==="light";b.textContent=l?"Dark mode":"Light mode";b.setAttribute("aria-pressed",String(l));}}
 b.addEventListener("click",function(){{var l=r.dataset.theme!=="light";if(l)r.dataset.theme="light";else delete r.dataset.theme;
-try{{localStorage.setItem("pq-theme",l?"light":"dark")}}catch(e){{}}sync();}});sync();}})();</script>
+try{{localStorage.setItem("pq-theme",l?"light":"dark")}}catch(e){{}}sync();}});sync();
+var m=document.getElementById("menu-toggle"),t=document.querySelector("header.top");
+m.addEventListener("click",function(){{var o=!t.classList.contains("open");t.classList.toggle("open",o);m.setAttribute("aria-expanded",String(o));}});}})();</script>
 {scripts}
 </body>
 </html>
@@ -556,7 +559,7 @@ def _home_bridges(ctx: dict) -> list[dict]:
 
 
 def _home_finance(ctx: dict) -> dict | None:
-    """Counts for the Financial system view, over the institution groups whose scores are published; None when none is."""
+    """Counts for the Traditional finance block, over the institution groups whose scores are published; None when none is."""
     rows, plan, hyb, neither, pq = [], 0, 0, 0, 0
     for key, label in HOME_SECTORS:
         lock = ctx.get(key) or {}
@@ -581,30 +584,15 @@ def render_home(assets: list[Asset], ctx: dict) -> str:
     waffle = "".join(f'<i class="{cls[_band(a.score)]}" title="{_e(a.name)}: {_e(a.score)} / 100"></i>' for a in scored)
     legend = "".join(f'<span><i class="{c}"></i>{_e(l)} · {band_n[k]}</span>' for k, c, l in HOME_BANDS if band_n[k])
     early = sum(band_n[k] for k in ("40", "0")) * 2 > len(scored)
-    bridges = _home_bridges(ctx)
     fin = _home_finance(ctx)
 
-    def stat(n, label):
-        return f'<div class="stat"><b>{_e(n)}</b><span>{_e(label)}</span></div>'
+    def btn(href, text, kind=""):
+        return f'<a class="btn{" " + kind if kind else ""}" href="{_e(href)}">{_e(text)}</a>'
 
-    def btn(href, text, ghost=False):
-        return f'<a class="btn-home{" ghost" if ghost else ""}" href="{_e(href)}">{_e(text)}</a>'
-
-    bridge_cards = "".join(
-        f'<a class="card stack bridge" href="bridges.html#{_e(b["id"])}"><h3>{_e(b["name"])}</h3>'
-        f'<span class="dots" role="img" aria-label="{_e(b["label"])} signers">'
-        + "".join(f'<i{" class=on" if i < b["need"] else ""}></i>' for i in range(b["total"]))
-        + f'</span><p class="big">{_e(b["label"])}</p></a>' for b in bridges)
-    bridges_html = (f'<section class="stack-l"><div class="row between"><h2>Keys behind a bridge</h2>'
-                    f'<a class="small" href="bridges.html">All bridges →</a></div>'
-                    f'<div class="grid">{bridge_cards}</div></section>') if bridges else ""
-    web3 = f"""<div class="home-view stack-xl" data-view="web3" id="view-web3">
-<div class="card stats">{stat("Top 100", "coins tracked")}{stat(len(scored), "chains scored")}{stat(len(bridges), "bridges read on-chain") if bridges else ""}</div>
-<section class="split"><div class="stack"><h2>{"Barely started." if early else "On the move."}</h2><a class="small" href="crypto.html">All chains →</a></div>
+    web3 = f"""<section class="split" aria-label="Blockchain"><div class="stack-l"><h2>{"Barely started." if early else "On the move."}</h2>
+<div class="row">{btn("portfolio.html", "Check my portfolio")}{btn("bridges.html", "Bridges")}</div></div>
 <div class="stack"><div class="waffle" style="grid-template-columns:repeat({min(14, max(len(scored), 1))},minmax(0,1fr))">{waffle}</div>
-<div class="legend">{legend}</div></div></section>
-{bridges_html}
-</div>"""
+<div class="legend">{legend}</div></div></section>"""
     if fin:
         sq = ['<i class="b3"></i>'] * fin["plan"] + ['<i class="b2"></i>'] * fin["hybrid"] + ['<i class="b1"></i>'] * fin["neither"]
         sectors = "".join(
@@ -612,46 +600,36 @@ def render_home(assets: list[Asset], ctx: dict) -> str:
             f'<span class="bar" role="img" aria-label="{r["plan"]} with a plan, {r["hybrid"]} with PQ key exchange only, of {r["n"]}">'
             f'<i class="b3" style="width:{r["plan"] / r["n"] * 100:.1f}%"></i><i class="b2" style="width:{r["hybrid"] / r["n"] * 100:.1f}%"></i></span>'
             f'<span class="n">{r["plan"]}</span></div>' for r in fin["rows"] if r["n"])
-        fin_body = f"""<div class="card stats">{stat(fin["total"], "institutions")}{stat(fin["pq"], "with PQ key exchange")}{stat(fin["plan"], "with a published plan")}</div>
-<section class="split"><div class="stack"><h2>{"Websites moved. Plans lag." if fin["hybrid"] > fin["plan"] else "Plans are in."}</h2><a class="small" href="institutions.html">All institutions →</a></div>
+        fin_body = f"""<section class="split" aria-label="Traditional finance"><div class="stack-l"><h2>{"Websites moved. Plans lag." if fin["hybrid"] > fin["plan"] else "Plans are in."}</h2>
+<div class="row">{btn("institutions.html", "Find my bank")}</div></div>
 <div class="stack"><div class="waffle fine">{"".join(sq)}</div>
 <div class="legend"><span><i class="b3"></i>Plan · {fin["plan"]}</span><span><i class="b2"></i>PQ key exchange only · {fin["hybrid"]}</span><span><i class="b1"></i>Neither · {fin["neither"]}</span></div></div></section>
 <section class="stack-l"><h2>Who has a plan?</h2><div class="stack">{sectors}</div>
 <div class="legend"><span><i class="b3"></i>Plan</span><span><i class="b2"></i>PQ key exchange only</span></div></section>"""
     else:
         fin_body = ('<div class="card stack"><h2>The largest institutions</h2><p class="muted">In preparation; no scores yet.</p>'
-                    '<a class="small" href="institutions.html">See the plan →</a></div>')
-    finance = f'<div class="home-view stack-xl" data-view="fin" id="view-fin" hidden>\n{fin_body}\n</div>'
+                    f'<div class="row">{btn("institutions.html", "See the plan")}</div></div>')
+    finance = fin_body
     latest = "".join(
         f'<a class="news-row" href="{_e(i["url"])}"><span class="d">{_e(_news_date(i["date"]))}</span>'
         f'<span class="t"><span class="topic">{_e(NEWS_TOPICS.get(i["topic"], i["topic"]))}</span>'
         f'<strong>{_e(i["title"])}</strong><span class="who">{_e(i["who"])}</span></span>'
         f'<span class="arr" aria-hidden="true">→</span></a>' for i in home_news(ctx))
     news_html = (f"""<section class="stack-l" aria-labelledby="home-news-h">
-<div class="row between"><h2 id="home-news-h">Check the news</h2><a class="small" href="news.html">All news →</a></div>
+<div class="row between"><h2 id="home-news-h">Check the news</h2>{btn("news.html", "All news")}</div>
 <div class="card news-list">{latest}</div></section>""" if latest else "")
     body = f"""<div class="home stack-xl">
 <section class="home-hero"><div class="stack-l">
 <h1>Who is ready for quantum computers?</h1>
-<div class="seg no-print" role="group" aria-label="Choose a view" data-on="web3"><span class="thumb" aria-hidden="true"></span>
-<button type="button" aria-pressed="true" aria-controls="view-web3" data-show="web3">Web3</button>
-<button type="button" aria-pressed="false" aria-controls="view-fin" data-show="fin">Financial system</button></div>
-<div class="row">{btn("crypto.html", "Open the tracker")}</div>
+<div class="row">{btn("crypto.html", "Blockchain", "primary")}{btn("institutions.html", "Traditional finance", "light")}</div>
 </div>{_home_lattice()}</section>
 {web3}
 {finance}
 <section class="card row between cta"><h2>Every claim links to its source.</h2>
-<div class="row">{btn("method.html", "Method")}{btn(ctx.get("repo_url") or "https://github.com/Cofson/pq-council", "GitHub", ghost=True)}</div></section>
+<div class="row">{btn("method.html", "Method", "primary")}{btn(ctx.get("repo_url") or "https://github.com/Cofson/pq-council", "GitHub")}</div></section>
 {news_html}
 </div>"""
-    script = """<script>if(location.hash&&location.hash.length>1)location.replace("crypto.html"+location.search+location.hash);</script>
-<script>(function(){var seg=document.querySelector(".seg");if(!seg)return;
-var tracker=document.querySelector(".home-hero .btn-home");
-function show(v){seg.dataset.on=v;
-seg.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.show===v));});
-document.querySelectorAll(".home-view").forEach(function(d){d.hidden=d.dataset.view!==v;});
-if(tracker)tracker.setAttribute("href",v==="fin"?"institutions.html":"crypto.html");}
-seg.addEventListener("click",function(e){var b=e.target.closest("button[data-show]");if(b)show(b.dataset.show);});})();</script>"""
+    script = """<script>if(location.hash&&location.hash.length>1)location.replace("crypto.html"+location.search+location.hash);</script>"""
     return page("Post-quantum readiness", "index.html", body, ctx, scripts=script)
 
 
@@ -878,7 +856,7 @@ def _custodian_note_html(symbol: str, ctx: dict) -> str:
         return ""
     star = f", published plans: {_e(c['star'])}" if c.get("star") else ""
     return (f'<p class="small">Issuer or custodian: <a href="{_e(c["page"])}">{_e(c["name"])}</a> '
-            f'(readiness {_e(c["score"] if c["score"] is not None else "–")} / 100{star}), scored in the Financial system section.</p>')
+            f'(readiness {_e(c["score"] if c["score"] is not None else "–")} / 100{star}), scored in the Traditional finance section.</p>')
 
 
 def _host_of(url: str) -> str:
@@ -1056,7 +1034,7 @@ def render_institutions(ctx: dict) -> str:
 We check every report against a public source.</p>''' if published else "")
     body = f"""
 <section class="stack" style="max-width:900px">
-<p class="eyebrow">{"Financial system" if ilock.get("published") else ("Banks" if published else "Financial system · in preparation")}</p>
+<p class="eyebrow">{"Traditional finance" if ilock.get("published") else ("Banks" if published else "Traditional finance · in preparation")}</p>
 <h1>{"How ready are the largest banks, neobanks, insurers, payment networks, market infrastructure and token issuers?" if cus_pub else ("How ready are the largest banks, neobanks, insurers, payment networks and market infrastructure?" if neo_pub else ("How ready are the largest banks, insurers, payment networks and market infrastructure?" if fmi_pub else ("How ready are the largest banks, insurers and payment networks?" if net_pub else ("How ready are the largest banks and insurers?" if ilock.get("published") else "Banks, insurers and payment networks"))))}</h1>
 <p class="lede">The same Shor-broken cryptography protects online banking, payment messaging and the data insurers keep for decades. This part of PQ Council tracks how far the largest financial institutions have got with replacing it. {("Banks, insurers, payment networks, market infrastructure, neobanks and the custodians and issuers behind top-100 tokens are scored below." if cus_pub else ("Banks, insurers, payment networks, market infrastructure and neobanks are scored below." if neo_pub else ("Banks, insurers, payment networks and market infrastructure are scored below." if fmi_pub else ("Banks, insurers and payment networks are scored below." if net_pub else ("Banks and insurers are scored below; payment networks follow." if ilock.get("published") else "Banks are scored below; insurers and payment networks follow."))))) if published else "It is being built; no results or scores are published yet."}</p>
 </section>
@@ -1084,7 +1062,7 @@ We check every report against a public source.</p>''' if published else "")
 <section class="card stack" style="max-width:900px"><h2>Plan and progress</h2>
 <p class="small">The full plan, decisions and milestones are in <a href="{plan}">docs/institutions-plan.md</a>. The probe, the bank list and the cross-check are open source in the <a href="{_e(ctx["repo_url"])}">repository</a>.</p></section>
 """
-    return page("Financial system", "institutions.html", body, ctx, scripts=table_script)
+    return page("Traditional finance", "institutions.html", body, ctx, scripts=table_script)
 
 
 def render_learn(md: str, ctx: dict) -> str:
