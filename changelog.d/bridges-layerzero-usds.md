@@ -1,0 +1,1 @@
+- LayerZero on-chain reading extended to a second application: Sky's USDS adapter for messages from Solana (EID 30168), next to USDT0 from Arbitrum. The Bridges page shows the DVN set and block confirmations of each route, so two issuers' choices can be compared.
