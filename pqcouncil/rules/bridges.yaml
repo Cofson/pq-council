@@ -97,6 +97,8 @@ bridges:
       reader: layerzero-oft
       apps:
         - {symbol: USDT, oapp: "0x6C96dE32CEa08842dcc4058c14d3aaAD7Fa41dee", eid: 30110, route: "USDT0, Arbitrum to Ethereum"}
+        # Sky's OFT adapter for USDS, from Sky's developer docs (Solana EID 30168); verified contract on Etherscan, 2026-12-30.
+        - {symbol: USDS, oapp: "0x1e1D42781FC170EF9da004Fb735f56F0276d01B8", eid: 30168, route: "USDS, Solana to Ethereum"}
     carries:
       - {symbol: USDE, source: "https://docs.layerzero.network/crosschain/issue-asset/overview"}
       - {symbol: PYUSD, source: "https://layerzero.network/blog/paypal-usd-pyusd-integrates-layerzero", note: "at launch in November 2024 its verifiers were the Paxos, Google Cloud and LayerZero Labs DVNs"}
@@ -109,3 +111,4 @@ bridges:
       - {url: "https://docs.layerzero.network/v2/workers/off-chain/dvn-overview", read: "2026-12-26"}
       - {url: "https://docs.layerzero.network/crosschain/issue-asset/overview", read: "2026-12-27"}
       - {url: "https://layerzero.network/blog/paypal-usd-pyusd-integrates-layerzero", read: "2026-12-27"}
+      - {url: "https://developers.skyeco.com/guides/skylink/usds-ethereum-solana-bridge", read: "2026-12-30"}
