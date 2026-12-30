@@ -2,6 +2,17 @@
 
 All notable changes to PQ Council. Scores are only comparable between runs of the same version: a change that moves a score names the chain here and updates the score lock (`data/score-lock.json`) in the same pull request.
 
+## 1.6.0 (2026-12-30)
+
+All four bridges read on-chain, more tokens mapped to bridges, and the decision that security facts never get a score. No score changed in this release.
+
+- Decision recorded: the security track stays facts only. It gets no score of its own and never changes a readiness score (`docs/security-plan.md`, Method page under Limits). TLS set-up details refresh monthly with each institution group's probe run.
+- LayerZero V2 read from the chain: LayerZero has no protocol-wide signer set, so the key-holder job reads the DVN set that a named application uses on a named route, through the EndpointV2 on Ethereum (`getReceiveLibrary`, then `getConfig(oapp, lib, eid, 2)`). The first application is the USDT0 adapter for messages from Arbitrum; the Bridges page shows how many required and optional DVNs must attest and after how many block confirmations. Addresses checked on Etherscan (2026-12-29). A second application followed: Sky's USDS adapter for messages from Solana (EID 30168), next to USDT0 from Arbitrum. The Bridges page shows the DVN set and block confirmations of each route, so two issuers' choices can be compared.
+- More tokens mapped to their bridges, each with the bridge's or issuer's own page: GHO and USD1 over Chainlink CCIP; ENA, USDT (as USDT0), XAUT (as XAUT0) and USDS (Sky's Solana bridge, which moved from Wormhole to LayerZero in November 2025) over LayerZero V2. Their asset pages now link the bridge. A test checks that every mapped token is a tracked top-100 asset.
+- Playbook, Ethereum: EIP-8585 (Codeless Post-Quantum EOAs, draft, 2026-12-20) added as a second account migration path next to smart accounts, with its trade-offs (one-way, per chain, key loss loses the account) and the ethresear.ch thread as a source. News item for it. Ethereum's score does not change: nothing is on mainnet.
+- Roadmap M20 brought up to date: the Provenance profile already shipped in M66, and Starknet (STRK) left the top 100 in the 23 December 2026 registry refresh, so no Starknet profile is planned; the January checks add Provenance's SDK v0.55 upgrade proposal.
+- The key-holder workflow now also runs when `pqcouncil/rules/bridges.yaml` changes, so a pull request that adds or changes an on-chain bridge reading shows the live result before merge.
+
 ## 1.5.0 (2026-12-29)
 
 A new home page and bridges read on-chain. Facts only; no score changed in this release.

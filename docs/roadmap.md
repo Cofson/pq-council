@@ -50,7 +50,8 @@ Coverage milestones are listed in [`top100-plan.md`](top100-plan.md):
 | V3.4 and follow-ups | Deeper TLS for institutions (V3.4), software wallets, CCTP threshold read on-chain, tokens mapped to bridges, library versions read from each chain's code, second set of incidents | ✅ |
 | Bridges on-chain and new home page | Wormhole and Chainlink CCIP read on-chain (CCTP since V3.4), third set of incidents, landing page with a Web3 / Financial system switch, faster batch cache | ✅ |
 | Decision | Security facts stay facts: no security score and no effect on readiness scores (`docs/security-plan.md`). TLS set-up details refresh monthly with each institution group's probe run | ✅ |
-| Next | More token-to-bridge mappings, Wormhole and LayerZero on more chains, and the wallet-by-chain matrix once a vendor ships chain support | next |
+| All bridges on-chain (1.6.0) | LayerZero DVN sets per route (USDT0 from Arbitrum, USDS from Solana), GHO/USD1/ENA/USDT/XAUT/USDS mapped to bridges, EIP-8585 in the playbook, security facts stay unscored | ✅ |
+| Next | More LayerZero routes once issuers publish their adapter addresses (USDe, PYUSD), Wormhole and CCIP on more chains, and the wallet-by-chain matrix once a vendor ships chain support | next |
 
 Agents beyond the inventory:
 

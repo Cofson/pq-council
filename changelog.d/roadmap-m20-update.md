@@ -1,1 +1,0 @@
-- Roadmap M20 brought up to date: the Provenance profile already shipped in M66, and Starknet (STRK) left the top 100 in the 23 December 2026 registry refresh, so no Starknet profile is planned; the January checks add Provenance's SDK v0.55 upgrade proposal.
