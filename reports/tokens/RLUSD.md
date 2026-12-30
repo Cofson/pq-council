@@ -40,7 +40,7 @@
 
 ## Who holds the keys on Ethereum
 
-Read from Ethereum at block 26,701,260 (2026-12-24), token `0x8292Bb45bf1Ee4d140127049757C2E0fF06317eD`.
+Read from Ethereum at block 26,735,989 (2026-12-29), token `0x8292Bb45bf1Ee4d140127049757C2E0fF06317eD`.
 
 | Role | Holder | What controls it |
 |---|---|---|
@@ -64,6 +64,19 @@ Read from Ethereum at block 26,701,260 (2026-12-24), token `0x8292Bb45bf1Ee4d140
 | BURNER (12/14) | `0xd65556e97fea8e392be86a79b1c885d3737202fc` | Ripple MultiSign (weighted), quorum 2 of total weight 31 across 31 signers (31 are single keys) |
 | BURNER (13/14) | `0xf8a1c5c010c4028123fcbe75391f588b74e69b83` | Ripple MultiSign (weighted), quorum 2 of total weight 31 across 31 signers (31 are single keys) |
 | BURNER (14/14) | `0xfbca8b5f5794456b59ad4177e5b212d0db600bb6` | Ripple MultiSign (weighted), quorum 2 of total weight 31 across 31 signers (31 are single keys) |
+
+### What it takes to use each power
+
+| Power | Roles | Fewest keys that can use it | Delay on that path | Signature scheme |
+|---|---|---|---|---|
+| Upgrade the contract | UPGRADER | 3 keys | none | secp256k1 ECDSA |
+| Mint new tokens | MINTER (1/2), MINTER (2/2) | 2 keys | none | secp256k1 ECDSA |
+| Freeze, block or seize balances | CLAWBACKER | 2 keys | none | secp256k1 ECDSA |
+| Pause all transfers | PAUSER | 2 keys | none | secp256k1 ECDSA |
+| Full control (owner or admin; can usually reassign the other roles) | DEFAULT_ADMIN_ROLE | 3 keys | none | secp256k1 ECDSA |
+| Other roles | BURNER (1/14), BURNER (2/14), BURNER (3/14), BURNER (4/14), BURNER (5/14), BURNER (6/14), BURNER (7/14), BURNER (8/14), BURNER (9/14), BURNER (10/14), BURNER (11/14), BURNER (12/14), BURNER (13/14), BURNER (14/14) | 2 keys | none | secp256k1 ECDSA |
+
+Every path that could be followed ends in secp256k1 ECDSA keys, which a large quantum computer can break; 2 role holders are contracts whose own signers are not enumerated here.
 
 A single key, or a multisig of single keys, is broken by a quantum attacker once its public key is known: secp256k1 on Ethereum and TRON after the key signs, Ed25519 on Solana from the start because the address is the public key. A key may sit in an HSM or with MPC custody, but on-chain it is still one key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it. A program-derived address has no key of its own; its exposure is that of whoever controls the program.
 

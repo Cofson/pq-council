@@ -1,6 +1,6 @@
 # Post-quantum crypto inventory: core-geth (Ethereum Classic)
 
-- **Revision:** `3d6f5039a58c6176d91ffff0c93f6d19a18752ec`
+- **Revision:** `0db48683b98fb7136b70a51ded4813dfc852ed82`
 - **Profile:** core-geth
 - **Source files scanned:** 1383
 - **Findings:** 516 total, 307 outside tests/benchmarks

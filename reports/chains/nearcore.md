@@ -1,6 +1,6 @@
 # Post-quantum crypto inventory: nearcore (NEAR Protocol)
 
-- **Revision:** `3b1a759484e290695991c4deb9cafc8039b0287f`
+- **Revision:** `3d14c0105633ef1982f3fc535ce97352a764d84a`
 - **Profile:** nearcore
 - **Source files scanned:** 1564
 - **Findings:** 274 total, 201 outside tests/benchmarks

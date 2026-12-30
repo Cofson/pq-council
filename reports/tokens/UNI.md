@@ -22,11 +22,19 @@
 
 ## Who holds the keys on Ethereum
 
-Read from Ethereum at block 26,701,260 (2026-12-24), token `0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984`.
+Read from Ethereum at block 26,735,989 (2026-12-29), token `0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984`.
 
 | Role | Holder | What controls it |
 |---|---|---|
 | minter | `0x1a9c8182c09f50c8318d769245bea52c32be35bc` | contract |
+
+### What it takes to use each power
+
+| Power | Roles | Fewest keys that can use it | Delay on that path | Signature scheme |
+|---|---|---|---|---|
+| Mint new tokens | minter | contract, not followed | – | – |
+
+No path could be followed to a key: every role holder is a contract whose own signers or voters are not enumerated here.
 
 A single key, or a multisig of single keys, is broken by a quantum attacker once its public key is known: secp256k1 on Ethereum and TRON after the key signs, Ed25519 on Solana from the start because the address is the public key. A key may sit in an HSM or with MPC custody, but on-chain it is still one key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it. A program-derived address has no key of its own; its exposure is that of whoever controls the program.
 

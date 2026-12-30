@@ -1,9 +1,9 @@
 # Post-quantum crypto inventory: Monero
 
-- **Revision:** `1a773913a61514983f3b08005a3b8619e657dcdd`
+- **Revision:** `3a81cc80b41e45be87eb63573d686a11f407f09a`
 - **Profile:** monero
-- **Source files scanned:** 999
-- **Findings:** 291 total, 172 outside tests/benchmarks
+- **Source files scanned:** 996
+- **Findings:** 290 total, 171 outside tests/benchmarks
 
 ## Summary
 
@@ -11,7 +11,7 @@ Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside
 
 | Status | Primitives | Files | Code hits |
 |---|---|---|---|
-| 🔴 Shor-broken | 5 | 131 | 1642 |
+| 🔴 Shor-broken | 5 | 130 | 1636 |
 | 🟢 Quantum-safe | 2 | 3 | 3 |
 | 🔵 Post-quantum | 1 | 1 | 0 |
 | ⚪ Non-security | 1 | 1 | 2 |
@@ -35,7 +35,7 @@ Migration plan reference: https://www.monero.how/monero-weekly-roundup/issue-6
 | **Spend authorisation and anonymity (CLSAG ring signatures, key images, FCMP++)** | consensus | Ed25519 signatures, MuSig2 multisignatures (secp256k1), Pedersen commitments and Bulletproofs (confidential amounts), Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) | 47 | A Monero address publishes the public spend and view keys (Ed25519), and every output's one-time key is on-chain. A Shor-capable attacker could derive one-time private keys and spend any output, and link recorded transactions retroactively. FCMP++ (in testing) replaces rings with full-chain membership proofs over a curve cycle and adds some forward secrecy, but it is not a post-quantum scheme. | MRL's roadmap: FCMP++ and Carrot first, then Jamtis-PQ for post-quantum privacy (not soundness), then a fully post-quantum protocol. Developers have proposed contracting a dedicated research team. |
 | **Confidential amounts (Pedersen commitments, Bulletproofs+)** | consensus | Ed25519 signatures, Pedersen commitments and Bulletproofs (confidential amounts), Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) | 8 | Amounts are hidden in Pedersen commitments with Bulletproofs+ range proofs. Breaking discrete log enables undetectable inflation and opening of recorded amounts. Monero has no turnstile to bound it. | Post-quantum confidential transactions are an open research problem. |
 | **Ed25519 / Curve25519 implementation and key derivation** | core-crypto | Ed25519 signatures, Pedersen commitments and Bulletproofs (confidential amounts), Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images), X25519 / Curve25519 (key exchange, curve operations) | 43 | ref10-based curve operations, key derivation and hardware-wallet paths behind the components above. | PQ key derivation (Jamtis-PQ) and new signature schemes. |
-| **Wallet, view keys and output scanning** | wallet | Ed25519 signatures, Pedersen commitments and Bulletproofs (confidential amounts), Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) | 16 | Wallets scan with ECDH-derived view tags; a quantum attacker holding a public address can compute everything the private view key can see. | Jamtis-PQ addresses. |
+| **Wallet, view keys and output scanning** | wallet | Ed25519 signatures, Pedersen commitments and Bulletproofs (confidential amounts), Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) | 15 | Wallets scan with ECDH-derived view tags; a quantum attacker holding a public address can compute everything the private view key can see. | Jamtis-PQ addresses. |
 | **P2P and RPC** | p2p-transport | Ed25519 signatures, Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images), X25519 / Curve25519 (key exchange, curve operations) | 12 | The Levin P2P protocol is unencrypted (privacy relies on Tor/I2P transports), so there is no key exchange for harvest-now-decrypt-later; RPC can use TLS. | None required for PQ specifically. |
 
 ## What users can do now
@@ -48,8 +48,8 @@ Migration plan reference: https://www.monero.how/monero-weekly-roundup/issue-6
 | Primitive | Status | Use | Files | Code hits | Post-quantum replacement |
 |---|---|---|---|---|---|
 | Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) | 🔴 Shor-broken | privacy | 85 | 1012 | lattice-based ring signatures or hash-based membership proofs (research) |
-| Ed25519 signatures | 🔴 Shor-broken | signature | 52 | 300 | ML-DSA, SLH-DSA, FN-DSA |
 | Pedersen commitments and Bulletproofs (confidential amounts) | 🔴 Shor-broken | privacy | 23 | 299 | lattice-based commitments, STARK range proofs (research) |
+| Ed25519 signatures | 🔴 Shor-broken | signature | 51 | 294 | ML-DSA, SLH-DSA, FN-DSA |
 | X25519 / Curve25519 (key exchange, curve operations) | 🔴 Shor-broken | key-exchange | 5 | 31 | X25519MLKEM768 hybrid, ML-KEM |
 | MuSig2 multisignatures (secp256k1) | 🔴 Shor-broken | signature | 2 | 0 | threshold/multi-sig PQ schemes (research), SLH-DSA k-of-n |
 | ChaCha20 / Poly1305 AEAD | 🟢 Quantum-safe | encryption | 2 | 3 | — |
@@ -70,11 +70,11 @@ Migration plan reference: https://www.monero.how/monero-weekly-roundup/issue-6
 | consensus | 901 |
 | test | 762 |
 | core-crypto | 338 |
-| wallet | 318 |
+| wallet | 312 |
 | other | 49 |
 | p2p-transport | 36 |
 
-## Call sites to migrate (top 40 of 156, by layer priority)
+## Call sites to migrate (top 40 of 155, by layer priority)
 
 - `src/fcmp_pp/tower_cycle.cpp` · Ring signatures and membership proofs (CLSAG/MLSAG, FCMP++ curve trees, key images) · consensus · lines 34, 46, 48, 49, 51, 54, 56, 59, 61, 64, 66, 67 …
 - `src/ringct/rctSigs.cpp` · Pedersen commitments and Bulletproofs (confidential amounts) · consensus · lines 38, 39, 57, 85, 88, 116, 128, 134, 140, 142, 147, 149 …

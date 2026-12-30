@@ -1,6 +1,6 @@
 # Post-quantum crypto inventory: Cardano (cardano-node, ledger, consensus, base)
 
-- **Revisions:** cardano-base `f871acfedffd707f8cc4d14d683bf5e70140c495`, cardano-ledger `ee2f709102d1aeab90997d2fb402e2cfbcbba91b`, cardano-node `d9ee5c7aae585c611c1f16111da100955451b998`, ouroboros-consensus `ea09ca5b783e3a71c3d71a131235d0fa053ab900`
+- **Revisions:** cardano-base `f871acfedffd707f8cc4d14d683bf5e70140c495`, cardano-ledger `ee2f709102d1aeab90997d2fb402e2cfbcbba91b`, cardano-node `3d11801b2dbec354dfcd66943981f553a6b0093b`, ouroboros-consensus `ea09ca5b783e3a71c3d71a131235d0fa053ab900`
 - **Profile:** cardano
 - **Source files scanned:** 2865
 - **Findings:** 426 total, 343 outside tests/benchmarks

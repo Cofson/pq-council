@@ -1,6 +1,6 @@
 # Post-quantum crypto inventory: Bitcoin Core
 
-- **Revision:** `f53ba7ee780a5d49b8bdaf0339c8a8c40fd2f55b`
+- **Revision:** `f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d`
 - **Profile:** bitcoin-core
 - **Source files scanned:** 2066
 - **Findings:** 401 total, 216 outside tests/benchmarks

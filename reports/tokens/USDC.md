@@ -95,7 +95,7 @@
 
 ## Who holds the keys on Ethereum
 
-Read from Ethereum at block 26,701,260 (2026-12-24), token `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48`.
+Read from Ethereum at block 26,735,989 (2026-12-29), token `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48`.
 
 | Role | Holder | What controls it |
 |---|---|---|
@@ -105,28 +105,57 @@ Read from Ethereum at block 26,701,260 (2026-12-24), token `0xA0b86991c6218b36c1
 | blacklister | `0x0a06be16275b95a7d2567fbdae118b36c7da78f9` | single key (EOA, key revealed on-chain) |
 | proxy admin (ZeppelinOS) | `0x807a96288a1a408dbc13de2b1d087d10356395d2` | single key (EOA, key revealed on-chain) |
 
+### What it takes to use each power
+
+| Power | Roles | Fewest keys that can use it | Delay on that path | Signature scheme |
+|---|---|---|---|---|
+| Upgrade the contract | proxy admin (ZeppelinOS) | 1 key | none | secp256k1 ECDSA |
+| Mint new tokens | masterMinter | contract; its owner needs 1 key | – | – |
+| Freeze, block or seize balances | blacklister | 1 key | none | secp256k1 ECDSA |
+| Pause all transfers | pauser | 1 key | none | secp256k1 ECDSA |
+| Full control (owner or admin; can usually reassign the other roles) | owner | 1 key | none | secp256k1 ECDSA |
+
+Every path that could be followed ends in secp256k1 ECDSA keys, which a large quantum computer can break; 1 role holder is a contract whose own signers are not enumerated here.
+
 A single key, or a multisig of single keys, is broken by a quantum attacker once its public key is known: secp256k1 on Ethereum and TRON after the key signs, Ed25519 on Solana from the start because the address is the public key. A key may sit in an HSM or with MPC custody, but on-chain it is still one key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it. A program-derived address has no key of its own; its exposure is that of whoever controls the program.
 
 
 ## Who holds the keys on BNB Chain
 
-Read from BNB Chain at block 141,245,499 (2026-12-24), token `0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d`.
+Read from BNB Chain at block 142,177,351 (2026-12-29), token `0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d`.
 
 | Role | Holder | What controls it |
 |---|---|---|
 | proxy admin (EIP-1967) | `0xd2f93484f2d319194cba95c5171b18c1d8cfd6c4` | single key (EOA, key revealed on-chain) |
+
+### What it takes to use each power
+
+| Power | Roles | Fewest keys that can use it | Delay on that path | Signature scheme |
+|---|---|---|---|---|
+| Upgrade the contract | proxy admin (EIP-1967) | 1 key | none | secp256k1 ECDSA |
+
+Every path ends in secp256k1 ECDSA keys, which a large quantum computer can break. None is post-quantum.
 
 A single key, or a multisig of single keys, is broken by a quantum attacker once its public key is known: secp256k1 on Ethereum and TRON after the key signs, Ed25519 on Solana from the start because the address is the public key. A key may sit in an HSM or with MPC custody, but on-chain it is still one key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it. A program-derived address has no key of its own; its exposure is that of whoever controls the program.
 
 
 ## Who holds the keys on Solana
 
-Read from Solana at slot 485,458,016 (2026-12-24), mint `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`.
+Read from Solana at slot 487,398,114 (2026-12-29), mint `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`.
 
 | Role | Holder | What controls it |
 |---|---|---|
 | mint authority | `BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG` | single key (Ed25519; on Solana the address is the public key) |
 | freeze authority | `7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar` | single key (Ed25519; on Solana the address is the public key) |
+
+### What it takes to use each power
+
+| Power | Roles | Fewest keys that can use it | Delay on that path | Signature scheme |
+|---|---|---|---|---|
+| Mint new tokens | mint authority | 1 key | none | Ed25519 |
+| Freeze, block or seize balances | freeze authority | 1 key | none | Ed25519 |
+
+Every path ends in Ed25519 keys, which a large quantum computer can break. None is post-quantum.
 
 A single key, or a multisig of single keys, is broken by a quantum attacker once its public key is known: secp256k1 on Ethereum and TRON after the key signs, Ed25519 on Solana from the start because the address is the public key. A key may sit in an HSM or with MPC custody, but on-chain it is still one key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it. A program-derived address has no key of its own; its exposure is that of whoever controls the program.
 

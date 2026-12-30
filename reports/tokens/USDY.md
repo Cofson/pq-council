@@ -46,7 +46,7 @@
 
 ## Who holds the keys on Ethereum
 
-Read from Ethereum at block 26,701,260 (2026-12-24), token `0x96F6eF951840721AdBF46Ac996b59E0235CB985C`.
+Read from Ethereum at block 26,735,989 (2026-12-29), token `0x96F6eF951840721AdBF46Ac996b59E0235CB985C`.
 
 | Role | Holder | What controls it |
 |---|---|---|
@@ -59,6 +59,18 @@ Read from Ethereum at block 26,701,260 (2026-12-24), token `0x96F6eF951840721AdB
 | PAUSER_ROLE (1/2) | `0x1a694a09494e214a3be3652e4b343b7b81a73ad7` | Safe multisig, 4 of 7 (7 owners are single keys) |
 | PAUSER_ROLE (2/2) | `0x2e55b738f5969eea10fb67e326bee5e2fa15a2cc` | Safe multisig, 1 of 9 (9 owners are single keys) |
 | LIST_CONFIGURER_ROLE | `0x1a694a09494e214a3be3652e4b343b7b81a73ad7` | Safe multisig, 4 of 7 (7 owners are single keys) |
+
+### What it takes to use each power
+
+| Power | Roles | Fewest keys that can use it | Delay on that path | Signature scheme |
+|---|---|---|---|---|
+| Upgrade the contract | proxy admin (EIP-1967) | contract; its owner needs 4 keys | – | – |
+| Mint new tokens | MINTER_ROLE (1/4), MINTER_ROLE (2/4), MINTER_ROLE (3/4), MINTER_ROLE (4/4) | 4 keys | none | secp256k1 ECDSA |
+| Pause all transfers | PAUSER_ROLE (1/2), PAUSER_ROLE (2/2) | 1 key | none | secp256k1 ECDSA |
+| Full control (owner or admin; can usually reassign the other roles) | DEFAULT_ADMIN_ROLE | 4 keys | none | secp256k1 ECDSA |
+| Other roles | LIST_CONFIGURER_ROLE | 4 keys | none | secp256k1 ECDSA |
+
+Every path that could be followed ends in secp256k1 ECDSA keys, which a large quantum computer can break; 4 role holders are contracts whose own signers are not enumerated here.
 
 A single key, or a multisig of single keys, is broken by a quantum attacker once its public key is known: secp256k1 on Ethereum and TRON after the key signs, Ed25519 on Solana from the start because the address is the public key. A key may sit in an HSM or with MPC custody, but on-chain it is still one key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it. A program-derived address has no key of its own; its exposure is that of whoever controls the program.
 

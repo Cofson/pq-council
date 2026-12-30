@@ -1,6 +1,6 @@
 # Post-quantum crypto inventory: Morph (node, contracts, go-ethereum and Tendermint forks)
 
-- **Revisions:** go-ethereum `830ffb64cb6e219952ba620a792a8ae5f094ee5e`, morph `6c0ed5e1de0b3ac1fa50452c20240a3e799f7daa`, tendermint `b286d1e407e69323c0efd50336e640b2c54b7d22`
+- **Revisions:** go-ethereum `830ffb64cb6e219952ba620a792a8ae5f094ee5e`, morph `5c43873b5b2549fc6f40e68d4681a80d04d7b08b`, tendermint `b286d1e407e69323c0efd50336e640b2c54b7d22`
 - **Profile:** morph
 - **Source files scanned:** 2779
 - **Findings:** 797 total, 484 outside tests/benchmarks

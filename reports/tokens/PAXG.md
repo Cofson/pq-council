@@ -57,7 +57,7 @@
 
 ## Who holds the keys on Ethereum
 
-Read from Ethereum at block 26,701,260 (2026-12-24), token `0x45804880De22913dAFE09f4980848ECE6EcbAf78`.
+Read from Ethereum at block 26,735,989 (2026-12-29), token `0x45804880De22913dAFE09f4980848ECE6EcbAf78`.
 
 | Role | Holder | What controls it |
 |---|---|---|
@@ -67,6 +67,17 @@ Read from Ethereum at block 26,701,260 (2026-12-24), token `0x45804880De22913dAF
 | DEFAULT_ADMIN_ROLE | `0x6d8b8f7ebd9860e80694665f05033df06ddc3acc` | timelock (delay 1 d); proposers: single key (EOA, key revealed on-chain); executors: single key (EOA, key revealed on-chain); cancellers: single key (EOA, key revealed on-chain) |
 | PAUSE_ROLE | `0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b` | single key (EOA, key revealed on-chain) |
 | ASSET_PROTECTION_ROLE | `0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b` | single key (EOA, key revealed on-chain) |
+
+### What it takes to use each power
+
+| Power | Roles | Fewest keys that can use it | Delay on that path | Signature scheme |
+|---|---|---|---|---|
+| Upgrade the contract | proxy admin (ZeppelinOS) | 1 key | 1 d | secp256k1 ECDSA |
+| Freeze, block or seize balances | ASSET_PROTECTION_ROLE | 1 key | none | secp256k1 ECDSA |
+| Pause all transfers | PAUSE_ROLE | 1 key | none | secp256k1 ECDSA |
+| Full control (owner or admin; can usually reassign the other roles) | owner, defaultAdmin, DEFAULT_ADMIN_ROLE | 1 key | 1 d | secp256k1 ECDSA |
+
+Every path ends in secp256k1 ECDSA keys, which a large quantum computer can break. None is post-quantum.
 
 A single key, or a multisig of single keys, is broken by a quantum attacker once its public key is known: secp256k1 on Ethereum and TRON after the key signs, Ed25519 on Solana from the start because the address is the public key. A key may sit in an HSM or with MPC custody, but on-chain it is still one key. A timelock gives holders time to react; it does not remove the exposure of whoever controls it. A program-derived address has no key of its own; its exposure is that of whoever controls the program.
 

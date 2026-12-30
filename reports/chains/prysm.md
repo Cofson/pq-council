@@ -1,6 +1,6 @@
 # Post-quantum crypto inventory: Prysm (Ethereum consensus client)
 
-- **Revision:** `536398569e03cf34f2cfd6d171ff0c47690d3e18`
+- **Revision:** `e2374fedb12704cb23e4e2d348d46596b8162c99`
 - **Profile:** prysm
 - **Source files scanned:** 3820
 - **Findings:** 746 total, 371 outside tests/benchmarks
@@ -75,7 +75,7 @@ Migration plan reference: https://pq.ethereum.org/
 
 | Layer | Code hits |
 |---|---|
-| test | 2166 |
+| test | 2167 |
 | other | 732 |
 | consensus | 575 |
 | wallet | 366 |

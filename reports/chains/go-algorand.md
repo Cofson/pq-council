@@ -1,6 +1,6 @@
 # Post-quantum crypto inventory: go-algorand (Algorand)
 
-- **Revision:** `ea4fb39a870de590de6a06064944d6fdb0a04f05`
+- **Revision:** `d3f02196eff2bb5040c62902a77ff107c2ab45a7`
 - **Profile:** go-algorand
 - **Source files scanned:** 1889
 - **Findings:** 400 total, 234 outside tests/benchmarks

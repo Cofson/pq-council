@@ -1,8 +1,8 @@
 # Post-quantum crypto inventory: Subtensor (Bittensor)
 
-- **Revision:** `ee1d28f7eff803d0dedc43e2d48a6b9079b1ca04`
+- **Revision:** `edaed14066cc854dd465fe4f871991b920569e1a`
 - **Profile:** subtensor
-- **Source files scanned:** 7090
+- **Source files scanned:** 7092
 - **Findings:** 1647 total, 1145 outside tests/benchmarks
 
 ## Summary
@@ -11,7 +11,7 @@ Counts exclude tests, benchmarks and examples. *Code hits* ignore matches inside
 
 | Status | Primitives | Files | Code hits |
 |---|---|---|---|
-| 🔴 Shor-broken | 16 | 583 | 4097 |
+| 🔴 Shor-broken | 16 | 583 | 4096 |
 | 🟢 Quantum-safe | 4 | 108 | 321 |
 | 🔵 Post-quantum | 4 | 164 | 1843 |
 | ⚪ Non-security | 1 | 1 | 0 |
@@ -48,7 +48,7 @@ Migration plan reference: https://x.com/opentensor/status/2129320891284627885
 | Primitive | Status | Use | Files | Code hits | Post-quantum replacement |
 |---|---|---|---|---|---|
 | Sr25519 (Schnorrkel, Schnorr over Ristretto25519) | 🔴 Shor-broken | signature | 390 | 2056 | ML-DSA, SLH-DSA, FN-DSA |
-| Ed25519 signatures | 🔴 Shor-broken | signature | 197 | 983 | ML-DSA, SLH-DSA, FN-DSA |
+| Ed25519 signatures | 🔴 Shor-broken | signature | 197 | 982 | ML-DSA, SLH-DSA, FN-DSA |
 | Elliptic-curve VRF (ECVRF) | 🔴 Shor-broken | consensus-randomness | 72 | 468 | PQ VRF (research) |
 | ECDSA over secp256k1 | 🔴 Shor-broken | signature | 55 | 225 | ML-DSA, SLH-DSA, FN-DSA |
 | Pairing-based SNARKs (Groth16, PLONK-KZG) | 🔴 Shor-broken | zk-proof | 17 | 138 | STARK/FRI-based proofs |
@@ -86,7 +86,7 @@ Migration plan reference: https://x.com/opentensor/status/2129320891284627885
 
 | Layer | Code hits |
 |---|---|
-| vendored-crypto-library | 2918 |
+| vendored-crypto-library | 2917 |
 | test | 1170 |
 | other | 813 |
 | consensus | 366 |
