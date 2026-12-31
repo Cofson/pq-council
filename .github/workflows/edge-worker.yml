@@ -40,9 +40,29 @@ jobs:
         if: steps.secrets.outputs.ok == 'true'
         working-directory: worker
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --yes wrangler@4 deploy
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          # A pasted secret often carries a trailing newline or spaces, which wrangler rejects as a header value.
+          # Strip all whitespace, and print only the shape of the values (never the values themselves).
+          CLOUDFLARE_API_TOKEN="$(printf '%s' "$TOKEN" | tr -d '[:space:]')"
+          # Cloudflare's "test this token" box shows a curl command; if that was pasted, keep only the token after "Bearer".
+          case "$CLOUDFLARE_API_TOKEN" in
+            *Bearer*) CLOUDFLARE_API_TOKEN="$(printf '%s' "$CLOUDFLARE_API_TOKEN" | sed -E 's/.*Bearer([A-Za-z0-9_-]+).*/\1/')"
+                      echo "The secret held the curl test command; using the token inside it." ;;
+          esac
+          CLOUDFLARE_ACCOUNT_ID="$(printf '%s' "$ACCOUNT" | tr -d '[:space:]')"
+          echo "Token: ${#CLOUDFLARE_API_TOKEN} characters (pasted value had $(printf '%s' "$TOKEN" | wc -l) line breaks)."
+          echo "Account ID: ${#CLOUDFLARE_ACCOUNT_ID} characters."
+          export CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID
+          # Say plainly whether the token is valid and can see the account (no secret is printed).
+          v=$(curl -sS https://api.cloudflare.com/client/v4/user/tokens/verify -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN")
+          echo "Token check: $(printf '%s' "$v" | jq -c '{success, status: .result.status, errors: [.errors[]?.message]}')"
+          a=$(curl -sS "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN")
+          echo "Account access: $(printf '%s' "$a" | jq -c '{success, errors: [.errors[]?.message]}')"
+          l=$(curl -sS "https://api.cloudflare.com/client/v4/accounts" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN")
+          echo "Accounts the token can see: $(printf '%s' "$l" | jq -c --arg id "$CLOUDFLARE_ACCOUNT_ID" '{count: (.result|length), matches_secret: ([.result[]?.id] | index($id) != null), errors: [.errors[]?.message]}')"
+          npx --yes wrangler@4 deploy
       - name: Smoke test
         if: steps.secrets.outputs.ok == 'true'
         run: |

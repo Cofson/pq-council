@@ -94,7 +94,7 @@ class AgentLayer:
                "wallets.json": {**meta, "wallets": wallets},
                "libraries.json": {**meta, "libraries": libraries},
                "news.json": {**meta, "news": news}}
-        api["index.json"] = {**meta, "name": "PQ Council", "site": SITE, "llms_txt": SITE + "llms.txt",
+        api["index.json"] = {**meta, "name": "PQ Council", "site": SITE, "llms_txt": SITE + "llms.txt", "mcp": SITE + "mcp",
                              "endpoints": {**{name[:-5]: SITE + "api/" + name for name in api}, "index": SITE + "api/index.json"},
                              "markdown": "Every page has a markdown twin: replace .html with .md (e.g. " + SITE + "crypto.md)."}
         for name, obj in api.items():
@@ -121,7 +121,8 @@ class AgentLayer:
                  ("Post-quantum libraries: known advisories", "libraries.md"),
                  ("Method: stages, scoring rules and limits", "method.md"),
                  ("Researcher news digest", "news.md")]
-        how = ["- Prefer the JSON API for numbers: " + SITE + "api/index.json lists every endpoint.",
+        how = ["- MCP server (no sign-in): " + SITE + "mcp — tools pq_summary, get_asset, list_assets, find_institution, compare, list_bridges.",
+               "- Prefer the JSON API for numbers: " + SITE + "api/index.json lists every endpoint.",
                "- Every HTML page has a markdown twin at the same name with .md (asset pages: asset-<symbol>.md; "
                "institutions: bank-<name>.md, insurer-…, network-…, fmi-…, neobank-…, custodian-…).",
                "- Check `stale` in the JSON before quoting a score; quote the stage together with the score.",
