@@ -336,3 +336,7 @@ details.how > .stack { margin-top: 14px; max-width: 900px; }
 .tile-n { font: 600 24px/1.1 var(--head); color: var(--ink); margin: 0; }
 details.how h2 { margin: 0; }
 @media (max-width: 760px) { .bridge-card .btn { align-self: stretch; } }
+.page-head > .stack { max-width: 780px; flex: 1 1 480px; }
+.toc-cols { columns: 2; column-gap: 32px; }
+article.card > .btn { align-self: flex-start; margin-top: auto; }
+@media (max-width: 760px) { .toc-cols { columns: 1; } .row.between > .card.kpi { flex: 1 1 100%; width: 100%; box-sizing: border-box; } }

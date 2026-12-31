@@ -1620,13 +1620,12 @@ def render_playbook(ctx: dict) -> str:
 <div><h3>Sources</h3><ul class="plain small">{src}</ul></div>
 </article>""")
     body = f"""
-<section class="stack" style="max-width:860px">
-<p class="eyebrow">Migration playbook</p>
-<h1>What other chains have already done</h1>
-<p class="lede">Post-quantum approaches that projects have shipped, specified or published, grouped by the problem they solve. Each chain's page links the entries that match what its scan found.</p>
-<p class="small muted">Every entry cites primary sources: specifications, papers, merged code or the project's own announcement. Status reflects what the source shows, not what was promised. A match is prior art to study, not advice to copy: the trade-offs matter as much as the approach.</p>
-<ul class="plain small">{toc}</ul>
+<section class="page-head">
+<div class="stack" style="gap:8px"><p class="eyebrow">Blockchain · Migration playbook</p><h1>What have other chains done?</h1>
+<p class="muted small">Shipped, specified or published approaches, grouped by problem, each with primary sources. Status is what the source shows, not what was promised. Prior art to study, not advice to copy.</p></div>
+<div class="row no-print"><a class="btn primary" href="crypto.html">Blockchain overview</a><a class="btn" href="portfolio.html">Check my portfolio</a></div>
 </section>
+<section class="card stack"><h2 class="small-h">Problems</h2><ul class="plain small toc-cols">{toc}</ul></section>
 <section class="grid wide">{"".join(by_problem)}</section>
 {"".join(cards)}
 """
@@ -1655,10 +1654,10 @@ def render_disclosure_page(ctx: dict) -> str:
 def render_method(ctx: dict) -> str:
     stages = "".join(f"<tr><td>{chip(s)}</td><td>{_e(STAGE_HELP[s])}</td></tr>" for s in STAGE_ORDER)
     body = f"""
-<section class="stack" style="max-width:860px">
-<p class="eyebrow">Method</p>
-<h1>How the dashboard is built</h1>
-<p class="lede">PQ Council reads each chain's node software from its public source code, finds every place that uses cryptography a quantum computer could break, and maps it to the part of the protocol it protects. The migration stage comes from the project's public plans, each linked to its source.</p>
+<section class="page-head">
+<div class="stack" style="gap:8px"><p class="eyebrow">Learn · Method</p><h1>How do we score?</h1>
+<p class="muted small">We read each chain's public node code, find the cryptography a quantum computer could break, and take the stage from the project's own linked plans.</p></div>
+<div class="row no-print"><a class="btn primary" href="crypto.html">Blockchain overview</a><a class="btn" href="institutions.html">Traditional finance</a></div>
 </section>
 <section class="card stack"><h2>Migration stages</h2>
 <div class="table"><table><thead><tr><th scope="col">Stage</th><th scope="col">Meaning</th></tr></thead><tbody>{stages}</tbody></table></div></section>
@@ -1706,12 +1705,10 @@ def render_portfolio(assets: list[Asset], ctx: dict) -> str:
                      "c": a.headline, "a": action, "u": a.slug})
     payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     body = f"""
-<section class="row between">
-<div class="stack" style="max-width:780px">
-<h1>Portfolio quantum-exposure report</h1>
-<p class="lede">Add the assets you hold and their share of the portfolio. The report summarises migration stage and exposure for a risk committee or treasury review. Nothing you enter leaves your browser.</p>
-</div>
-<button type="button" class="btn primary no-print" id="print">Export PDF</button>
+<section class="page-head">
+<div class="stack" style="gap:8px"><p class="eyebrow">Blockchain · Portfolio report</p><h1>How exposed is my portfolio?</h1>
+<p class="muted small">Add your coins and their share; get a PDF for a risk or treasury review. Nothing leaves your browser.</p></div>
+<div class="row no-print"><button type="button" class="btn primary" id="print">Export PDF</button><a class="btn" href="method.html">How we score</a></div>
 </section>
 <p class="print-only small">Prepared with PQ Council, data snapshot {_e(ctx["snapshot_h"])}.</p>
 <section class="card stack no-print" aria-labelledby="h-h"><h2 id="h-h">Holdings</h2>
@@ -2014,7 +2011,7 @@ def render_news(ctx: dict) -> str:
 <h3 style="margin:0">{_e(c["title"])}</h3>
 <p class="small"><strong>{_e(c["who"])}</strong></p>
 <p>{_e(c["summary"].strip())}</p>
-<p class="small"><a href="{_e(c["url"])}">Read the original</a></p>
+<a class="btn" href="{_e(c["url"])}">Read the original</a>
 </article>""" for c in curated)
     rows = "".join(f"""<tr><td class="small muted" style="white-space:nowrap">{_e(_news_date(i["date"]) if i.get("date") else "–")}</td>
 <td><a href="{_e(i["url"])}">{_e(i["title"])}</a></td><td class="small">{_e(i["feed"])}</td></tr>""" for i in feed.get("items", []))
@@ -2028,12 +2025,10 @@ def render_news(ctx: dict) -> str:
                       + (f' Not reachable this time: {_e(", ".join(failed))}.' if failed else "") + "</p>")
     else:
         feed_html = '<p class="muted">The feed is filled in by the weekly batch run.</p>'
-    body = f"""<section class="stack">
-<p class="eyebrow">Researcher news</p>
-<h1>What the people building post-quantum blockchains are publishing</h1>
-<p class="muted">Short summaries in our own words, with a link to every original. The researchers and teams are listed in the
-<a href="{_e(ctx["repo_url"])}/blob/main/docs/research.md#researchers-to-follow">reading list</a>; new to the topic? Start with the
-<a href="{_e(ctx["repo_url"])}/blob/main/docs/learn.md">learning path</a>.</p>
+    body = f"""<section class="page-head">
+<div class="stack" style="gap:8px"><p class="eyebrow">Researcher news</p><h1>What are the builders publishing?</h1>
+<p class="muted small">Short summaries in our own words, each with a link to the original.</p></div>
+<div class="row no-print"><a class="btn primary" href="learn.html">Learning path</a><a class="btn" href="{_e(ctx["repo_url"])}/blob/main/docs/research.md#researchers-to-follow">Reading list</a></div>
 </section>
 <section class="stack" aria-labelledby="digest-h"><h2 id="digest-h">Digest</h2>
 <div class="grid">{cards}</div></section>
@@ -2276,52 +2271,106 @@ def _security_extra(a: Asset, ctx: dict) -> str:
     return moves + _libraries_html(a, ctx) + _incidents_html(a.symbol, ctx) + wallets
 
 
+def _security_page(eyebrow: str, h1: str, data_file: str, tiles: list[tuple], summary: list[str], details: list[str],
+                   note: str, ctas: list[tuple], ctx: dict) -> str:
+    """One layout for the Security pages: heading and actions, three tiles, a card per item, details collapsed, next steps."""
+    repo = (ctx.get("repo_url") or REPO_URL).rstrip("/")
+    tiles_html = "".join(f'<div class="card tile"><b>{_e(n)}</b><span>{_e(label)}</span></div>' for n, label in tiles)
+    cta_html = "".join(f'<div class="card stack"><h3>{_e(h)}</h3><p class="muted small">{_e(d)}</p><a class="btn" href="{_e(href)}">{_e(b)}</a></div>'
+                       for h, d, b, href in ctas)
+    return f"""
+<section class="page-head">
+<div class="stack" style="gap:8px"><p class="eyebrow">{_e(eyebrow)}</p><h1>{_e(h1)}</h1></div>
+<div class="row no-print"><a class="btn primary" href="#details">Details</a><a class="btn" href="{_e(repo)}/blob/main/pqcouncil/rules/{_e(data_file)}">Data file</a></div>
+</section>
+<section class="tiles" aria-label="Key figures">{tiles_html}</section>
+<section class="grid bridge-grid" aria-label="Summary">{"".join(summary)}</section>
+<p class="muted small">{note}</p>
+<section class="stack" id="details" aria-label="Details">{"".join(details)}</section>
+<section class="grid cta-cards" aria-label="Next steps">{cta_html}</section>
+"""
+
+
+OPEN_DETAILS_SCRIPT = """<script>(function(){function o(){var d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;}}
+window.addEventListener('hashchange',o);o();})();</script>"""
+
+
+def _summary_card(title: str, sub: str, tag: tuple[str, str], line: str, anchor: str) -> str:
+    return (f'<div class="card stack bridge-card"><div class="row between"><h3>{_e(title)}</h3>{chip(tag[0], tag[1])}</div>'
+            f'<p class="muted small">{sub}</p>{line}<a class="btn" href="#{_e(anchor)}">Details</a></div>')
+
+
 def render_libraries(ctx: dict) -> str:
     """Security track V3.2: known flaws in post-quantum libraries that tracked chains use or the playbook names."""
-    cards = []
-    for l in _libraries(ctx):
+    libs = _libraries(ctx)
+    cards, summary = [], []
+    for l in libs:
         used = "; ".join(f'{_e(u["profile"])}: {_e(u["what"])}' for u in l.get("used_by") or [])
         versions = "".join(_version_line(l, u["profile"], ctx).replace("Version in the scanned code", f'{_e(u["profile"])}: version in the scanned code')
                            for u in l.get("used_by") or [])
         pb = ", ".join(f'<a href="playbook.html#{_e(p)}">{_e(p)}</a>' for p in l.get("playbook") or [])
         where = used or (f"named in the playbook ({pb})" if pb else '<span class="muted">not found in tracked chains\' scanned code</span>')
-        cards.append(f'<section class="card stack" id="{_e(l["id"])}"><h2>{_e(l["name"])}</h2>'
+        n = len(l.get("advisories") or [])
+        users = ", ".join(sorted({u["profile"] for u in l.get("used_by") or []}))
+        summary.append(_summary_card(l["name"], f'{_e(l["language"])} · <code>{_e(l["package"])}</code>',
+                                     ("none", f"{n} advisor{'y' if n == 1 else 'ies'}") if n else ("live", "No advisory found"),
+                                     f'<p class="small">{("Used by " + _e(users)) if users else ("In the playbook" if pb else "Not in scanned code")}</p>', l["id"]))
+        cards.append(f'<details class="card how" id="{_e(l["id"])}"><summary><h2>{_e(l["name"])}</h2></summary><div class="stack">'
                      f'<p class="small">{_e(l["language"])} · <code>{_e(l["package"])}</code> · Used by: {where}</p>'
-                     f'{versions}{_advisory_rows(l)}<p class="small muted">Read {_e(_fmt_date(l["read"]))}.</p></section>')
-    body = ('<section class="stack" style="max-width:860px"><h1>Post-quantum libraries</h1>'
-            '<p>Post-quantum code is new, and new code has bugs. This page lists known flaws in the post-quantum '
-            'libraries that tracked chains use or the playbook names, with the part of the library each flaw concerns '
-            'and the version that fixed it.</p>'
-            '<p class="small muted">Part of the security track (V3.2). Facts only; nothing here changes a readiness '
-            'score. The version each chain\'s code uses is read on every batch run. '
-            '<a href="https://github.com/Cofson/pq-council/blob/main/pqcouncil/rules/pq_libraries.yaml">Data file</a>.</p></section>'
-            + "".join(cards))
-    return page("Post-quantum libraries", "libraries.html", body, ctx)
+                     f'{versions}{_advisory_rows(l)}<p class="small muted">Read {_e(_fmt_date(l["read"]))}.</p></div></details>')
+    repo = (ctx.get("repo_url") or REPO_URL).rstrip("/")
+    body = _security_page(
+        "Security · PQ libraries", "Is the new code safe?", "pq_libraries.yaml",
+        [(len(libs), "libraries"), (sum(len(l.get("advisories") or []) for l in libs), "known advisories"),
+         (sum(1 for l in libs if l.get("used_by")), "used by tracked chains")],
+        summary, cards,
+        "Post-quantum code is new, and new code has bugs: known flaws, the part of the library each concerns and the version that fixed it. "
+        "The version each chain's code uses is read on every batch run. Facts only; nothing here changes a readiness score.",
+        [("Bridges", "Who signs before tokens move.", "Open", "bridges.html"), ("Wallets", "Which wallets sign with what.", "Open", "wallets.html"),
+         ("Listed wrong?", "Send a source, we fix it.", "Submit correction", f"{repo}/issues/new?template=score-correction.yml")], ctx)
+    return page("Post-quantum libraries", "libraries.html", body, ctx, scripts=OPEN_DETAILS_SCRIPT)
+
+
+def _wallet_tag(w: dict) -> tuple[str, str]:
+    s = (w.get("signing") or "").lower()
+    if s.startswith("yes"):
+        return ("live", "PQ signing")
+    if s.startswith("testnet"):
+        return ("plan", "Testnet")
+    if s.startswith("classical"):
+        return ("none", "Classical signing")
+    if w.get("algorithms"):
+        return ("discussion", "PQ algorithms")
+    return ("na", "Not stated")
 
 
 def render_wallets(ctx: dict) -> str:
     """Security track V3.3: post-quantum support in hardware wallets and custody HSMs, from rules/wallets.yaml."""
     data = ctx.get("wallets") if ctx.get("wallets") is not None else _load_rule("wallets.yaml").get("wallets") or []
-    cards = []
+    cards, summary = [], []
     for w in data:
         srcs = " · ".join(f'<a href="{_e(s["url"])}">{_e(s["kind"])}</a> (read {_e(_fmt_date(s["read"]))})' for s in w["sources"])
         rows = [("Protects the device itself", w["device"]), ("Signs blockchain transactions with post-quantum keys", w["signing"]),
                 ("Post-quantum algorithms named", ", ".join(w.get("algorithms") or []) or "none")]
         body = "".join(f'<tr><th scope="row">{_e(k)}</th><td>{_e(v)}</td></tr>' for k, v in rows)
-        cards.append(f'<section class="card stack" id="{_e(w["id"])}"><h2>{_e(w["name"])}</h2>'
+        summary.append(_summary_card(w["name"], f'{_e(w["kind"])} · {_e(w["vendor"])}', _wallet_tag(w),
+                                     f'<p class="small">{_e(", ".join(w.get("algorithms") or []) or "No post-quantum algorithm named")}</p>', w["id"]))
+        cards.append(f'<details class="card how" id="{_e(w["id"])}"><summary><h2>{_e(w["name"])}</h2></summary><div class="stack">'
                      f'<p class="small muted">{_e(w["kind"])} · {_e(w["vendor"])}</p>'
-                     f'<div class="table"><table><tbody>{body}</tbody></table></div><p class="small muted">Sources: {srcs}</p></section>')
-    body = ('<section class="stack" style="max-width:860px"><h1>Wallets and custody</h1>'
-            '<p>"Quantum-ready" can mean three different things: the device protects its own boot and updates with '
-            'post-quantum signatures, it can sign transactions with post-quantum keys, or post-quantum algorithms are '
-            'available to developers. This page keeps them apart, from each vendor\'s own statements.</p>'
-            '<p>A wallet or HSM that supports ML-DSA does not make any chain post-quantum. The chain has to accept that '
-            'signature first; until then, coins are still moved with classical keys. The exceptions are chains built on '
-            'post-quantum signatures (QRL) and smart-contract accounts that check a post-quantum signature themselves.</p>'
-            '<p class="small muted">Part of the security track (V3.3). Facts only; nothing here changes a readiness score. '
-            '<a href="https://github.com/Cofson/pq-council/blob/main/pqcouncil/rules/wallets.yaml">Data file</a>.</p></section>'
-            + "".join(cards))
-    return page("Wallets and custody", "wallets.html", body, ctx)
+                     f'<div class="table"><table><tbody>{body}</tbody></table></div><p class="small muted">Sources: {srcs}</p></div></details>')
+    repo = (ctx.get("repo_url") or REPO_URL).rstrip("/")
+    body = _security_page(
+        "Security · Wallets and custody", "Can your wallet sign post-quantum?", "wallets.yaml",
+        [(len(data), "wallets and HSMs"), (sum(1 for w in data if _wallet_tag(w)[0] == "live"), "sign post-quantum today"),
+         (sum(1 for w in data if w.get("algorithms")), "name PQ algorithms")],
+        summary, cards,
+        "\"Quantum-ready\" can mean three things: the device protects its own boot and updates, it signs transactions with post-quantum keys, "
+        "or the algorithms are available to developers. A wallet that supports ML-DSA does not make any chain post-quantum: the chain has to accept "
+        "the signature first. Exceptions: chains built on post-quantum signatures (QRL) and smart-contract accounts that check one themselves. "
+        "From each vendor's own statements; facts only, no score.",
+        [("Bridges", "Who signs before tokens move.", "Open", "bridges.html"), ("PQ libraries", "The code chains rely on.", "Open", "libraries.html"),
+         ("Listed wrong?", "Send a source, we fix it.", "Submit correction", f"{repo}/issues/new?template=score-correction.yml")], ctx)
+    return page("Wallets and custody", "wallets.html", body, ctx, scripts=OPEN_DETAILS_SCRIPT)
 
 
 def _hsts_text(pr: dict) -> str:
