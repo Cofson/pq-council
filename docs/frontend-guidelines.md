@@ -18,8 +18,8 @@ How every page of pqcouncil.com looks and behaves. The site is static HTML from 
   - Blockchain: Overview, Portfolio report, Playbook.
   - Traditional finance: Overview.
   - Security: Bridges, Wallets, PQ libraries.
-  - Learn: Explainer, Learning path, Chain vs bank.
-- The Method page is linked from the footer and from the home page.
+  - Learn: Explainer, Learning path, Chain vs bank, Method.
+- The Method page is also linked from the footer and from the home page.
 - On screens 760 px wide or less, the tabs fold behind a menu button (three lines), and the sub-navigation scrolls sideways
   in one row instead of wrapping.
 

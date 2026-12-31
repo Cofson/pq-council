@@ -99,7 +99,7 @@ main.wrap { padding-top: 36px; padding-bottom: 56px; display: flex; flex-directi
 .btn:focus-visible, .filters button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 input[type="search"], input[type="number"], select { min-height: 44px; padding: 0 12px; border: 1px solid var(--field-line); border-radius: 10px; font: 15px var(--body); background: var(--field); color: var(--ink); }
 
-.table { overflow-x: auto; }
+.table, .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th { text-align: left; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; font-weight: 600; padding: 10px 12px; border-bottom: 1px solid var(--line); }
 td { padding: 13px 12px; border-bottom: 1px solid var(--line-2); vertical-align: top; color: var(--ink-3); }
@@ -311,6 +311,8 @@ table.list td.go { width: 40px; color: var(--q2); text-align: right; font-size: 
 table.list td.pq, table.list td.type { white-space: nowrap; }
 table.list td.plan { font-size: 14px; white-space: nowrap; }
 .sector-table[hidden] { display: none; }
+select { max-width: 100%; }
+label.pick { flex: 1 1 260px; min-width: 0; } label.pick select { width: 100%; }
 details.how summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; }
 details.how summary::-webkit-details-marker { display: none; }
 details.how summary::before { content: "▸"; color: var(--accent); }
@@ -334,3 +336,7 @@ details.how > .stack { margin-top: 14px; max-width: 900px; }
 .tile-n { font: 600 24px/1.1 var(--head); color: var(--ink); margin: 0; }
 details.how h2 { margin: 0; }
 @media (max-width: 760px) { .bridge-card .btn { align-self: stretch; } }
+.page-head > .stack { max-width: 780px; flex: 1 1 480px; }
+.toc-cols { columns: 2; column-gap: 32px; }
+article.card > .btn { align-self: flex-start; margin-top: auto; }
+@media (max-width: 760px) { .toc-cols { columns: 1; } .row.between > .card.kpi { flex: 1 1 100%; width: 100%; box-sizing: border-box; } }

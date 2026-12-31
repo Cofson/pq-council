@@ -1,4 +1,5 @@
 import json
+import re
 from dataclasses import replace
 from pathlib import Path
 
@@ -227,7 +228,7 @@ def test_news_page_lists_digest_and_feed(tmp_path, monkeypatch):
     out = _build(tmp_path, monkeypatch)
     html = (out / "news.html").read_text()
     assert "Researcher news" in html and "Design for a Bitcoin Cryptography Upgrade" in html
-    assert "Read the original" in html and 'href="news.html"' in (out / "explainer.html").read_text()
+    assert re.search(r'<a [^>]*class="btn"[^>]*>Read the original</a>', html) and 'href="news.html"' in (out / "explainer.html").read_text()
 
 
 def test_three_parts_home_nav_and_institutions(tmp_path, monkeypatch):
@@ -257,7 +258,7 @@ def test_three_parts_home_nav_and_institutions(tmp_path, monkeypatch):
     assert '<nav aria-label="Blockchain"><a href="crypto.html" aria-current="page">Overview</a>' in crypto
     assert 'href="bridges.html"' not in re.search(r'<nav aria-label="Blockchain">(.*?)</nav>', crypto).group(1)
     asset = (out / "asset-mini.html").read_text()
-    assert '<a href="crypto.html" aria-current="page">Blockchain</a>' in asset and "← All chains" in asset
+    assert '<a href="crypto.html" aria-current="page">Blockchain</a>' in asset and "← Blockchain</a>" in asset
     # Learn: explainer and learning path (rendered from docs/learn.md); news is its own tab.
     learn = (out / "learn.html").read_text()
     assert '<nav aria-label="Learn">' in learn and "Learning path" in learn and "Hash-based signatures" in learn
@@ -615,6 +616,8 @@ def test_bridges_page_is_built_linked_and_labels_analyst_figures(tmp_path, monke
 def test_wallets_page_keeps_device_signing_and_algorithms_apart(tmp_path, monkeypatch):
     out = _build(tmp_path, monkeypatch, extra_coins=[{"rank": 4, "symbol": "ZEC", "name": "Zcash", "kind": "closed"}])
     html = (out / "wallets.html").read_text()
+    assert "<h1>Can your wallet sign post-quantum?</h1>" in html and html.count('class="card tile"') == 3
+    assert html.count('class="card stack bridge-card"') == html.count('<details class="card how" id=')
     assert "Protects the device itself" in html and "Signs blockchain transactions with post-quantum keys" in html
     assert "Trezor Safe 7" in html and "Entrust nShield HSM" in html and "does not make any chain post-quantum" in html
     bridges = (out / "bridges.html").read_text()
@@ -626,6 +629,7 @@ def test_wallets_page_keeps_device_signing_and_algorithms_apart(tmp_path, monkey
 def test_libraries_page_is_built_and_linked(tmp_path, monkeypatch):
     out = _build(tmp_path, monkeypatch)
     html = (out / "libraries.html").read_text()
+    assert "<h1>Is the new code safe?</h1>" in html and html.count('class="card stack bridge-card"') == html.count('<details class="card how" id=')
     assert "solana-winternitz" in html and "no fixed release recorded" in html and "RUSTSEC-2026-0077" in html
     assert 'href="libraries.html"' in (out / "bridges.html").read_text()  # Security sub-navigation
 
