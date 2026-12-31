@@ -796,7 +796,7 @@ programme with scope), scheduled (a dated plan with milestones). Press interview
 <p class="muted small">{source}</p>
 <p class="small no-print"><a href="{_e(correction_url(row["name"], institution_slug(row["name"], kind), ctx.get("repo_url") or REPO_URL))}">Report a correction</a>: a host, a plan or a deployment we missed or got wrong. We check every report against a public source.</p></section>
 """
-    return page(row["name"], institution_slug(row["name"], kind), body, ctx)
+    return page(f"{row['name']} post-quantum readiness", institution_slug(row["name"], kind), body, ctx)
 
 
 def _asset_page_for(symbol: str) -> str:
@@ -1421,7 +1421,7 @@ def render_chain(a: Asset, ctx: dict) -> str:
 {"".join(tech)}
 <p class="muted small">{_e(DISCLAIMER)}</p></section>
 """
-    return page(a.name, "", body + _security_extra(a, ctx), ctx, md=a.slug[:-5] + ".md")
+    return page(f"{a.name} post-quantum readiness", "", body + _security_extra(a, ctx), ctx, md=a.slug[:-5] + ".md")
 
 
 def _host(url: str) -> str:
@@ -1546,7 +1546,7 @@ def render_hosted(a: Asset, ctx: dict) -> str:
 </div></section>
 {render_disclosure(a.kind, ctx) if a.kind in ("rwa", "custodial") or not a.issuer else ""}
 """
-    return page(a.name, "", body + _security_extra(a, ctx), ctx, md=a.slug[:-5] + ".md")
+    return page(f"{a.name} post-quantum readiness", "", body + _security_extra(a, ctx), ctx, md=a.slug[:-5] + ".md")
 
 
 def render_uncovered(a: Asset, ctx: dict) -> str:
@@ -1567,7 +1567,7 @@ def render_uncovered(a: Asset, ctx: dict) -> str:
 </section>
 {render_disclosure(a.kind, ctx, "Questions to ask the project")}
 """
-    return page(a.name, "", body + _security_extra(a, ctx), ctx, md=a.slug[:-5] + ".md")
+    return page(f"{a.name} post-quantum readiness", "", body + _security_extra(a, ctx), ctx, md=a.slug[:-5] + ".md")
 
 
 def render_documented(a: Asset, doc, ctx: dict) -> str:
@@ -1594,7 +1594,7 @@ def render_documented(a: Asset, doc, ctx: dict) -> str:
 <section class="card stack" style="max-width:820px" aria-labelledby="dc-src"><h2 id="dc-src">Sources</h2><ul class="plain small">{src}</ul></section>
 {render_disclosure(a.kind, ctx, "Questions to ask the project")}
 """
-    return page(a.name, "", body + _security_extra(a, ctx), ctx, md=a.slug[:-5] + ".md")
+    return page(f"{a.name} post-quantum readiness", "", body + _security_extra(a, ctx), ctx, md=a.slug[:-5] + ".md")
 
 
 def render_playbook(ctx: dict) -> str:
@@ -2530,6 +2530,25 @@ def render_review_sample(ctx: dict) -> str:
     return page("Sample readiness review: Solana", "review-sample-solana.html", body, ctx)
 
 
+def _seo_head(html: str, name: str, description: str = "") -> str:
+    """Add canonical, Open Graph and Twitter tags for one page; use a page-specific description when given."""
+    url = SITE_ROOT + ("" if name == "index.html" else name)
+    m = re.search(r"<title>(.*?)</title>", html)
+    title = m.group(1) if m else "PQ Council"
+    desc = _e(" ".join(description.split())[:300]) if description else _e(META_DESCRIPTION)
+    old = f'<meta name="description" content="{_e(META_DESCRIPTION)}">'
+    tags = (f'<meta name="description" content="{desc}">\n'
+            f'<link rel="canonical" href="{url}">\n'
+            f'<meta property="og:type" content="website">\n'
+            f'<meta property="og:site_name" content="PQ Council">\n'
+            f'<meta property="og:title" content="{title}">\n'
+            f'<meta property="og:description" content="{desc}">\n'
+            f'<meta property="og:url" content="{url}">\n'
+            f'<meta name="twitter:card" content="summary">\n'
+            f'<meta name="twitter:site" content="@pqcouncil">')
+    return html.replace(old, tags, 1)
+
+
 def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str = REPO_URL,
                commit: str = "", now: datetime | None = None,
                profiles: list[Profile] | None = None) -> list[Path]:
@@ -2578,9 +2597,11 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
     out.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
 
+    descriptions = {a.slug: a.headline for a in assets if a.headline}
+
     def w(name: str, html: str) -> None:
         p = out / name
-        p.write_text(html, encoding="utf-8")
+        p.write_text(_seo_head(html, name, descriptions.get(name, "")), encoding="utf-8")
         written.append(p)
 
     from pqcouncil.site.agents import AgentLayer, md_pages

@@ -699,3 +699,15 @@ def test_agent_layer_has_the_same_facts_as_the_pages(tmp_path, monkeypatch):
     assert "Sitemap: https://pqcouncil.com/sitemap.xml" in (out / "robots.txt").read_text()
     assert "<loc>https://pqcouncil.com/crypto.md</loc>" in (out / "sitemap.xml").read_text()
     assert (out / "llms-full.txt").read_text().count("# ") > 5
+
+
+def test_site_has_canonical_and_share_tags(tmp_path, monkeypatch):
+    out = _build(tmp_path, monkeypatch)
+    chain = (out / "asset-mini.html").read_text()
+    assert "<title>MiniChain post-quantum readiness · PQ Council</title>" in chain
+    assert '<link rel="canonical" href="https://pqcouncil.com/asset-mini.html">' in chain
+    assert '<meta property="og:url" content="https://pqcouncil.com/asset-mini.html">' in chain
+    assert 'name="description" content="Minichain keys are exposed.' in chain  # page-specific description
+    home = (out / "index.html").read_text()
+    assert '<link rel="canonical" href="https://pqcouncil.com/">' in home
+    assert home.count('name="description"') == 1

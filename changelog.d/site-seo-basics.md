@@ -1,0 +1,3 @@
+- Site: every page has a canonical URL plus Open Graph and Twitter tags, so search engines know the one address of each page and links shared on X, LinkedIn or Slack show a proper title and description.
+- Site: asset pages use the asset's own headline as their meta description instead of the site-wide one, so search results show what each page says.
+- Site: asset and institution page titles now read "<name> post-quantum readiness · PQ Council" instead of only the name, matching what people search for. No scores, stages or claims changed.
