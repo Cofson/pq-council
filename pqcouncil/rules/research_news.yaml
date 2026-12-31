@@ -10,6 +10,16 @@
 
 curated:
   - date: 2026-12-30
+    who: Ethereum Foundation (Vitalik Buterin)
+    topic: ethereum
+    title: "First post-quantum signature verifiers go live on Ethereum mainnet"
+    url: https://github.com/ethereum/evm-pq-verifiers
+    summary: >-
+      Three contracts went live on 30 December: ML-DSA-65 and SLH-DSA-SHA2-128s verifiers plus an ML-DSA-65
+      key registry, which smart accounts can call to check a post-quantum signature. Unaudited, about
+      573,000 to 666,000 gas per check: an opt-in stopgap before Hegotá. Ethereum's stage does not change.
+
+  - date: 2026-12-30
     who: ODNI, ONCD, NSA, CISA and NIST (as reported by Quantum Computing Report; the agencies' own pages were not reachable)
     topic: timelines
     title: "US agencies publish a follow-up statement on post-quantum cryptography and NIST moves its transition dates earlier"
