@@ -606,6 +606,10 @@ def test_bridges_page_is_built_linked_and_labels_analyst_figures(tmp_path, monke
     assert "not stated in the cited sources" in html and "Classical" in html
     assert 'href="bridges.html"' in (out / "crypto.html").read_text()
     assert "Wormhole bridge exploit on Solana" in html
+    # New layout: heading, tiles, one card per bridge with signer dots, details collapsed below.
+    assert "<h1>Who can mint the tokens?</h1>" in html and html.count('class="card tile"') == 3
+    assert html.count('class="card stack bridge-card"') == html.count('<details class="card how" id=') >= 4
+    assert '<span class="dots" role="img" aria-label="13 of 19 signatures needed">' in html and 'href="#wormhole">Details</a>' in html
 
 
 def test_wallets_page_keeps_device_signing_and_algorithms_apart(tmp_path, monkeypatch):
