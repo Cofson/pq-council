@@ -9,6 +9,27 @@
 # title matches the post-quantum keywords in pqcouncil/news.py (for general feeds).
 
 curated:
+  - date: 2026-12-30
+    who: ODNI, ONCD, NSA, CISA and NIST (as reported by Quantum Computing Report; the agencies' own pages were not reachable)
+    topic: timelines
+    title: "US agencies publish a follow-up statement on post-quantum cryptography and NIST moves its transition dates earlier"
+    url: https://quantumcomputingreport.com/u-s-government-issues-accelerated-pqc-migration-timelines-and-specific-algorithm-warnings-following-frontier-si-lab-disclosures/
+    summary: >-
+      Five US agencies named DSA, old Diffie-Hellman groups and pairing-based curves as most vulnerable
+      and urged a faster move off prime-field curves below P-384, including P-256 and Ed25519; NIST's
+      schedule, as reported, disallows them for new signing after December 31, 2027. Guidance for US
+      government systems, not a rule for chains or banks; reports differ on secp256k1.
+
+  - date: 2026-12-30
+    who: Pharos
+    topic: schemes
+    title: "Pharos launches a post-quantum devnet covering transactions, consensus and networking"
+    url: https://www.globenewswire.com/news-release/2026/12/30/3428643/0/en/pharos-launches-post-quantum-devnet-spanning-transactions-consensus-and-networking.html
+    summary: >-
+      A company press release for a test network using ML-DSA and a hash-based scheme for transactions
+      and validator votes, plus hybrid ML-KEM key exchange between nodes. Devnet only: no mainnet date,
+      and account abstraction for the new keys is described as planned.
+
   - date: 2026-12-25
     who: Japan's Prime Minister and the Cybersecurity Strategic Headquarters (as reported by Innovatopia; the Prime Minister's Office release was not reachable)
     topic: timelines
