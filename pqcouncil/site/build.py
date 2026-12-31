@@ -246,13 +246,13 @@ LOGO = ('<svg width="28" height="28" viewBox="0 0 96 96" aria-hidden="true" clas
 
 
 # The header tabs, in order. Each part's first page is where its tab leads; the rest form its sub-navigation.
-# The method page is linked from the footer and the home page, not from a tab.
+# The method page sits under Learn and is also linked from the footer and the home page.
 SECTIONS = [
     ("crypto", "Blockchain", [("crypto.html", "Overview"), ("portfolio.html", "Portfolio report"), ("playbook.html", "Playbook")]),
     ("institutions", "Traditional finance", [("institutions.html", "Overview")]),
     ("security", "Security", [("bridges.html", "Bridges"), ("wallets.html", "Wallets"), ("libraries.html", "PQ libraries")]),
     ("news", "News", [("news.html", "News")]),
-    ("learn", "Learn", [("explainer.html", "Explainer"), ("learn.html", "Learning path"), ("compare.html", "Chain vs bank")]),
+    ("learn", "Learn", [("explainer.html", "Explainer"), ("learn.html", "Learning path"), ("compare.html", "Chain vs bank"), ("method.html", "Method")]),
 ]
 META_DESCRIPTION = ("Post-quantum readiness of crypto networks and financial institutions, in plain language: "
                     "learn the basics, track the CoinGecko top 100, and follow the largest banks, neobanks, insurers, payment networks, exchanges and token issuers.")
@@ -266,7 +266,7 @@ def _section_of(current: str) -> str | None:
     for key, _, pages in SECTIONS:
         if any(h == current for h, _ in pages):
             return key
-    return "crypto"  # asset pages, the method page and the disclosure checklist
+    return "crypto"  # asset pages and the disclosure checklist
 
 
 _EXTERNAL_A = re.compile(r'<a (?![^>]*\btarget=)([^>]*\bhref="https?://)')
@@ -677,7 +677,7 @@ def render_institution_page(row: dict, entry: dict, probe_by_host: dict, ev: dic
     cus = kind == "custodians"
     net = kind in ("networks", "fmis")
     noun = INSTITUTION_KINDS[kind]["noun"]
-    back = '<a href="institutions.html" class="no-print small">← All institutions</a>'
+    back = '<a href="institutions.html" class="no-print small">← Traditional finance</a>'
     if bank:
         meta = [row.get("country", ""), f'G-SIB bucket {row["gsib_bucket"]}' if row.get("gsib_bucket") else "not a G-SIB",
                 f'rank {row["rank"]} by assets' if row.get("rank") else "outside the 100 largest by assets"]
@@ -1383,7 +1383,7 @@ def render_chain(a: Asset, ctx: dict) -> str:
         clients = (f'<p class="small muted">Clients scanned: {_e(names)}. The chain is only as ready as its least '
                    'prepared major client, so progress shows the lowest client score.</p>')
     body = f"""
-<a href="crypto.html" class="no-print small">← All chains</a>
+<a href="crypto.html" class="no-print small">← Blockchain</a>
 <section class="row between" style="gap:24px">
 <div class="stack" style="max-width:820px">
 <div class="row"><h1>{_e(a.name)}</h1><span class="muted">{_e(a.symbol)} · rank {a.rank} · {_e(KIND_LABELS.get(a.kind, a.kind))}</span>{chip(a.stage)}</div>
@@ -1942,8 +1942,8 @@ def render_compare(assets: list[Asset], ctx: dict) -> str:
 <section class="card stack" aria-labelledby="pick-h">
 <h2 id="pick-h">Compare two</h2>
 <div class="row" style="gap:16px;flex-wrap:wrap">
-<label class="small">Crypto asset<br><select id="cmp-chain">{chain_opts}</select></label>
-<label class="small">Institution<br><select id="cmp-inst">{inst_opts}</select></label>
+<label class="small pick">Crypto asset<br><select id="cmp-chain">{chain_opts}</select></label>
+<label class="small pick">Institution<br><select id="cmp-inst">{inst_opts}</select></label>
 </div>
 <div class="grid" id="cmp-out" aria-live="polite"></div>
 <noscript><p class="small muted">The picker needs JavaScript; the table below works without it.</p></noscript>
@@ -1953,7 +1953,7 @@ def render_compare(assets: list[Asset], ctx: dict) -> str:
 <ul>
 <li><strong>Same frame.</strong> Both start at 100, lose 60 when cryptography that Shor's algorithm breaks protects something that matters, and gain points for post-quantum protection that is in use. They differ in what they look at and in how plans count.</li>
 <li><strong>A crypto score reads the network's own code.</strong> What matters most is the signatures that authorise spending: a quantum computer that can run Shor's algorithm could forge them for any address whose public key is on chain. Published migration plans add points (a proposal less than a scheduled upgrade), because the network itself has to switch. <a href="method.html">Method</a></li>
-<li><strong>An institution score reads its public websites and what it publishes.</strong> It checks the TLS certificates (classical on every host scanned so far) and whether connections use hybrid post-quantum key exchange, which protects today's traffic against being recorded now and decrypted later. Plans earn a star but no points until something is live beyond TLS. <a href="institutions.html">Financial system</a></li>
+<li><strong>An institution score reads its public websites and what it publishes.</strong> It checks the TLS certificates (classical on every host scanned so far) and whether connections use hybrid post-quantum key exchange, which protects today's traffic against being recorded now and decrypted later. Plans earn a star but no points until something is live beyond TLS. <a href="institutions.html">Traditional finance</a></li>
 <li><strong>So read the stage.</strong> A chain at 63 and a bank at 50 do not mean the chain is safer. The chain may have a plan but every spend is still signed classically; the bank may already protect today's traffic but have published nothing about its internal systems, which no outside scan can see.</li>
 </ul>
 </section>

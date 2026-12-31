@@ -257,7 +257,7 @@ def test_three_parts_home_nav_and_institutions(tmp_path, monkeypatch):
     assert '<nav aria-label="Blockchain"><a href="crypto.html" aria-current="page">Overview</a>' in crypto
     assert 'href="bridges.html"' not in re.search(r'<nav aria-label="Blockchain">(.*?)</nav>', crypto).group(1)
     asset = (out / "asset-mini.html").read_text()
-    assert '<a href="crypto.html" aria-current="page">Blockchain</a>' in asset and "← All chains" in asset
+    assert '<a href="crypto.html" aria-current="page">Blockchain</a>' in asset and "← Blockchain</a>" in asset
     # Learn: explainer and learning path (rendered from docs/learn.md); news is its own tab.
     learn = (out / "learn.html").read_text()
     assert '<nav aria-label="Learn">' in learn and "Learning path" in learn and "Hash-based signatures" in learn
