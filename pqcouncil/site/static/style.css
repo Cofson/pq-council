@@ -323,3 +323,14 @@ details.how > .stack { margin-top: 14px; max-width: 900px; }
   .sector-table select { width: 100%; }
   table.list td.pq { display: none; } table.list td.plan { grid-area: stage; justify-self: end; }
 }
+/* Bridges: one card per bridge with its signer dots, details collapsed below. */
+.bridge-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.bridge-card { gap: 12px; }
+.bridge-card h3 { font-size: 18px; }
+.bridge-card .btn { align-self: flex-start; margin-top: auto; }
+.dots { display: flex; flex-wrap: wrap; gap: 5px; }
+.dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--q0); border: 1px solid var(--line); }
+.dots i.on { background: var(--q2); border-color: var(--q2); }
+.tile-n { font: 600 24px/1.1 var(--head); color: var(--ink); margin: 0; }
+details.how h2 { margin: 0; }
+@media (max-width: 760px) { .bridge-card .btn { align-self: stretch; } }

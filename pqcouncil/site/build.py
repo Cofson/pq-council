@@ -2111,7 +2111,8 @@ def render_bridges(ctx: dict) -> str:
     """Security track V3.0, bridge part: who signs before a bridge releases tokens, from rules/bridges.yaml."""
     data = ctx.get("bridges") if ctx.get("bridges") is not None else _load_rule("bridges.yaml")
     unstated = '<span class="muted">not stated in the cited sources</span>'
-    cards = []
+    cards, summary = [], []
+    live = {x["id"]: x for x in _home_bridges(ctx)}
     for b in data.get("bridges") or []:
         thr = _e(b.get("threshold") or "")
         if thr and b.get("threshold_source") not in (None, "", "project"):
@@ -2132,19 +2133,43 @@ def render_bridges(ctx: dict) -> str:
             rows.insert(3, ("Read from the chain", oc))
         body = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in rows)
         inc = [i for i in _incidents(ctx) if b["id"] in (i.get("bridges") or [])]
-        cards.append(f'<section class="card stack" id="{_e(b["id"])}"><h2>{_e(b["name"])}</h2>'
+        # Summary card: the signer dots (on-chain reading first, else a plain "m of n" from the docs) and the scheme.
+        m = live.get(b["id"]) or (lambda r: r and {"need": int(r[2]), "total": int(r[3]), "label": r[1]})(
+            re.match(r"^((\d+) of (\d+))$", (b.get("threshold") or "").strip()))
+        dots = (f'<span class="dots" role="img" aria-label="{_e(m["label"])} signatures needed">'
+                + "".join(f'<i{" class=on" if i < m["need"] else ""}></i>' for i in range(min(m["total"], 40)))
+                + f'</span><p class="tile-n">{_e(m["label"])}</p>') if m and m["total"] else '<p class="muted small">Signers vary, see details</p>'
+        tag = {True: ("Classical", "none"), False: ("Post-quantum", "live"), None: ("Not determined", "na")}[b.get("classical")]
+        summary.append(f'<div class="card stack bridge-card"><div class="row between"><h3>{_e(b["name"])}</h3>{chip(tag[1], tag[0])}</div>'
+                       f'{dots}<a class="btn" href="#{_e(b["id"])}">Details</a></div>')
+        cards.append(f'<details class="card how" id="{_e(b["id"])}"><summary><h2>{_e(b["name"])}</h2></summary><div class="stack">'
                      f'<div class="table"><table><tbody>{body}</tbody></table></div>'
                      f'<p class="small"><b>{_e(verdict)}</b></p><p class="small muted">Sources: {srcs}</p>'
-                     + (f'<h3>Past incidents</h3>{_incident_list(inc)}' if inc else "") + '</section>')
-    body = ('<section class="stack" style="max-width:860px"><h1>Bridges</h1>'
-            '<p>A bridge releases or mints a token on one chain because someone signed that it was locked or burned on '
-            'another. Whoever holds those signing keys can mint or release tokens. This page lists who signs for the '
-            'major bridges, how many signatures are needed and with which scheme, from each bridge\'s own documentation.</p>'
-            '<p class="small muted">Part of the security track (V3.0). Facts only, no score, and nothing here changes a '
-            'readiness score. An analyst\'s figure is labelled as such. '
-            '<a href="https://github.com/Cofson/pq-council/blob/main/pqcouncil/rules/bridges.yaml">Data file</a>.</p></section>'
-            + "".join(cards))
-    return page("Bridges", "bridges.html", body, ctx)
+                     + (f'<h3>Past incidents</h3>{_incident_list(inc)}' if inc else "") + '</div></details>')
+    blist = data.get("bridges") or []
+    repo = (ctx.get("repo_url") or REPO_URL).rstrip("/")
+    body = f"""
+<section class="page-head">
+<div class="stack" style="gap:8px"><p class="eyebrow">Security · Bridges</p><h1>Who can mint the tokens?</h1></div>
+<div class="row no-print"><a class="btn primary" href="#details">Signer details</a><a class="btn" href="{_e(repo)}/blob/main/pqcouncil/rules/bridges.yaml">Data file</a></div>
+</section>
+<section class="tiles" aria-label="Key figures">
+<div class="card tile"><b>{len(blist)}</b><span>bridges</span></div>
+{f'<div class="card tile"><b>{len(live)}</b><span>signers read on-chain</span></div>' if live else f'<div class="card tile"><b>{sum(1 for x in blist if x.get("classical") is False)}</b><span>post-quantum signatures</span></div>'}
+<div class="card tile"><b>{sum(1 for x in blist if x.get("classical") is True)}</b><span>classical signatures</span></div>
+</section>
+<section class="grid bridge-grid" aria-label="Bridges">{"".join(summary)}</section>
+<p class="muted small">Whoever holds a bridge's signing keys can mint or release its tokens. Filled dots: signatures needed. Facts from each bridge's own documentation and contracts; no score, and nothing here changes a readiness score. An analyst's figure is labelled as such.</p>
+<section class="stack" id="details" aria-label="Signer details">{"".join(cards)}</section>
+<section class="grid cta-cards" aria-label="Next steps">
+<div class="card stack"><h3>Wallets</h3><p class="muted small">Which wallets sign with what.</p><a class="btn" href="wallets.html">Open</a></div>
+<div class="card stack"><h3>PQ libraries</h3><p class="muted small">The code chains rely on.</p><a class="btn" href="libraries.html">Open</a></div>
+<div class="card stack"><h3>Listed wrong?</h3><p class="muted small">Send a source, we fix it.</p><a class="btn" href="{_e(repo)}/issues/new?template=score-correction.yml">Submit correction</a></div>
+</section>
+"""
+    script = """<script>(function(){function o(){var d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;}}
+window.addEventListener('hashchange',o);o();})();</script>"""
+    return page("Bridges", "bridges.html", body, ctx, scripts=script)
 
 
 CLASS_LABELS = {"key compromise": "Key compromise", "bridge": "Bridge", "protocol or contract bug": "Protocol or contract bug",
