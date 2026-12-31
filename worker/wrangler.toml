@@ -1,0 +1,14 @@
+name = "pq-council-edge"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+# Runs in front of the GitHub Pages site. Needs the pqcouncil.com DNS record proxied through Cloudflare (orange cloud).
+routes = [
+  { pattern = "pqcouncil.com/*", zone_name = "pqcouncil.com" },
+]
+
+# Workers Logs: request kinds (human, agent, mcp) are readable in the dashboard; free plan keeps 3 days.
+[observability]
+enabled = true
+head_sampling_rate = 1
