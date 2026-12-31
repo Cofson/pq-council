@@ -57,3 +57,20 @@ with arrows ("All chains →") for actions.
 
 Build the site (`pqcouncil site registry/coingecko-top100.yaml --reports reports --out site`, then `python -m http.server -d site 8000`), then look at each changed page at 1440 px and at 390 px wide, in the
 dark and the light theme. The page must not scroll sideways at 390 px.
+
+## Agents
+
+AI agents read the site as often as people do. They get the same facts in a format made for them, written at build time
+by `pqcouncil/site/agents.py` from the same data as the pages:
+
+| File | What it holds |
+|---|---|
+| `/llms.txt` | What PQ Council is, key figures, how an agent should use and cite the site, links to everything below, limits ([llmstxt.org](https://llmstxt.org) format) |
+| `/llms-full.txt` | Method, every asset, every institution, bridges, wallets and libraries in one file |
+| `/<page>.md` | A markdown twin of each page: overviews, method, news, security pages, every asset and every institution; the explainer, learning path, playbook and disclosure checklist are their own markdown sources |
+| `/api/*.json` | `index`, `assets`, `institutions`, `bridges`, `wallets`, `libraries`, `news`, each with snapshot, build time, staleness, licence, how to cite and limits |
+| `/robots.txt`, `/sitemap.xml` | Everyone welcome; every page and agent file listed |
+
+Each HTML page links its markdown twin, `llms.txt` and the API in `<head>` (`rel="alternate"`), and the footer links them
+for people. **Rule:** agent files never state a fact the pages do not. Different format, same facts; serving different
+facts to agents than to people is cloaking and would make agents and search engines distrust the site.

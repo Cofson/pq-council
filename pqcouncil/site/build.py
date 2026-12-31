@@ -277,11 +277,12 @@ def external_links_new_tab(html: str) -> str:
     return _EXTERNAL_A.sub(r'<a target="_blank" rel="noopener noreferrer" \1', html)
 
 
-def page(title: str, current: str, body: str, ctx: dict, *, scripts: str = "") -> str:
-    return external_links_new_tab(_page_html(title, current, body, ctx, scripts=scripts))
+def page(title: str, current: str, body: str, ctx: dict, *, scripts: str = "", md: str = "") -> str:
+    return external_links_new_tab(_page_html(title, current, body, ctx, scripts=scripts, md=md))
 
 
-def _page_html(title: str, current: str, body: str, ctx: dict, *, scripts: str = "") -> str:
+def _page_html(title: str, current: str, body: str, ctx: dict, *, scripts: str = "", md: str = "") -> str:
+    md = md or (current[:-5] + ".md" if current in ctx.get("md_pages", ()) else "")
     cur = ' aria-current="page"'
     sec = _section_of(current)
     present = ctx.get("pages", set())
@@ -307,6 +308,9 @@ def _page_html(title: str, current: str, body: str, ctx: dict, *, scripts: str =
 <meta name="theme-color" content="#060B16">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+{f'<link rel="alternate" type="text/markdown" href="{md}" title="This page for agents (markdown)">' if md else ""}
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<link rel="alternate" type="application/json" href="api/index.json" title="PQ Council data API">
 <script>try{{if(localStorage.getItem("pq-theme")==="light")document.documentElement.dataset.theme="light"}}catch(e){{}}</script>
 </head>
 <body>
@@ -322,7 +326,7 @@ def _page_html(title: str, current: str, body: str, ctx: dict, *, scripts: str =
 </main>
 <footer><div class="wrap">
 <p>Data snapshot {_e(ctx["snapshot_h"])}, built {_e(ctx["built_h"])}{commit_html}. Open source:
-<a href="{_e(ctx["repo_url"])}">{_e(ctx["repo_url"].removeprefix("https://"))}</a> (Apache-2.0). How we score: <a href="method.html">Method</a>. Follow updates on X: <a href="{X_URL}">@pqcouncil</a>. Need a review for your project? <a href="review.html">Contact the maintainer</a>.</p>
+<a href="{_e(ctx["repo_url"])}">{_e(ctx["repo_url"].removeprefix("https://"))}</a> (Apache-2.0). How we score: <a href="method.html">Method</a>. For agents: <a href="llms.txt">llms.txt</a> · <a href="api/index.json">JSON API</a>. Follow updates on X: <a href="{X_URL}">@pqcouncil</a>. Need a review for your project? <a href="review.html">Contact the maintainer</a>.</p>
 <p>{_e(DISCLAIMER)}</p>
 <p>{FOOTER_TERMS}</p>
 </div></footer>
@@ -1417,7 +1421,7 @@ def render_chain(a: Asset, ctx: dict) -> str:
 {"".join(tech)}
 <p class="muted small">{_e(DISCLAIMER)}</p></section>
 """
-    return page(a.name, "", body + _security_extra(a, ctx), ctx)
+    return page(a.name, "", body + _security_extra(a, ctx), ctx, md=a.slug[:-5] + ".md")
 
 
 def _host(url: str) -> str:
@@ -1542,7 +1546,7 @@ def render_hosted(a: Asset, ctx: dict) -> str:
 </div></section>
 {render_disclosure(a.kind, ctx) if a.kind in ("rwa", "custodial") or not a.issuer else ""}
 """
-    return page(a.name, "", body + _security_extra(a, ctx), ctx)
+    return page(a.name, "", body + _security_extra(a, ctx), ctx, md=a.slug[:-5] + ".md")
 
 
 def render_uncovered(a: Asset, ctx: dict) -> str:
@@ -1563,7 +1567,7 @@ def render_uncovered(a: Asset, ctx: dict) -> str:
 </section>
 {render_disclosure(a.kind, ctx, "Questions to ask the project")}
 """
-    return page(a.name, "", body + _security_extra(a, ctx), ctx)
+    return page(a.name, "", body + _security_extra(a, ctx), ctx, md=a.slug[:-5] + ".md")
 
 
 def render_documented(a: Asset, doc, ctx: dict) -> str:
@@ -1590,7 +1594,7 @@ def render_documented(a: Asset, doc, ctx: dict) -> str:
 <section class="card stack" style="max-width:820px" aria-labelledby="dc-src"><h2 id="dc-src">Sources</h2><ul class="plain small">{src}</ul></section>
 {render_disclosure(a.kind, ctx, "Questions to ask the project")}
 """
-    return page(a.name, "", body + _security_extra(a, ctx), ctx)
+    return page(a.name, "", body + _security_extra(a, ctx), ctx, md=a.slug[:-5] + ".md")
 
 
 def render_playbook(ctx: dict) -> str:
@@ -1648,7 +1652,7 @@ def render_disclosure_page(ctx: dict) -> str:
 </section>
 {groups}
 """
-    return page("Disclosure checklist", "", body, ctx)
+    return page("Disclosure checklist", "", body, ctx, md="disclosure.md" if "disclosure.html" in ctx.get("md_pages", ()) else "")
 
 
 def render_method(ctx: dict) -> str:
@@ -2579,6 +2583,16 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
         p.write_text(html, encoding="utf-8")
         written.append(p)
 
+    from pqcouncil.site.agents import AgentLayer, md_pages
+    ctx["md_pages"] = md_pages(assets, ctx, INSTITUTION_KINDS, institution_slug)
+    docs_dir = Path(__file__).resolve().parents[2] / "docs"
+    # Pages whose content already is markdown: the agent twin is the source itself.
+    md_sources = {"explainer.md": resources.files("pqcouncil.site").joinpath("static/explainer.md"),
+                  "learn.md": docs_dir / "learn.md", "playbook.md": docs_dir / "playbook.md",
+                  "disclosure.md": docs_dir / "disclosure-checklist.md"}
+    md_sources = {k: v for k, v in md_sources.items() if v.is_file()}
+    ctx["md_pages"] |= {k[:-3] + ".html" for k in md_sources} | {"portfolio.html"}
+    ctx["built"] = now.isoformat(timespec="seconds")
     w("index.html", render_home(assets, ctx))
     w("crypto.html", render_crypto(assets, ctx))
     w("institutions.html", render_institutions(ctx))
@@ -2626,6 +2640,29 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
                          for c, x in ctx["exposure"].items()}}
     (out / "data.json").write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
     written += [out / "style.css", out / "favicon.svg", out / "logo.svg", out / "data.json"]
+    stage_names = {k: v for k, v in STAGES.values()}
+    titles = {"banks": "Banks", "insurers": "Insurers", "networks": "Payment networks", "fmis": "Exchanges and clearing",
+              "neobanks": "Neobanks", "custodians": "Token issuers and custodians"}
+    bridges_rule = ctx.get("bridges") if ctx.get("bridges") is not None else _load_rule("bridges.yaml")
+    live = {b["id"]: b for b in _home_bridges(ctx)}
+    layer = AgentLayer(assets, ctx, {
+        "stage_label": lambda s: stage_names.get(s, "Not covered yet"), "stage_help": STAGE_HELP, "stage_names": stage_names,
+        "kinds": {k: {**v, "title": titles.get(k, k)} for k, v in INSTITUTION_KINDS.items()}, "institution_slug": institution_slug,
+        "bridges": lambda: [{**b, "onchain_reading": live.get(b["id"])} for b in (bridges_rule.get("bridges") or [])],
+        "wallets": lambda: ctx.get("wallets") if ctx.get("wallets") is not None else _load_rule("wallets.yaml").get("wallets") or [],
+        "libraries": lambda: _libraries(ctx),
+        "news": lambda: sorted((ctx.get("news_rules") or {}).get("curated", []), key=lambda c: str(c["date"]), reverse=True)})
+    layer.build()
+    for name, src in md_sources.items():
+        layer.files[name] = src.read_text(encoding="utf-8")
+    layer.files["portfolio.md"] = (
+        "# Portfolio quantum-exposure report (for agents)\n\nThe page builds a report in the browser from the holdings a person "
+        "enters; nothing is sent anywhere. An agent can compute the same figures from https://pqcouncil.com/api/assets.json:\n\n"
+        "- Weighted migration progress: sum of (share × score) over holdings with a score, divided by the sum of those shares.\n"
+        "- On chains with post-quantum signatures live: the share of holdings whose stage is `live`.\n"
+        "- With a published plan or shipped code: the share whose stage is `live`, `released` or `plan`.\n\n"
+        "Shares are normalised to 100%. Tokens follow their least prepared host chain, as in the asset records.\n")
+    written += layer.write(out, [p.name for p in written if p.suffix == ".html"])
     return written
 
 

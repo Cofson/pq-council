@@ -676,3 +676,26 @@ def test_home_landing_counts_bridges_and_institutions():
     # Without a bridges entry in the context, names come from rules/bridges.yaml.
     del ctx["bridges"]
     assert [b["name"] for b in _home_bridges(ctx)] == ["Wormhole", "Circle CCTP"]
+
+
+def test_agent_layer_has_the_same_facts_as_the_pages(tmp_path, monkeypatch):
+    out = _build(tmp_path, monkeypatch)
+    llms = (out / "llms.txt").read_text()
+    assert llms.startswith("# PQ Council\n\n> ") and "## How to use this site as an agent" in llms and "## Limits" in llms
+    index = json.loads((out / "api" / "index.json").read_text())
+    for name in ["assets", "institutions", "bridges", "wallets", "libraries", "news", "index"]:
+        assert index["endpoints"][name].endswith(f"api/{name}.json") and (out / "api" / f"{name}.json").exists()
+    assets = json.loads((out / "api" / "assets.json").read_text())["assets"]
+    page = json.loads((out / "data.json").read_text())["assets"]
+    # Same facts as the pages: every asset's stage and score match data.json and the HTML.
+    assert [(a["symbol"], a["stage"], a["score"]) for a in assets] == [(a["symbol"], a["stage"], a["score"]) for a in page]
+    mini = next(a for a in assets if a["page"].endswith("asset-mini.html"))
+    md = (out / "asset-mini.md").read_text()
+    assert md.startswith(f"# {mini['name']} ({mini['symbol']})") and "Cite as: PQ Council (pqcouncil.com)" in md
+    assert f"| {mini['rank']} | {mini['name']} |" in (out / "crypto.md").read_text()
+    html = (out / "asset-mini.html").read_text()
+    assert '<link rel="alternate" type="text/markdown" href="asset-mini.md"' in html
+    assert '<a href="llms.txt">llms.txt</a>' in html
+    assert "Sitemap: https://pqcouncil.com/sitemap.xml" in (out / "robots.txt").read_text()
+    assert "<loc>https://pqcouncil.com/crypto.md</loc>" in (out / "sitemap.xml").read_text()
+    assert (out / "llms-full.txt").read_text().count("# ") > 5
