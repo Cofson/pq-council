@@ -331,7 +331,7 @@ tests/                           fixtures and tests
 
 Done so far: milestones M1 to M84, from the scanning engine to six published sectors of the financial system. The full list is in [`docs/roadmap.md`](docs/roadmap.md); the plans are [`docs/top100-plan.md`](docs/top100-plan.md) and [`docs/institutions-plan.md`](docs/institutions-plan.md).
 
-Next: the security track (V3): [`docs/security-plan.md`](docs/security-plan.md).
+Next: the 2027 plan, evidence levels, a comparison audit with other trackers, freshness targets, score history, evidence and disputes for projects, and a full-stack view per chain: [`docs/plan-2027.md`](docs/plan-2027.md).
 
 ## Review
 
