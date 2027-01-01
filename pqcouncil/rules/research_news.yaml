@@ -10,6 +10,17 @@
 
 curated:
   - date: 2026-12-30
+    who: Zcash Labs (sponsored press release; the Zakura project pages were not reachable)
+    topic: schemes
+    title: "Zcash announces Hinoki, a post-quantum proof system for shielded payments, targeted for NU9 in January 2027"
+    url: https://globenewswire.com/news-release/2026/12/30/3428644/0/en/zcash-targets-january-2027-for-post-quantum-private-payments.html
+    summary: >-
+      The release says Hinoki, a new proof system introduced on December 29, would replace the proofs
+      under Zcash's Ironwood pool in NU9, targeted for January 2027, and that a post-quantum signature
+      system, Bonsai, has been live since December 17. Speed figures are the team's own claims and no
+      testnet is mentioned: a plan, so Zcash's stage does not change yet.
+
+  - date: 2026-12-30
     who: Ethereum Foundation (Vitalik Buterin)
     topic: ethereum
     title: "First post-quantum signature verifiers go live on Ethereum mainnet"
