@@ -83,7 +83,7 @@ const TOOLS = [
     description: "What PQ Council measures, the snapshot date, headline figures and the limits of the score. Call this first.",
     inputSchema: { type: "object", properties: {} } },
   { name: "get_asset", title: "Post-quantum readiness of a crypto asset",
-    description: "Stage, score (0-100), plan with source, risks and what holders can do, for one asset in the CoinGecko top 100.",
+    description: "Stage, score (0-100), plan with source, evidence level with its artifacts (spec, commit, release, on-chain), risks and what holders can do, for one asset in the CoinGecko top 100.",
     inputSchema: { type: "object", properties: { asset: { type: "string", description: "Symbol or name, e.g. BTC, Ethereum" } }, required: ["asset"] } },
   { name: "list_assets", title: "List crypto assets by stage",
     description: "Assets of the CoinGecko top 100 with stage and score, optionally filtered by stage.",
@@ -126,7 +126,8 @@ async function callTool(name, args) {
   }
   if (name === "list_assets") {
     const rows = assetsDoc.assets.filter((a) => !args.stage || a.stage === args.stage).slice(0, args.limit || 100)
-      .map((a) => ({ rank: a.rank, symbol: a.symbol, name: a.name, stage: a.stage_label, score: a.score, page: a.page }));
+      .map((a) => ({ rank: a.rank, symbol: a.symbol, name: a.name, stage: a.stage_label, score: a.score,
+                     evidence: a.evidence ? a.evidence.level_label : null, page: a.page }));
     return text({ count: rows.length, assets: rows }, meta);
   }
   if (name === "find_institution") {

@@ -81,7 +81,8 @@ class AgentLayer:
                 "stage": stage_key, "stage_label": stage_label, "stage_meaning": self.h["stage_help"].get(stage_key, ""),
                 "score": a.score, "headline": a.headline, "plan": a.plan, "plan_source": a.plan_url or None,
                 "host_chains": a.hosts, "risks": [{"title": r.title, "level": r.level, "text": r.text} for r in a.risks],
-                "what_to_do": a.actions, "page": SITE + a.slug, "markdown": SITE + md_name(a.slug)}
+                "what_to_do": a.actions, "evidence": a.evidence.to_dict() if getattr(a, "evidence", None) else None,
+                "page": SITE + a.slug, "markdown": SITE + md_name(a.slug)}
 
     def institutions(self) -> dict[str, list[dict]]:
         out = {}
@@ -228,6 +229,20 @@ class AgentLayer:
                 lines.append(f"- Plan source: {a['plan_source']}")
             if a["host_chains"]:
                 lines.append("- Host chains: " + ", ".join(a["host_chains"]))
+            ev = a.get("evidence")
+            if ev:
+                lines += ["", "## Evidence behind the plan", "",
+                          f"- Level: {ev['level_label']} ({ev['level_rank']} of {len(ev['levels']) - 1}) — {ev['meaning']}",
+                          "- Levels, weakest to strongest: " + " < ".join(ev["levels"])]
+                if ev["via"]:
+                    lines.append(f"- Follows {ev['via']}, its host chain with the weakest evidence.")
+                elif ev["derived"]:
+                    lines.append("- Derived from the stage: no reviewed evidence entry yet.")
+                elif ev["reviewed"]:
+                    lines.append(f"- Reviewed: {ev['reviewed']}")
+                if ev["note"] and not ev["derived"]:
+                    lines.append(f"- Note: {ev['note']}")
+                lines += [f"- {x['kind_label']}: {x['ref']} — {x['url']}" for x in ev["artifacts"]]
             if a["risks"]:
                 lines += ["", "## What is at risk", ""] + [f"- {r['title']} ({r['level']}): {r['text']}" for r in a["risks"]]
             if a["what_to_do"]:
