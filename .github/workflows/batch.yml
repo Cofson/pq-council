@@ -103,6 +103,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site/
+          # v4+ drops dot folders by default; /.well-known (AI catalog, MCP Server Card) and .nojekyll must ship.
+          include-hidden-files: true
 
   deploy:
     needs: batch

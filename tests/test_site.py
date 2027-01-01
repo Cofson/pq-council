@@ -718,3 +718,11 @@ def test_site_has_canonical_and_share_tags(tmp_path, monkeypatch):
     home = (out / "index.html").read_text()
     assert '<link rel="canonical" href="https://pqcouncil.com/">' in home
     assert home.count('name="description"') == 1
+
+
+def test_pages_upload_keeps_well_known():
+    # upload-pages-artifact v4+ excludes dot folders unless told otherwise; /.well-known must reach the site.
+    root = Path(__file__).parents[1] / ".github" / "workflows"
+    for wf in ["publish.yml", "batch.yml"]:
+        text = (root / wf).read_text()
+        assert "upload-pages-artifact" in text and "include-hidden-files: true" in text, wf
