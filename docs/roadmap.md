@@ -1,6 +1,6 @@
 # Roadmap
 
-Every milestone so far, newest at the bottom. The current plan for each part is in [`top100-plan.md`](top100-plan.md) (crypto) and [`institutions-plan.md`](institutions-plan.md) (financial system); release notes are in the [changelog](../CHANGELOG.md).
+Every milestone so far, newest at the bottom. **The forward plan for 2027 (P1–P8) is in [`plan-2027.md`](plan-2027.md).** The current plan for each part is in [`top100-plan.md`](top100-plan.md) (crypto) and [`institutions-plan.md`](institutions-plan.md) (financial system); release notes are in the [changelog](../CHANGELOG.md).
 
 Coverage milestones are listed in [`top100-plan.md`](top100-plan.md):
 
