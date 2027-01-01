@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Cofson/pq-council",
+  "title": "PQ Council",
+  "description": "Post-quantum readiness of the CoinGecko top 100 and the largest banks, with sources.",
+  "version": "1.6.0",
+  "websiteUrl": "https://pqcouncil.com",
+  "repository": {
+    "url": "https://github.com/Cofson/pq-council",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://pqcouncil.com/mcp"
+    }
+  ]
+}

@@ -9,3 +9,4 @@ dist/
 /site/
 !explorer-sources/**/*.json
 !data/*.json
+!/server.json
