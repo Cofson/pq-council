@@ -1,2 +1,0 @@
-### Added
-- `/.well-known/ai-catalog.json` and `/.well-known/mcp/server-card.json`, generated at build time, so MCP clients and directories can discover the MCP server at `/mcp` from the domain alone (MCP Server Card discovery, AI Catalog). The card is named `com.pqcouncil/pq-council` after the domain, marks the server as open (no sign-in) and free for PulseMCP, and a test keeps its remote and version in line with `server.json`.

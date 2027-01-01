@@ -3,8 +3,24 @@
   "name": "io.github.Cofson/pq-council",
   "title": "PQ Council",
   "description": "Post-quantum readiness of the CoinGecko top 100 and the largest banks, with sources.",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "websiteUrl": "https://pqcouncil.com",
+  "icons": [
+    {
+      "src": "https://pqcouncil.com/icon-256.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "256x256"
+      ]
+    },
+    {
+      "src": "https://pqcouncil.com/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
   "repository": {
     "url": "https://github.com/Cofson/pq-council",
     "source": "github"

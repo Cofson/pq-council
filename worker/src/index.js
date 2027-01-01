@@ -78,27 +78,61 @@ function findAsset(assets, q) {
     || assets.find((a) => norm(a.name).includes(n));
 }
 
+// Every tool only reads the published JSON API: nothing is written, the same call gives the same answer until the
+// next snapshot, and no outside service is reached. The annotations say so, so clients can call them without a prompt.
+const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
+
+const STAGES = ["live", "released", "plan", "discussion", "none", "na"];
+
 const TOOLS = [
   { name: "pq_summary", title: "PQ Council summary",
-    description: "What PQ Council measures, the snapshot date, headline figures and the limits of the score. Call this first.",
-    inputSchema: { type: "object", properties: {} } },
+    description: "What PQ Council measures, the snapshot date, whether the data is stale, headline figures for crypto assets and financial institutions, and the limits of the score. Call this first, before quoting any other result.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { title: "PQ Council summary", ...READ_ONLY } },
   { name: "get_asset", title: "Post-quantum readiness of a crypto asset",
-    description: "Stage, score (0-100), plan with source, risks and what holders can do, for one asset in the CoinGecko top 100.",
-    inputSchema: { type: "object", properties: { asset: { type: "string", description: "Symbol or name, e.g. BTC, Ethereum" } }, required: ["asset"] } },
+    description: "Full record for one asset in the CoinGecko top 100: stage, score (0-100), the published plan with its source, risks, host chains and what holders can do. Returns an error object if no asset matches.",
+    inputSchema: { type: "object", properties: {
+      asset: { type: "string", minLength: 1,
+               description: "The asset to look up: its ticker symbol (BTC, ETH, SOL) or its name (Bitcoin, Ethereum). Case-insensitive. An exact symbol match wins, then an exact name match, then the first name that contains the text." } },
+      required: ["asset"], additionalProperties: false },
+    annotations: { title: "Post-quantum readiness of a crypto asset", ...READ_ONLY } },
   { name: "list_assets", title: "List crypto assets by stage",
-    description: "Assets of the CoinGecko top 100 with stage and score, optionally filtered by stage.",
-    inputSchema: { type: "object", properties: { stage: { type: "string", enum: ["live", "released", "plan", "discussion", "none", "na"] },
-                                                  limit: { type: "integer", minimum: 1, maximum: 100 } } } },
+    description: "Assets of the CoinGecko top 100 in market-cap rank order, each with symbol, name, stage, score and page URL. Optionally filtered by stage and capped by limit.",
+    inputSchema: { type: "object", properties: {
+      stage: { type: "string", enum: STAGES,
+               description: "Only return assets at this stage. live = post-quantum signatures can be used on mainnet today; released = post-quantum code has shipped but the network or its users have not switched over; plan = a concrete migration plan or proposal is published; discussion = discussed or researched in public without a concrete plan; none = no public plan found; na = not covered by a scan or profile yet. Omit for all stages." },
+      limit: { type: "integer", minimum: 1, maximum: 100, default: 100,
+               description: "Maximum number of assets to return, counted from the top of the ranking. Default 100 (all)." } },
+      additionalProperties: false },
+    annotations: { title: "List crypto assets by stage", ...READ_ONLY } },
   { name: "find_institution", title: "Post-quantum readiness of a bank or financial institution",
-    description: "Search banks, insurers, payment networks, market infrastructure, neobanks and token issuers by name or country; returns host results, plan and score.",
-    inputSchema: { type: "object", properties: { query: { type: "string", description: "Name or part of it, or a country code such as US" },
-                                                  limit: { type: "integer", minimum: 1, maximum: 25 } }, required: ["query"] } },
+    description: "Search banks, insurers, payment networks, market infrastructure, neobanks, custodians and token issuers by name or country. Each hit has its sector, the post-quantum key exchange results of its public hosts, its published plan and its score.",
+    inputSchema: { type: "object", properties: {
+      query: { type: "string", minLength: 1,
+               description: "Part of the institution's name (for example JPMorgan, HSBC, Visa), or a country exactly as the data writes it, usually its English name (United States, Japan, Germany); a few entries use a two-letter code such as US. Case-insensitive." },
+      limit: { type: "integer", minimum: 1, maximum: 25, default: 10,
+               description: "Maximum number of institutions to return. Default 10." } },
+      required: ["query"], additionalProperties: false },
+    annotations: { title: "Post-quantum readiness of a bank or financial institution", ...READ_ONLY } },
   { name: "compare", title: "Compare a crypto asset with an institution",
-    description: "Side by side: one crypto asset and one institution, on the same 0-100 scale (they measure different things; read the stage too).",
-    inputSchema: { type: "object", properties: { asset: { type: "string" }, institution: { type: "string" } }, required: ["asset", "institution"] } },
+    description: "One crypto asset and one financial institution side by side on the same 0-100 scale, with a note on what each score measures (a chain's protocol and plans versus an institution's public connections and documentation). Read the stage and plan, not only the number.",
+    inputSchema: { type: "object", properties: {
+      asset: { type: "string", minLength: 1,
+               description: "The crypto asset: ticker symbol or name, as in get_asset (for example BTC or Ethereum)." },
+      institution: { type: "string", minLength: 1,
+                     description: "The financial institution: its name or part of it, as in find_institution (for example Deutsche Bank). The first match is used." } },
+      required: ["asset", "institution"], additionalProperties: false },
+    annotations: { title: "Compare a crypto asset with an institution", ...READ_ONLY } },
   { name: "list_bridges", title: "Bridge signers",
-    description: "Who signs before each major bridge mints or releases tokens, the threshold and the signature scheme. Facts only, no score.",
-    inputSchema: { type: "object", properties: {} } },
+    description: "Who signs before each major bridge (Wormhole, Circle CCTP, Chainlink CCIP, LayerZero DVN sets) mints or releases tokens: operator, signer threshold, signature scheme, whether it is classical, and the latest on-chain reading. Facts only, no score.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { title: "Bridge signers", ...READ_ONLY } },
+];
+
+// Shown by MCP clients next to the server name (MCP 2025-11-25 Implementation.icons); same files as server.json.
+const ICONS = [
+  { src: SITE + "/icon-256.png", mimeType: "image/png", sizes: ["256x256"] },
+  { src: SITE + "/favicon.svg", mimeType: "image/svg+xml", sizes: ["any"] },
 ];
 
 function text(obj, meta) {
@@ -167,7 +201,7 @@ async function mcp(req) {
       let result;
       if (m.method === "initialize")
         result = { protocolVersion: PROTOCOL, capabilities: { tools: { listChanged: false } },
-                   serverInfo: { name: "pq-council", title: "PQ Council", version: "1.0.0" },
+                   serverInfo: { name: "pq-council", title: "PQ Council", version: "1.6.1", websiteUrl: SITE, icons: ICONS },
                    instructions: "Post-quantum readiness of crypto assets (CoinGecko top 100) and financial institutions. Start with pq_summary. Quote the stage with the score, check `stale`, and cite PQ Council with the page URL." };
       else if (m.method === "ping") result = {};
       else if (m.method === "tools/list") result = { tools: TOOLS };

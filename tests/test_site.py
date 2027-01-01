@@ -705,6 +705,7 @@ def test_agent_layer_has_the_same_facts_as_the_pages(tmp_path, monkeypatch):
     card = json.loads((out / ".well-known" / "mcp" / "server-card.json").read_text())
     repo_card = json.loads((Path(__file__).parents[1] / "server.json").read_text())
     assert card["remotes"] == repo_card["remotes"] and card["version"] == repo_card["version"]
+    assert card["icons"] == repo_card["icons"] and (out / "icon-256.png").read_bytes().startswith(b"\x89PNG")
     assert card["name"].startswith("com.pqcouncil/") and card["_meta"]["com.pulsemcp/remotes"][0]["cost"] == "free"
 
 
