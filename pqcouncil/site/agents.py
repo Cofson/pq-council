@@ -9,6 +9,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from pqcouncil import __version__
+
 SITE = "https://pqcouncil.com/"
 CITE = "PQ Council (pqcouncil.com), snapshot {snapshot}, {url}"
 COVERAGE = {"client": "scored from a scan of its own public node software",
@@ -25,6 +27,31 @@ LIMITS = [
     "Tokens follow their least prepared host chain. Custodial and closed assets are scored from documentation.",
     "Security facts (bridges, wallets, PQ libraries, incidents) carry no score and never change a readiness score.",
 ]
+
+
+def server_card() -> dict:
+    """The MCP Server Card for the server at /mcp (served by worker/), named after the domain so directories can
+    confirm it is ours. Same fields as server.json in the repo root, plus PulseMCP's auth/cost note: open and free."""
+    mcp = SITE + "mcp"
+    return {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "com.pqcouncil/pq-council",
+        "version": __version__,
+        "title": "PQ Council",
+        "description": "Post-quantum readiness of the CoinGecko top 100 and the largest banks, with sources.",
+        "websiteUrl": SITE,
+        "repository": {"url": "https://github.com/Cofson/pq-council", "source": "github"},
+        "remotes": [{"type": "streamable-http", "url": mcp}],
+        "_meta": {"com.pulsemcp/remotes": [{"url": mcp, "authentication": "open", "cost": "free"}]},
+    }
+
+
+def ai_catalog() -> dict:
+    """/.well-known/ai-catalog.json: lets MCP clients and directories discover the server on this domain."""
+    return {"specVersion": "1.0", "entries": [{
+        "identifier": "urn:air:pqcouncil.com:mcp:pq-council",
+        "type": "application/mcp-server-card+json",
+        "url": SITE + ".well-known/mcp/server-card.json"}]}
 
 
 def _md_table(head: list[str], rows: list[list]) -> str:
@@ -236,6 +263,11 @@ class AgentLayer:
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(text, encoding="utf-8")
             written.append(p)
+        well_known = out / ".well-known"
+        (well_known / "mcp").mkdir(parents=True, exist_ok=True)
+        (well_known / "ai-catalog.json").write_text(json.dumps(ai_catalog(), indent=2) + "\n", encoding="utf-8")
+        (well_known / "mcp" / "server-card.json").write_text(json.dumps(server_card(), indent=2) + "\n", encoding="utf-8")
+        written += [well_known / "ai-catalog.json", well_known / "mcp" / "server-card.json"]
         (out / "robots.txt").write_text(
             "# People and agents are welcome. Agents: start at /llms.txt (markdown) or /api/index.json (JSON).\n"
             "User-agent: *\nAllow: /\n\nSitemap: " + SITE + "sitemap.xml\n", encoding="utf-8")

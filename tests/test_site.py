@@ -699,6 +699,13 @@ def test_agent_layer_has_the_same_facts_as_the_pages(tmp_path, monkeypatch):
     assert "Sitemap: https://pqcouncil.com/sitemap.xml" in (out / "robots.txt").read_text()
     assert "<loc>https://pqcouncil.com/crypto.md</loc>" in (out / "sitemap.xml").read_text()
     assert (out / "llms-full.txt").read_text().count("# ") > 5
+    catalog = json.loads((out / ".well-known" / "ai-catalog.json").read_text())
+    entry = catalog["entries"][0]
+    assert entry["type"] == "application/mcp-server-card+json" and entry["url"].endswith(".well-known/mcp/server-card.json")
+    card = json.loads((out / ".well-known" / "mcp" / "server-card.json").read_text())
+    repo_card = json.loads((Path(__file__).parents[1] / "server.json").read_text())
+    assert card["remotes"] == repo_card["remotes"] and card["version"] == repo_card["version"]
+    assert card["name"].startswith("com.pqcouncil/") and card["_meta"]["com.pulsemcp/remotes"][0]["cost"] == "free"
 
 
 def test_site_has_canonical_and_share_tags(tmp_path, monkeypatch):
