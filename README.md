@@ -71,8 +71,8 @@ Generated from the score lock and the registry, so it always matches the dashboa
 | ADA | [cardano](reports/chains/cardano.md) | 51 | discussion |
 | M | [memecore](reports/chains/memecore.md) | 50 | none found |
 | ETH | [go-ethereum](reports/chains/go-ethereum.md) + [reth](reports/chains/reth.md) + [lighthouse](reports/chains/lighthouse.md) + [prysm](reports/chains/prysm.md) | 48 | proposal |
-| ZEC | [zebra](reports/chains/zebra.md) | 48 | proposal |
 | HYPE | closed source, scored from documentation | 48 | proposal |
+| ZEC | [zebra](reports/chains/zebra.md) | 48 | proposal |
 | DOT | [polkadot-sdk](reports/chains/polkadot-sdk.md) | 48 | proposal |
 | ICP | [ic](reports/chains/ic.md) | 48 | proposal |
 | ARB | [nitro](reports/chains/nitro.md) | 48 | discussion |
