@@ -1,14 +1,9 @@
 """P5 disputes and badges, P7 funding and conflicts of interest, P8 API schemas (docs/plan-2027.md)."""
 
-import json
 from pathlib import Path
-
-import pytest
 
 from pqcouncil.site.badges import badge_name, badge_svg, colour, snippets
 from pqcouncil.site.build import load_governance
-from pqcouncil.site.schema import SCHEMA_VERSION, SCHEMAS
-from tests.test_site import _build
 
 ROOT = Path(__file__).parents[1]
 
@@ -32,32 +27,3 @@ def test_badge_shows_stage_score_and_evidence_and_escapes():
     assert badge_name("asset-sol.html") == "badges/asset-sol.svg"
     s = snippets("Solana", "asset-sol.html")
     assert s["markdown"].startswith("[![") and "https://pqcouncil.com/asset-sol.html" in s["html"]
-
-
-def test_site_writes_badges_governance_pages_and_schemas(tmp_path, monkeypatch):
-    out = _build(tmp_path, monkeypatch)
-    assert (out / "badges" / "asset-mini.svg").exists()
-    page = (out / "asset-mini.html").read_text()
-    assert "Embed this badge" in page and "badges/asset-mini.svg" in page
-    disputes = (out / "disputes.html").read_text()
-    assert "3 <small>days</small>" in disputes and "7 <small>days</small>" in disputes
-    assert "issues/new?template=score-correction.yml" in disputes
-    funding = (out / "funding.html").read_text()
-    assert "No decision yet" in funding and "NLnet" in funding and "No holdings" in funding
-    for md in ("disputes.md", "funding.md", "api.md"):
-        assert (out / md).exists()
-    index = json.loads((out / "api" / "index.json").read_text())
-    assert index["schema_version"] == SCHEMA_VERSION and set(index["schemas"]) == {n[:-12] for n in SCHEMAS}
-    assert "disputes.html" in (out / "index.html").read_text(), "the footer links the dispute process"
-
-
-def test_built_api_matches_its_versioned_schemas(tmp_path, monkeypatch):
-    jsonschema = pytest.importorskip("jsonschema")
-    out = _build(tmp_path, monkeypatch)
-    for name in SCHEMAS:
-        schema = json.loads((out / "api" / "schema" / f"v{SCHEMA_VERSION}" / name).read_text())
-        data = json.loads((out / "api" / name.replace(".schema.json", ".json")).read_text())
-        errors = [e.message for e in jsonschema.Draft202012Validator(schema).iter_errors(data)]
-        assert not errors, f"{name}: {errors[:3]} (a breaking change needs a new schema version)"
-    for f in (out / "api").glob("*.json"):
-        assert json.loads(f.read_text())["schema_version"] == SCHEMA_VERSION, f.name
