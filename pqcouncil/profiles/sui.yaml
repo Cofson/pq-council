@@ -71,12 +71,12 @@ mitigations:
     points: 5
 
 migration_plan:
-  # Mysten (Aug 2026): ML-DSA-65 accounts testnet end-2026, mainnet Q1 2027;
-  # SLH-DSA vaults in Move later in 2026.
-  status: proposal
-  url: https://www.sui.io/blog/suis-post-quantum-signature-schemes
+  # ML-DSA-65 signatures live on mainnet with protocol version 145 (epoch 1336, 9 Dec 2026), opt-in through
+  # address aliases; consensus and checkpoint signatures are scheduled separately (P2 comparison audit, Jan 2027).
+  status: activated
+  url: https://www.sui.io/blog/making-sui-quantum-ready
 
 # Plain-language summary for the dashboard (business readers).
 briefing:
   headline: Sui accounts sign with Ed25519 or ECDSA, validators with BLS, and zkLogin relies on pairing-based proofs.
-  plan: ML-DSA-65 native accounts on testnet by end of 2026, mainnet targeted for Q1 2027; SLH-DSA vaults in Move.
+  plan: ML-DSA-65 signatures are live on mainnet since 9 December 2026 (protocol version 145), opt-in through address aliases without changing address; consensus and checkpoint signatures and SLH-DSA vaults come later.

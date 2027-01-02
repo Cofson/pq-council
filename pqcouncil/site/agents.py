@@ -114,6 +114,7 @@ class AgentLayer:
         wallets = self.h["wallets"]()
         libraries = self.h["libraries"]()
         news = self.h["news"]()
+        comparison = self.h["comparison"]() if "comparison" in self.h else {}
         meta = {"snapshot": self.ctx.get("snapshot"), "built": self.ctx.get("built"), "stale": self.ctx.get("fresh"),
                 "license": "Code Apache-2.0. Bank list and hosts: PostQuantumSecurity.org, CC BY 4.0 (attribution required).",
                 "cite_as": CITE.format(snapshot=self.snapshot, url="<page URL>"), "limits": LIMITS}
@@ -122,7 +123,8 @@ class AgentLayer:
                "bridges.json": {**meta, "bridges": bridges},
                "wallets.json": {**meta, "wallets": wallets},
                "libraries.json": {**meta, "libraries": libraries},
-               "news.json": {**meta, "news": news}}
+               "news.json": {**meta, "news": news},
+               "comparison.json": {**meta, **comparison}}
         api["index.json"] = {**meta, "name": "PQ Council", "site": SITE, "llms_txt": SITE + "llms.txt", "mcp": SITE + "mcp",
                              "endpoints": {**{name[:-5]: SITE + "api/" + name for name in api}, "index": SITE + "api/index.json"},
                              "markdown": "Every page has a markdown twin: replace .html with .md (e.g. " + SITE + "crypto.md)."}
@@ -149,7 +151,8 @@ class AgentLayer:
                  ("Wallets and custody HSMs: post-quantum support", "wallets.md"),
                  ("Post-quantum libraries: known advisories", "libraries.md"),
                  ("Method: stages, scoring rules and limits", "method.md"),
-                 ("Researcher news digest", "news.md")]
+                 ("Researcher news digest", "news.md"),
+                 ("Comparison audit: the 20 largest chains against CoinMarketCap and DefiLlama", "trackers.md")]
         how = ["- MCP server (no sign-in): " + SITE + "mcp — tools pq_summary, get_asset, list_assets, find_institution, compare, list_bridges.",
                "- Prefer the JSON API for numbers: " + SITE + "api/index.json lists every endpoint.",
                "- Every HTML page has a markdown twin at the same name with .md (asset pages: asset-<symbol>.md; "
@@ -194,6 +197,18 @@ class AgentLayer:
                                                   if k not in ("name", "sources", "carries") and v not in (None, "", [])) + "\n"
                + "- Sources: " + "; ".join(f"{s['url']} (read {s['read']})" for s in b.get("sources") or []) + "\n"
                for b in bridges] + ["Data: " + SITE + "api/bridges.json", ""])
+        rows = comparison.get("rows") or []
+        self.files["trackers.md"] = "\n".join(
+            [f"# How do we compare with other trackers? (compared {comparison.get('reviewed', '')})", "",
+             "The 20 largest chains in the top 100 with their own plan, against the public post-quantum trackers. Each tracker's "
+             "entry is quoted as it showed on the read date; ours is the evidence level. Where a tracker was ahead, we checked the "
+             "primary source and updated our data.", "",
+             *[f"- {t.get('name')}: {t.get('url')} — " + (t.get("how", "") if t.get("status") else f"read {t.get('read')} ({t.get('their_date', '')})")
+               for t in (comparison.get("trackers") or {}).values()], "",
+             _md_table(["#", "Chain", "PQ Council", "CoinMarketCap", "DefiLlama", "Verdict"],
+                       [[r["rank"], f"{r['name']} ({r['symbol']})", r["ours"], r["cmc"] or "not listed", r["defillama"], r["verdict_label"]]
+                        for r in rows]), "",
+             *[f"- {r['symbol']}: {r['note']}" for r in rows], "", "Data: " + SITE + "api/comparison.json", ""])
         self.files["wallets.md"] = "\n".join(
             [f"# Wallets and custody HSMs: post-quantum support (snapshot {self.snapshot})", "",
              "Device protection, transaction signing and available algorithms are kept apart. A wallet that supports ML-DSA "
@@ -304,7 +319,7 @@ class AgentLayer:
 def md_pages(assets, ctx: dict, kinds: dict, institution_slug) -> set[str]:
     """The HTML pages that get a markdown twin, known before any page is rendered (for the <link rel=alternate> tags)."""
     pages = {"index.html", "crypto.html", "institutions.html", "bridges.html", "wallets.html", "libraries.html",
-             "method.html", "news.html"} | {a.slug for a in assets}
+             "method.html", "news.html", "trackers.html"} | {a.slug for a in assets}
     for kind, k in kinds.items():
         lock = ctx.get(k["lock"]) or {}
         if lock.get("published"):

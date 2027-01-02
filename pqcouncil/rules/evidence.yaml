@@ -26,12 +26,15 @@
 #   spec: bip, eip, cip, simd, bep, nep, chip, spec    code: commit, pr, release, code    on-chain: tx, contract
 #   project: docs, announcement                        other: press
 #
+# An entry may carry its own reviewed: date when it was re-checked after the file-wide date.
+#
 # Tokens follow their host chains (the weakest host's level), like their stage. Entries are keyed by the asset's
 # symbol in registry/coingecko-top100.yaml.
 reviewed: 2027-01-01
 levels: [none, announced, specified, in-code, testnet, mainnet-opt-in, default]
 chains:
   BTC:
+    reviewed: 2027-01-02
     level: specified
     note: >-
       BIP-360 (P2MR) and BIP-361 are draft specifications; SHRINCS, the hash-based scheme in the December 2026
@@ -41,6 +44,7 @@ chains:
       - {kind: bip, ref: BIP-361, url: "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki"}
       - {kind: pr, ref: "bitcoin/bips#2407 (SHRINCS)", url: "https://github.com/bitcoin/bips/pull/2407"}
   ETH:
+    reviewed: 2027-01-02
     level: testnet
     note: >-
       The Hegota scope (EIP-8141 frame transactions with hash-based signatures) runs on hegota-devnet-0 since
@@ -54,6 +58,7 @@ chains:
       - {kind: contract, ref: "ethereum/evm-pq-verifiers (mainnet, 30 Dec 2026)", url: "https://github.com/ethereum/evm-pq-verifiers"}
       - {kind: announcement, ref: "EF PQAI #2 (8 Dec 2026)", url: "https://blog.ethereum.org/2026/12/08/pqai-2"}
   BNB:
+    reviewed: 2027-01-02
     level: testnet
     note: >-
       BEP-736 (ML-DSA and SLH-DSA verification for smart accounts, Hooke hard fork) shipped in bsc v1.8.3 and has
@@ -62,11 +67,17 @@ chains:
       - {kind: release, ref: "bsc v1.8.3", url: "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3"}
       - {kind: announcement, ref: "BNB Chain: next steps in post-quantum security", url: "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security"}
   XRP:
+    reviewed: 2027-01-02
     level: announced
-    note: Ripple targets native post-quantum signatures through an amendment by 2028, tested on Devnet first.
+    note: >-
+      Ripple targets native post-quantum signatures through an amendment, now in 2027. AlphaNet, a developer
+      network, runs four schemes in test, and trackers cite a draft specification (XLS-295) and an unmerged rippled
+      branch; we could not find the draft's text in the XRPL-Standards repository, so the level stays at announced.
     artifacts:
       - {kind: announcement, ref: "Ripple: post-quantum readiness on the XRP Ledger", url: "https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/"}
+      - {kind: press, ref: "crypto.news: XRP Ledger tests four quantum-resistant algorithms", url: "https://crypto.news/xrp-ledger-tests-four-quantum-resistant-algorithms/"}
   SOL:
+    reviewed: 2027-01-02
     level: specified
     note: >-
       SIMD-0759 (fees paid with post-quantum signatures) and SIMD-0742 (8,192-byte transactions) are proposals;
@@ -76,6 +87,7 @@ chains:
       - {kind: simd, ref: "SIMD-0759, SIMD-0742", url: "https://github.com/solana-foundation/solana-improvement-documents"}
       - {kind: announcement, ref: "Solana Foundation: Solana is going post-quantum", url: "https://solana.com/news/solana-is-going-post-quantum"}
   TRX:
+    reviewed: 2027-01-02
     level: announced
     note: >-
       Post-quantum signatures were announced and reported on the Nile testnet, but only in press coverage; the
@@ -83,6 +95,7 @@ chains:
     artifacts:
       - {kind: press, ref: "The Block: Justin Sun says TRON is launching a post-quantum upgrade plan", url: "https://www.theblock.co/post/397572/justin-sun-says-tron-launching-post-quantum-upgrade-plan"}
   HYPE:
+    reviewed: 2027-01-02
     level: testnet
     closed: true
     note: >-
@@ -91,28 +104,45 @@ chains:
     artifacts:
       - {kind: docs, ref: "Hyperliquid documentation (testnet post-quantum signatures)", url: "https://hyperliquid.gitbook.io/hyperliquid-docs"}
   ZEC:
-    level: announced
-    note: Quantum-recoverable wallets and a hash-based signature proposal (Bonsai) were announced; no ZIP number or merged code was found.
+    reviewed: 2027-01-02
+    level: mainnet-opt-in
+    note: >-
+      NU8 activated on mainnet on 17 December 2026 (block 3,685,000) with Bonsai hash-based signatures for
+      transparent addresses (ZIP 273, ZIP 274), shipped in Zebra 8.0.0. Holders opt in by moving funds to Bonsai
+      addresses; shielded funds are not covered yet.
     artifacts:
-      - {kind: press, ref: "CoinDesk: Zcash quantum-recoverable wallets (8 May 2026)", url: "https://www.coindesk.com/tech/2026/05/08/zcash-to-roll-out-quantum-recoverable-wallets-within-a-month-go-quantum-proof-by-2027"}
+      - {kind: release, ref: "Zebra 8.0.0 (NU8)", url: "https://github.com/ZcashFoundation/zebra/releases"}
+      - {kind: spec, ref: "ZIP 273, ZIP 274 (Bonsai)", url: "https://zips.z.cash/"}
+      - {kind: press, ref: "The Block: Zcash launches quantum-resistant transparent addresses (17 Dec 2026)", url: "https://www.theblock.co/news/ecosystems/2026-12-17-zcash-launches-quantum-resistant-transparent-addresses-ahead-of-planned-upgrade-for-shielded-transactions-455903"}
   DOGE:
+    reviewed: 2027-01-02
     level: none
   XMR:
+    reviewed: 2027-01-02
     level: announced
     note: A research roadmap (FCMP++ and Carrot, then Jamtis-PQ, then a post-quantum protocol) without specifications or dates.
     artifacts:
       - {kind: docs, ref: "Monero weekly roundup, issue 6", url: "https://www.monero.how/monero-weekly-roundup/issue-6"}
   ADA:
-    level: announced
-    note: Problem statements (CPS-0027, CPS-0030) and funded research; a problem statement is not a specification.
+    reviewed: 2027-01-02
+    level: specified
+    note: CIP-0206 (ML-DSA and SLH-DSA verification builtins for Plutus, created October 2026) is merged with status Proposed; it has no implementors yet and no hard fork includes it.
     artifacts:
+      - {kind: cip, ref: CIP-0206, url: "https://github.com/cardano-foundation/CIPs/tree/master/CIP-0206"}
       - {kind: docs, ref: CPS-0027, url: "https://github.com/cardano-foundation/CIPs/tree/master/CPS-0027"}
   XLM:
-    level: announced
-    note: The Quantum Preparedness Plan sets ML-DSA contract accounts and a 2027 protocol upgrade; no CAP or released code was found yet.
+    reviewed: 2027-01-02
+    level: mainnet-opt-in
+    note: >-
+      Protocol 30 (CAP-87), live on mainnet since November 2026, adds native ML-DSA verification that Soroban
+      contract accounts can require. Contract accounts only: classic accounts still sign with Ed25519 until Stage 2
+      (Q1 2027 target), and no audited wallet offers it yet.
     artifacts:
+      - {kind: spec, ref: CAP-87, url: "https://github.com/stellar/stellar-protocol/blob/master/core/cap-0087.md"}
+      - {kind: release, ref: "stellar-core releases (Protocol 30)", url: "https://github.com/stellar/stellar-core/releases"}
       - {kind: announcement, ref: "Stellar: Quantum Preparedness Plan", url: "https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan"}
   BCH:
+    reviewed: 2027-01-02
     level: specified
     note: >-
       CHIP-2026-06 specifies post-quantum and hybrid signatures for the May 2027 upgrade (lock-in not confirmed).
@@ -120,31 +150,51 @@ chains:
     artifacts:
       - {kind: chip, ref: CHIP-2026-06, url: "https://bitcoincashresearch.org/t/chip-2026-06-post-quantum-and-hybrid-signatures/1864"}
   LTC:
+    reviewed: 2027-01-02
     level: none
   CC:
-    level: in-code
-    note: Canton 3.6.1 ships experimental, opt-in ML-DSA-65 signing; it is off by default and no network is known to require it.
+    reviewed: 2027-01-02
+    level: mainnet-opt-in
+    note: >-
+      ML-DSA-65 signing became available for production use on Canton MainNet on 19 December 2026 (Splice
+      0.10.6), after a Super Validator vote. Opt-in: holders move assets to a compatible wallet, ideally with an
+      ML-DSA-65 validator.
     artifacts:
+      - {kind: release, ref: "Splice releases (0.10.6)", url: "https://github.com/hyperledger-labs/splice/releases"}
       - {kind: release, ref: "Canton 3.6.1 release notes", url: "https://github.com/digital-asset/canton/blob/main/release-notes/3.6.1.md"}
+      - {kind: press, ref: "The Block: Canton Network activates post-quantum signatures (19 Dec 2026)", url: "https://www.theblock.co/news/ecosystems/2026-12-19-canton-network-activates-post-quantum-signatures-456221"}
   NEAR:
+    reviewed: 2027-01-02
     level: mainnet-opt-in
     note: ML-DSA-65 access keys are live on mainnet since nearcore 2.13 (July 2026, NEP-645); accounts add them by choice.
     artifacts:
       - {kind: release, ref: "nearcore 2.13.0", url: "https://github.com/near/nearcore/releases/tag/2.13.0"}
       - {kind: nep, ref: NEP-645, url: "https://github.com/near/neps/pull/645"}
   AVAX:
+    reviewed: 2027-01-02
     level: announced
-    note: A community proposal (AIP-QR-001) and an Ava Labs announcement in December 2026, with no specification or date.
+    note: >-
+      Ava Labs announced Quill on 17 December 2026 (ML-DSA verification for Safe multisigs on a dedicated Avalanche
+      L1 testnet, awaiting an audit). No code or on-chain artifact was found yet, so the level stays at announced.
     artifacts:
+      - {kind: press, ref: "The Block: Avalanche unveils Quill (17 Dec 2026)", url: "https://theblock.co/news/ecosystems/2026-12-17-avalanche-unveils-quill-bring-post-quantum-security-multisig-wallets-455835"}
       - {kind: docs, ref: "Avalanche forum: ACP idea AIP-QR-001", url: "https://forum.avax.network/t/acp-idea-staged-transition-to-quantum-resistant-cryptography-aip-qr-001/7055"}
   SUI:
-    level: announced
-    note: Mysten Labs describes ML-DSA-65 native accounts for testnet and a Q1 2027 mainnet target; no release with them was found.
+    reviewed: 2027-01-02
+    level: mainnet-opt-in
+    note: >-
+      ML-DSA-65 signatures went live on mainnet with protocol version 145 (epoch 1336, 9 December 2026); accounts
+      rotate to them through address aliases without changing address. Consensus and checkpoint signatures are
+      scheduled separately.
     artifacts:
-      - {kind: announcement, ref: "Sui: post-quantum signature schemes", url: "https://www.sui.io/blog/suis-post-quantum-signature-schemes"}
+      - {kind: release, ref: "Sui releases (protocol version 145)", url: "https://github.com/MystenLabs/sui/releases"}
+      - {kind: docs, ref: "Sui: making Sui quantum-ready", url: "https://www.sui.io/blog/making-sui-quantum-ready"}
+      - {kind: press, ref: "Crypto Briefing: Sui launches optional post-quantum signatures on mainnet", url: "https://cryptobriefing.com/sui-post-quantum-signatures-mainnet/"}
   GRAM:
+    reviewed: 2027-01-02
     level: none
   HBAR:
+    reviewed: 2027-01-02
     level: announced
     note: A staged roadmap (PQ TLS, then hybrid FN-DSA event signatures, then account signatures) without dates.
     artifacts:

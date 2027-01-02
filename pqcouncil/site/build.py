@@ -273,7 +273,7 @@ SECTIONS = [
     ("institutions", "Traditional finance", [("institutions.html", "Overview")]),
     ("security", "Security", [("bridges.html", "Bridges"), ("wallets.html", "Wallets"), ("libraries.html", "PQ libraries")]),
     ("news", "News", [("news.html", "News")]),
-    ("learn", "Learn", [("explainer.html", "Explainer"), ("learn.html", "Learning path"), ("compare.html", "Chain vs bank"), ("method.html", "Method")]),
+    ("learn", "Learn", [("explainer.html", "Explainer"), ("learn.html", "Learning path"), ("compare.html", "Chain vs bank"), ("trackers.html", "Tracker audit"), ("method.html", "Method")]),
 ]
 META_DESCRIPTION = ("Post-quantum readiness of crypto networks and financial institutions, in plain language: "
                     "learn the basics, track the CoinGecko top 100, and follow the largest banks, neobanks, insurers, payment networks, exchanges and token issuers.")
@@ -1443,6 +1443,148 @@ def render_history(a: Asset, ctx: dict) -> str:
 Follow changes by RSS: <a href="feeds/{_e(a.slug[:-5])}.xml">this asset</a> · <a href="feed.xml">all assets</a>.</p></section>"""
 
 
+VERDICTS = {
+    "agree": ("live", "Agree"),
+    "we_updated": ("plan", "We updated"),
+    "we_are_stricter": ("discussion", "We are stricter"),
+    "we_found_more": ("released", "We found more"),
+    "unverified": ("none", "To check"),
+}
+
+
+def load_comparison() -> dict:
+    from importlib import resources
+    return yaml.safe_load(resources.files("pqcouncil.rules").joinpath("comparison.yaml").read_text(encoding="utf-8")) or {}
+
+
+def comparison_rows(assets: list["Asset"], ctx: dict) -> list[dict]:
+    """P2: one row per audited chain, joining the trackers' entries with our evidence level."""
+    comp = ctx.get("comparison") or {}
+    by_sym = {a.symbol: a for a in assets}
+    rows = []
+    for sym, c in (comp.get("chains") or {}).items():
+        a = by_sym.get(sym)
+        rows.append({"symbol": sym, "name": a.name if a else sym, "rank": a.rank if a else None,
+                     "page": a.slug if a else None,
+                     "ours": a.evidence.label if a and a.evidence else "Not covered",
+                     "ours_level": a.evidence.level if a and a.evidence else None,
+                     "cmc": c.get("cmc") or "", "defillama": c.get("defillama") or "", "verdict": c["verdict"],
+                     "verdict_label": VERDICTS[c["verdict"]][1], "note": " ".join(str(c.get("note", "")).split()),
+                     "sources": c.get("sources") or []})
+    return sorted(rows, key=lambda r: r["rank"] or 999)
+
+
+def render_trackers(assets: list["Asset"], ctx: dict) -> str:
+    """P2 comparison audit: the 20 largest chains against the public post-quantum trackers."""
+    comp = ctx.get("comparison") or {}
+    tr = comp.get("trackers") or {}
+    rows = comparison_rows(assets, ctx)
+    count = lambda v: sum(1 for r in rows if r["verdict"] == v)  # noqa: E731
+    tiles = [(count("agree"), "agree"), (count("we_updated"), "we updated after checking"), (count("we_are_stricter") + count("unverified"), "we hold back or still check")]
+    summary, details = [], []
+    for r in rows:
+        anchor = f"cmp-{r['symbol'].lower()}"
+        line = (f'<p class="small"><strong>PQ Council:</strong> {_e(r["ours"])}<br><strong>CoinMarketCap:</strong> {_e(r["cmc"] or "not in its first rows")}'
+                f'<br><strong>DefiLlama:</strong> {_e(r["defillama"])}</p>')
+        summary.append(_summary_card(f'{r["name"]} ({r["symbol"]})', f'#{r["rank"]} in the top 100', VERDICTS[r["verdict"]], line, anchor))
+        srcs = "".join(f'<li><a href="{_e(s["url"])}">{_e(s["url"].split("/")[2])}</a> <span class="muted">read {_e(_fmt_date(str(s.get("read", ""))))}</span></li>'
+                       for s in r["sources"])
+        link = f'<a class="btn" href="{_e(r["page"])}">Open {_e(r["name"])}</a>' if r["page"] else ""
+        details.append(f'<details class="card" id="{_e(anchor)}"><summary><strong>{_e(r["name"])}</strong> · {_e(r["verdict_label"])}</summary>'
+                       f'<div class="stack"><p>{_e(r["note"])}</p>{f"<ul class=small>{srcs}</ul>" if srcs else ""}{link}</div></details>')
+    def tracker_line(k: str) -> str:
+        x = tr.get(k) or {}
+        status = f' {_e(x["how"])}' if x.get("status") else f' Read {_e(_fmt_date(str(x.get("read", ""))))} ({_e(x.get("their_date", ""))}). {_e(x.get("how", ""))}.'
+        return f'<li><a href="{_e(x.get("url", ""))}">{_e(x.get("name", k))}</a>.{status}</li>'
+    note = (f'Compared on {_e(_fmt_date(str(comp.get("reviewed", ""))))}: the 20 largest chains in our top 100 that have their own plan. '
+            "Each tracker's entry is quoted as it showed that day, in its own terms; ours is the evidence level. Where a tracker was ahead, we checked the primary source and updated our data. "
+            '<ul class="plain small">' + "".join(tracker_line(k) for k in ("cmc", "defillama", "altlayer")) + "</ul>")
+    ctas = [("Evidence levels", "What each level needs, and the rules behind them.", "Method", "method.html#evidence"),
+            ("All chains", "Every chain in the top 100 with its level and score.", "Blockchain", "crypto.html"),
+            ("Something wrong?", "Send a correction with a public source.", "Contact", "review.html")]
+    body = _security_page("Comparison audit", "How do we compare with other trackers?", "comparison.yaml", tiles, summary, details, note, ctas, ctx)
+    return page("How do we compare with other trackers?", "trackers.html", body, ctx, scripts=OPEN_DETAILS_SCRIPT)
+
+
+STACK_LAYERS = [("User keys and wallets", {"wallet", "core-crypto"}), ("Consensus and validator keys", {"consensus"}),
+                ("Node network", {"p2p-transport"})]
+
+
+def stack_layers(report: dict) -> list[tuple[str, int, int]]:
+    """P6: per stack layer, production files with quantum-breakable signatures and with post-quantum code."""
+    out = []
+    for label, layers in STACK_LAYERS:
+        broken = pq = 0
+        for f in report.get("findings", []):
+            if f.get("layer") not in layers or not any(not h.get("comment") for h in f.get("hits", [])):
+                continue
+            broken += f.get("status") == "shor-broken"
+            pq += f.get("status") == "pq"
+        out.append((label, broken, pq))
+    return out
+
+
+def _layer_text(broken: int, pq: int) -> str:
+    if broken and pq:
+        return f"Classical signatures in {broken} files; post-quantum code present in {pq}"
+    if broken:
+        return f"Classical signatures in {broken} files; no post-quantum code"
+    if pq:
+        return f"Post-quantum code in {pq} files; no classical signatures found"
+    return "No matches in the files we classify as this layer (see the inventory)"
+
+
+def render_fullstack(a: "Asset", ctx: dict) -> str:
+    """P6: one view per chain joining every layer the site covers."""
+    if a.coverage not in ("client", "documented"):
+        return ""
+    repo = ctx.get("repo_url", "")
+    rows = []
+    scanned = [(p, stack_layers(rep)) for p, rep in zip(a.profiles, a.chain_reports or []) if rep]
+    for i, (label, _) in enumerate(STACK_LAYERS):
+        if not scanned:
+            break
+        if len(scanned) == 1:
+            p, layers = scanned[0]
+            rows.append((label, _e(_layer_text(layers[i][1], layers[i][2])), f'{_e(repo)}/blob/main/reports/chains/{_e(p.id)}.md'))
+            continue
+        broken = [(p, l[i][1]) for p, l in scanned if l[i][1]]
+        pq = [(p, l[i][2]) for p, l in scanned if l[i][2]]
+        part = lambda xs: ", ".join(f"{_e(p.id)} {n}" for p, n in xs)  # noqa: E731
+        text = (f"Classical signatures in {len(broken)} of {len(scanned)} clients ({part(broken)} files)" if broken
+                else f"No classical signatures found in the {len(scanned)} clients")
+        text += f"; post-quantum code in {part(pq)} files" if pq else "; no post-quantum code"
+        rows.append((label, text, ""))
+    if a.evidence:
+        rows.append(("Migration plan", f"{_e(a.evidence.label)}", "#ev-h"))
+    chain_ids = {h for h, pids in HOST_PROFILES.items() if any(p.id in pids for p in a.profiles)}
+    assets = list((ctx.get("assets_by_sym") or {}).values())
+    bdata = ctx.get("bridges") if ctx.get("bridges") is not None else _load_rule("bridges.yaml")
+    bridges = [b for b in ((bdata or {}).get("bridges") or []) if (b.get("onchain") or {}).get("chain") in chain_ids]
+    if bridges:
+        rows.append(("Bridges with contracts here", "; ".join(f'{_e(b["name"])}: {_e(b.get("threshold", ""))}, {"classical signatures" if b.get("classical") else "signers vary"}'
+                                                           for b in bridges), "bridges.html"))
+    libs = [l for l in _libraries(ctx) if any(u.get("profile") in {p.id for p in a.profiles} for u in l.get("used_by") or [])]
+    if libs:
+        rows.append(("Post-quantum libraries in the code", ", ".join(_e(l["name"]) for l in libs), "libraries.html"))
+    tokens = [t for t in assets if chain_ids & set(t.hosts)] if chain_ids else []
+    if tokens:
+        names = ", ".join(f'<a href="{_e(t.slug)}">{_e(t.symbol)}</a>' for t in tokens[:8]) + (f" and {len(tokens) - 8} more" if len(tokens) > 8 else "")
+        rows.append((f"Tokens issued here ({len(tokens)})", f"{names}: each follows this chain's keys and its own issuer's keys", ""))
+    comp = ((ctx.get("comparison") or {}).get("chains") or {}).get(a.symbol)
+    if comp:
+        rows.append(("Other trackers", f'CoinMarketCap: {_e(comp.get("cmc") or "not listed")} · DefiLlama: {_e(comp.get("defillama") or "not listed")}',
+                     f"trackers.html#cmp-{a.symbol.lower()}"))
+    rows.append(("Wallets and HSMs", "Hardware wallets and key stores are reviewed across chains", "wallets.html"))
+    if len(rows) <= 1:
+        return ""
+    items = "".join(f'<li><span class="stack-label">{_e(l)}</span><span>{v}{f" <a href={chr(34)}{_e(h)}{chr(34)}>Details</a>" if h else ""}</span></li>'
+                    for l, v, h in rows)
+    return f"""<section class="card stack" aria-labelledby="stack-h"><h2 id="stack-h">The full stack</h2>
+<p class="small muted">Every layer we cover for {_e(a.name)}, in one place: keys in the node code, the plan, bridges, libraries and the tokens that depend on it.</p>
+<ul class="fullstack">{items}</ul></section>"""
+
+
 def render_plain(lines: list[str]) -> str:
     if not lines:
         return ""
@@ -1515,6 +1657,7 @@ def render_chain(a: Asset, ctx: dict) -> str:
 <li>Avoid designs that make a key permanent, such as fixed signer sets in contracts and bridges.</li></ul></div>
 </div></section>
 {render_evidence(a, ctx)}
+{render_fullstack(a, ctx)}
 {render_history(a, ctx)}
 {advice_html}
 <section class="card stack" aria-labelledby="tech-h"><h2 id="tech-h">Technical details</h2>
@@ -1690,6 +1833,7 @@ def render_documented(a: Asset, doc, ctx: dict) -> str:
 <p>{chip(a.stage)} {_e(doc.plan_note)}</p>
 {f'<p class="small muted">Searched: {_e(doc.searched)}</p>' if doc.searched else ""}</section>
 {render_evidence(a, ctx)}
+{render_fullstack(a, ctx)}
 <section class="card stack" style="max-width:820px" aria-labelledby="dc-score"><h2 id="dc-score">Readiness {doc.score} / 100</h2>
 <div class="table-wrap"><table class="data"><tbody>{rows}</tbody></table></div>
 <p class="small muted">No mitigation points: nothing can be checked in code. Press reports count as discussion at most. Reviewed {_e(_fmt_date(documented_reviewed()))}.</p></section>
@@ -2801,6 +2945,7 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
     for a in assets:
         a.history = [(p.id, p.project, ctx["history"][p.id]) for p in a.profiles if ctx["history"].get(p.id)]
     ctx["assets_by_sym"] = {a.symbol: a for a in assets}
+    ctx["comparison"] = load_comparison()
     ctx["pins"] = _read_json(reports / "pins.json") or []
     ctx["library_versions"] = _read_json(reports / "library-versions.json") or {}
     ctx["score_diff"] = _read_json(reports / "score-diff.json") or []
@@ -2870,6 +3015,7 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
     w("playbook.html", render_playbook(ctx))
     w("bridges.html", render_bridges(ctx))
     w("libraries.html", render_libraries(ctx))
+    w("trackers.html", render_trackers(assets, ctx))
     w("wallets.html", render_wallets(ctx))
     w("disclosure.html", render_disclosure_page(ctx))
     w("portfolio.html", render_portfolio(assets, ctx))
@@ -2917,6 +3063,9 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
         "bridges": lambda: [{**b, "onchain_reading": live.get(b["id"])} for b in (bridges_rule.get("bridges") or [])],
         "wallets": lambda: ctx.get("wallets") if ctx.get("wallets") is not None else _load_rule("wallets.yaml").get("wallets") or [],
         "libraries": lambda: _libraries(ctx),
+        "comparison": lambda: {"reviewed": str((ctx.get("comparison") or {}).get("reviewed", "")),
+                               "trackers": (ctx.get("comparison") or {}).get("trackers") or {},
+                               "rows": comparison_rows(assets, ctx)},
         "news": lambda: sorted((ctx.get("news_rules") or {}).get("curated", []), key=lambda c: str(c["date"]), reverse=True)})
     layer.build()
     for name, src in md_sources.items():

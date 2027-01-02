@@ -65,10 +65,12 @@ mitigations:
     points: 5
 
 migration_plan:
-  status: proposal
+  # Stage 1 live: Protocol 30 (CAP-87, Nov 2026) adds native ML-DSA verification for Soroban contract accounts;
+  # classic accounts still sign with Ed25519 until Stage 2 (Q1 2027 target) (P2 comparison audit, Jan 2027).
+  status: activated
   url: https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan
 
 # Plain-language summary for the dashboard (business readers).
 briefing:
   headline: A Stellar address is its Ed25519 public key, and validators sign SCP messages with Ed25519.
-  plan: 'Quantum Preparedness Plan: ML-DSA contract accounts in 2026, all accounts in a 2027 protocol upgrade.'
+  plan: 'Stage 1 is live: since Protocol 30 (November 2026) Soroban contract accounts can require ML-DSA signatures. Classic accounts get a post-quantum signer in Stage 2, targeted for Q1 2027.'

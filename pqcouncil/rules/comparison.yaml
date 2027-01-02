@@ -1,0 +1,156 @@
+# Comparison audit (docs/plan-2027.md, P2): the 20 largest chains in the top 100 against the public
+# post-quantum trackers. For every chain: what each tracker says, what we say, and whose evidence is stronger.
+# Factual and respectful: the trackers are good work, and where they were ahead of us we updated our data.
+#
+# verdict:
+#   agree           the trackers and we describe the same state
+#   we_updated      a tracker had newer evidence; we verified it at the source and updated evidence.yaml
+#   we_are_stricter we hold a lower level on purpose, because the claim rests on press or a post alone, or on
+#                   something that is not the protocol (see the note)
+#   we_found_more   we point to an artifact the trackers do not list
+#   unverified      a tracker reports something we could not find a primary source for yet; we keep our level
+#                   and list it to check
+#
+# Each tracker's row is copied as the tracker showed it on the read date, in its own terms. Tracker data is
+# theirs and may have changed since; follow the link for the current version.
+reviewed: 2027-01-02
+trackers:
+  cmc:
+    name: CoinMarketCap Quantum Readiness Tracker
+    url: "https://coinmarketcap.com/quantum-readiness/"
+    read: 2027-01-02
+    their_date: "last updated 30 Dec 2026"
+    how: "Tier from Fundamentals (what is built today) and Roadmap (a dated public plan); community-maintained, researched with AI assistance, corrections checked by an editor"
+  defillama:
+    name: DefiLlama Quantum Readiness
+    url: "https://defillama.com/quantum-readiness"
+    read: 2027-01-02
+    their_date: "data as of 1 Jan 2027"
+    how: "Post-quantum stage per chain (no plan, research, proposal, testnet, mainnet opt-in), plus what holders can use today, key exposure and key rotation"
+  altlayer:
+    name: AltLayer PQ Tracker
+    url: "https://altlayer.io/"
+    read: 2027-01-02
+    status: not read
+    their_date: ""
+    how: "Linked from altlayer.io as pqtracker.xyz. On 2 January 2027 the connection was reset, and the maintainer's antivirus (Avast) blocked the domain as phishing, so we did not open it and make no claim about its data."
+chains:
+  BTC:
+    cmc: "Catching Up · Proposal"
+    defillama: "Proposal (BIP-360 and BIP-361 drafted, not live)"
+    verdict: agree
+    note: "All three read drafts without activation. DefiLlama also lists the Waystone and Wayscript draft BIPs (late December), which we track as news."
+  ETH:
+    cmc: "Getting Started · On testnet"
+    defillama: "Testnet (leanSPHINCS accounts on devnets only)"
+    verdict: agree
+    note: "We also record the ML-DSA-65 and SLH-DSA verifier contracts deployed on mainnet on 30 December 2026 as an artifact, and keep the level at testnet because they are contracts, not the protocol migration."
+  BNB:
+    cmc: "Getting Started · On testnet"
+    defillama: "Testnet (Hooke verifier precompiles on Chapel testnet)"
+    verdict: agree
+    note: "Same release (bsc v1.8.3) and the same January mainnet target."
+  XRP:
+    cmc: "Getting Started · On testnet"
+    defillama: "Testnet (ML-DSA-44 and Falcon-512 accounts on AlphaNet)"
+    verdict: we_are_stricter
+    note: "AlphaNet is a developer network, and the rippled change is an unmerged branch. DefiLlama cites a draft specification (XLS-295) that we could not find in the XRPL-Standards repository, so we keep announced; a published XLS or a merged rippled change would move it."
+    sources:
+      - {url: "https://crypto.news/xrp-ledger-tests-four-quantum-resistant-algorithms/", read: 2027-01-02}
+      - {url: "https://defillama.com/quantum-readiness/xrpl", read: 2027-01-02}
+  SOL:
+    cmc: "Getting Started · On testnet"
+    defillama: "Testnet (native ML-DSA-44 signing targeted for February 2027)"
+    verdict: we_are_stricter
+    note: "We hold specified: SIMD-0759 and SIMD-0742 are proposals, and Anza's prototype cluster is not a public test network we could check."
+  TRX:
+    cmc: "Getting Started · On testnet"
+    defillama: "Testnet (post-quantum builds on Nile testnet)"
+    verdict: we_are_stricter
+    note: "We found the Nile testnet only in press reports, and the java-tron code we scan has no post-quantum signatures. Press alone supports announced at most under our rules; a java-tron pull request or release would move it."
+  HYPE:
+    cmc: "Getting Started · On testnet"
+    defillama: "Testnet (opt-in SLH-DSA signing on HyperCore testnet)"
+    verdict: agree
+    note: "Closed source: all of us rely on Hyperliquid's documentation."
+  ZEC:
+    cmc: "Leading · Strong"
+    defillama: "Mainnet opt-in (Bonsai transparent spends live)"
+    verdict: we_updated
+    note: "We had Zcash at announced. NU8 activated on mainnet on 17 December 2026 at block 3,685,000 with Bonsai hash-based signatures for transparent addresses (ZIP 273, ZIP 274), shipped in Zebra 8.0.0. We moved to mainnet opt-in. Shielded funds are not covered yet."
+    sources:
+      - {url: "https://www.theblock.co/news/ecosystems/2026-12-17-zcash-launches-quantum-resistant-transparent-addresses-ahead-of-planned-upgrade-for-shielded-transactions-455903", read: 2027-01-02}
+      - {url: "https://decrypt.co/385211/zcash-quantum-resistant-upgrade-mainnet", read: 2027-01-02}
+  XMR:
+    cmc: "Getting Started"
+    defillama: "Research (no spec)"
+    verdict: agree
+    note: "A research roadmap without dates."
+  DOGE:
+    cmc: "Catching Up · Proposal"
+    defillama: "Proposal (draft proposes native post-quantum addresses via SegWit)"
+    verdict: unverified
+    note: "Both trackers report a draft proposal. We have not found its primary source yet, so we keep no public evidence and list it to check."
+  ADA:
+    cmc: "Getting Started · Proposal"
+    defillama: "Proposal (CIP-0206 merged as Proposed)"
+    verdict: we_updated
+    note: "We had Cardano at announced on the strength of problem statements. CIP-0206 is a written proposal merged as Proposed, so we moved to specified. It is not implemented in Plutus and no hard fork includes it."
+    sources:
+      - {url: "https://github.com/cardano-foundation/CIPs/tree/master/CIP-0206", read: 2027-01-02}
+  CC:
+    cmc: "Leading · Strong"
+    defillama: "Mainnet opt-in (ML-DSA-65 signing on mainnet)"
+    verdict: we_updated
+    note: "We had Canton at in code (experimental in release 3.6.1). ML-DSA-65 signing became available for production use on Canton MainNet on 19 December 2026 with Splice 0.10.6, after a Super Validator vote. We moved to mainnet opt-in; holders must move assets to a compatible wallet."
+    sources:
+      - {url: "https://www.theblock.co/news/ecosystems/2026-12-19-canton-network-activates-post-quantum-signatures-456221", read: 2027-01-02}
+      - {url: "https://coinmarketcap.com/academy/article/canton-network-post-quantum-signing-mainnet", read: 2027-01-02}
+  XLM:
+    cmc: "Leading · Strong"
+    defillama: "Mainnet opt-in (ML-DSA contract accounts live)"
+    verdict: we_updated
+    note: "We had Stellar at announced. Protocol 30 (CAP-87), live on mainnet since November 2026, adds native ML-DSA verification that Soroban contract accounts can require. We moved to mainnet opt-in, for contract accounts only: classic accounts still sign with Ed25519 until Stage 2 (Q1 2027 target), and no audited wallet offers it yet."
+    sources:
+      - {url: "https://coinranking.com/news/stellar-turns-post-quantum-signatures-smart-contract-accounts-mainnet", read: 2027-01-02}
+      - {url: "https://defillama.com/quantum-readiness/stellar", read: 2027-01-02}
+  BCH:
+    cmc: "Catching Up · Proposal"
+    defillama: "Proposal (CHIP-2026-06 drafted, not live)"
+    verdict: agree
+    note: "The same CHIP. CoinMarketCap now dates lock-in for the 2028 upgrade (15 Nov 2027)."
+  NEAR:
+    cmc: "Leading · Strong"
+    defillama: "Mainnet opt-in (ML-DSA-65 keys live)"
+    verdict: agree
+    note: "nearcore 2.13 and NEP-645 on all three."
+  LTC:
+    cmc: "On Hold · Partial"
+    defillama: "Research (developer plan, no specification or timeline)"
+    verdict: unverified
+    note: "DefiLlama reports a developer plan without a specification. We have not found its primary source yet."
+  AVAX:
+    cmc: "Getting Started"
+    defillama: "Testnet (Quill ML-DSA verification on a dedicated testnet)"
+    verdict: we_are_stricter
+    note: "Ava Labs announced Quill on 17 December 2026, running on a dedicated Avalanche L1 testnet and awaiting an audit. We found it in Ava Labs' announcement and press, but no code or on-chain artifact yet, so we keep announced; a release or repository would move it to testnet."
+    sources:
+      - {url: "https://theblock.co/news/ecosystems/2026-12-17-avalanche-unveils-quill-bring-post-quantum-security-multisig-wallets-455835", read: 2027-01-02}
+  SUI:
+    cmc: "Leading · Strong"
+    defillama: "Mainnet opt-in (ML-DSA-65 accounts live)"
+    verdict: we_updated
+    note: "We had Sui at announced. ML-DSA-65 signatures went live on mainnet with protocol version 145 at epoch 1336 (9 December 2026); accounts rotate to them through address aliases without changing address. We moved to mainnet opt-in. Consensus and checkpoint signatures are scheduled separately."
+    sources:
+      - {url: "https://cryptobriefing.com/sui-post-quantum-signatures-mainnet/", read: 2027-01-02}
+      - {url: "https://crypto.news/sui-activates-quantum-resistant-signatures-on-mainnet-with-protocol-145/", read: 2027-01-02}
+  HBAR:
+    cmc: ""
+    defillama: "Research (ML-DSA-87 account keys planned, HIP not yet written)"
+    verdict: agree
+    note: "A staged plan without a specification. CoinMarketCap's first 20 rows (ordered by value secured) do not include Hedera."
+  GRAM:
+    cmc: "Getting Started · Proposal"
+    defillama: "Proposal (backup key registration available in wallets)"
+    verdict: unverified
+    note: "Both trackers report a proposal and DefiLlama wallet backup keys. We have not found the primary source yet, so we keep no public evidence and list it to check."
