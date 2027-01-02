@@ -1,6 +1,6 @@
 # Host discovery: login and portal links on institutions' own pages
 
-64 institutions, 97 pages fetched, 18 pages failed, 24 institutions with no candidate (JavaScript-built pages or no login link).
+64 institutions, 97 pages fetched, 22 pages failed, 27 institutions with no candidate (JavaScript-built pages or no login link).
 
 Candidates are leads for review, not hosts: a person checks each before it goes into the registry.
 
@@ -87,9 +87,8 @@ Candidates are leads for review, not hosts: a person checks each before it goes 
 
 ## 18. CNP Assurances
 - `https://www.cnp.fr` -> https://www.cnp.fr/particuliers (HTTP 200)
-  - `www.cnp.fr` from "Associations et collectivités locales" (https://www.cnp.fr/partenaires/associations-et-collectivites-locales)
-  - `www.cnp.fr` from "Collectivité locale" (https://www.cnp.fr/partenaires/associations-et-collectivites-locales/collectivite-locale)
-  - `www.cnp.fr` from "Association" (https://www.cnp.fr/partenaires/associations-et-collectivites-locales/association)
+  - `www.cnp.fr` from "Association" (https://www.cnp.fr/partenaires/association)
+  - `www.cnp.fr` from "Mon espace client" (https://www.cnp.fr/collectivites-locales/mon-espace-client)
   - `www.cnp.fr` from "Les associations soutenues par la Fondation" (https://www.cnp.fr/le-groupe-cnp-assurances/qui-sommes-nous/la-fondation-cnp-assurances/les-associations-soutenues-par-l)
   - `www.cnp.fr` from "Espace client" (https://www.cnp.fr/resultats-de-recherche?search%5Btext%5D=mon+espace+client+am%C3%A9tis&sectionId=)
 
@@ -101,14 +100,8 @@ Candidates are leads for review, not hosts: a person checks each before it goes 
 - `https://www.ca-assurances.com` -> https://www.ca-assurances.com (HTTP 200)
 
 ## 21. GROUPAMA
-- `https://www.groupama.com` -> https://www.groupama.com/en/ (HTTP 200)
-  - `www.groupama.com` from "Prevention" (https://www.groupama.com/en/our-commitments/responsible-insurer-general-policy-and-strategy/groupama-prevention-associat)
-  - `www.groupama.com` from "The Groupama Group has created Groupama Prévention to strengthen risk prevention" (https://www.groupama.com/en/journalist/groupama-prevention-association/)
-- `https://www.groupama.fr` -> https://www.groupama.fr (HTTP 200)
-  - `espaceclient.groupama.fr` from "Compte : me connecter à mon espace client Compte" (https://espaceclient.groupama.fr/)
-  - `www.groupama.fr` from "Associations" (https://www.groupama.fr/assurance-associations/)
-  - `www.groupama.fr` from "Activer mon compte - Première connexion Activer mon compte" (https://www.groupama.fr/assurance/conseils/premiere-visite-espace-client/)
-  - `www.groupama.fr` from "Espace client" (https://www.groupama.fr/assurance/conseils/espace-client-vos-services-en-ligne/)
+- `https://www.groupama.com` -> https://www.groupama.com (URLError: <urlopen error timed out>)
+- `https://www.groupama.fr` -> https://www.groupama.fr (HTTP 403)
 
 ## 22. SCOR
 - `https://www.scor.com` -> https://www.scor.com/en (HTTP 200)
@@ -120,12 +113,7 @@ Candidates are leads for review, not hosts: a person checks each before it goes 
 ## 24. Münchener Rückversicherungs-Gesellschaft Aktiengesellschaft in München
 - `https://www.munichre.com` -> https://www.munichre.com/en.html (HTTP 200)
   - `www.munichre.com` from "Munich Re Specialty - NA, Binding Authorities" (https://www.munichre.com/specialty/north-america/en/solutions/binding-authorities.html)
-- `https://www.ergo.de` -> https://www.ergo.de (HTTP 200)
-  - `kunde-s.ergo.de` from "Hier erreichen Sie das Log-in zum Kundenportal. Meine Versicherungen Log-in" (https://kunde-s.ergo.de/meineversicherungen/lz/start.aspx?vu=ergo)
-  - `www.ergo.de` from "Das ERGO Kundenportal" (https://www.ergo.de/de/Service/kundenportal)
-  - `www.ergo.de` from "Rechtsportal" (https://www.ergo.de/de/rechtsportal)
-  - `www.ergo.de` from "Jetzt zur ERGO Fast Lane anmelden und ein iPhone 18 Pro Max gewinnen! Jetzt zur " (https://www.ergo.de/de/Produkte/Rentenversicherung/altersvorsorgedepot)
-  - `www.ergo.de` from "Im ERGO Kundenportal registrieren" (https://www.ergo.de/de/Service/Kundenbereich)
+- `https://www.ergo.de` -> https://www.ergo.de (HTTP 503)
 
 ## 25. Allianz SE
 - `https://www.allianz.com` -> https://www.allianz.com (HTTP 403)
@@ -148,10 +136,8 @@ Candidates are leads for review, not hosts: a person checks each before it goes 
   - `preventivi.generali.it` from "Simulazione Assicurazione Cane e Gatto" (https://preventivi.generali.it/preventivatori/immagina-adesso-cucciolo/step-1)
 
 ## 27. Daiichi Life Group, Inc.
-- `https://www.dai-ichi-life-hd.com` -> https://www.daiichilife-group.com/ (HTTP 200)
+- `https://www.dai-ichi-life-hd.com` -> https://www.dai-ichi-life-hd.com (HTTP 200)
 - `https://www.dai-ichi-life.co.jp` -> https://www.dai-ichi-life.co.jp (HTTP 200)
-  - `www.dai-ichi-life.co.jp` from "法人の会員向け専用サイト （ 各種サービスのログインはこちら ）" (https://www.dai-ichi-life.co.jp/legal/contractor/index.html)
-  - `www.wise.dai-ichi-life.co.jp` from "ログイン・新規登録 新規ウィンドウを開きます" (https://www.wise.dai-ichi-life.co.jp/html/jva/JVARegulations1.html)
 
 ## 28. MS&AD Insurance Group Holdings, Inc.
 - `https://www.ms-ad-hd.com` -> https://www.ms-ad-hd.com (HTTP 403)
@@ -255,7 +241,7 @@ Candidates are leads for review, not hosts: a person checks each before it goes 
   - `www.aviva.com` from "Articles of association" (https://www.aviva.com/investors/corporate-governance-overview/articles-of-association/)
   - `thirdparty.brand.aviva.com` from "Aviva Brand site" (https://thirdparty.brand.aviva.com/login/aviva-brand/)
 - `https://www.aviva.co.uk` -> https://www.aviva.co.uk (HTTP 200)
-  - `www.direct.aviva.co.uk` from "Log in "Log in to MyAviva"" (https://www.direct.aviva.co.uk/MyAccount/login)
+  - `www.direct.aviva.co.uk` from "Log in "to MyAviva"" (https://www.direct.aviva.co.uk/MyAccount/login)
 
 ## 45. British United Provident Association Limited (BUPA)
 - `https://www.bupa.com` -> https://www.bupa.com (HTTP 200)
@@ -364,21 +350,11 @@ Candidates are leads for review, not hosts: a person checks each before it goes 
   - `www.privateclientselect.com` from "Private Client Group Login Login" (https://www.privateclientselect.com/producer-login)
 
 ## 60. MetLife, Inc.
-- `https://www.metlife.com` -> https://www.metlife.com (HTTP 200)
-  - `identity.metlife.com` from "Account Log In Account Log In" (https://identity.metlife.com/public/TargetUrlListPage)
-  - `www.metlife.com` from "By signing in, I agree to the Terms of Use" (https://www.metlife.com/disclaimers/metbroker/legal/terms.html)
-  - `int.phoenix.ead.metlife.com` from "Go to MyBenefits without signing in" (https://int.phoenix.ead.metlife.com/edge/web/public/benefits)
-  - `ebenefits.metlifeexpat.com` from "Worldwide Benefits eBenefits" (https://ebenefits.metlifeexpat.com/siteminderagent/forms/login.fcc)
-  - `risc.cview.metlife.com` from "MetLife Securities Client View" (https://risc.cview.metlife.com/siteminderagent/forms/logincamsi.fcc?TYPE=33554433&REALMOID=06-d4931f16-42a3-1004-9246-83)
-  - `www.netxinvestor.com` from "NetXInvestor" (https://www.netxinvestor.com/web/netxinvestor/login)
-  - `msi.metlife.com` from "Brokerage & Securities Account" (https://msi.metlife.com/wps/portal/public/signin?target=/ePPUserSyncServlet/ePPUserSyncServlet?params=/wps/myportal/rpp/)
-  - `access.online.metlife.com` from "Log in to MyBenefits" (https://access.online.metlife.com/)
-  - `mypets.metlife.com` from "Log in to MyPets Log in to MyPets" (https://mypets.metlife.com/public/home)
-  - `login.legalplans.com` from "Log in to Legal Plans Log in to Legal Plans" (https://login.legalplans.com/login)
+- `https://www.metlife.com` -> https://www.metlife.com (HTTP 403)
 
 ## 61. Chubb Group of Companies
 - `https://www.chubb.com` -> https://www.chubb.com/us-en/ (HTTP 200)
-  - `prsclientview.chubb.com` from "Login" (https://prsclientview.chubb.com/)
+  - `www.chubb.com` from "Login" (https://www.chubb.com/us-en/service-temporarily-unavailable.html)
   - `www.chubb.com` from "Login" (https://www.chubb.com/us-en/log-in/businesses-log-in.html)
   - `secure.chubb.com` from "Login to Agent Portal" (https://secure.chubb.com/)
   - `sso.acegroup.com` from "Login to Worldview" (https://sso.acegroup.com/idp/startSSO.ping?PartnerSpId=https://sso.acegroup.com)
