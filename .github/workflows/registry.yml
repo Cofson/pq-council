@@ -1,37 +1,76 @@
 name: registry
-# Weekly: refresh the CoinGecko top 100 and push a branch for a PR. New assets arrive as
-# kind: unknown, verify: true and need a human classification before merge.
+# Daily: refresh the CoinGecko top 100 so the ranks and the "Data" date in the footer stay current.
+#
+# - Ranks only (no asset entered or left the top 100): the refresh is committed straight to main after the
+#   tests pass, and the site is republished. Nothing in it needs a human decision.
+# - An asset entered (kind: unknown, verify: true) or left: the refresh goes to a branch instead, because a new
+#   asset needs a human classification before it is published. The maintainer opens the PR.
 on:
   schedule:
-    - cron: "41 3 * * 1"
+    - cron: "41 3 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write # to start the publish workflow after a ranks-only commit
+
+concurrency:
+  group: registry
+  cancel-in-progress: false
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: pip install -e .
+      - run: pip install -e ".[dev]"
       - id: refresh
         env:
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
         run: |
           pqcouncil registry-refresh registry/coingecko-top100.yaml | tee changes.txt
           python scripts/update_readme_leaderboard.py
-      # Push the refresh to a branch and link it in the run summary. The maintainer opens the PR,
-      # so CI runs on it (bot-created PRs do not trigger workflows) and nothing needs the repository
-      # setting that lets Actions create pull requests.
-      - name: Push refresh branch
+          git show HEAD:registry/coingecko-top100.yaml > /tmp/before.yaml
+          echo "result=$(python scripts/registry_change_kind.py /tmp/before.yaml registry/coingecko-top100.yaml)" >> "$GITHUB_OUTPUT"
+      - name: Nothing changed
+        if: steps.refresh.outputs.result == 'unchanged'
+        run: echo "No registry changes." >> "$GITHUB_STEP_SUMMARY"
+
+      # Ranks only: test, commit to main, republish.
+      - name: Test the refreshed registry
+        if: steps.refresh.outputs.result == 'ranks'
+        run: python -m pytest -q
+      - name: Commit ranks-only refresh to main
+        if: steps.refresh.outputs.result == 'ranks'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- registry/coingecko-top100.yaml; then
-            echo "No registry changes." >> "$GITHUB_STEP_SUMMARY"; exit 0
-          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add registry/coingecko-top100.yaml README.md
+          git commit -m "Refresh CoinGecko top-100 ranks ($(date -u +%Y-%m-%d))"
+          git push origin HEAD:main
+          # A push made with GITHUB_TOKEN does not start other workflows, so start publish explicitly.
+          gh workflow run publish.yml --ref main
+          {
+            echo "## Ranks refreshed and published"
+            echo
+            echo "No asset entered or left the top 100, so the refresh went straight to main."
+            echo
+            echo '```'
+            cat changes.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # New or removed assets: a branch for human review.
+      # The maintainer opens the PR, so CI runs on it (bot-created PRs do not trigger workflows).
+      - name: Push refresh branch for review
+        if: steps.refresh.outputs.result == 'review'
+        run: |
           branch="chore/registry-refresh-$(date -u +%Y-%m-%d)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -40,9 +79,9 @@ jobs:
           git commit -m "Refresh CoinGecko top-100 registry"
           git push --force origin "$branch"
           {
-            echo "## Registry refresh ready"
+            echo "## Registry refresh needs review"
             echo
-            echo "Open the PR: https://github.com/${GITHUB_REPOSITORY}/pull/new/${branch}"
+            echo "An asset entered or left the top 100. Open the PR: https://github.com/${GITHUB_REPOSITORY}/pull/new/${branch}"
             echo "Classify any \`kind: unknown\` entries before merging."
             echo
             echo '```'
