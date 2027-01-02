@@ -1,6 +1,6 @@
 # Insurer TLS probe (work file, not published)
 
-43 groups hybrid on every observed host, 10 on some, 11 on none, 0 with no answer.
+43 groups hybrid on every observed host, 10 on some, 10 on none, 1 with no answer.
 
 | # | Group | Homepage | Login or portal |
 |---|---|---|---|
@@ -24,7 +24,7 @@
 | 18 | CNP Assurances | `www.cnp.fr` hybrid | - |
 | 19 | COVEA | `www.covea.com` hybrid | `espace-client.mma.fr` classical |
 | 20 | Crédit Agricole Assurances | `www.ca-assurances.com` classical | - |
-| 21 | GROUPAMA | `www.groupama.com` classical | `espaceclient.groupama.fr` classical |
+| 21 | GROUPAMA | `www.groupama.com` error | `espaceclient.groupama.fr` error |
 | 22 | SCOR | `www.scor.com` hybrid | - |
 | 23 | HDI Haftpflichtverband der Deutschen Industrie V.a.G. | `www.hdi.group` error | `partner.hdi.de` classical |
 | 24 | Münchener Rückversicherungs-Gesellschaft Aktiengesellschaft in München | `www.munichre.com` hybrid | `kunde-s.ergo.de` classical |
@@ -39,7 +39,7 @@
 | 33 | Meiji Yasuda Life Insurance Company | `www.meijiyasuda.co.jp` hybrid | `bs3.meijiyasuda.co.jp` classical |
 | 34 | NN Group N.V. | `www.nn-group.com` hybrid | `www.nn.nl` hybrid |
 | 35 | Great Eastern Holdings Group | `www.greateasternlife.com` hybrid | `uip.greateasternlife.com` hybrid |
-| 36 | Old Mutual Limited | `www.oldmutual.co.za` hybrid | - |
+| 36 | Old Mutual Limited | `www.oldmutual.co.za` hybrid | `my.oldmutual.co.za` hybrid |
 | 37 | Sanlam Limited | `www.sanlamonline.co.za` hybrid | `login.sanlamonline.co.za` hybrid |
 | 38 | Grupo Mapfre | `www.mapfre.com` hybrid | `areadeclientes.mapfre.es` hybrid |
 | 39 | Nordea Liv Försäkringsgrupp | `www.nordea.com` hybrid | `netbank.nordea.se` hybrid |

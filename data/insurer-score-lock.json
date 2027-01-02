@@ -1,6 +1,6 @@
 {
-  "reviewed": "2026-12-23",
-  "probe_date": "2026-12-23",
+  "reviewed": "2027-01-02",
+  "probe_date": "2027-01-02",
   "published": true,
   "attribution": "",
   "tracker": "",
@@ -610,24 +610,17 @@
       "country": "France",
       "region": "composite",
       "gsib_bucket": null,
-      "hosts": {
-        "homepage": "classical",
-        "login": "classical"
-      },
-      "score": 40,
-      "grade": "C",
+      "hosts": {},
+      "score": null,
+      "grade": null,
       "star": null,
       "star_url": "",
       "reviewed": "2026-12-23",
       "live_beyond_tls": false,
       "breakdown": [
         [
-          "baseline",
-          100
-        ],
-        [
-          "classical certificates on public hosts",
-          -60
+          "no observed host answered",
+          0
         ]
       ]
     },
@@ -1056,7 +1049,8 @@
       "region": "composite",
       "gsib_bucket": null,
       "hosts": {
-        "homepage": "hybrid"
+        "homepage": "hybrid",
+        "login": "hybrid"
       },
       "score": 50,
       "grade": "C",
