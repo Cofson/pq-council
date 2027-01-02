@@ -26,3 +26,10 @@ def test_new_removed_or_reclassified_assets_need_review():
     changed = BASE.replace("profile: bitcoin-core", "profile: other")
     assert rck.kind(BASE, changed) == "review"
 
+
+
+def test_unclassified_lists_entries_that_need_a_kind():
+    added = BASE + "  - {rank: 3, symbol: NEW, id: new-coin, name: New, kind: unknown, verify: true}\n"
+    assert rck.unclassified(BASE) == []
+    assert rck.unclassified(added) == ["- [ ] rank 3: New (NEW), https://www.coingecko.com/en/coins/new-coin"]
+

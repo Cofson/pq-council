@@ -15,7 +15,7 @@ The classification lives in [`registry/coingecko-top100.yaml`](../registry/coing
 | `hosts` | Host chains for tokens, RWAs and exchange tokens |
 | `verify: true` | Classification not yet checked against primary sources |
 
-`pqcouncil registry-refresh` runs daily in the `registry` GitHub Action. When only ranks changed, the Action tests and commits the refresh to `main` and republishes the site, so the ranks and the footer's data date stay current. When an asset entered or left the top 100, it pushes a branch for review instead: new assets arrive as `kind: unknown` and need a human classification (`scripts/registry_change_kind.py` decides which case applies).
+`pqcouncil registry-refresh` runs daily in the `registry` GitHub Action. Every refresh is tested, committed to `main` and published by the Action on its own, so the ranks and the footer's data date stay current. When an asset entered the top 100 it is published as "Not yet classified" (`kind: unknown`) and the Action opens an issue listing what needs a classification; publishing does not wait for it. If the tests fail, nothing is published and the refresh goes to a branch instead.
 
 ## Key insight: 100 assets, about 25 things to analyse
 
@@ -128,7 +128,7 @@ Hosts are filled in for all 44 tokens. Most live on a handful of chains: Ethereu
    - mitigations found in code: PQ primitives present, key rotation, hash-hidden addresses, account abstraction;
    - a published migration plan (a link to a BIP/EIP/CIP or a roadmap);
    - auditability: open source, or disclosure only.
-4. **Registry refresh:** a daily GitHub Action pulls the top 100 from the CoinGecko API. Ranks-only changes go straight to `main`; new or removed assets go to a branch for human classification.
+4. **Registry refresh:** a daily GitHub Action pulls the top 100 from the CoinGecko API. Every refresh that passes the tests goes straight to `main`; new assets are published as not yet classified and listed in an issue.
 
 ### Phase 2: L1 clients by market-cap weight
 In order:

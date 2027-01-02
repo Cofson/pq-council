@@ -772,3 +772,12 @@ def test_built_api_matches_its_versioned_schemas(tmp_path, monkeypatch):
         assert not errors, f"{name}: {errors[:3]} (a breaking change needs a new schema version)"
     for f in (out / "api").glob("*.json"):
         assert json.loads(f.read_text())["schema_version"] == SCHEMA_VERSION, f.name
+
+
+def test_site_builds_with_an_unclassified_asset(tmp_path, monkeypatch):
+    """The daily refresh publishes new assets before anyone classifies them, so the site must build with them."""
+    out = _build(tmp_path, monkeypatch, extra_coins=[
+        {"rank": 4, "symbol": "NEWX", "id": "new-x", "name": "New X", "kind": "unknown", "verify": True}])
+    page = (out / "asset-newx.html").read_text()
+    assert "Not yet classified" in page
+    assert any(a["symbol"] == "NEWX" for a in json.loads((out / "data.json").read_text())["assets"])
