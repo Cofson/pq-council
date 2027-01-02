@@ -702,6 +702,11 @@ def test_agent_layer_has_the_same_facts_as_the_pages(tmp_path, monkeypatch):
     # P1: the evidence level is the same in data.json, the API, the markdown twin and the page.
     page_ev = {a["symbol"]: a["evidence"] for a in page}
     assert {a["symbol"]: a["evidence"] for a in assets} == page_ev
+    # P4: the site-wide RSS feed exists, parses and is announced in <head>; records carry score_history.
+    import xml.dom.minidom
+    xml.dom.minidom.parse(str(out / "feed.xml"))
+    assert 'type="application/rss+xml" href="feed.xml"' in html
+    assert all("score_history" in a for a in assets)
     assert page_ev[mini["symbol"]], "the fixture chain should carry an evidence level"
     lvl = page_ev[mini["symbol"]]["level_label"]
     assert f"- Level: {lvl}" in md and "How strong is the proof?" in html and f"<strong>{lvl}</strong>" in html

@@ -559,3 +559,48 @@ def institutions_discover(registry, key, out, json_out):
 
 if __name__ == "__main__":
     main()
+
+
+@main.command("links-check")
+@click.option("--root", type=click.Path(exists=True, file_okay=False, path_type=Path), default=Path("."), show_default=True)
+def links_check(root):
+    """Check every evidence artifact and plan source link; write data/link-check.json and list broken links."""
+    from pqcouncil import freshness as fr
+
+    res = fr.run_links(root)
+    (root / fr.LINKS_PATH).write_text(json.dumps(res, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    broken = [(u, v["status"]) for u, v in res["links"].items() if not v["ok"]]
+    click.echo(f"checked {len(res['links'])} links, {len(broken)} broken")
+    for url, status in broken:
+        click.echo(f"- [ ] {status or 'unreachable'} {url}")
+
+
+@main.command("watch")
+@click.option("--root", type=click.Path(exists=True, file_okay=False, path_type=Path), default=Path("."), show_default=True)
+@click.option("--triggers", "triggers_out", type=click.Path(dir_okay=False, path_type=Path),
+              help="Write the re-review triggers found in this run as JSON here.")
+def watch(root, triggers_out):
+    """Look for new node releases and post-quantum specification pull requests since the last run."""
+    from pqcouncil import freshness as fr
+
+    state, triggers = fr.run_watch(root, fr.load(root, fr.WATCH_PATH), fr.token())
+    (root / fr.WATCH_PATH).write_text(json.dumps(state, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    if triggers_out:
+        triggers_out.write_text(json.dumps([{"title": t.issue_title(), "url": t.url, "kind": t.kind, "repo": t.repo}
+                                            for t in triggers], indent=2) + "\n", encoding="utf-8")
+    click.echo(f"{len(state['releases'])} repositories watched, {len(triggers)} new triggers")
+    for t in triggers:
+        click.echo(f"- {t.issue_title()} {t.url}")
+
+
+@main.command("freshness-metric")
+@click.option("--root", type=click.Path(exists=True, file_okay=False, path_type=Path), default=Path("."), show_default=True)
+@click.option("--issues", "issues_json", type=click.Path(exists=True, dir_okay=False, path_type=Path), required=True,
+              help="JSON list of re-review issues (created_at, closed_at), e.g. from `gh issue list --json`.")
+def freshness_metric(root, issues_json):
+    """Median days from a re-review issue being opened to being closed; writes data/freshness.json."""
+    from pqcouncil import freshness as fr
+
+    res = fr.median_days(json.loads(issues_json.read_text()))
+    (root / fr.METRIC_PATH).write_text(json.dumps(res, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    click.echo(json.dumps(res))
