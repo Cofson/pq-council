@@ -9,6 +9,16 @@
 # title matches the post-quantum keywords in pqcouncil/news.py (for general feeds).
 
 curated:
+  - date: 2026-12-31
+    who: New York State Department of Financial Services (NYDFS)
+    topic: timelines
+    title: "NYDFS tells regulated banks, insurers and crypto firms to speed up the move off DSA, old Diffie-Hellman groups, pairing curves and P-256 or Ed25519"
+    url: https://www.dfs.ny.gov/industry_guidance/industry_letters/il20261231-Accelerated-Migration-of-Specific-Cryptographic-Algorithms-to-Post-Quantum-Cryptography
+    summary: >-
+      A cybersecurity alert that follows the five-agency US statement of December 30: firms should
+      inventory the affected algorithms, including at suppliers, fix internet-facing and high-value
+      systems first, recheck their plans against NIST's revised dates and tell senior management about
+      material risks. Guidance with no deadline of its own; it names P-256 and Ed25519 explicitly.
   - date: 2026-12-30
     who: Zcash Labs (sponsored press release; the Zakura project pages were not reachable)
     topic: schemes
