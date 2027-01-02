@@ -347,7 +347,7 @@ def _page_html(title: str, current: str, body: str, ctx: dict, *, scripts: str =
 {body}
 </main>
 <footer><div class="wrap foot">
-<nav class="foot-links" aria-label="Footer"><a href="method.html">Method</a><a href="{_e(ctx["repo_url"])}">GitHub</a><a href="{X_URL}">X @pqcouncil</a><a href="review.html">Contact</a><a href="llms.txt">llms.txt</a><a href="api/index.json">JSON API</a><a href="method.html#sources">Sources and terms</a><a href="method.html#privacy">Privacy</a><a href="feed.xml">RSS</a></nav>
+<nav class="foot-links" aria-label="Footer"><a href="method.html">Method</a><a href="{_e(ctx["repo_url"])}">GitHub</a><a href="{X_URL}">X @pqcouncil</a><a href="disputes.html">Disputes</a><a href="funding.html">Funding</a><a href="review.html">Contact</a><a href="llms.txt">llms.txt</a><a href="api.html">API</a><a href="method.html#sources">Sources and terms</a><a href="method.html#privacy">Privacy</a><a href="feed.xml">RSS</a></nav>
 <p class="foot-meta">Data {_e(ctx["snapshot_h"])} · built {_e(ctx["built_h"])}{commit_html} · open source, Apache-2.0 · {COINGECKO_ATTRIBUTION}</p>
 <details class="foot-legal"><summary>Not a security rating, audit or investment advice</summary><p>{_e(DISCLAIMER)} {FOOTER_NOTICE}</p></details>
 </div></footer>
@@ -1501,7 +1501,7 @@ def render_trackers(assets: list["Asset"], ctx: dict) -> str:
             '<ul class="plain small">' + "".join(tracker_line(k) for k in ("cmc", "defillama", "altlayer")) + "</ul>")
     ctas = [("Evidence levels", "What each level needs, and the rules behind them.", "Method", "method.html#evidence"),
             ("All chains", "Every chain in the top 100 with its level and score.", "Blockchain", "crypto.html"),
-            ("Something wrong?", "Send a correction with a public source.", "Contact", "review.html")]
+            ("Something wrong?", "Send a correction with a public source.", "Dispute", "disputes.html")]
     body = _security_page("Comparison audit", "How do we compare with other trackers?", "comparison.yaml", tiles, summary, details, note, ctas, ctx)
     return page("How do we compare with other trackers?", "trackers.html", body, ctx, scripts=OPEN_DETAILS_SCRIPT)
 
@@ -2648,7 +2648,118 @@ def _security_extra(a: Asset, ctx: dict) -> str:
     moves = ('<p class="small" style="max-width:820px">Moves between chains over '
              + ", ".join(f'<a href="bridges.html#{_e(b["id"])}">{_e(b["name"])}</a>' for b in bridges)
              + ': whoever controls that bridge\'s signers can mint or release it on the other side.</p>') if bridges else ""
-    return moves + _libraries_html(a, ctx) + _incidents_html(a.symbol, ctx) + wallets
+    return moves + _libraries_html(a, ctx) + _incidents_html(a.symbol, ctx) + wallets + render_badge_embed(a, ctx)
+
+
+def render_badge_embed(a: Asset, ctx: dict) -> str:
+    """P5: the embeddable badge for this asset, with copy-ready snippets."""
+    from pqcouncil.site.badges import badge_name, snippets
+    s = snippets(a.name, a.slug)
+    return f"""<details class="card no-print badge-embed" style="max-width:820px"><summary><strong>Embed this badge</strong></summary>
+<div class="stack"><p><img src="{_e(badge_name(a.slug))}" alt="Post-quantum readiness badge for {_e(a.name)}" height="20"></p>
+<p class="small">Rebuilt with the site, so it always shows the current stage, score and evidence level. It links here and is not an endorsement. Wrong? <a href="disputes.html">Dispute it</a>.</p>
+<p class="small"><strong>Markdown</strong></p><pre class="snippet"><code>{_e(s["markdown"])}</code></pre>
+<p class="small"><strong>HTML</strong></p><pre class="snippet"><code>{_e(s["html"])}</code></pre></div></details>"""
+
+
+def load_governance() -> dict:
+    from importlib import resources
+    return yaml.safe_load(resources.files("pqcouncil.rules").joinpath("governance.yaml").read_text(encoding="utf-8")) or {}
+
+
+def render_disputes(ctx: dict) -> str:
+    """P5: how projects and anyone else send evidence or dispute a score, with published response times."""
+    g = (ctx.get("governance") or {}).get("disputes") or {}
+    repo = ctx["repo_url"]
+    reply, change = g.get("first_reply_days", 3), g.get("change_days", 7)
+    forms = "".join(f'<li><a class="btn" href="{_e(repo)}/issues/new?template={_e(f["file"])}">{_e(f["label"])}</a> '
+                    f'<span class="small muted">{_e(f["use"])}</span></li>' for f in g.get("forms") or [])  # noqa: E501
+    rules = "".join(f"<li>{_e(r)}</li>" for r in g.get("rules") or [])
+    body = f"""<section class="stack" style="max-width:820px"><p class="eyebrow">Evidence and disputes</p>
+<h1>Think a score is wrong? Show us.</h1>
+<p>Anyone can send evidence or dispute a score, stage or evidence level, including the project itself. Everything happens in public GitHub issues, by the same rules for everyone.</p>
+<div class="tiles two"><div class="card tile"><b>{reply} <small>days</small></b><span>to a first reply</span></div>
+<div class="card tile"><b>{change} <small>days</small></b><span>to change the data when the evidence holds</span></div></div>
+<p class="small muted">Targets, counted from the day the issue is opened and from the first reply. If we miss one, the issue says so and why.</p></section>
+<section class="card stack" style="max-width:820px" aria-labelledby="d-how"><h2 id="d-how">Open an issue</h2>
+<ul class="form-list">{forms}</ul>
+<p class="small">No GitHub account? Email <a href="mailto:filip@pqcouncil.com?subject=PQ%20Council%20dispute">filip@pqcouncil.com</a>; we open the issue for you, in public, without your address. Security problems go to the <a href="{_e(repo)}/security/advisories/new">private advisory form</a>.</p></section>
+<section class="card stack" style="max-width:820px" aria-labelledby="d-rules"><h2 id="d-rules">What happens next</h2>
+<ol><li>We reply within {reply} days: accepted, needs more, or declined, with the reason.</li>
+<li>When the evidence holds, the change is a reviewed pull request merged within {change} days of that reply, and it shows in the asset's score history and RSS feed.</li>
+<li>When it does not, the issue stays public with the reason, so anyone can add a better source.</li></ol>
+<ul>{rules}</ul>
+<p class="small"><a href="method.html#evidence">Evidence rules</a> · <a href="funding.html">Funding and conflicts of interest</a></p></section>"""
+    return page("Evidence and disputes", "disputes.html", body, ctx)
+
+
+def render_funding(ctx: dict) -> str:
+    """P7: how PQ Council is funded, the conflict-of-interest declaration, and the independent review process."""
+    gov = ctx.get("governance") or {}
+    f, d, r = gov.get("funding") or {}, gov.get("declarations") or {}, gov.get("review") or {}
+    received = f.get("received") or []
+    rec = ("".join(f'<li>{_e(x["funder"])}: {_e(x["amount"])}, {_e(_fmt_date(str(x["date"])))}. {_e(x.get("purpose", ""))}</li>' for x in received)
+           if received else "<li>None. PQ Council has received no grants, donations or payments.</li>")
+    apps = "".join(f'<li><a href="{_e(x["url"])}">{_e(x["funder"])}</a>: proposal submitted {_e(_fmt_date(str(x["submitted"])))}. No decision yet.</li>'
+                   for x in f.get("applications") or [] if x.get("status") == "submitted")
+    policy = "".join(f"<li>{_e(p)}</li>" for p in f.get("policy") or [])
+    repo = ctx["repo_url"]
+    body = f"""<section class="stack" style="max-width:820px"><p class="eyebrow">Funding and independence</p>
+<h1>Who pays for PQ Council?</h1>
+<p>{_e(f.get("model", ""))}</p></section>
+<section class="card stack" style="max-width:820px" aria-labelledby="f-money"><h2 id="f-money">Money</h2>
+<p><strong>Received</strong></p><ul>{rec}</ul>
+{f"<p><strong>Applied for</strong></p><ul>{apps}</ul>" if apps else ""}
+<ul class="small">{policy}</ul></section>
+<section class="card stack" style="max-width:820px" aria-labelledby="f-coi"><h2 id="f-coi">Conflicts of interest</h2>
+<p>Declaration by the maintainer, {_e(gov.get("maintainer", ""))}, on {_e(_fmt_date(str(d.get("date", ""))))}:</p>
+<ul><li>{_e(d.get("holdings", ""))}</li><li>{_e(d.get("paid", ""))}</li></ul>
+<p class="small">{_e(d.get("note", ""))} Paid readiness reviews are offered separately by the maintainer's consulting business, never change a score, and are described on the <a href="review.html">review page</a>.</p></section>
+<section class="card stack" style="max-width:820px" aria-labelledby="f-rev"><h2 id="f-rev">Independent review of the method</h2>
+<p>{_e(r.get("summary", ""))}</p>
+<p><a class="btn" href="{_e(repo)}/blob/main/{_e(r.get("doc", "docs/review.md"))}">How the review works</a> <a href="{_e(repo)}/issues?q=label%3Areview">Review findings</a></p></section>
+<p class="small muted" style="max-width:820px">Source: <a href="{_e(repo)}/blob/main/pqcouncil/rules/governance.yaml">governance.yaml</a>, updated {_e(_fmt_date(str(gov.get("updated", ""))))}. <a href="disputes.html">Dispute a score</a>.</p>"""
+    return page("Funding and conflicts of interest", "funding.html", body, ctx)
+
+
+def render_api(assets: list[Asset], ctx: dict) -> str:
+    """P8: API documentation with the versioned schemas and examples."""
+    from pqcouncil.site.schema import SCHEMA_VERSION
+    ex = next((a for a in assets if a.symbol == "SOL"), assets[0] if assets else None)
+    ex_asset = json.dumps({"rank": ex.rank, "symbol": ex.symbol, "name": ex.name, "coverage": ex.coverage, "stage": ex.stage,
+                           "stage_label": ex.stage_label, "score": ex.score,
+                           "evidence": {k: v for k, v in (ex.evidence.to_dict() if ex.evidence else {}).items()
+                                        if k in ("level", "level_label", "level_rank")} or None,
+                           "page": "https://pqcouncil.com/" + ex.slug, "...": "more fields, see the schema"},
+                          indent=2, ensure_ascii=False) if ex else "{}"
+    files = [("api/index.json", "Entry point: every endpoint, the MCP server and the schemas.", "index"),
+             ("api/assets.json", "CoinGecko top 100: stage, score, evidence level, score history.", "assets"),
+             ("api/comparison.json", "Comparison audit against other trackers.", "comparison"),
+             ("api/institutions.json", "Banks, insurers, networks and custodians: host results and plans.", ""),
+             ("api/bridges.json", "Bridges and their signers.", ""), ("api/wallets.json", "Hardware wallets and HSMs.", ""),
+             ("api/libraries.json", "Cryptography libraries by version.", ""), ("api/news.json", "Curated news, newest first.", "")]
+    rows = "".join(f'<tr><td><a href="{_e(p)}"><code>/{_e(p)}</code></a></td><td>{_e(d)}</td><td>'
+                   + (f'<a href="api/schema/v{SCHEMA_VERSION}/{_e(s)}.schema.json">{_e(s)}</a>' if s else "envelope") + "</td></tr>"
+                   for p, d, s in files)
+    body = f"""<section class="stack" style="max-width:820px"><p class="eyebrow">For developers and agents</p>
+<h1>PQ Council API</h1>
+<p>Static JSON, free, no key and no sign-in, rebuilt every few hours. Licensed like the data (see <a href="method.html#sources">sources and terms</a>); cite the page you use.</p>
+<p><a class="btn" href="api/index.json">Open api/index.json</a> <a href="llms.txt">llms.txt</a></p></section>
+<section class="card stack" style="max-width:820px" aria-labelledby="a-files"><h2 id="a-files">Endpoints</h2>
+<div class="table-wrap"><table><thead><tr><th>File</th><th>What</th><th>Schema</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="small">Every page also has a markdown twin: replace <code>.html</code> with <code>.md</code>. Per-asset RSS: <code>/feeds/&lt;asset&gt;.xml</code>. Badges: <code>/badges/&lt;asset&gt;.svg</code>.</p></section>
+<section class="card stack" style="max-width:820px" aria-labelledby="a-ver"><h2 id="a-ver">Versioning</h2>
+<p>Every file carries <code>"schema_version": "{SCHEMA_VERSION}"</code>. Within a version we only add fields; removing, renaming or retyping a field ships as a new version under <code>/api/schema/v2/</code>, announced in the changelog. Schemas follow JSON Schema 2020-12 and are checked against the built files in every build.</p>
+<p class="small">Check <code>stale</code> before quoting a score, and read <code>limits</code>: scores measure the published plan and code, not whether a chain is safe.</p></section>
+<section class="card stack" style="max-width:820px" aria-labelledby="a-ex"><h2 id="a-ex">Examples</h2>
+<pre class="snippet"><code>curl -s https://pqcouncil.com/api/assets.json | jq '.assets[] | select(.symbol=="SOL")'</code></pre>
+<p class="small">One asset, shortened:</p><pre class="snippet"><code>{_e(ex_asset)}</code></pre>
+<pre class="snippet"><code>import json, urllib.request
+data = json.load(urllib.request.urlopen("https://pqcouncil.com/api/assets.json"))
+assert data["schema_version"] == "{SCHEMA_VERSION}"
+live = [a["symbol"] for a in data["assets"] if a["evidence"] and a["evidence"]["level_rank"] &gt;= 5]</code></pre>
+<p class="small">Agents can also use the <a href="llms.txt">MCP server</a> listed in llms.txt, with the same data.</p></section>"""
+    return page("PQ Council API", "api.html", body, ctx)
 
 
 def _security_page(eyebrow: str, h1: str, data_file: str, tiles: list[tuple], summary: list[str], details: list[str],
@@ -2946,6 +3057,7 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
         a.history = [(p.id, p.project, ctx["history"][p.id]) for p in a.profiles if ctx["history"].get(p.id)]
     ctx["assets_by_sym"] = {a.symbol: a for a in assets}
     ctx["comparison"] = load_comparison()
+    ctx["governance"] = load_governance()
     ctx["pins"] = _read_json(reports / "pins.json") or []
     ctx["library_versions"] = _read_json(reports / "library-versions.json") or {}
     ctx["score_diff"] = _read_json(reports / "score-diff.json") or []
@@ -3016,6 +3128,9 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
     w("bridges.html", render_bridges(ctx))
     w("libraries.html", render_libraries(ctx))
     w("trackers.html", render_trackers(assets, ctx))
+    w("disputes.html", render_disputes(ctx))
+    w("funding.html", render_funding(ctx))
+    w("api.html", render_api(assets, ctx))
     w("wallets.html", render_wallets(ctx))
     w("disclosure.html", render_disclosure_page(ctx))
     w("portfolio.html", render_portfolio(assets, ctx))
@@ -3031,6 +3146,12 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
             w(a.slug, render_documented(a, DOCUMENTED[a.symbol], ctx))
         else:
             w(a.slug, render_uncovered(a, ctx))
+    from pqcouncil.site.badges import badge_name, badge_svg
+    (out / "badges").mkdir(exist_ok=True)
+    for a in assets:
+        bp = out / badge_name(a.slug)
+        bp.write_text(badge_svg(a.symbol, a.stage_label, a.score, a.evidence.label if a.evidence else None), encoding="utf-8")
+        written.append(bp)
     css = resources.files("pqcouncil.site").joinpath("static/style.css").read_text(encoding="utf-8")
     (out / "style.css").write_text(css, encoding="utf-8")
     for asset in ("favicon.svg", "logo.svg"):
@@ -3066,6 +3187,7 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
         "comparison": lambda: {"reviewed": str((ctx.get("comparison") or {}).get("reviewed", "")),
                                "trackers": (ctx.get("comparison") or {}).get("trackers") or {},
                                "rows": comparison_rows(assets, ctx)},
+        "governance": lambda: ctx.get("governance") or {},
         "news": lambda: sorted((ctx.get("news_rules") or {}).get("curated", []), key=lambda c: str(c["date"]), reverse=True)})
     layer.build()
     for name, src in md_sources.items():

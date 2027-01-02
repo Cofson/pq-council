@@ -379,3 +379,11 @@ article.card > .btn { align-self: flex-start; margin-top: auto; }
 .fullstack > li:first-child { border-top: 0; }
 .fullstack .stack-label { font-weight: 600; }
 @media (max-width: 640px) { .fullstack > li { grid-template-columns: minmax(0, 1fr); } }
+
+/* P5 and P8: code snippets (badge embed, API examples) */
+pre.snippet { background: var(--bg); color: var(--ink-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; max-width: 100%; font-size: 13px; white-space: pre; }
+pre.snippet code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.badge-embed img { display: block; max-width: 100%; height: 20px; }
+.tiles.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.form-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.form-list li { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
