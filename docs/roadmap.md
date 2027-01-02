@@ -55,6 +55,7 @@ Coverage milestones are listed in [`top100-plan.md`](top100-plan.md):
 | P3 Freshness + P4 Score history (plan 2027) | Weekly link checks and watchers (node releases, post-quantum specification pull requests) that open re-review issues; "last verified" on every asset page; median time to update from closed re-review issues; score history with reasons from the git history of the score lock; RSS for all changes and per chain; news tagged with affected assets | ✅ |
 | P2 Comparison audit + P6 Full-stack view (plan 2027) | The 20 largest chains against CoinMarketCap and DefiLlama, with verdicts and sources, and data updated where the trackers were ahead (Sui, Stellar, Zcash and Canton now count as activated); one full-stack view per chain joining code layers, plan, bridges, libraries, tokens and other trackers | ✅ |
 | P5 Disputes + P7 Funding + P8 API (plan 2027) | Public dispute process with published response times (3 days to reply, 7 days to change); embeddable readiness badge per asset; funding and conflict-of-interest page; API documentation with versioned JSON Schemas checked in every build | ✅ |
+| MCP tool descriptions + release 1.7.0 | Every MCP tool argument described, read-only annotations, server icon; the 2027 plan, agent layer and new layout released as 1.7.0 | ✅ |
 | Next | More LayerZero routes once issuers publish their adapter addresses (USDe, PYUSD), Wormhole and CCIP on more chains, and the wallet-by-chain matrix once a vendor ships chain support | next |
 
 Agents beyond the inventory:

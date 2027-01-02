@@ -2,6 +2,98 @@
 
 All notable changes to PQ Council. Scores are only comparable between runs of the same version: a change that moves a score names the chain here and updates the score lock (`data/score-lock.json`) in the same pull request.
 
+## 1.7.0 (2027-01-02)
+
+The 2027 plan (P1–P8): evidence levels with artifacts, a comparison audit against other trackers, a full-stack view per chain, score history and freshness, a public dispute process with an embeddable badge, a funding and conflict-of-interest page, and versioned API schemas. It also brings the agent layer (MCP server with described, read-only tools, llms.txt, markdown twins, JSON API), the MCP Registry listing and the new page layout.
+
+Scores changed in this release: **Sui 63 → 80, Stellar 63 → 80, Zcash 48 → 65, Canton 58 → 75** (migration plan proposal → activated, after the comparison audit; see Changed). No other score changed.
+
+### Added
+- **Evidence levels (plan 2027, P1).** Every chain in the top 100 with its own plan (38) carries a reviewed evidence level: announced, specified, in code, testnet, mainnet opt-in or default. Each level lists the artifacts behind it (BIP/EIP/SIMD/BEP/NEP/CHIP, commit, pull request, release, contract, documentation). Tokens follow their host chain with the weakest evidence. Assets without a reviewed entry get a level derived from their stage, marked as derived.
+- The evidence block ("How strong is the proof?") on every chain, token and documented-chain page, an Evidence levels section on the Method page, `evidence` in `data.json` and `/api/assets.json`, an evidence section in the asset markdown twins, and the level in the MCP server's `get_asset` and `list_assets`.
+- Rules in `tests/test_evidence.py`: press reports alone support announced at most; specified and above need a specification, code, an on-chain record or project documentation; in code and above need code or an on-chain record, except for closed-source chains. Every chain with its own plan must have an entry.
+- **Comparison audit (plan 2027, P2).** `trackers.html` (Learn → Tracker audit), `/api/comparison.json` and `trackers.md` compare the 20 largest chains with their own plan against the CoinMarketCap Quantum Readiness Tracker and DefiLlama Quantum Readiness, read on 2 January 2027. Each tracker's entry is quoted as shown that day; ours is the evidence level; each chain gets a verdict with a note and sources:
+  - 8 agree;
+  - 5 "we updated": the trackers were ahead, and we checked the source;
+  - 4 "we are stricter": press or developer-network claims only;
+  - 3 "to check": no primary source found yet.
+
+  AltLayer's PQ Tracker is listed as not read: the connection was reset and the maintainer's antivirus flagged the domain.
+- **Full-stack view per chain (plan 2027, P6).** "The full stack" on every chain page joins what the site already has:
+  - classical and post-quantum code by layer (user keys, consensus, node network, one line per layer across clients);
+  - the plan's evidence level;
+  - bridges with contracts on the chain;
+  - post-quantum libraries in the scanned code;
+  - tokens issued on the chain;
+  - the other trackers' entries;
+  - wallets.
+- **Freshness (plan 2027, P3).**
+  - A weekly `freshness` workflow checks every cited evidence and plan-source link (`pqcouncil links-check`).
+  - It watches releases of the 36 scanned node repositories and post-quantum pull requests in 7 specification repositories: BIPs, EIPs, ERCs, CIPs, SIMDs, BEPs and NEPs (`pqcouncil watch`). Anything new opens a `re-review` issue, and broken links open a `broken-link` issue.
+  - It publishes the median time from a re-review issue being opened to being closed (`pqcouncil freshness-metric`, at least three closed issues).
+  - The data is committed to `data/` and published on its own.
+  - Every asset page now says when its score, evidence, links and rank were last verified. Evidence artifacts show their link-check result. The Method page gains a "How we keep the data fresh" section.
+- **Score history and news tied to scores (plan 2027, P4).**
+  - Scanned chains show "How has the score changed?": every reviewed change, with date, old and new score, the score lines that changed, and the pull request as the reason. It is built from the git history of `data/score-lock.json`.
+  - `score_history` is added to `data.json`, `/api/assets.json` and the markdown twins.
+  - RSS: `feed.xml` covers every score change and curated news item, and `feeds/<asset>.xml` covers each scanned chain, announced in `<head>` and the footer.
+  - News items are tagged with the assets they are about and say whether a score changed within 14 days.
+- **Evidence and disputes (plan 2027, P5).** `disputes.html` explains how anyone, including a project, sends evidence or disputes a score, stage or evidence level through the existing GitHub issue forms. Published targets: a first reply within 3 days, and the data changed within 7 days of that reply when the evidence holds. The facts live in `pqcouncil/rules/governance.yaml`.
+- **Embeddable badge (P5).** `/badges/<asset>.svg` for all 100 assets, showing stage, score and evidence level, coloured by score band and rebuilt with the site. Every asset page has an "Embed this badge" section with Markdown and HTML snippets.
+- **Funding and conflicts of interest (P7).** `funding.html` and `funding.md`: non-commercial, no paid placements; nothing received so far; NLnet proposal submitted on 2 January 2027, with no decision yet; the maintainer's declaration (no holdings of listed tokens, no paid relationship with listed projects, as of 2 January 2027); how grants are disclosed; how external reviewers review the method.
+- **API documentation and versioned schemas (P8).** `api.html` and `api.md` list every endpoint with examples. JSON Schema 2020-12 for `assets`, `comparison` and `index` under `/api/schema/v1/`, linked from `/api/index.json`. Every API file carries `"schema_version": "1"`; a new test validates the built API against the schemas, so a breaking change needs a new version.
+- MAGMA (Magma Finance, a DEX coin on Sui) and STRK (Starknet, an ERC-20 on Ethereum bridged to Starknet) entered the top 100 and are classified as tokens. BTW and ZRO left.
+- MCP server (`https://pqcouncil.com/mcp`): every tool argument now has a description (what it accepts, defaults, how matching works, what each stage means), every input schema rejects unknown arguments, and every tool carries annotations (`readOnlyHint`, `idempotentHint`, no `destructiveHint`, no `openWorldHint`), since all six tools only read the published JSON API. The country search in `find_institution` is now described as it works: the country as the data writes it, usually its English name.
+- MCP server icon: `icon-256.png` (from the favicon) and `favicon.svg`, listed in `server.json`, in the server card and in the server's `initialize` answer. `server.json` moves to 1.7.0, so the `mcp-registry` workflow publishes the new listing on merge. A new test runs the worker in Node and checks the descriptions, the annotations and that the icons match `server.json`.
+- `server.json` and the `mcp-registry` workflow list the PQ Council MCP server (`https://pqcouncil.com/mcp`) in the official MCP Registry as `io.github.Cofson/pq-council`. It uses GitHub OIDC, so it needs no secret and costs nothing.
+- News: the first post-quantum signature verifiers on Ethereum mainnet (ML-DSA-65 and SLH-DSA, 30 December 2026). They are unaudited and opt-in, so Ethereum's stage does not change.
+- Edge worker (`worker/`, Cloudflare Workers Free plan) in front of pqcouncil.com: known AI agents and requests with `Accept: text/markdown` get the page's markdown twin at the normal address (same facts, other format; search engines and people get HTML); every request is logged as human, agent or mcp in Workers Logs so agent traffic can be counted; and `https://pqcouncil.com/mcp` is a public MCP server (Streamable HTTP, no sign-in) with the tools `pq_summary`, `get_asset`, `list_assets`, `find_institution`, `compare` and `list_bridges`, reading the JSON API. Deployed by the new `edge-worker` workflow once the Cloudflare secrets are set.
+- Edge worker is live: `https://pqcouncil.com/mcp` answers, and known AI agents get markdown at the normal page addresses. `llms.txt` and `api/index.json` now name the MCP server. The deploy step cleans up the Cloudflare token secret (strips whitespace, takes the token out of Cloudflare's curl test command if that was pasted) and logs whether the token is active and sees the account, never the values.
+- `/.well-known/ai-catalog.json` and `/.well-known/mcp/server-card.json`, generated at build time, so MCP clients and directories can discover the MCP server at `/mcp` from the domain alone (MCP Server Card discovery, AI Catalog). The card is named `com.pqcouncil/pq-council` after the domain, marks the server as open (no sign-in) and free for PulseMCP, and a test keeps its remote and version in line with `server.json`.
+- Site: an agent-readable layer, generated at build time from the same data as the pages (`pqcouncil/site/agents.py`). `/llms.txt` (what PQ Council is, key figures, how to use and cite it, limits), `/llms-full.txt` (everything in one file), a markdown twin of 358 of the 361 pages (overviews, method, news, security pages, every asset and every institution, plus the explainer, learning path, playbook and disclosure checklist from their markdown sources), a JSON API under `/api/` (`index`, `assets`, `institutions`, `bridges`, `wallets`, `libraries`, `news`, each with snapshot, staleness, licence, citation and limits), `robots.txt` and `sitemap.xml`. Every page links its twin, `llms.txt` and the API in `<head>`, and the footer links them for people. Same facts as the pages, only the format differs; the rule is in `docs/frontend-guidelines.md`.
+- Site: every page has a canonical URL plus Open Graph and Twitter tags, so search engines know the one address of each page and links shared on X, LinkedIn or Slack show a proper title and description.
+- Site: asset pages use the asset's own headline as their meta description instead of the site-wide one, so search results show what each page says.
+- Site: asset and institution page titles now read "<name> post-quantum readiness · PQ Council" instead of only the name, matching what people search for. No scores, stages or claims changed.
+
+### Changed
+- **Sui, Stellar, Zcash and Canton: migration plan proposal → activated** (+17 each), after the P2 audit. Sources are in `comparison.yaml` and the profile comments:
+  - Sui: ML-DSA-65 on mainnet since 9 December 2026 (63 → 80);
+  - Stellar: Protocol 30 / CAP-87 for contract accounts since November 2026 (63 → 80);
+  - Zcash: NU8 with Bonsai since 17 December 2026 (48 → 65);
+  - Canton: ML-DSA-65 on MainNet since 19 December 2026 (58 → 75).
+
+  `data/score-lock.json` is updated (reviewed 2027-01-02) with a note per entry, and profile briefings and the README leaderboard follow.
+- Evidence levels:
+  - Zcash, Canton, Stellar and Sui move to mainnet opt-in, and Cardano to specified (CIP-0206, status Proposed).
+  - XRP and Avalanche stay at announced, with updated notes.
+  - The 20 audited chains carry their own `reviewed: 2027-01-02`.
+- `publish` and `batch` check out the full history (`fetch-depth: 0`) so the score history can be built.
+- Footer: "Disputes" and "Funding" links; "API" now opens the documentation page instead of the raw JSON.
+- The "Something wrong?" link on the comparison audit page opens the dispute process.
+- `llms.txt` lists the new pages and the API documentation.
+- `jsonschema` added to the `dev` extra for the schema test.
+- **Fresh data, kept fresh.** The CoinGecko top 100 is refreshed to 2 January 2027 (the site showed the 21 December snapshot because the 28 December refresh branch was never merged). The `registry` workflow now runs daily instead of weekly: a ranks-only refresh is tested, committed to `main` and published automatically, so the data date in the footer and on the Blockchain page stays current. A refresh in which an asset entered or left still goes to a branch for human review. `scripts/registry_change_kind.py` decides which case applies, with tests.
+- Compact footer: one row of links, one meta line (data snapshot, build, commit, licence, CoinGecko attribution) and the disclaimer in a collapsed details element. On a 390 px phone the footer is 154 px high instead of 314 px (112 px instead of 178 px on desktop). Rules added to `docs/frontend-guidelines.md`.
+- Site: new header. The tabs are now Blockchain, Traditional finance, Security, News and Learn, in that order. Bridges, Wallets and PQ libraries moved out of the crypto sub-navigation into the new Security tab, the Blockchain sub-navigation keeps Overview, Portfolio report and Playbook, and the Method page is linked from the footer. On screens 760 px wide or less the tabs fold behind a menu button and the sub-navigation scrolls in one row.
+- Site: one button style for every action (`.btn`, with `.primary`, `.light` and `.block`), replacing the separate home page buttons and the arrow links. The rules are written down in `docs/frontend-guidelines.md`.
+- Site: the home page drops the Web3 / Financial system switch. The hero has two buttons, Blockchain and Traditional finance, and the page shows both blocks one under the other, each with its own actions (Check my portfolio and Bridges; Find my bank). The number rows and the bridge cards left the home page; the bridge readings stay on the Bridges page.
+- Site: "Financial system" is now called "Traditional finance" in the header, the institutions page and the README. Page addresses are unchanged.
+- Site: the Blockchain overview (`crypto.html`) follows the new page layout. A short heading ("Who has started?") with Check my portfolio and How we score next to it; three equal tiles (covered, PQ signatures live, published plans); a search box and stage chips (All, Live, Plan, Discussion, Nothing public) instead of the filter row under the headings; a compact sortable list with name, type, stage, a score bar and an arrow, where the whole row opens the asset page; the first 20 assets with a Show all button; and three next-step cards (Build report, Read the playbook, Submit correction). The main-exposure and plan columns left the overview; each asset page still has them in full.
+- Site: on phones the overview list turns into cards (rank, name and symbol, stage, score bar), the stage chips scroll in one row and the buttons take the full width, so the page no longer needs a 1000 px wide table.
+- Site: fix for #179 on phones: the sub-navigation under the header (for example Overview, Portfolio report, Playbook) stacked as a vertical list, because the menu rule for the header tabs also matched it; it now stays in one row that scrolls sideways.
+- Site: the Traditional finance overview (`institutions.html`) follows the new page layout. A short heading ("Is your bank ready?") with Find my bank and How we score; three tiles (institutions, PQ key exchange, published plans); one search box (`#find`) across all institutions and sector chips with counts (Banks, Insurers, Exchanges and clearing, Token issuers, Payment networks, Neobanks) that show one sector's list at a time; per sector a compact sortable list with the host results as squares ("3 of 3"), the plan star and a score bar, the first 20 rows with Show all, and the region and G-SIB filters above it; the scoring, coverage, cross-check and timeline text in one collapsed "How we score"; and three next-step cards (Compare, Open data, Submit correction). The home page's Find my bank button now lands on the search box.
+- Site: on phones the institution lists turn into cards (rank, name, country, plan star, score bar) and the page no longer scrolls sideways; before, the filter row was 413 px wide and every table 1039 px.
+- Site: the Bridges page (`bridges.html`, under Security) follows the new page layout. A short heading ("Who can mint the tokens?") with Signer details and Data file; three tiles (bridges, signers read on-chain, classical signatures); one card per bridge with its signature scheme as a badge, the signer threshold as dots ("13 of 19": filled dots are the signatures needed, from the latest on-chain reading where there is one, else from the bridge's documentation) and a Details button; the full facts for each bridge (operator, attesters, threshold, on-chain reading, scheme, who can change the signers, tokens carried, sources and past incidents) in a collapsed section that the Details button opens; and three next-step cards (Wallets, PQ libraries, Submit correction). No fact was dropped, and the page still carries no score.
+- Site: fixes from a full pass over all 361 pages at 390 and 1440 px. The Chain vs bank page no longer scrolls sideways on phones (its pickers and its summary table were wider than the screen; `.table-wrap` now scrolls inside its box like `.table`), and its last "Financial system" link reads "Traditional finance". The Method page now sits in the Learn sub-navigation, so it no longer opens under the Blockchain tab with nothing marked. The back links on asset and institution pages read "← Blockchain" and "← Traditional finance", the names of the tabs they lead to.
+- Site: the remaining pages follow the new layout. Wallets and PQ libraries work like Bridges: a short heading with Details and Data file, three tiles, one card per wallet or library with a badge (PQ signing, Testnet, Classical signing, PQ algorithms; or the number of advisories) and a Details button, and the full facts in collapsed sections below. Portfolio report, Playbook, News and Method get the same page top: an eyebrow naming the tab, a short question as the heading, one short line, and two buttons. News items link to the original with a button, the playbook's problem list sits in a card in two columns, and on phones the score card on asset and institution pages takes the full width.
+
+### Fixed
+- `server.json` is now committed. `.gitignore` ignored every `*.json`, so the file never reached `main` and the first `mcp-registry` run failed at Publish ("server.json not found"). `.gitignore` now keeps `/server.json`.
+- `/.well-known/ai-catalog.json` and `/.well-known/mcp/server-card.json` returned 404 on pqcouncil.com: `actions/upload-pages-artifact` (v4+) leaves dot folders out of the Pages artifact by default. Both Pages uploads (`publish`, `batch`) now set `include-hidden-files: true`, and a test keeps it that way.
+
+### Notes
+- Levels never change a score; the score lock is untouched.
+
 ## 1.6.0 (2026-12-30)
 
 All four bridges read on-chain, more tokens mapped to bridges, and the decision that security facts never get a score. No score changed in this release.

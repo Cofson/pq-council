@@ -41,6 +41,8 @@ def server_card() -> dict:
         "title": "PQ Council",
         "description": "Post-quantum readiness of the CoinGecko top 100 and the largest banks, with sources.",
         "websiteUrl": SITE,
+        "icons": [{"src": SITE + "icon-256.png", "mimeType": "image/png", "sizes": ["256x256"]},
+                  {"src": SITE + "favicon.svg", "mimeType": "image/svg+xml", "sizes": ["any"]}],
         "repository": {"url": "https://github.com/Cofson/pq-council", "source": "github"},
         "remotes": [{"type": "streamable-http", "url": mcp}],
         "_meta": {"com.pulsemcp/remotes": [{"url": mcp, "authentication": "open", "cost": "free"}]},

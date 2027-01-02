@@ -3154,9 +3154,8 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
         written.append(bp)
     css = resources.files("pqcouncil.site").joinpath("static/style.css").read_text(encoding="utf-8")
     (out / "style.css").write_text(css, encoding="utf-8")
-    for asset in ("favicon.svg", "logo.svg"):
-        (out / asset).write_text(resources.files("pqcouncil.site").joinpath(f"static/{asset}").read_text(encoding="utf-8"),
-                                 encoding="utf-8")
+    for asset in ("favicon.svg", "logo.svg", "icon-256.png"):  # icon-256.png: the MCP server icon (server.json)
+        (out / asset).write_bytes(resources.files("pqcouncil.site").joinpath(f"static/{asset}").read_bytes())
     (out / ".nojekyll").write_text("", encoding="utf-8")
     data = {"snapshot": ctx["snapshot"], "built": now.isoformat(timespec="seconds"), "commit": commit,
             "scanned": ctx["run"].get("finished", ""), "stale": ctx["fresh"],
@@ -3171,7 +3170,7 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
                                            for e in x.estimates]}
                          for c, x in ctx["exposure"].items()}}
     (out / "data.json").write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
-    written += [out / "style.css", out / "favicon.svg", out / "logo.svg", out / "data.json"]
+    written += [out / "style.css", out / "favicon.svg", out / "logo.svg", out / "icon-256.png", out / "data.json"]
     written += write_feeds(out, assets, ctx, now)
     stage_names = {k: v for k, v in STAGES.values()}
     titles = {"banks": "Banks", "insurers": "Insurers", "networks": "Payment networks", "fmis": "Exchanges and clearing",
