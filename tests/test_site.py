@@ -699,6 +699,12 @@ def test_agent_layer_has_the_same_facts_as_the_pages(tmp_path, monkeypatch):
     assert "Sitemap: https://pqcouncil.com/sitemap.xml" in (out / "robots.txt").read_text()
     assert "<loc>https://pqcouncil.com/crypto.md</loc>" in (out / "sitemap.xml").read_text()
     assert (out / "llms-full.txt").read_text().count("# ") > 5
+    # P1: the evidence level is the same in data.json, the API, the markdown twin and the page.
+    page_ev = {a["symbol"]: a["evidence"] for a in page}
+    assert {a["symbol"]: a["evidence"] for a in assets} == page_ev
+    assert page_ev[mini["symbol"]], "the fixture chain should carry an evidence level"
+    lvl = page_ev[mini["symbol"]]["level_label"]
+    assert f"- Level: {lvl}" in md and "How strong is the proof?" in html and f"<strong>{lvl}</strong>" in html
     catalog = json.loads((out / ".well-known" / "ai-catalog.json").read_text())
     entry = catalog["entries"][0]
     assert entry["type"] == "application/mcp-server-card+json" and entry["url"].endswith(".well-known/mcp/server-card.json")

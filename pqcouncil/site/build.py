@@ -38,6 +38,8 @@ STAGE_HELP = {
 }
 
 from pqcouncil.batch import HOST_COINS, HOST_NAMES, HOST_PROFILES  # noqa: E402
+from pqcouncil.evidence import LABELS as EV_LABELS, LEVELS as EV_LEVELS, MEANING as EV_MEANING, Evidence  # noqa: E402
+from pqcouncil.evidence import from_stage as ev_from_stage, reviewed_entry as ev_reviewed, weakest as ev_weakest  # noqa: E402
 
 DOCUMENTED = load_documented()
 
@@ -102,6 +104,7 @@ class Asset:
     planned_profile: str = ""
     host_infos: list[HostInfo] = field(default_factory=list)
     cg_id: str = ""  # CoinGecko id, used for the page name when the symbol has no ASCII letters
+    evidence: Evidence | None = None  # P1: how strong the proof behind the migration plan is
 
     @property
     def slug(self) -> str:
@@ -216,7 +219,24 @@ def load_assets(reports: Path, registry: dict, profiles: list[Profile] | None = 
                 weakest = min(scored, key=lambda i: i.score)
                 a.plan = f"Follows {weakest.name}, its least prepared host: {weakest.plan}"
                 a.plan_url = weakest.plan_url
+    for a in assets:
+        a.evidence = _asset_evidence(a)
     return assets
+
+
+def _asset_evidence(a: Asset) -> Evidence | None:
+    """Reviewed entry for chains, weakest host for tokens, a stage-derived fallback otherwise (docs/plan-2027.md, P1)."""
+    if a.coverage in ("client", "documented"):
+        return ev_reviewed(a.symbol) or ev_from_stage(a.stage, a.plan_url)
+    if a.coverage == "host":
+        cands = []
+        for i in a.host_infos:
+            sym = HOST_COINS.get(i.key, "")
+            ev = (ev_reviewed(sym) if sym else None) or (ev_from_stage(i.stage, i.plan_url) if i.stage != "na" else None)
+            if ev:
+                cands.append((i.name, ev))
+        return ev_weakest(cands)
+    return None
 
 
 def _join(xs: list[str]) -> str:
@@ -1345,6 +1365,32 @@ def _other_issuer(chain: str, symbol: str) -> str:
         return ""
 
 
+def render_evidence(a: Asset) -> str:
+    """The evidence ladder for one asset (docs/plan-2027.md, P1): the level, what each step means, and the artifacts."""
+    ev = a.evidence
+    if ev is None:
+        return ""
+    steps = ""
+    for i, lv in enumerate(EV_LEVELS):
+        if lv == "none":
+            continue
+        cls = ("on" if i <= ev.rank else "") + (" cur" if i == ev.rank else "")
+        cur = ' aria-current="step"' if i == ev.rank else ""
+        steps += f'<li class="{cls.strip()}"{cur} title="{_e(EV_MEANING[lv])}">{_e(EV_LABELS[lv])}</li>'
+    arts = "".join(f'<li><span class="chip kind">{_e(x.to_dict()["kind_label"])}</span> <a href="{_e(x.url)}">{_e(x.ref)}</a></li>'
+                   for x in ev.artifacts)
+    arts_html = f'<ul class="plain small artifacts">{arts}</ul>' if arts else '<p class="small muted">No artifact found.</p>'
+    origin = ("Follows " + _e(ev.via) + ", its host chain with the weakest evidence." if ev.via else
+              "Derived from the stage: no reviewed evidence entry yet." if ev.derived else
+              f"Reviewed {_e(_fmt_date(ev.reviewed))}." if ev.reviewed else "")
+    return f"""<section class="card stack evidence" aria-labelledby="ev-h"><h2 id="ev-h">How strong is the proof?</h2>
+<p><strong>{_e(ev.label)}</strong> <span class="muted small">{_e(EV_MEANING[ev.level])}</span></p>
+<ol class="ladder" aria-label="Evidence levels, weakest to strongest">{steps}</ol>
+{f'<p class="small">{_e(ev.note)}</p>' if ev.note and not ev.derived else ""}{arts_html}
+<p class="small muted">{origin} The level shows what we can point to, not what a project promises, and never changes the score.
+<a href="method.html#evidence">How levels are set</a></p></section>"""
+
+
 def render_plain(lines: list[str]) -> str:
     if not lines:
         return ""
@@ -1416,6 +1462,7 @@ def render_chain(a: Asset, ctx: dict) -> str:
 <li>Keep admin and upgrade keys in multisigs or smart accounts that can switch to new signature schemes.</li>
 <li>Avoid designs that make a key permanent, such as fixed signer sets in contracts and bridges.</li></ul></div>
 </div></section>
+{render_evidence(a)}
 {advice_html}
 <section class="card stack" aria-labelledby="tech-h"><h2 id="tech-h">Technical details</h2>
 {"".join(tech)}
@@ -1535,6 +1582,7 @@ def render_hosted(a: Asset, ctx: dict) -> str:
 <section class="card stack"><h2>Host chains</h2>
 <div class="table"><table><thead><tr><th scope="col">Chain</th><th scope="col">Stage</th><th scope="col">Plan and timing</th><th scope="col" class="num">Progress</th></tr></thead>
 <tbody>{"".join(host_rows)}</tbody></table></div>{_host_exposure_note(a, ctx)}</section>
+{render_evidence(a)}
 <section class="grid wide">
 <div class="card stack"><h2>Issuer keys</h2>{issuer_html}</div>
 <div class="card stack actions"><h2>What you can do now</h2>
@@ -1588,6 +1636,7 @@ def render_documented(a: Asset, doc, ctx: dict) -> str:
 <section class="card stack" style="max-width:820px" aria-labelledby="dc-plan"><h2 id="dc-plan">Migration plan</h2>
 <p>{chip(a.stage)} {_e(doc.plan_note)}</p>
 {f'<p class="small muted">Searched: {_e(doc.searched)}</p>' if doc.searched else ""}</section>
+{render_evidence(a)}
 <section class="card stack" style="max-width:820px" aria-labelledby="dc-score"><h2 id="dc-score">Readiness {doc.score} / 100</h2>
 <div class="table-wrap"><table class="data"><tbody>{rows}</tbody></table></div>
 <p class="small muted">No mitigation points: nothing can be checked in code. Press reports count as discussion at most. Reviewed {_e(_fmt_date(documented_reviewed()))}.</p></section>
@@ -1656,6 +1705,7 @@ def render_disclosure_page(ctx: dict) -> str:
 
 
 def render_method(ctx: dict) -> str:
+    evidence_rows = "".join(f"<tr><td>{_e(EV_LABELS[lv])}</td><td>{_e(EV_MEANING[lv])}</td></tr>" for lv in EV_LEVELS)
     stages = "".join(f"<tr><td>{chip(s)}</td><td>{_e(STAGE_HELP[s])}</td></tr>" for s in STAGE_ORDER)
     body = f"""
 <section class="page-head">
@@ -1665,6 +1715,10 @@ def render_method(ctx: dict) -> str:
 </section>
 <section class="card stack"><h2>Migration stages</h2>
 <div class="table"><table><thead><tr><th scope="col">Stage</th><th scope="col">Meaning</th></tr></thead><tbody>{stages}</tbody></table></div></section>
+<section class="card stack" id="evidence"><h2>Evidence levels</h2>
+<p class="small">The stage says where a project says it is. The evidence level says what we can point to: an announcement, a written specification, merged or released code, a test network, or mainnet. Each level lists its artifacts (specification, commit, release, on-chain record), and it never changes the score.</p>
+<div class="table"><table><thead><tr><th scope="col">Level</th><th scope="col">Meaning</th></tr></thead><tbody>{evidence_rows}</tbody></table></div>
+<p class="small muted">Rules: press reports alone support announced at most; specified and above need a specification, code, an on-chain record or the project's documentation; in code and above need code or an on-chain record (documentation is enough only for chains whose node source is closed). Tokens follow their host chain with the weakest evidence. Reviewed entries live in <a href="{_e(ctx["repo_url"])}/blob/main/pqcouncil/rules/evidence.yaml">rules/evidence.yaml</a>.</p></section>
 <section class="grid wide">
 <div class="card stack"><h2>Progress score</h2>
 <p class="small">Every chain starts at 100. It loses 60 if breakable cryptography authorises spending or consensus, which is true of every chain scanned so far, and 5 for weaknesses in node integrity. It gains up to 20 for protections users can apply today (such as addresses that hide the key, or key rotation), 10 if post-quantum code is in production, and 3, 8, 15 or 25 for a plan that is being discussed, announced, released or live. Network encryption and release signing are reported but not scored.</p>
@@ -2653,7 +2707,8 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
             "scanned": ctx["run"].get("finished", ""), "stale": ctx["fresh"],
             "assets": [{"rank": a.rank, "symbol": a.symbol, "name": a.name, "kind": a.kind, "coverage": a.coverage,
                         "stage": a.stage, "score": a.score, "headline": a.headline, "plan": a.plan,
-                        "plan_source": a.plan_url, "hosts": a.hosts, "page": a.slug} for a in assets],
+                        "plan_source": a.plan_url, "hosts": a.hosts, "page": a.slug,
+                        "evidence": a.evidence.to_dict() if a.evidence else None} for a in assets],
             "exposure": {c: {"summary": x.summary,
                              "estimates": [{"figure": e.figure, "scope": e.scope, "data": e.data,
                                             "source": {"title": e.source_title, "url": e.source_url, "kind": e.source_kind}}

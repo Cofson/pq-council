@@ -340,3 +340,16 @@ details.how h2 { margin: 0; }
 .toc-cols { columns: 2; column-gap: 32px; }
 article.card > .btn { align-self: flex-start; margin-top: auto; }
 @media (max-width: 760px) { .toc-cols { columns: 1; } .row.between > .card.kpi { flex: 1 1 100%; width: 100%; box-sizing: border-box; } }
+
+/* Evidence ladder (P1): six steps from announced to default, the reached ones filled. */
+.ladder { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.ladder li { font-size: 12px; font-weight: 600; text-align: center; padding: 8px 4px; border-radius: 6px;
+  border: 1px solid var(--line); color: var(--muted); line-height: 1.3; }
+.ladder li.on { background: var(--mid); color: var(--ink); border-color: var(--mid); }
+.ladder li.cur { background: var(--accent); color: var(--strong-ink); border-color: var(--accent); }
+.evidence .artifacts li { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.chip.kind { background: transparent; border: 1px solid var(--line); color: var(--ink-3); font-weight: 600; }
+@media (max-width: 640px) {
+  .ladder { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media print { .ladder li.cur { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
