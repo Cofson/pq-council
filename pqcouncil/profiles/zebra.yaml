@@ -69,13 +69,12 @@ components:
     user_actions: []
 
 migration_plan:
-  # ZODL roadmap (Consensus Miami, May 2026): quantum-recoverable wallets, full
-  # PQ in 12-18 months; Zakura team targets PQ signature opcodes for Jan 2027,
-  # without an activation date.
-  status: proposal
-  url: https://www.coindesk.com/tech/2026/05/08/zcash-to-roll-out-quantum-recoverable-wallets-within-a-month-go-quantum-proof-by-2027
+  # NU8 activated on mainnet 17 Dec 2026 (block 3,685,000): Bonsai hash-based signatures for transparent
+  # addresses (ZIP 273, ZIP 274), shipped in Zebra 8.0.0; shielded funds come later (P2 comparison audit, Jan 2027).
+  status: activated
+  url: https://www.theblock.co/news/ecosystems/2026-12-17-zcash-launches-quantum-resistant-transparent-addresses-ahead-of-planned-upgrade-for-shielded-transactions-455903
 
 # Plain-language summary for the dashboard (business readers).
 briefing:
   headline: Transparent addresses, shielded pools and their proof systems rely on breakable curves; shielded history could be exposed later.
-  plan: Quantum-recoverable wallets announced; the Zakura team's Bonsai proposal (December 2026) adds hash-based SLH-DSA-style signatures to the transparent pool, possibly before the end of 2026, with no activation date.
+  plan: NU8 went live on 17 December 2026 with Bonsai hash-based signatures for transparent addresses (opt-in, funds move to Bonsai addresses); post-quantum protection for shielded funds is the next upgrade.

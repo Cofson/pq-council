@@ -100,10 +100,11 @@ components:
       - Canton Coin holders with externally signed parties should plan a party key rotation when PQ keys are available.
 
 migration_plan:
-  # Code exists but is experimental and off by default; not enabled on the Global Synchronizer.
-  status: proposal
-  url: https://github.com/digital-asset/canton/blob/main/release-notes/3.6.1.md
+  # ML-DSA-65 signing available for production use on Canton MainNet since 19 Dec 2026 (Splice 0.10.6), opt-in:
+  # holders move assets to a compatible wallet (P2 comparison audit, Jan 2027).
+  status: activated
+  url: https://www.theblock.co/news/ecosystems/2026-12-19-canton-network-activates-post-quantum-signatures-456221
 
 briefing:
   headline: Nodes and parties sign with Ed25519 and ECDSA, and private views are encrypted with ECIES or RSA, which quantum computers would break.
-  plan: Canton ships experimental, opt-in ML-DSA-65 signing (release 3.6.1); it is not on by default and there is no PQ encryption yet.
+  plan: ML-DSA-65 signing is available for production use on MainNet since 19 December 2026 (opt-in, move assets to a compatible wallet); more algorithms and post-quantum encryption are planned through July 2027.

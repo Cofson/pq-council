@@ -372,3 +372,10 @@ article.card > .btn { align-self: flex-start; margin-top: auto; }
 .history > li::before { content: ""; position: absolute; left: -6px; top: 16px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
 .history > li p { margin: 0; }
 .history > li ul { margin: 4px 0 0; padding-left: 18px; color: var(--muted); }
+
+/* Full stack per chain (P6): one row per layer. */
+.fullstack { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.fullstack > li { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.fullstack > li:first-child { border-top: 0; }
+.fullstack .stack-label { font-weight: 600; }
+@media (max-width: 640px) { .fullstack > li { grid-template-columns: minmax(0, 1fr); } }

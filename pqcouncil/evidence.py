@@ -117,7 +117,7 @@ def reviewed_entry(symbol: str, rules: dict | None = None) -> Evidence | None:
     if not e:
         return None
     return Evidence(level=e["level"], note=" ".join(str(e.get("note") or "").split()),
-                    reviewed=str(rules.get("reviewed") or ""),
+                    reviewed=str(e.get("reviewed") or rules.get("reviewed") or ""),
                     artifacts=[Artifact(a["kind"], a["ref"], a["url"]) for a in e.get("artifacts") or []])
 
 

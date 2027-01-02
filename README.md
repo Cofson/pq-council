@@ -52,15 +52,16 @@ Generated from the score lock and the registry, so it always matches the dashboa
 |---|---|---|---|
 | PEARL | [pearl](reports/chains/pearl.md) | 90 | activated |
 | ALGO | [go-algorand](reports/chains/go-algorand.md) | 85 | activated |
+| XLM | [stellar-core](reports/chains/stellar-core.md) | 80 | activated |
 | NEAR | [nearcore](reports/chains/nearcore.md) | 80 | activated |
+| SUI | [sui](reports/chains/sui.md) | 80 | activated |
+| CC | [canton](reports/chains/canton.md) | 75 | activated |
 | TAO | [subtensor](reports/chains/subtensor.md) | 75 | activated |
 | BNB | [bsc](reports/chains/bsc.md) | 68 | proposal |
-| XLM | [stellar-core](reports/chains/stellar-core.md) | 63 | proposal |
-| SUI | [sui](reports/chains/sui.md) | 63 | proposal |
+| ZEC | [zebra](reports/chains/zebra.md) | 65 | activated |
 | ATOM | [cosmos-hub](reports/chains/cosmos-hub.md) | 63 | proposal |
 | XRP | [rippled](reports/chains/rippled.md) | 58 | proposal |
 | TRX | [java-tron](reports/chains/java-tron.md) | 58 | proposal |
-| CC | [canton](reports/chains/canton.md) | 58 | proposal |
 | BTC | [bitcoin-core](reports/chains/bitcoin-core.md) | 53 | proposal |
 | BCH | [bitcoin-cash-node](reports/chains/bitcoin-cash-node.md) | 53 | proposal |
 | HBAR | [hedera](reports/chains/hedera.md) | 53 | proposal |
@@ -72,7 +73,6 @@ Generated from the score lock and the registry, so it always matches the dashboa
 | M | [memecore](reports/chains/memecore.md) | 50 | none found |
 | ETH | [go-ethereum](reports/chains/go-ethereum.md) + [reth](reports/chains/reth.md) + [lighthouse](reports/chains/lighthouse.md) + [prysm](reports/chains/prysm.md) | 48 | proposal |
 | HYPE | closed source, scored from documentation | 48 | proposal |
-| ZEC | [zebra](reports/chains/zebra.md) | 48 | proposal |
 | DOT | [polkadot-sdk](reports/chains/polkadot-sdk.md) | 48 | proposal |
 | ICP | [ic](reports/chains/ic.md) | 48 | proposal |
 | ARB | [nitro](reports/chains/nitro.md) | 48 | discussion |

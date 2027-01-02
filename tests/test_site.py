@@ -707,6 +707,9 @@ def test_agent_layer_has_the_same_facts_as_the_pages(tmp_path, monkeypatch):
     xml.dom.minidom.parse(str(out / "feed.xml"))
     assert 'type="application/rss+xml" href="feed.xml"' in html
     assert all("score_history" in a for a in assets)
+    # P2/P6: the tracker audit page and its twin exist, and chain pages carry the full-stack view.
+    assert (out / "trackers.html").exists() and (out / "trackers.md").exists() and (out / "api" / "comparison.json").exists()
+    assert "The full stack" in html
     assert page_ev[mini["symbol"]], "the fixture chain should carry an evidence level"
     lvl = page_ev[mini["symbol"]]["level_label"]
     assert f"- Level: {lvl}" in md and "How strong is the proof?" in html and f"<strong>{lvl}</strong>" in html

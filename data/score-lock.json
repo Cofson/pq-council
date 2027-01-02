@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-23",
+  "reviewed": "2027-01-02",
   "chains": {
     "agave": {
       "score": 51,
@@ -148,8 +148,8 @@
       "note": "M46 (Dec 2026): bsc v1.8.3 (17 Dec) ships BEP-736 ML-DSA-65 and SLH-DSA precompiles behind the Hooke fork (testnet 21 Dec, mainnet only targeted for January 2027): +10 for released PQ code (58 -> 68); stage stays proposal."
     },
     "canton": {
-      "score": 58,
-      "grade": "C",
+      "score": 75,
+      "grade": "B",
       "breakdown": [
         [
           "baseline",
@@ -164,11 +164,11 @@
           10
         ],
         [
-          "migration plan: proposal",
-          8
+          "migration plan: activated",
+          25
         ]
       ],
-      "note": "M17 review: ML-DSA-65 is experimental and opt-in (release 3.6.1); counted as present in production code, plan proposal."
+      "note": "P2 comparison audit (2 Jan 2027): ML-DSA-65 signing available for production use on Canton MainNet since 19 Dec 2026 (Splice 0.10.6), opt-in: plan proposal -> activated (+17, 58 -> 75)."
     },
     "cardano": {
       "score": 51,
@@ -854,8 +854,8 @@
       "note": ""
     },
     "stellar-core": {
-      "score": 63,
-      "grade": "B",
+      "score": 80,
+      "grade": "A",
       "breakdown": [
         [
           "baseline",
@@ -874,11 +874,11 @@
           5
         ],
         [
-          "migration plan: proposal",
-          8
+          "migration plan: activated",
+          25
         ]
       ],
-      "note": ""
+      "note": "P2 comparison audit (2 Jan 2027): Protocol 30 (CAP-87) live on mainnet since Nov 2026 adds native ML-DSA verification for Soroban contract accounts (classic accounts still Ed25519 until Stage 2): plan proposal -> activated (+17, 63 -> 80)."
     },
     "subtensor": {
       "score": 75,
@@ -904,8 +904,8 @@
       "note": "M27: opt-in ML-DSA-65/Falcon accounts live on mainnet since runtime 488 (Opentensor Foundation) count as activated."
     },
     "sui": {
-      "score": 63,
-      "grade": "B",
+      "score": 80,
+      "grade": "A",
       "breakdown": [
         [
           "baseline",
@@ -924,11 +924,11 @@
           5
         ],
         [
-          "migration plan: proposal",
-          8
+          "migration plan: activated",
+          25
         ]
       ],
-      "note": ""
+      "note": "P2 comparison audit (2 Jan 2027): ML-DSA-65 signatures live on mainnet with protocol version 145 (epoch 1336, 9 Dec 2026), opt-in via address aliases: plan proposal -> activated (+17, 63 -> 80)."
     },
     "ton": {
       "score": 40,
@@ -969,8 +969,8 @@
       "note": ""
     },
     "zebra": {
-      "score": 48,
-      "grade": "C",
+      "score": 65,
+      "grade": "B",
       "breakdown": [
         [
           "baseline",
@@ -981,11 +981,11 @@
           -60
         ],
         [
-          "migration plan: proposal",
-          8
+          "migration plan: activated",
+          25
         ]
       ],
-      "note": ""
+      "note": "P2 comparison audit (2 Jan 2027): NU8 activated on mainnet 17 Dec 2026 (block 3,685,000) with Bonsai signatures for transparent addresses (ZIP 273/274, Zebra 8.0.0): plan proposal -> activated (+17, 48 -> 65). The scanned revision predates NU8, so no post-quantum primitives are counted until the pin moves."
     }
   }
 }
