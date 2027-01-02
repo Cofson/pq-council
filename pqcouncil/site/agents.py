@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 
 from pqcouncil import __version__
+from pqcouncil.site.schema import BASE as SCHEMA_BASE, SCHEMA_VERSION, SCHEMAS
 
 SITE = "https://pqcouncil.com/"
 CITE = "PQ Council (pqcouncil.com), snapshot {snapshot}, {url}"
@@ -117,7 +118,8 @@ class AgentLayer:
         comparison = self.h["comparison"]() if "comparison" in self.h else {}
         meta = {"snapshot": self.ctx.get("snapshot"), "built": self.ctx.get("built"), "stale": self.ctx.get("fresh"),
                 "license": "Code Apache-2.0. Bank list and hosts: PostQuantumSecurity.org, CC BY 4.0 (attribution required).",
-                "cite_as": CITE.format(snapshot=self.snapshot, url="<page URL>"), "limits": LIMITS}
+                "cite_as": CITE.format(snapshot=self.snapshot, url="<page URL>"), "limits": LIMITS,
+                "schema_version": SCHEMA_VERSION}
         api = {"assets.json": {**meta, "assets": assets},
                "institutions.json": {**meta, "sectors": inst},
                "bridges.json": {**meta, "bridges": bridges},
@@ -127,7 +129,11 @@ class AgentLayer:
                "comparison.json": {**meta, **comparison}}
         api["index.json"] = {**meta, "name": "PQ Council", "site": SITE, "llms_txt": SITE + "llms.txt", "mcp": SITE + "mcp",
                              "endpoints": {**{name[:-5]: SITE + "api/" + name for name in api}, "index": SITE + "api/index.json"},
-                             "markdown": "Every page has a markdown twin: replace .html with .md (e.g. " + SITE + "crypto.md)."}
+                             "markdown": "Every page has a markdown twin: replace .html with .md (e.g. " + SITE + "crypto.md).",
+                             "docs": SITE + "api.html",
+                             "schemas": {name.replace(".schema.json", ""): SCHEMA_BASE + name for name in SCHEMAS}}
+        for name, schema in SCHEMAS.items():
+            self.files["api/schema/v1/" + name] = json.dumps(schema, indent=2)
         for name, obj in api.items():
             self.files["api/" + name] = json.dumps(obj, indent=2, ensure_ascii=False, default=str)
 
@@ -152,8 +158,12 @@ class AgentLayer:
                  ("Post-quantum libraries: known advisories", "libraries.md"),
                  ("Method: stages, scoring rules and limits", "method.md"),
                  ("Researcher news digest", "news.md"),
-                 ("Comparison audit: the 20 largest chains against CoinMarketCap and DefiLlama", "trackers.md")]
-        how = ["- MCP server (no sign-in): " + SITE + "mcp — tools pq_summary, get_asset, list_assets, find_institution, compare, list_bridges.",
+                 ("Comparison audit: the 20 largest chains against CoinMarketCap and DefiLlama", "trackers.md"),
+                 ("Evidence and disputes: how to challenge a score, with response times", "disputes.md"),
+                 ("Funding and conflicts of interest", "funding.md"),
+                 ("API documentation and schemas", "api.md")]
+        how = ["- API documentation and versioned JSON Schemas: " + SITE + "api.html (schema version " + SCHEMA_VERSION + ").",
+               "- MCP server (no sign-in): " + SITE + "mcp — tools pq_summary, get_asset, list_assets, find_institution, compare, list_bridges.",
                "- Prefer the JSON API for numbers: " + SITE + "api/index.json lists every endpoint.",
                "- Every HTML page has a markdown twin at the same name with .md (asset pages: asset-<symbol>.md; "
                "institutions: bank-<name>.md, insurer-…, network-…, fmi-…, neobank-…, custodian-…).",
@@ -209,6 +219,33 @@ class AgentLayer:
                        [[r["rank"], f"{r['name']} ({r['symbol']})", r["ours"], r["cmc"] or "not listed", r["defillama"], r["verdict_label"]]
                         for r in rows]), "",
              *[f"- {r['symbol']}: {r['note']}" for r in rows], "", "Data: " + SITE + "api/comparison.json", ""])
+        gov = self.h["governance"]() if "governance" in self.h else {}
+        if gov:
+            d, f, c = gov.get("disputes") or {}, gov.get("funding") or {}, gov.get("declarations") or {}
+            repo = self.ctx.get("repo_url", "")
+            self.files["disputes.md"] = "\n".join(
+                ["# Evidence and disputes", "",
+                 f"Anyone, including the project itself, can send evidence or dispute a score, stage or evidence level in a public GitHub issue. "
+                 f"Targets: first reply within {d.get('first_reply_days')} days; when the evidence holds, the data changes within "
+                 f"{d.get('change_days')} days of that reply.", "",
+                 *[f"- {x['label']}: {repo}/issues/new?template={x['file']} — {x['use']}" for x in d.get("forms") or []], "",
+                 *[f"- {r}" for r in d.get("rules") or []], "", "No GitHub account: filip@pqcouncil.com.", ""])
+            received = f.get("received") or []
+            self.files["funding.md"] = "\n".join(
+                ["# Funding and conflicts of interest", "", f.get("model", ""), "",
+                 "## Money", "", *([f"- Received: {x['funder']}, {x['amount']}, {x['date']}" for x in received] or ["- Received: none."]),
+                 *[f"- Applied: {x['funder']}, proposal submitted {x['submitted']}; no decision yet." for x in f.get("applications") or []
+                   if x.get("status") == "submitted"],
+                 *[f"- {p}" for p in f.get("policy") or []], "",
+                 f"## Conflicts of interest (declared {c.get('date')} by {gov.get('maintainer')})", "",
+                 f"- {c.get('holdings')}", f"- {c.get('paid')}", f"- {c.get('note')}", "",
+                 "## Independent review", "", (gov.get("review") or {}).get("summary", ""), ""])
+        self.files["api.md"] = "\n".join(
+            ["# PQ Council API", "", f"Static JSON, free, no key. Schema version {SCHEMA_VERSION}: within a version fields are only added; "
+             "a breaking change ships as a new version.", "",
+             *[f"- {k}: {v}" for k, v in api["index.json"]["endpoints"].items()], "",
+             *[f"- Schema {k}: {v}" for k, v in api["index.json"]["schemas"].items()], "",
+             "Badges: " + SITE + "badges/<asset>.svg. Per-asset RSS: " + SITE + "feeds/<asset>.xml.", ""])
         self.files["wallets.md"] = "\n".join(
             [f"# Wallets and custody HSMs: post-quantum support (snapshot {self.snapshot})", "",
              "Device protection, transaction signing and available algorithms are kept apart. A wallet that supports ML-DSA "
@@ -319,7 +356,7 @@ class AgentLayer:
 def md_pages(assets, ctx: dict, kinds: dict, institution_slug) -> set[str]:
     """The HTML pages that get a markdown twin, known before any page is rendered (for the <link rel=alternate> tags)."""
     pages = {"index.html", "crypto.html", "institutions.html", "bridges.html", "wallets.html", "libraries.html",
-             "method.html", "news.html", "trackers.html"} | {a.slug for a in assets}
+             "method.html", "news.html", "trackers.html", "disputes.html", "funding.html", "api.html"} | {a.slug for a in assets}
     for kind, k in kinds.items():
         lock = ctx.get(k["lock"]) or {}
         if lock.get("published"):
