@@ -364,3 +364,11 @@ article.card > .btn { align-self: flex-start; margin-top: auto; }
   .ladder { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media print { .ladder li.cur { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+.chip.warn { background: var(--warn-bg, #5a3b00); color: var(--warn-ink, #ffd27a); }
+
+/* Score history (P4): one entry per reviewed change, newest first. */
+.history { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.history > li { padding: 10px 0 10px 14px; border-left: 2px solid var(--line); position: relative; }
+.history > li::before { content: ""; position: absolute; left: -6px; top: 16px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.history > li p { margin: 0; }
+.history > li ul { margin: 4px 0 0; padding-left: 18px; color: var(--muted); }

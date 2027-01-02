@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from html import escape
 from importlib import resources
 from pathlib import Path
@@ -39,6 +39,7 @@ STAGE_HELP = {
 
 from pqcouncil.batch import HOST_COINS, HOST_NAMES, HOST_PROFILES  # noqa: E402
 from pqcouncil.evidence import LABELS as EV_LABELS, LEVELS as EV_LEVELS, MEANING as EV_MEANING, Evidence  # noqa: E402
+from pqcouncil import freshness as fresh_data, history as score_history  # noqa: E402
 from pqcouncil.evidence import from_stage as ev_from_stage, reviewed_entry as ev_reviewed, weakest as ev_weakest  # noqa: E402
 
 DOCUMENTED = load_documented()
@@ -104,6 +105,7 @@ class Asset:
     host_infos: list[HostInfo] = field(default_factory=list)
     cg_id: str = ""  # CoinGecko id, used for the page name when the symbol has no ASCII letters
     evidence: Evidence | None = None  # P1: how strong the proof behind the migration plan is
+    history: list = field(default_factory=list)  # P4: [(profile id, project, [history.Change])] for scanned chains
 
     @property
     def slug(self) -> str:
@@ -329,6 +331,7 @@ def _page_html(title: str, current: str, body: str, ctx: dict, *, scripts: str =
 <link rel="stylesheet" href="style.css">
 {f'<link rel="alternate" type="text/markdown" href="{md}" title="This page for agents (markdown)">' if md else ""}
 <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<link rel="alternate" type="application/rss+xml" href="feed.xml" title="PQ Council: score changes and news">
 <link rel="alternate" type="application/json" href="api/index.json" title="PQ Council data API">
 <script>try{{if(localStorage.getItem("pq-theme")==="light")document.documentElement.dataset.theme="light"}}catch(e){{}}</script>
 </head>
@@ -344,7 +347,7 @@ def _page_html(title: str, current: str, body: str, ctx: dict, *, scripts: str =
 {body}
 </main>
 <footer><div class="wrap foot">
-<nav class="foot-links" aria-label="Footer"><a href="method.html">Method</a><a href="{_e(ctx["repo_url"])}">GitHub</a><a href="{X_URL}">X @pqcouncil</a><a href="review.html">Contact</a><a href="llms.txt">llms.txt</a><a href="api/index.json">JSON API</a><a href="method.html#sources">Sources and terms</a><a href="method.html#privacy">Privacy</a></nav>
+<nav class="foot-links" aria-label="Footer"><a href="method.html">Method</a><a href="{_e(ctx["repo_url"])}">GitHub</a><a href="{X_URL}">X @pqcouncil</a><a href="review.html">Contact</a><a href="llms.txt">llms.txt</a><a href="api/index.json">JSON API</a><a href="method.html#sources">Sources and terms</a><a href="method.html#privacy">Privacy</a><a href="feed.xml">RSS</a></nav>
 <p class="foot-meta">Data {_e(ctx["snapshot_h"])} · built {_e(ctx["built_h"])}{commit_html} · open source, Apache-2.0 · {COINGECKO_ATTRIBUTION}</p>
 <details class="foot-legal"><summary>Not a security rating, audit or investment advice</summary><p>{_e(DISCLAIMER)} {FOOTER_NOTICE}</p></details>
 </div></footer>
@@ -1363,7 +1366,7 @@ def _other_issuer(chain: str, symbol: str) -> str:
         return ""
 
 
-def render_evidence(a: Asset) -> str:
+def render_evidence(a: Asset, ctx: dict | None = None) -> str:
     """The evidence ladder for one asset (docs/plan-2027.md, P1): the level, what each step means, and the artifacts."""
     ev = a.evidence
     if ev is None:
@@ -1375,8 +1378,9 @@ def render_evidence(a: Asset) -> str:
         cls = ("on" if i <= ev.rank else "") + (" cur" if i == ev.rank else "")
         cur = ' aria-current="step"' if i == ev.rank else ""
         steps += f'<li class="{cls.strip()}"{cur} title="{_e(EV_MEANING[lv])}">{_e(EV_LABELS[lv])}</li>'
-    arts = "".join(f'<li><span class="chip kind">{_e(x.to_dict()["kind_label"])}</span> <a href="{_e(x.url)}">{_e(x.ref)}</a></li>'
-                   for x in ev.artifacts)
+    links = (ctx or {}).get("links") or {}
+    arts = "".join(f'<li><span class="chip kind">{_e(x.to_dict()["kind_label"])}</span> <a href="{_e(x.url)}">{_e(x.ref)}</a>'
+                   f'{_link_status(links.get(x.url))}</li>' for x in ev.artifacts)
     arts_html = f'<ul class="plain small artifacts">{arts}</ul>' if arts else '<p class="small muted">No artifact found.</p>'
     origin = ("Follows " + _e(ev.via) + ", its host chain with the weakest evidence." if ev.via else
               "Derived from the stage: no reviewed evidence entry yet." if ev.derived else
@@ -1386,7 +1390,57 @@ def render_evidence(a: Asset) -> str:
 <ol class="ladder" aria-label="Evidence levels, weakest to strongest">{steps}</ol>
 {f'<p class="small">{_e(ev.note)}</p>' if ev.note and not ev.derived else ""}{arts_html}
 <p class="small muted">{origin} The level shows what we can point to, not what a project promises, and never changes the score.
-<a href="method.html#evidence">How levels are set</a></p></section>"""
+<a href="method.html#evidence">How levels are set</a></p>
+{_last_verified(a, ctx or {})}</section>"""
+
+
+def _link_status(entry: dict | None) -> str:
+    """P3: what the weekly link check found for one cited URL."""
+    if not entry:
+        return ""
+    when = _e(_fmt_date(entry.get("checked", "")))
+    if entry.get("ok"):
+        return f' <span class="muted">· link checked {when}</span>'
+    code = entry.get("status") or "unreachable"
+    return f' <span class="chip warn">link broken ({_e(code)}) on {when}</span>'
+
+
+def _last_verified(a: Asset, ctx: dict) -> str:
+    """P3: when each kind of claim on this page was last checked."""
+    parts = []
+    if a.profiles and ctx.get("lock_reviewed"):
+        parts.append(f"score reviewed {_e(_fmt_date(ctx['lock_reviewed']))}")
+    if a.evidence and a.evidence.reviewed and not a.evidence.derived:
+        parts.append(f"evidence reviewed {_e(_fmt_date(a.evidence.reviewed))}")
+    if ctx.get("links_checked"):
+        parts.append(f"links checked {_e(_fmt_date(ctx['links_checked']))}")
+    if ctx.get("snapshot_h"):
+        parts.append(f"rank from {_e(ctx['snapshot_h'])}")
+    return (f'<p class="small muted"><strong>Last verified:</strong> {" · ".join(parts)}. '
+            f'<a href="method.html#freshness">How we keep data fresh</a></p>') if parts else ""
+
+
+def render_history(a: Asset, ctx: dict) -> str:
+    """P4: every change to this chain's reviewed score, with the reason, from the history of data/score-lock.json."""
+    if not a.history:
+        return ""
+    repo = ctx.get("repo_url", "")
+    blocks = []
+    for pid, project, changes in a.history:
+        items = []
+        for c in reversed(changes):
+            delta = ("first reviewed" if c.delta is None else f"{'+' if c.delta > 0 else ''}{c.delta}")
+            what = "".join(f"<li>{_e(x)}</li>" for x in c.added[:4]) + "".join(f"<li><s>{_e(x)}</s></li>" for x in c.removed[:4])
+            items.append(f'<li><p><strong>{_e(_fmt_date(c.date))}</strong> · score <strong>{_e(c.score)}</strong> '
+                         f'<span class="muted">({_e(delta)})</span></p>'
+                         f'<p class="small"><a href="{_e(repo)}/commit/{_e(c.commit)}">{_e(c.reason)}</a></p>'
+                         f'{f"<ul class=small>{what}</ul>" if what else ""}</li>')
+        title = f'<h3 class="small" style="margin:0">{_e(project)}</h3>' if len(a.history) > 1 else ""
+        blocks.append(f'{title}<ol class="history">{"".join(items)}</ol>')
+    return f"""<section class="card stack" aria-labelledby="hist-h"><h2 id="hist-h">How has the score changed?</h2>
+{"".join(blocks)}
+<p class="small muted">Every change is a reviewed pull request to <code>data/score-lock.json</code>; the reason links to it.
+Follow changes by RSS: <a href="feeds/{_e(a.slug[:-5])}.xml">this asset</a> · <a href="feed.xml">all assets</a>.</p></section>"""
 
 
 def render_plain(lines: list[str]) -> str:
@@ -1460,7 +1514,8 @@ def render_chain(a: Asset, ctx: dict) -> str:
 <li>Keep admin and upgrade keys in multisigs or smart accounts that can switch to new signature schemes.</li>
 <li>Avoid designs that make a key permanent, such as fixed signer sets in contracts and bridges.</li></ul></div>
 </div></section>
-{render_evidence(a)}
+{render_evidence(a, ctx)}
+{render_history(a, ctx)}
 {advice_html}
 <section class="card stack" aria-labelledby="tech-h"><h2 id="tech-h">Technical details</h2>
 {"".join(tech)}
@@ -1580,7 +1635,7 @@ def render_hosted(a: Asset, ctx: dict) -> str:
 <section class="card stack"><h2>Host chains</h2>
 <div class="table"><table><thead><tr><th scope="col">Chain</th><th scope="col">Stage</th><th scope="col">Plan and timing</th><th scope="col" class="num">Progress</th></tr></thead>
 <tbody>{"".join(host_rows)}</tbody></table></div>{_host_exposure_note(a, ctx)}</section>
-{render_evidence(a)}
+{render_evidence(a, ctx)}
 <section class="grid wide">
 <div class="card stack"><h2>Issuer keys</h2>{issuer_html}</div>
 <div class="card stack actions"><h2>What you can do now</h2>
@@ -1634,7 +1689,7 @@ def render_documented(a: Asset, doc, ctx: dict) -> str:
 <section class="card stack" style="max-width:820px" aria-labelledby="dc-plan"><h2 id="dc-plan">Migration plan</h2>
 <p>{chip(a.stage)} {_e(doc.plan_note)}</p>
 {f'<p class="small muted">Searched: {_e(doc.searched)}</p>' if doc.searched else ""}</section>
-{render_evidence(a)}
+{render_evidence(a, ctx)}
 <section class="card stack" style="max-width:820px" aria-labelledby="dc-score"><h2 id="dc-score">Readiness {doc.score} / 100</h2>
 <div class="table-wrap"><table class="data"><tbody>{rows}</tbody></table></div>
 <p class="small muted">No mitigation points: nothing can be checked in code. Press reports count as discussion at most. Reviewed {_e(_fmt_date(documented_reviewed()))}.</p></section>
@@ -1703,6 +1758,16 @@ def render_disclosure_page(ctx: dict) -> str:
 
 
 def render_method(ctx: dict) -> str:
+    fr = ctx.get("freshness") or {}
+    median_line = (f"{fr['median_days']} days from a re-review issue being opened to the data being updated "
+                   f"({fr['closed']} issues closed in the last {fr['window_days']} days)." if fr.get("median_days") is not None else
+                   "not enough data yet: it is published once at least three re-review issues have been closed"
+                   + (f" ({fr.get('closed', 0)} so far)." if fr else "."))
+    links = ctx.get("links") or {}
+    broken = sum(1 for v in links.values() if not v.get("ok"))
+    links_line = (f"last check {_fmt_date(ctx.get('links_checked', ''))}: {len(links)} links, {broken} broken" if links
+                  else "the first check runs after this release")
+    n_repos = len((ctx.get("watch") or {}).get("releases") or {}) or len(fresh_data.profile_repos(Path(__file__).parents[2]))
     evidence_rows = "".join(f"<tr><td>{_e(EV_LABELS[lv])}</td><td>{_e(EV_MEANING[lv])}</td></tr>" for lv in EV_LEVELS)
     stages = "".join(f"<tr><td>{chip(s)}</td><td>{_e(STAGE_HELP[s])}</td></tr>" for s in STAGE_ORDER)
     body = f"""
@@ -1713,6 +1778,14 @@ def render_method(ctx: dict) -> str:
 </section>
 <section class="card stack"><h2>Migration stages</h2>
 <div class="table"><table><thead><tr><th scope="col">Stage</th><th scope="col">Meaning</th></tr></thead><tbody>{stages}</tbody></table></div></section>
+<section class="card stack" id="freshness"><h2>How we keep the data fresh</h2>
+<ul class="plain small">
+<li><strong>Every day:</strong> the CoinGecko top 100 is refreshed and published; new assets appear as "Not yet classified" until they are reviewed.</li>
+<li><strong>Every week:</strong> every cited evidence and plan-source link is checked ({links_line}); new releases of the {n_repos} watched node repositories and post-quantum pull requests in the BIP, EIP, ERC, CIP, SIMD, BEP and NEP repositories open a re-review issue.</li>
+<li><strong>Every change to a score</strong> is a reviewed pull request, listed on the asset page under "How has the score changed?" and in the <a href="feed.xml">RSS feed</a>.</li>
+<li><strong>Median time to update:</strong> {median_line}</li>
+</ul>
+<p class="small muted">Each asset page says when its score, evidence and links were last verified.</p></section>
 <section class="card stack" id="evidence"><h2>Evidence levels</h2>
 <p class="small">The stage says where a project says it is. The evidence level says what we can point to: an announcement, a written specification, merged or released code, a test network, or mainnet. Each level lists its artifacts (specification, commit, release, on-chain record), and it never changes the score.</p>
 <div class="table"><table><thead><tr><th scope="col">Level</th><th scope="col">Meaning</th></tr></thead><tbody>{evidence_rows}</tbody></table></div>
@@ -2056,6 +2129,112 @@ def _news_date(d: str) -> str:
     return _fmt_date(d) if len(d) == 10 else (datetime.strptime(d, "%Y-%m").strftime("%b %Y") if len(d) == 7 else d)
 
 
+# P4: curated news items are tagged with the assets they are about. An item may list them (assets: [ETH]);
+# otherwise the topic decides. Topics about schemes or timelines in general are not tied to one asset.
+NEWS_TOPIC_ASSETS = {"ethereum": ["ETH"], "bitcoin": ["BTC"], "solana": ["SOL"], "polkadot": ["DOT"]}
+SCORE_EFFECT_DAYS = 14
+
+
+def _as_date(d) -> datetime:
+    """Dates in the data are YYYY-MM-DD, YYYY-MM or YYYY; partial dates count from their first day."""
+    s = str(d)
+    return datetime.strptime(s + "-01-01"[len(s) - 4:] if len(s) < 10 else s[:10], "%Y-%m-%d")
+
+
+def news_assets(item: dict) -> list[str]:
+    return list(item.get("assets") or NEWS_TOPIC_ASSETS.get(item.get("topic", ""), []))
+
+
+def news_score_effect(item: dict, ctx: dict) -> list[tuple[str, object]]:
+    """For each tagged asset, the first reviewed score change within SCORE_EFFECT_DAYS after the item, if any."""
+    out = []
+    try:
+        start = _as_date(item["date"])
+    except (KeyError, ValueError):
+        return out
+    for sym in news_assets(item):
+        a = (ctx.get("assets_by_sym") or {}).get(sym)
+        hit = None
+        for _, _, changes in (a.history if a else []):
+            for c in changes:
+                d = datetime.strptime(c.date, "%Y-%m-%d")
+                if c.delta and start <= d <= start + timedelta(days=SCORE_EFFECT_DAYS) and (hit is None or c.date < hit.date):
+                    hit = c
+        out.append((sym, hit))
+    return out
+
+
+def _news_tags(item: dict, ctx: dict) -> str:
+    effects = news_score_effect(item, ctx)
+    if not effects:
+        return ""
+    by_sym = ctx.get("assets_by_sym") or {}
+    chips = " ".join(f'<a class="chip kind" href="{_e(by_sym[s].slug)}">{_e(s)}</a>' if s in by_sym else f'<span class="chip kind">{_e(s)}</span>'
+                     for s, _ in effects)
+    moved = [f"{_e(s)} {c.previous} → {c.score} on {_e(_fmt_date(c.date))}" for s, c in effects if c]
+    effect = ("Score changed afterwards: " + "; ".join(moved)) if moved else "No score change followed"
+    return f'<p class="small muted">{chips} · {effect}.</p>'
+
+
+def _rss(title: str, link: str, desc: str, items: list[dict], now: datetime) -> str:
+    def x(s) -> str:
+        return escape(str(s), quote=False)
+    body = "".join(f"""<item><title>{x(i["title"])}</title><link>{x(i["url"])}</link><guid isPermaLink="false">{x(i["guid"])}</guid>
+<pubDate>{_as_date(i["date"]).strftime("%a, %d %b %Y 00:00:00 +0000")}</pubDate><description>{x(i["desc"])}</description></item>
+""" for i in items)
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>{x(title)}</title><link>{x(link)}</link><description>{x(desc)}</description>
+<lastBuildDate>{now.strftime("%a, %d %b %Y %H:%M:%S +0000")}</lastBuildDate>
+{body}</channel></rss>
+"""
+
+
+def _change_items(a: "Asset", ctx: dict) -> list[dict]:
+    items = []
+    for pid, project, changes in a.history:
+        for c in changes:
+            if c.delta is None:
+                continue
+            items.append({"date": c.date, "guid": f"score:{pid}:{c.commit[:12]}",
+                          "title": f"{a.name} ({project}): score {c.previous} → {c.score}",
+                          "url": SITE_ROOT + a.slug,
+                          "desc": f"{c.reason}. " + " ".join([f"Added: {x}." for x in c.added] + [f"Removed: {x}." for x in c.removed])})
+    return items
+
+
+def _news_items(ctx: dict, only: str | None = None) -> list[dict]:
+    from pqcouncil.news import load_rules
+
+    out = []
+    for c in load_rules().get("curated", []):
+        if only and only not in news_assets(c):
+            continue
+        out.append({"date": str(c["date"]), "guid": f"news:{c['url']}", "title": f"News: {c['title']}", "url": c["url"],
+                    "desc": f"{c['who']}: {' '.join(str(c['summary']).split())}"})
+    return out
+
+
+def write_feeds(out: Path, assets: list["Asset"], ctx: dict, now: datetime) -> list[Path]:
+    """P4: feed.xml (every score change and every curated news item) and feeds/<asset>.xml per scanned chain."""
+    written = []
+    everything = [i for a in assets for i in _change_items(a, ctx)] + _news_items(ctx)
+    everything.sort(key=lambda i: i["date"], reverse=True)
+    (out / "feed.xml").write_text(_rss("PQ Council: score changes and news", SITE_ROOT,
+                                       "Every reviewed score change in the CoinGecko top 100, and our news digest.",
+                                       everything[:100], now), encoding="utf-8")
+    written.append(out / "feed.xml")
+    (out / "feeds").mkdir(exist_ok=True)
+    for a in assets:
+        if not a.history:
+            continue
+        items = sorted(_change_items(a, ctx) + _news_items(ctx, a.symbol), key=lambda i: i["date"], reverse=True)
+        f = out / "feeds" / f"{a.slug[:-5]}.xml"
+        f.write_text(_rss(f"PQ Council: {a.name}", SITE_ROOT + a.slug,
+                          f"Reviewed score changes and news for {a.name}.", items, now), encoding="utf-8")
+        written.append(f)
+    return written
+
+
 def render_news(ctx: dict) -> str:
     from pqcouncil.news import load_rules
 
@@ -2067,6 +2246,7 @@ def render_news(ctx: dict) -> str:
 <h3 style="margin:0">{_e(c["title"])}</h3>
 <p class="small"><strong>{_e(c["who"])}</strong></p>
 <p>{_e(c["summary"].strip())}</p>
+{_news_tags(c, ctx)}
 <a class="btn" href="{_e(c["url"])}">Read the original</a>
 </article>""" for c in curated)
     rows = "".join(f"""<tr><td class="small muted" style="white-space:nowrap">{_e(_news_date(i["date"]) if i.get("date") else "–")}</td>
@@ -2611,6 +2791,16 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
            "repo_url": repo_url.rstrip("/"), "commit": commit, "snapshot": str(registry.get("snapshot", "")),
            "snapshot_h": _fmt_date(str(registry.get("snapshot", ""))), "built_h": now.strftime("%-d %b %Y %H:%M UTC")}
     ctx["run"] = _read_json(reports / "run.json") or {}
+    root = registry_path.parent.parent
+    ctx["history"] = score_history.build(root)
+    ctx["lock_reviewed"] = str((_read_json(root / "data" / "score-lock.json") or {}).get("reviewed", ""))
+    link_data = fresh_data.load(root, fresh_data.LINKS_PATH)
+    ctx["links"], ctx["links_checked"] = link_data.get("links", {}), str(link_data.get("checked", ""))
+    ctx["freshness"] = fresh_data.load(root, fresh_data.METRIC_PATH)
+    ctx["watch"] = fresh_data.load(root, fresh_data.WATCH_PATH)
+    for a in assets:
+        a.history = [(p.id, p.project, ctx["history"][p.id]) for p in a.profiles if ctx["history"].get(p.id)]
+    ctx["assets_by_sym"] = {a.symbol: a for a in assets}
     ctx["pins"] = _read_json(reports / "pins.json") or []
     ctx["library_versions"] = _read_json(reports / "library-versions.json") or {}
     ctx["score_diff"] = _read_json(reports / "score-diff.json") or []
@@ -2706,7 +2896,8 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
             "assets": [{"rank": a.rank, "symbol": a.symbol, "name": a.name, "kind": a.kind, "coverage": a.coverage,
                         "stage": a.stage, "score": a.score, "headline": a.headline, "plan": a.plan,
                         "plan_source": a.plan_url, "hosts": a.hosts, "page": a.slug,
-                        "evidence": a.evidence.to_dict() if a.evidence else None} for a in assets],
+                        "evidence": a.evidence.to_dict() if a.evidence else None,
+                        "score_history": {pid: [c.to_dict() for c in ch] for pid, _, ch in a.history}} for a in assets],
             "exposure": {c: {"summary": x.summary,
                              "estimates": [{"figure": e.figure, "scope": e.scope, "data": e.data,
                                             "source": {"title": e.source_title, "url": e.source_url, "kind": e.source_kind}}
@@ -2714,6 +2905,7 @@ def build_site(reports: Path, registry_path: Path, out: Path, *, repo_url: str =
                          for c, x in ctx["exposure"].items()}}
     (out / "data.json").write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
     written += [out / "style.css", out / "favicon.svg", out / "logo.svg", out / "data.json"]
+    written += write_feeds(out, assets, ctx, now)
     stage_names = {k: v for k, v in STAGES.values()}
     titles = {"banks": "Banks", "insurers": "Insurers", "networks": "Payment networks", "fmis": "Exchanges and clearing",
               "neobanks": "Neobanks", "custodians": "Token issuers and custodians"}

@@ -82,6 +82,7 @@ class AgentLayer:
                 "score": a.score, "headline": a.headline, "plan": a.plan, "plan_source": a.plan_url or None,
                 "host_chains": a.hosts, "risks": [{"title": r.title, "level": r.level, "text": r.text} for r in a.risks],
                 "what_to_do": a.actions, "evidence": a.evidence.to_dict() if getattr(a, "evidence", None) else None,
+                "score_history": {pid: [c.to_dict() for c in ch] for pid, _, ch in getattr(a, "history", [])},
                 "page": SITE + a.slug, "markdown": SITE + md_name(a.slug)}
 
     def institutions(self) -> dict[str, list[dict]]:
@@ -243,6 +244,13 @@ class AgentLayer:
                 if ev["note"] and not ev["derived"]:
                     lines.append(f"- Note: {ev['note']}")
                 lines += [f"- {x['kind_label']}: {x['ref']} — {x['url']}" for x in ev["artifacts"]]
+            hist = a.get("score_history") or {}
+            if hist:
+                lines += ["", "## Score history", ""]
+                for pid, changes in hist.items():
+                    for c in reversed(changes):
+                        change = "first reviewed" if c["delta"] is None else f"{c['previous']} → {c['score']}"
+                        lines.append(f"- {c['date']} ({pid}): {change} — {c['reason']}")
             if a["risks"]:
                 lines += ["", "## What is at risk", ""] + [f"- {r['title']} ({r['level']}): {r['text']}" for r in a["risks"]]
             if a["what_to_do"]:
