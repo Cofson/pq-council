@@ -74,3 +74,11 @@ by `pqcouncil/site/agents.py` from the same data as the pages:
 Each HTML page links its markdown twin, `llms.txt` and the API in `<head>` (`rel="alternate"`), and the footer links them
 for people. **Rule:** agent files never state a fact the pages do not. Different format, same facts; serving different
 facts to agents than to people is cloaking and would make agents and search engines distrust the site.
+
+## Footer
+
+- One row of plain links (Method, GitHub, X, Contact, llms.txt, JSON API, Sources and terms, Privacy), wrapping on small screens; no paragraphs of link text.
+- One muted meta line: data snapshot, build time, tool commit, licence and the CoinGecko attribution (the attribution stays visible).
+- The disclaimer and the non-affiliation notice sit in a collapsed `<details>` whose summary says the key point ("Not a security rating, audit or investment advice").
+- Target height on a 390 px phone: about 150 px. Add a link only if it earns its place.
+

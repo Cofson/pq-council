@@ -57,9 +57,8 @@ DISCLAIMER = ("A heuristic for comparing post-quantum migration progress. It is 
               "not investment advice, and not a prediction of when quantum computers will break these keys.")
 COINGECKO_ATTRIBUTION = 'Crypto ranking <a href="https://www.coingecko.com/">powered by CoinGecko</a>.'
 ETHERSCAN_ATTRIBUTION = 'Role registries on Ethereum: <a href="https://etherscan.io/">Powered by Etherscan.io APIs</a>.'
-FOOTER_TERMS = (COINGECKO_ATTRIBUTION + " Not affiliated with, sponsored or endorsed by any company or project listed; "
-                "names and marks belong to their owners. "
-                '<a href="method.html#sources">Data sources and terms</a> · <a href="method.html#privacy">Privacy</a>.')
+FOOTER_NOTICE = ("Not affiliated with, sponsored or endorsed by any company or project listed; "
+                 "names and marks belong to their owners.")
 
 
 @dataclass
@@ -344,11 +343,10 @@ def _page_html(title: str, current: str, body: str, ctx: dict, *, scripts: str =
 <main id="main" class="wrap">
 {body}
 </main>
-<footer><div class="wrap">
-<p>Data snapshot {_e(ctx["snapshot_h"])}, built {_e(ctx["built_h"])}{commit_html}. Open source:
-<a href="{_e(ctx["repo_url"])}">{_e(ctx["repo_url"].removeprefix("https://"))}</a> (Apache-2.0). How we score: <a href="method.html">Method</a>. For agents: <a href="llms.txt">llms.txt</a> · <a href="api/index.json">JSON API</a>. Follow updates on X: <a href="{X_URL}">@pqcouncil</a>. Need a review for your project? <a href="review.html">Contact the maintainer</a>.</p>
-<p>{_e(DISCLAIMER)}</p>
-<p>{FOOTER_TERMS}</p>
+<footer><div class="wrap foot">
+<nav class="foot-links" aria-label="Footer"><a href="method.html">Method</a><a href="{_e(ctx["repo_url"])}">GitHub</a><a href="{X_URL}">X @pqcouncil</a><a href="review.html">Contact</a><a href="llms.txt">llms.txt</a><a href="api/index.json">JSON API</a><a href="method.html#sources">Sources and terms</a><a href="method.html#privacy">Privacy</a></nav>
+<p class="foot-meta">Data {_e(ctx["snapshot_h"])} · built {_e(ctx["built_h"])}{commit_html} · open source, Apache-2.0 · {COINGECKO_ATTRIBUTION}</p>
+<details class="foot-legal"><summary>Not a security rating, audit or investment advice</summary><p>{_e(DISCLAIMER)} {FOOTER_NOTICE}</p></details>
 </div></footer>
 <script>(function(){{var b=document.getElementById("theme-toggle"),r=document.documentElement;
 function sync(){{var l=r.dataset.theme==="light";b.textContent=l?"Dark mode":"Light mode";b.setAttribute("aria-pressed",String(l));}}

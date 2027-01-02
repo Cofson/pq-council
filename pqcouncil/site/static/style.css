@@ -127,7 +127,18 @@ dl.facts dt { color: var(--muted); } dl.facts dd { margin: 0; overflow-wrap: any
 .holding button { min-height: 44px; min-width: 44px; border-radius: 10px; border: 1px solid var(--field-line); background: var(--field); color: var(--ink); cursor: pointer; font-size: 18px; }
 
 footer { border-top: 1px solid var(--line); background: var(--card); }
-footer .wrap { padding-top: 20px; padding-bottom: 28px; font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+footer .wrap { padding-top: 16px; padding-bottom: 20px; font-size: 12px; line-height: 1.5; color: var(--muted); display: flex; flex-direction: column; gap: 8px; }
+footer p { margin: 0; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; font-weight: 600; }
+.foot-links a { color: var(--ink); text-decoration: none; padding: 2px 0; }
+.foot-links a:hover { text-decoration: underline; }
+.foot-legal summary { cursor: pointer; width: fit-content; }
+.foot-legal p { margin-top: 6px; }
+@media (max-width: 640px) {
+  footer .wrap { padding-top: 12px; padding-bottom: 16px; gap: 6px; }
+  .foot-links { gap: 0 14px; }
+  .foot-links a { padding: 5px 0; }
+}
 
 .print-only { display: none; }
 @media print {
